@@ -297,3 +297,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `docs/plan/2026-10-13-tui-demo.md` (Shipped 2026-10-14) and
   `docs/audit/2026-10-13-tui-demo-mobile-view-evaluation.md` (Resolved 2026-10-14); indexed in
   both folder `README.md`s.
+
+### 2026-11-22
+
+- feat(skills): fold lessons from `agm` v0.18.0 into skills. `wens-dev-principles` CLI domain
+  gains section D — principle 4 (SHOULD): a next step the tool owns is a confirm prompt that
+  runs it in place, an external command is a printed hint; principle 5 (MUST): every tool
+  checks its runtime dependencies and reports each missing one with a platform install hint,
+  never failing silently — plus a Common Mistake on Windows `dirs::home_dir()` ignoring `HOME`
+  in test isolation. `create-release-workflow` gains a default VirusTotal scan of Windows
+  artifacts (`crazy-max/ghaction-virustotal@v5`, `VT_API_KEY` guard, `environment:` for
+  environment secrets, links spliced into the release body).

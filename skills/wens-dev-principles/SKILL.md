@@ -46,7 +46,7 @@ bind the maintenance of this skill itself: editing it needs no ADR, and its hist
 | Domain | Principle list | Scope |
 |---|---|---|
 | UI (all surfaces) | [references/ui/principles.md](references/ui/principles.md) | 23 principles (9 MUST / 13 SHOULD / 1 SHOULD-with-inline-CONSIDER) + Common Mistakes: architecture, focus/selection, keyboard & input, popups, reorderable lists, chrome/layout, web PWA |
-| CLI (command-line programs) | [references/cli/principles.md](references/cli/principles.md) | 3 principles (1 MUST / 2 SHOULD) + Common Mistakes: argument degradation, XDG file placement, ambient-config leakage |
+| CLI (command-line programs) | [references/cli/principles.md](references/cli/principles.md) | 5 principles (2 MUST / 3 SHOULD) + Common Mistakes: argument degradation, XDG file placement, ambient-config leakage, next-step prompt vs hint, dependency checks |
 | Debug (diagnosing and fixing defects) | [references/debug/principles.md](references/debug/principles.md) | 13 principles (8 MUST / 4 SHOULD / 1 CONSIDER) + Common Mistakes: evidence, re-measuring a filed cause, instrument choice, shared-layer fixes, cross-engine verification, observed vs assumed ordering, record-don't-bundle, evidence-only-where-it-ran |
 | Perf (performance work) | [references/perf/principles.md](references/perf/principles.md) | 13 principles (5 MUST / 7 SHOULD / 1 CONSIDER) + Common Mistakes: phase profiling, choosing the axis, context vs algorithm, unmeasured fallback branches, reporting regressions |
 | Agents (multi-agent execution) | [references/agents/principles.md](references/agents/principles.md) | 4 principles (2 MUST / 2 SHOULD) + Common Mistakes: absolute paths across checkouts, verifying a subagent's writes, auditing the other worktree |

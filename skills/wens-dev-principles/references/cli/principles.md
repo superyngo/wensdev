@@ -1,8 +1,9 @@
 # CLI Principles
 
 Conventions for command-line programs: how a command behaves when the user has not given it
-enough to work with, and where it is allowed to write files. Applies to any binary or script a
-user invokes from a shell, on any platform.
+enough to work with, where it is allowed to write files, how it hands the user the next step,
+and how it surfaces what it depends on. Applies to any binary or script a user invokes from a
+shell, on any platform.
 
 ## Index
 
@@ -11,6 +12,8 @@ user invokes from a shell, on any platform.
 | 1 | SHOULD | Missing required arguments degrade to interactive selection or full help, never a bare error |
 | 2 | MUST | User-level application files follow the XDG Base Directory Specification, with per-platform defaults |
 | 3 | SHOULD | Ambient config that changes output has a session-only override flag, pinned in tests |
+| 4 | SHOULD | A suggested next step is a confirm prompt when it is the tool's own command, a printed command hint when it is external |
+| 5 | MUST | Every tool checks its runtime dependencies and reports each missing one with an install hint — no silent failure |
 
 ## A. Argument handling
 
@@ -65,6 +68,44 @@ user invokes from a shell, on any platform.
    contributor's zh-TW machine, and the failure looks like a bug in the feature rather than in
    the test. The override is session-only — it never writes back to the user's config.
 
+## D. Follow-ups and dependencies
+
+4. **[SHOULD]** When a command detects that the user must do something else first or next, the
+   form of the hand-off depends on who owns that action:
+
+   - **The tool's own command** (`<app> init` when the config is missing, `<app> login` when the
+     token expired) — ask, then run it in place: a yes/no confirm prompt (`dialoguer::Confirm`,
+     `inquirer`, `read -p`) defaulting to yes, and on yes, call the command's function directly
+     and continue the original command. The user gets one keystroke instead of copy, paste,
+     rerun.
+   - **An external command** (`winget install Git.Git`, `brew install git`, `sudo apt install
+     …`) — print the exact command as a hint and let the user run it. The tool states what is
+     needed and how to get it; installing software, elevating privileges, or touching the
+     system package manager is the user's call.
+
+   The prompt obeys principle 1's TTY rule: with no interactive terminal, or when the user
+   declines, fall back to the original error message naming the command to run, with a
+   non-zero exit.
+
+5. **[MUST]** Any tool — binary, script, or task runner — that shells out to another program or
+   needs a system runtime checks for it and says so when it is missing. A dependency that is
+   absent must never produce a silent failure: a skipped step, an empty result, an exit 0, or
+   a bare `os error 2` / `command not found` the user has to decode.
+
+   - **Probe cheaply and explicitly**: `<cmd> --version` with output discarded, `command -v` in
+     shell, a known file for system runtimes (Windows VC++ Redistributable →
+     `C:\Windows\System32\vcruntime140.dll`).
+   - **Report only what is missing**, one line each: name, what needs it, and a
+     platform-specific install hint (principle 4's external-command form — `winget` on Windows,
+     `brew` on macOS, the distro package manager on Linux). Keep detection and hints behind the
+     platform boundary, not as `cfg`/`if os` checks scattered through callers.
+   - **Run the check where the user will see it**: the setup command (`init`) and the bare
+     entry point at minimum, plus right before the operation that needs the dependency. A
+     separate `doctor` subcommand alone is not enough — nobody runs it until something is
+     already broken.
+   - **Errors at the call site still name the dependency**: wrap a spawn failure as "`git` not
+     found — install: …", not the raw OS error.
+
 ## Common Mistakes
 
 - Exiting with `error: missing argument <TARGET>` when `<TARGET>` is one of four known values
@@ -77,3 +118,11 @@ user invokes from a shell, on any platform.
   (violates 2).
 - An integration test asserting a message in English with no `--lang` flag, so it reads the
   developer's own config file and fails on a machine set to another language (violates 3).
+- Isolating integration tests with `HOME=<tmpdir>`: on Windows, `dirs::home_dir()` uses the
+  Known Folder API and ignores `HOME`, so tests run against the real home and pass vacuously.
+  Give the program its own override (`<APP>_HOME`) and set that in the test harness
+  (violates 3).
+- Config missing → `error: run '<app> init' first` and exit, when the program could have asked
+  and run its own `init` in place (violates 4).
+- Running `winget`/`apt` on the user's behalf instead of printing the command (violates 4).
+- `git` absent → `os error 2`, or a sync step that silently does nothing (violates 5).
