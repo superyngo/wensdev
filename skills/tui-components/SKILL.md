@@ -1,6 +1,6 @@
 ---
 name: tui-components
-description: Use when building, reviewing, or choosing Rust ratatui TUI components — menu, dropdown, context menu, modal/dialog/confirm, collapsible toggle tree, sidebar list navigation, split panes / tiling workspace with draggable dividers, floating windows with z-order and snap, mobile view for phone terminals (bottom sheet, swipe actions, tab bar, FAB, snackbar), toast, tabs, key-hint bar — or when mapping web UI vocabulary (navbar, accordion, tooltip, chip) to terminal equivalents. Covers state/geometry/render/hit-test contracts, keyboard, mouse and touch behavior (right-click menus, drag sessions, Termux taps and swipes), CJK width, theming roles, and whether to adopt an ecosystem crate or self-write.
+description: Use when building, reviewing, or choosing Rust ratatui TUI components — menu, dropdown, modal/confirm, toggle tree, sidebar, split panes with draggable dividers, floating windows, mobile view (bottom sheet, swipe, tab bar), toast, tabs, key-hint bar — or mapping web UI vocabulary to terminal equivalents. Covers state/render/hit-test contracts, keyboard, mouse and touch behavior, CJK width, theming, and crate-vs-self-write.
 allowed-tools: Read, Grep, Glob
 ---
 

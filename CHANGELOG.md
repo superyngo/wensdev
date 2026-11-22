@@ -308,3 +308,4 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   in test isolation. `create-release-workflow` gains a default VirusTotal scan of Windows
   artifacts (`crazy-max/ghaction-virustotal@v5`, `VT_API_KEY` guard, `environment:` for
   environment secrets, links spliced into the release body).
+- fix(tui-components): trim description 703 → 426 chars to fit the 550-char budget; `check_structure.py` passes.
