@@ -309,3 +309,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   artifacts (`crazy-max/ghaction-virustotal@v5`, `VT_API_KEY` guard, `environment:` for
   environment secrets, links spliced into the release body).
 - fix(tui-components): trim description 703 → 426 chars to fit the 550-char budget; `check_structure.py` passes.
+
+### 2026-12-08
+
+- docs(plan): BACKLOG T10 — six open design points for the `repo-docs` life profile from `~/life` ADR 0003 (service inbox, `bin/`), plus the owner's direction to converge life's positioning on the agent's central entry point.
