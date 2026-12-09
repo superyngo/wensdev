@@ -1,0 +1,92 @@
+---
+name: repo-guides
+description: Per-repo guide = document layout plus the agent conduct paired with it, by profile — dev (software), ops (running systems), nest (personal base). Stable rule IDs (docs.*, conduct.*, <profile>.*), each conduct rule naming the record it leaves. Use when initializing or upgrading a repo's CONTEXT.md, AGENTS.md/CLAUDE.md and docs/ skeleton, when a repo declares `Guide: repo-guides`, when deciding where a document or finding goes, or how an agent must act (approval, recording, remote access) in that repo.
+allowed-tools: Read, Grep, Glob, Bash, Write, Edit
+---
+
+# Repo Guides
+
+A repo adopts **one profile**. The profile gives it two things that fit together: where documents
+live (layout), and how an agent behaves there (conduct). Every conduct rule names the
+**lifecycle class** of the record it leaves, so behavior and layout cannot drift apart.
+
+A repo opts in with two lines in root `CONTEXT.md`:
+
+```
+Guide: repo-guides v1
+Profile: ops
+```
+
+A repo still on `repo-docs` stays there until it migrates:
+[references/migrations/from-repo-docs.md](references/migrations/from-repo-docs.md).
+
+## Layers
+
+Rules come from three layers. A lower layer may **add** rules or **tighten** one (stricter
+wording, equal or higher grade, marked `Tightens: <id>`). It never relaxes a MUST and never
+changes a lifecycle rule.
+
+| Layer | Where | Holds |
+|---|---|---|
+| Core | [core/docs.md](references/core/docs.md), [core/conduct.md](references/core/conduct.md), [core/classes.md](references/core/classes.md) | Rules that hold for **every** registered profile |
+| Profile | [profiles/](references/profiles/README.md) | Layout mapping, cadences, decision scope, conduct for one kind of repo |
+| Repo | The repo's `AGENTS.md` / `CLAUDE.md` | Repo-specific rules, one line each, facts linked from `docs/reference/` |
+
+When user-level instructions (a global `CLAUDE.md`) cover the same ground, the stricter applies.
+
+## Grades
+
+| Grade | Meaning | Deviating |
+|---|---|---|
+| `MUST` | Violating it is a bug | An ADR in the repo (`docs.deviation-adr`) |
+| `SHOULD` | Default behavior | Once: a reason in the commit body. Standing: an `Overrides: <id> — reason` line in the instruction file |
+| `CONSIDER` | Adopt where it fits | Nothing |
+
+## Find the rule
+
+| You are about to | Rules | Procedure or template |
+|---|---|---|
+| Set up a new repo, or move one from `repo-docs` | `docs.entry`, `docs.folder-set`, `docs.profile` | [procedures.md](references/procedures.md) §Initialize, [migrations/](references/migrations/from-repo-docs.md) |
+| Write `CONTEXT.md` or the agent instruction file | `docs.entry`, `docs.instruction-index` | [templates.md](references/templates.md) |
+| Decide where a document, finding, or follow-up goes | `docs.route-finding`, `docs.reference-current`, `docs.note`, `docs.backlog` | procedures §Route a finding |
+| Write a spec, plan, debug, or audit record | `docs.freeze`, `docs.status-line`, `docs.filename-lifecycle` | templates §Status line |
+| Decide whether something needs an ADR | `docs.adr-scope`, `docs.deviation-adr` | the profile's Decision scope |
+| Act: change something, connect somewhere, record a fact | [core/conduct.md](references/core/conduct.md) + the profile's Conduct | — |
+| Finish a task | `conduct.task-close`, `conduct.record-now`, `docs.tmp` | procedures §Task close |
+| Clean `docs/tmp/` | `docs.tmp`, `conduct.no-destroy` | procedures §Sweep tmp |
+
+## Profiles
+
+One registry: [references/profiles/README.md](references/profiles/README.md) (`dev`, `ops`, `nest`).
+
+## Citation and versioning
+
+- Cite a rule as `repo-guides <id>` (`repo-guides conduct.approve-change`). IDs are never
+  renumbered, reused, or given a new meaning; a changed rule is a new ID and the old one moves to
+  the Retired table below.
+- `v<N>` in the `Guide:` line is bumped only when a compliant repo would become non-compliant: a
+  new or changed MUST, or a layout change. New SHOULD/CONSIDER rules, new profiles, and wording
+  do not bump. A bump ships `references/migrations/v<N>-to-v<N+1>.md`.
+- Templates carry `<!-- repo-guides template <name> v<N> -->` so a repo's copy shows its baseline.
+- `scripts/check_structure.py` in the skill's repo checks IDs, `Leaves:`, `Tightens:`, the
+  Retired table, and profile sections. `--guide-repo <path>` checks a target repo's
+  `Overrides:` and pinned IDs.
+
+## Extending
+
+- **Rule:** add a row to the right table with a new ID. Core only if it holds for every profile.
+- **Profile:** follow the contract in [profiles/README.md](references/profiles/README.md); build it
+  from one real repo's practice.
+- **Lifecycle class:** add a row to [core/classes.md](references/core/classes.md) and at least one
+  rule whose `Leaves:` names it.
+
+## Related skills
+
+- `repo-docs`: the predecessor, frozen. Its principle numbers map to IDs in the migration file.
+- `wens-dev-principles`: UI, CLI, debug, perf, and multi-agent practice that `dev.engineering` links.
+- `git-workflow`: root skeleton files (`README.md`, `CHANGELOG.md`, `LICENSE`) at repo init.
+
+## Retired
+
+| ID | Successor | Retired in |
+|---|---|---|

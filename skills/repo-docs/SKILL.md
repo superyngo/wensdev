@@ -1,6 +1,6 @@
 ---
 name: repo-docs
-description: Repository documentation layout and lifecycle, for dev, ops (maintenance), and life (personal base) repos. Use when creating, moving, indexing, or auditing a repo's documents — CONTEXT.md, the docs/ folder set, glossary, ADRs and when not to write one, specs, plans, debug and audit records, Status lines, BACKLOG.md, CHANGELOG, docs/tmp, docs/memo, docs/note topic knowledge — when initializing a repo's docs skeleton, and when deciding where a finding, lesson, decision, or follow-up goes.
+description: Repository documentation layout and lifecycle, for dev, ops (maintenance), and life (personal base) repos. Use when creating, moving, indexing, or auditing a repo's documents — CONTEXT.md, the docs/ folder set, glossary, ADRs and when not to write one, specs, plans, debug and audit records, Status lines, BACKLOG.md, CHANGELOG, docs/tmp, docs/memo, docs/note topic knowledge — when initializing a repo's docs skeleton, and when deciding where a finding, lesson, decision, or follow-up goes. Frozen; successor: repo-guides.
 allowed-tools: Read, Grep, Glob, Bash, Write, Edit
 ---
 
@@ -82,6 +82,9 @@ keep the list organized; when you do, update every reference inside this skill (
 `(violates N)`, the tables above) in the same change.
 
 ## Related skills
+
+- `repo-guides` is the successor: the same layout with stable rule IDs and paired agent conduct
+  per profile. This skill is frozen; repos move with its `migrations/from-repo-docs.md`.
 
 - `wens-dev-principles` owns the UI, CLI, debug, perf, and multi-agent principles. A `MUST`
   deviation there is recorded as an ADR under this skill's principles 15–17.

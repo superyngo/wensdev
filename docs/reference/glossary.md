@@ -77,6 +77,8 @@ A repo's primary kind of work (`dev`, `ops`, `life`, …), declared on a `Profil
 folder holds, the cadences, and the ADR scope for that domain, and may map the folder set
 through **Lifecycle classes** (ADR 0006); never the lifecycle rules.
 Distinct from a **Domain** of `wens-dev-principles`.
+In `repo-guides` (`skills/repo-guides/references/profiles/`), exactly one per repo; it also
+carries that domain's conduct rules, and `life` is named `nest`.
 _Avoid_: Domain, mode, flavor
 
 **Lifecycle class** (repo-docs):
@@ -84,6 +86,7 @@ One of the closed list in `skills/repo-docs/references/profiles/README.md` (livi
 living tracker, working record, event log, decision, capture queue, scratch, human-owned,
 outside git). A profile that maps the folder set assigns each mapped folder or file exactly one,
 and that class's rules apply. See [ADR 0006](../adr/0006-repo-docs-profiles-may-map-the-folder-set.md).
+`repo-guides` keeps the same list in `skills/repo-guides/references/core/classes.md`.
 _Avoid_: Folder type, kind
 
 **Rule** (repo-guides):
@@ -97,15 +100,4 @@ _Avoid_: Principle (for repo-guides), guideline, policy
 **Namespace** (repo-guides):
 The prefix of a **Rule** ID: `docs` (layout and lifecycle), `conduct` (core agent conduct), or a
 profile name (`dev`, `ops`, `nest`). A rule is core only if it applies under every registered profile.
-_Avoid_: Area, domain, category
-
-**Rule** (repo-guides):
-One statement in `repo-guides` with a stable ID `<namespace>.<name>`, a **Grade**, and — for conduct
-rules — a `Leaves:` field naming the **Lifecycle class** it writes (or `none`). IDs are never
-renumbered, reused, or given a new meaning; a retired ID maps to its successor. See ADR 0008.
-_Avoid_: Principle (that is `repo-docs` / `wens-dev-principles`), guideline
-
-**Namespace** (repo-guides):
-The prefix of a **Rule** ID: `docs`, `conduct`, or a profile name (`dev`, `ops`, `nest`). A rule is in
-`docs`/`conduct` only if it applies to every registered profile.
 _Avoid_: Area, domain, category

@@ -1,5 +1,5 @@
 # repo-guides skill
-Status: Draft
+Status: Shipped (2026-12-09)
 
 ## Goal
 

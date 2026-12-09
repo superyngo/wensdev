@@ -1,0 +1,40 @@
+# Core: documents (`docs.*`)
+
+Where documents live, which are the truth, and when they freeze. Holds for every profile; a
+profile may map the working-record folders (`docs.profile`) but never changes these rules.
+
+| ID | Grade | Rule |
+|---|---|---|
+| `docs.entry` | MUST | Root `CONTEXT.md` is the one documentation entry: an index of folders (what, canonical?, lifecycle) and a reading order; glossary terms live in the glossary |
+| `docs.profile` | MUST | `CONTEXT.md` carries `Guide: repo-guides v<N>` and exactly one `Profile:` line |
+| `docs.folder-set` | MUST | `docs/` holds `reference/`, `adr/`, `spec/`, `plan/`, `debug/`, `audit/`, `tmp/` (plus `note/`, `memo/` where used), or the profile's mapped layout; each but `tmp/` has an indexing `README.md`, updated in the same commit as the file; laid down at init |
+| `docs.instruction-index` | MUST | The agent instruction file is an index: entry, `Guide:`/`Profile:`, every MUST conduct rule pinned as `` `id` — one line ``, "follow the profile conduct", then repo rules one line each; facts live in `docs/reference/` |
+| `docs.language` | SHOULD | Documents are in English whatever the conversation language; `memo/` is exempt |
+| `docs.reference-current` | MUST | `reference/` (and every Living canonical file) describes current state only; no History section |
+| `docs.glossary` | MUST | `reference/glossary.md` is the first document; entries are `**Term**:`, a definition, `_Avoid_:`; a new term lands with its entry |
+| `docs.reference-split` | SHOULD | Reference is one file per subsystem, cross-linked; `reference/README.md` names machine-checked files and their checks |
+| `docs.freeze` | MUST | A Working record freezes on landing; afterwards only its `Status:` line and mechanical path repair change |
+| `docs.status-line` | MUST | Line 2 of a Working record is `Status:` with `Draft`, `Approved`, `In progress`, `Shipped (YYYY-MM-DD)`, `Resolved (YYYY-MM-DD)`, `Superseded by <path>`, or `Abandoned` |
+| `docs.filename-lifecycle` | MUST | Dated `YYYY-MM-DD-kebab.md` ⇔ frozen; undated, named by role ⇔ living; a spec and its plan share the kebab title |
+| `docs.record-dir` | SHOULD | A record may own a same-basename directory for self-contained scripts and fixtures; it freezes with the record |
+| `docs.index-in-progress` | SHOULD | Each folder `README.md` opens with `## In progress` listing unlanded records |
+| `docs.tmp` | SHOULD | `docs/tmp/` is scratch; `<agent>-scratch/` is gitignored with one dated directory per task; swept at the profile's cadence, triage first, approval every time |
+| `docs.audit` | SHOULD | A judgement anyone will cite or re-run is an `audit/` record; a recurring check is repo tooling; the author triages its scratch at task end |
+| `docs.deviation-adr` | MUST | Deviating from a MUST needs an ADR citing the ID; a standing SHOULD deviation is an `Overrides: <id> — reason` line in the instruction file |
+| `docs.adr-scope` | MUST | One ADR per decision that is expensive to reverse and meant to stay fixed, never for a procedure; never edited, only superseded |
+| `docs.adr-index` | MUST | `adr/README.md` is a `# \| Decision \| Status` table; files are `NNNN-kebab.md` |
+| `docs.changelog` | SHOULD | `CHANGELOG.md` has `## [Unreleased]` with `### YYYY-MM-DD` days plus the current series; older series or years archive verbatim under `reference/changelog/` |
+| `docs.backlog` | SHOULD | Exactly one living tracker of open work (`plan/BACKLOG.md` or as mapped), sections Open, Pending verification, Awaiting external, Watching, Done; rows are never deleted |
+| `docs.cite-symbol` | SHOULD | Cite code by symbol, never `file:line`; counted claims are machine-checked or dropped |
+| `docs.periodic-audit` | CONSIDER | Audit living documents against reality for accuracy, not only links |
+| `docs.memo` | CONSIDER | `memo/` is human-owned free space: any form or language, not canonical, written by agents only on request |
+| `docs.note` | SHOULD | `note/` holds topic-named knowledge true beyond this repo, undated, ending in `## Cases`; no catch-all lessons file |
+| `docs.route-finding` | SHOULD | Route each finding by nature; a lesson that changes how work is done edits the procedure step itself; records and notes link both ways |
+
+## Why, in one line each
+
+- Dated ⇔ frozen lets a reader know what to trust from the filename alone.
+- Laying the folder set down at init avoids a path migration that breaks every citation later.
+- Pinning MUST conduct in the instruction file keeps the safety gates when this skill is not loaded.
+- One tracker: frozen records cannot be ticked off, so open work spread across them is unknowable.
+- An ADR for a procedure turns every improvement into a supersession chain nobody reads.
