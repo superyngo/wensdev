@@ -1,5 +1,5 @@
 # my-home skill
-Status: Shipped (2026-11-20)
+Status: Retired (2026-12-09, [ADR 0007](../adr/0007-retire-my-home.md))
 
 ## Goal
 

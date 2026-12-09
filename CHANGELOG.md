@@ -313,3 +313,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### 2026-12-08
 
 - docs(plan): BACKLOG T10 — six open design points for the `repo-docs` life profile from `~/life` ADR 0003 (service inbox, `bin/`), plus the owner's direction to converge life's positioning on the agent's central entry point.
+
+### 2026-12-09
+
+- feat!: retire the `my-home` skill (ADR 0007); the life base, renamed `~/wenest`, is the one assistant entry point. Spec marked Retired; README, CONTEXT, plugin description updated; BACKLOG T4 and T10 record what is reusable from it and the owner's decisions on the base.
