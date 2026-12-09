@@ -1,5 +1,14 @@
 # Changelog — repo-guides
 
+## [1.2.0] - 2026-12-09
+
+- New rule `docs.instruction-file` (SHOULD): the instruction file is `AGENTS.md`; `CLAUDE.md`,
+  where present, is the single line `@AGENTS.md`. Claude Code does not follow a plain link and
+  skips an `AGENTS.md`-only folder below an ancestor `CLAUDE.md`. `init` writes both files;
+  `audit` and the migration from `repo-docs` check it. Templates unchanged.
+- To align a repo: move the content of `CLAUDE.md` into `AGENTS.md` (`git mv` when only
+  `CLAUDE.md` exists), then make `CLAUDE.md` the line `@AGENTS.md`.
+
 ## [1.1.2] - 2026-12-09
 
 - Frontmatter: `description` is quoted so the file parses as strict YAML (its unquoted `: ` broke

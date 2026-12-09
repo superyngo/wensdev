@@ -1,5 +1,9 @@
 # Changelog — wens-dev-principles
 
+## [1.1.1] - 2026-12-09
+
+- Wording: universal coding conduct is the agent instruction file's job (was "`CLAUDE.md`'s job"), matching `AGENTS.md` as the instruction file.
+
 ## [1.1.0] - 2026-12-09
 
 - Adds `audit` (§Audit): a read-only review of a repo or change against this skill, reporting

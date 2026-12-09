@@ -72,7 +72,7 @@ myapp/
   editors/vscode/            # VS Code extension; embeds web/dist verbatim; imports the shared
                              #   protocol .ts by relative path so drift = compile error
   extensions/browser/        # (if targeted) MV3 extension; embeds web/dist or a trimmed page
-  docs/                      # specs + plans; CLAUDE.md-style skeleton with per-area docs
+  docs/                      # specs + plans; AGENTS.md-style skeleton with per-area docs
 ```
 
 Key layout rules:

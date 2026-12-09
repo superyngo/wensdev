@@ -40,7 +40,7 @@ Profile: dev
 Under a profile that maps the layout, replace the working-record rows with the profile's
 Layout rows.
 
-## Agent instruction file (`AGENTS.md` / `CLAUDE.md`)
+## Agent instruction file (`AGENTS.md`)
 
 ```markdown
 <!-- repo-guides template instructions v2 -->
@@ -65,6 +65,9 @@ Follow the conduct of that profile (`repo-guides` skill, references/profiles/ops
 ```
 
 Facts (hosts, owners, commands) are never restated here; link `docs/reference/`.
+
+`CLAUDE.md` is exactly one line, `@AGENTS.md` (`docs.instruction-file`). A markdown link in its
+place is not loaded.
 
 ## Folder `README.md` (working-record folders)
 

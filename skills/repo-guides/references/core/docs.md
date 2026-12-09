@@ -9,6 +9,7 @@ profile may map the working-record folders (`docs.profile`) but never changes th
 | `docs.profile` | MUST | `CONTEXT.md` carries `Guide: repo-guides <version>` (the skill version last aligned to; legacy `v1` = `1.0.0`) and exactly one `Profile:` line |
 | `docs.folder-set` | MUST | `docs/` holds `reference/`, `adr/`, `spec/`, `plan/`, `debug/`, `audit/`, `tmp/` (plus `note/`, `memo/` where used), or the profile's mapped layout; each but `tmp/` has an indexing `README.md`, updated in the same commit as the file; laid down at init |
 | `docs.instruction-index` | MUST | The agent instruction file is an index: entry, `Guide:`/`Profile:`, every MUST conduct rule pinned as `` `id` — one line ``, "follow the profile conduct", then repo rules one line each; facts live in `docs/reference/` |
+| `docs.instruction-file` | SHOULD | The instruction file is `AGENTS.md`; `CLAUDE.md`, where present, is the single line `@AGENTS.md` |
 | `docs.language` | SHOULD | Documents are in English whatever the conversation language; `memo/` is exempt |
 | `docs.reference-current` | MUST | `reference/` (and every Living canonical file) describes current state only; no History section |
 | `docs.glossary` | MUST | `reference/glossary.md` is the first document; entries are `**Term**:`, a definition, `_Avoid_:`; a new term lands with its entry |
@@ -36,5 +37,6 @@ profile may map the working-record folders (`docs.profile`) but never changes th
 - Dated ⇔ frozen lets a reader know what to trust from the filename alone.
 - Laying the folder set down at init avoids a path migration that breaks every citation later.
 - Pinning MUST conduct in the instruction file keeps the safety gates when this skill is not loaded.
+- One `AGENTS.md` serves every agent tool; Claude Code follows an `@` import but not a plain link, and skips an `AGENTS.md`-only folder below an ancestor `CLAUDE.md`.
 - One tracker: frozen records cannot be ticked off, so open work spread across them is unknowable.
 - An ADR for a procedure turns every improvement into a supersession chain nobody reads.

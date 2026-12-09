@@ -8,14 +8,15 @@ In the first commits, before the first feature or operation is recorded:
 
 1. `docs/reference/glossary.md` (`docs.glossary`).
 2. The folder set or the profile's layout, each `README.md` stub with an empty `## In progress`.
-3. `CONTEXT.md` and the instruction file from [templates.md](templates.md), each marker and the
-   `Guide:` line stamped with this skill's `metadata.version`.
+3. `CONTEXT.md` and `AGENTS.md` from [templates.md](templates.md), each marker and the `Guide:`
+   line stamped with this skill's `metadata.version`; `CLAUDE.md` is the line `@AGENTS.md`.
 4. `CHANGELOG.md` with only `## [Unreleased]`; the empty backlog.
 5. `.gitignore` with `docs/tmp/*-scratch/`.
 
 - [ ] `CONTEXT.md` has `Guide: repo-guides <version>` and one `Profile:`; every folder row resolves.
 - [ ] Every template marker carries `@<version>`.
 - [ ] The instruction file pins every MUST conduct rule of core and the profile.
+- [ ] `AGENTS.md` holds the instructions; `CLAUDE.md`, if present, is `@AGENTS.md`.
 - [ ] Nothing outside `docs/` except root files and the profile's mapped paths.
 
 ## Update
@@ -102,7 +103,8 @@ rg --files-without-match '^Status: ' docs/{spec,plan,debug,audit} --max-depth 1 
 
 Structure: every file indexed, filenames match their lifecycle, links and inline-code paths
 resolve, no History or TODO in reference. Accuracy: re-count counted claims, check behavior claims
-against reality and against other documents, diff the changelog against reference. Land it as
+against reality and against other documents, diff the changelog against reference; `CLAUDE.md`
+is `@AGENTS.md` (`docs.instruction-file`). Land it as
 `docs/audit/YYYY-MM-DD-documentation-audit.md` and schedule the defects. Version: the `Guide:`
 line and template markers against this skill's `metadata.version`; anything behind is a defect
 whose fix is [§Update](#update).

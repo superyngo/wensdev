@@ -4,7 +4,7 @@ description: "Per-repo guide = document layout plus the agent conduct paired wit
 argument-hint: "[init|audit|update]"
 allowed-tools: Read, Grep, Glob, Bash, Write, Edit
 metadata:
-  version: "1.1.2"
+  version: "1.2.0"
   capabilities: "init audit update guide"
 ---
 
@@ -44,7 +44,7 @@ changes a lifecycle rule.
 |---|---|---|
 | Core | [core/docs.md](references/core/docs.md), [core/conduct.md](references/core/conduct.md), [core/classes.md](references/core/classes.md) | Rules that hold for **every** registered profile |
 | Profile | [profiles/](references/profiles/README.md) | Layout mapping, cadences, decision scope, conduct for one kind of repo |
-| Repo | The repo's `AGENTS.md` / `CLAUDE.md` | Repo-specific rules, one line each, facts linked from `docs/reference/` |
+| Repo | The repo's `AGENTS.md` (`CLAUDE.md` is the line `@AGENTS.md`) | Repo-specific rules, one line each, facts linked from `docs/reference/` |
 
 When user-level instructions (a global `CLAUDE.md`) cover the same ground, the stricter applies.
 
@@ -61,7 +61,7 @@ When user-level instructions (a global `CLAUDE.md`) cover the same ground, the s
 | You are about to | Rules | Procedure or template |
 |---|---|---|
 | Set up a new repo, or move one from `repo-docs` | `docs.entry`, `docs.folder-set`, `docs.profile` | [procedures.md](references/procedures.md) §Initialize, [migrations/](references/migrations/from-repo-docs.md) |
-| Write `CONTEXT.md` or the agent instruction file | `docs.entry`, `docs.instruction-index` | [templates.md](references/templates.md) |
+| Write `CONTEXT.md` or the agent instruction file | `docs.entry`, `docs.instruction-index`, `docs.instruction-file` | [templates.md](references/templates.md) |
 | Decide where a document, finding, or follow-up goes | `docs.route-finding`, `docs.reference-current`, `docs.note`, `docs.backlog` | procedures §Route a finding |
 | Write a spec, plan, debug, or audit record | `docs.freeze`, `docs.status-line`, `docs.filename-lifecycle` | templates §Status line |
 | Decide whether something needs an ADR | `docs.adr-scope`, `docs.deviation-adr` | the profile's Decision scope |

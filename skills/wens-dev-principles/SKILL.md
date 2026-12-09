@@ -3,7 +3,7 @@ name: wens-dev-principles
 description: Use when building or reviewing any user-facing UI (TUI, web, touch, app shell) — keyboard navigation, lists, text input, focus/selection, popups, inline editing, reorderable lists, cross-platform sharing, i18n, PWA. Also CLI conventions, debugging discipline (evidence, real-artifact verification, parity), performance work, and multi-agent execution in worktrees. Applies even when the user never says "principles".
 allowed-tools: Read, Grep, Glob
 metadata:
-  version: "1.1.0"
+  version: "1.1.1"
   capabilities: "audit guide"
 ---
 
@@ -23,7 +23,7 @@ Cross-project engineering conventions — high-level and implementation-agnostic
 
 This file is a **router only**. Every principle lives under `references/`, grouped by domain.
 Universal coding conduct in one line each — minimal changes, "reproduce before and after",
-commit and tooling rules — is *not* here; that is `CLAUDE.md`'s job. This skill holds the
+commit and tooling rules — is *not* here; that is the agent instruction file's job. This skill holds the
 domain conventions too detailed for it, including what "reproduce" and "measure" actually
 require (the `debug` and `perf` domains). Concrete ratatui component specs that apply the `ui`
 domain (menu, modal, toggle tree, sidebar) live in the `tui-components` skill. How pixel UI

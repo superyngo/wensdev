@@ -7,9 +7,10 @@ frozen `repo-docs` skill); new documents cite IDs.
 ## Steps
 
 1. `CONTEXT.md`: add `Guide: repo-guides <version>` (this skill's `metadata.version`); keep exactly one `Profile:` (life → `nest`).
-2. Rewrite the instruction file as an index ([templates.md](../templates.md)): pin every MUST
-   conduct rule; map each existing line to a rule ID, an `Overrides:` line, or a repo rule.
-   Facts it restates move to `docs/reference/`.
+2. Rewrite the instruction file as an index in `AGENTS.md` ([templates.md](../templates.md)):
+   pin every MUST conduct rule; map each existing line to a rule ID, an `Overrides:` line, or a
+   repo rule. Facts it restates move to `docs/reference/`. `CLAUDE.md` becomes the line
+   `@AGENTS.md` (`docs.instruction-file`).
 3. A standing deviation (e.g. documents not in English) becomes `Overrides: <id> — reason`.
 4. Living documents citing `repo-docs <n>` are updated to the ID below when next edited.
 5. Changelog entry and one commit.
