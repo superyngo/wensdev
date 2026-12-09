@@ -3,8 +3,8 @@ name: wens-dev-principles
 description: Use when building or reviewing any user-facing UI (TUI, web, touch, app shell) — keyboard navigation, lists, text input, focus/selection, popups, inline editing, reorderable lists, cross-platform sharing, i18n, PWA. Also CLI conventions, debugging discipline (evidence, real-artifact verification, parity), performance work, and multi-agent execution in worktrees. Applies even when the user never says "principles".
 allowed-tools: Read, Grep, Glob
 metadata:
-  version: "1.0.0"
-  capabilities: "guide"
+  version: "1.1.0"
+  capabilities: "audit guide"
 ---
 
 # Wen's Development Principles
@@ -13,6 +13,7 @@ metadata:
 
 | Capability | Entry | Where |
 |---|---|---|
+| `audit` | `/wens-dev-principles audit`, or reviewing code or a change against the principles | §Audit |
 | `guide` | Building or reviewing UI, CLI, debugging, performance, or multi-agent work | §How to Use, §Domains |
 
 ## Overview
@@ -49,7 +50,8 @@ as `**[MUST]**` / `**[SHOULD]**` / `**[CONSIDER]**` immediately after its number
 | `CONSIDER` | A recommendation to adopt where it fits; not a default. | No justification needed. |
 
 These grades and the ADR/commit-reason rules govern the repos that *use* this skill. They do not
-bind the maintenance of this skill itself: editing it needs no ADR, and its history is not kept.
+bind the maintenance of this skill itself: editing it needs no ADR. Its version and history
+follow ADR 0009 (`metadata.version`, [CHANGELOG.md](CHANGELOG.md)).
 
 ## Domains
 
@@ -102,3 +104,16 @@ Add `references/<domain>/principles.md`, number its principles in that file's ow
 add one row to Domains. Deep material goes in sibling files under the same folder; each domain
 also gets a `## <Domain> Deep References` table if it has sibling files. Keep this file a
 router — no principle text inline.
+
+## Audit
+
+Read-only: check code, a change, or a repo against the domains that apply, and change nothing.
+
+1. Pick the domains from what is under review: a user-facing surface → `ui`; a command-line
+   program → `cli`; a fix → `debug`; a performance change → `perf`; multi-agent work →
+   `agents`.
+2. Walk each domain's principle list, `MUST` first, then `SHOULD`, plus its Common Mistakes.
+   Open a deep reference when a principle's contract is in play.
+3. Report one row per finding: `wens-dev-principles <domain> <n>`, grade, file and symbol,
+   what breaks. A deviation already recorded (an ADR for `MUST`, a commit reason for `SHOULD`)
+   is listed as accepted, not as a finding. `CONSIDER` items are suggestions only.

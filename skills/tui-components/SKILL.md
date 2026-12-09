@@ -3,8 +3,8 @@ name: tui-components
 description: Use when building, reviewing, or choosing Rust ratatui TUI components — menu, dropdown, modal/confirm, toggle tree, sidebar, split panes with draggable dividers, floating windows, mobile view (bottom sheet, swipe, tab bar), toast, tabs, key-hint bar — or mapping web UI vocabulary to terminal equivalents. Covers state/render/hit-test contracts, keyboard, mouse and touch behavior, CJK width, theming, and crate-vs-self-write.
 allowed-tools: Read, Grep, Glob
 metadata:
-  version: "1.0.0"
-  capabilities: "guide"
+  version: "1.1.0"
+  capabilities: "audit guide"
 ---
 
 # TUI Components (ratatui)
@@ -13,6 +13,7 @@ metadata:
 
 | Capability | Entry | Where |
 |---|---|---|
+| `audit` | `/tui-components audit`, or reviewing a ratatui app's components | §Audit |
 | `guide` | Building, reviewing, or choosing a ratatui component | §Component index, §References |
 
 ## Overview
@@ -92,3 +93,18 @@ project, then the spec of the component you are building.
   every row click (push body first, C2).
 - Re-running layout in the mouse handler during a drag; capture the target geometry at press and
   let the session own the pointer until release (C11).
+
+## Audit
+
+Read-only: check a ratatui app's components, and change nothing. Report each finding with its
+file and symbol and the contract or spec section it breaks.
+
+1. Map each component in the code to its row in §Component index. A component the catalog only
+   maps gets the contracts, not a spec.
+2. Check every component against [contracts.md](references/contracts.md) C1–C12, in particular:
+   no widget or `ListState` copy in app state (C1); mouse hits resolved against the rendered
+   frame's hit map, body pushed before rows (C2); a modal swallows keys (C3); saturating
+   geometry (C6); display width, never `len()` (C7); state keyed by identity (C9); a drag
+   session owns the pointer until release (C11).
+3. Check each specified component against its spec's `## Acceptance` list.
+4. Check §Common Mistakes and the `wens-dev-principles` `ui` rules cited in §Companion skills.

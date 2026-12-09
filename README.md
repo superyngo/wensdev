@@ -12,11 +12,11 @@ Each skill carries a semver `metadata.version`, its own `CHANGELOG.md`, and decl
 capabilities — `init`, `audit`, `debug`, `workflow`, `guide`, and `update` (bring a repo set up by
 `init` to the current version); see [ADR 0009](docs/adr/0009-skills-carry-a-version-and-capabilities.md).
 
-- `wens-dev-principles` (guide) — cross-project UI, CLI, debugging, performance, and multi-agent principles.
+- `wens-dev-principles` (audit, guide) — cross-project UI, CLI, debugging, performance, and multi-agent principles.
 - `repo-docs` (guide) — repository documentation layout and lifecycle: `CONTEXT.md`, the `docs/` folder set, ADRs and their scope, working records, `docs/note/` knowledge, backlog, changelog archiving; dev, ops, and life profiles.
 - `repo-guides` (init, audit, update, guide) — per-repo guide: document layout plus the agent conduct paired with it, by profile (dev, ops, nest), with stable rule IDs; successor to `repo-docs`.
-- `rust-crossplatform-app` (guide) — blueprint for one Rust codebase shipping to CLI/TUI/web/desktop/mobile/extension.
-- `tui-components` (guide) — ratatui component specs (menu, modal, toggle tree, sidebar navigation, split panes, floating windows, mobile view) and a web-UI-to-terminal vocabulary map.
+- `rust-crossplatform-app` (audit, guide) — blueprint for one Rust codebase shipping to CLI/TUI/web/desktop/mobile/extension.
+- `tui-components` (audit, guide) — ratatui component specs (menu, modal, toggle tree, sidebar navigation, split panes, floating windows, mobile view) and a web-UI-to-terminal vocabulary map.
 - `ui-design` (init, update, workflow, guide) — design-first static TSX + Tailwind mock-ups with tokens, typed states, screenshot review, and a GPUI/web handoff.
 - `vscode-dev-experience-pack` (debug) — VS Code extension debugging and data-collection playbooks.
 - `create-release-workflow` (init, audit, update, debug) — generate a multi-platform Rust GitHub Actions release workflow.

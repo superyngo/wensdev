@@ -1,6 +1,6 @@
 # Plan: skill versions and capabilities
 
-Status: In progress — batch 1 (C1–C3) landed 2026-12-09; batch 2 (C4–C7) is BACKLOG T12
+Status: Shipped (2026-12-09)
 
 Decision: [ADR 0009](../adr/0009-skills-carry-a-version-and-capabilities.md). Contract details:
 [`../reference/skill-anatomy.md`](../reference/skill-anatomy.md).

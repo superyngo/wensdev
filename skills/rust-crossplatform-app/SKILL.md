@@ -3,8 +3,8 @@ name: rust-crossplatform-app
 description: Use when starting, structuring, or extending a Rust application that targets any combination of CLI, TUI, web (wasm), desktop (Tauri), mobile, VS Code extension, or browser extension — covering workspace/folder layout, headless-core architecture, tech selection and recommended stack, per-platform best practices, and end-to-end packaging/store publishing. Apply for questions like "how should I structure this Rust app", "add a web/desktop/mobile/extension host", "which GUI/wasm/TUI stack", or "how do I ship this to <platform/store>".
 allowed-tools: Read, Write, Edit, Bash, Grep, Glob, AskUserQuestion
 metadata:
-  version: "1.0.0"
-  capabilities: "guide"
+  version: "1.1.0"
+  capabilities: "audit guide"
 ---
 
 # Rust Cross-Platform App Development
@@ -13,6 +13,7 @@ metadata:
 
 | Capability | Entry | Where |
 |---|---|---|
+| `audit` | `/rust-crossplatform-app audit`, or reviewing a multi-platform Rust workspace | §Audit |
 | `guide` | Structuring or extending a Rust app across CLI, TUI, web, desktop, mobile, extension | §The doctrine, §References |
 
 ## Overview
@@ -102,3 +103,26 @@ patterns, and per-platform playbooks kept in `references/`.
 - Hand-editing versions in code instead of build-stamping; forgetting the package.json bump
   that triggers the web deploy.
 - Treating store publishing as part of the first milestone instead of a follow-up.
+
+## Audit
+
+Read-only: check a Rust workspace that ships to more than one platform, and change nothing.
+Report each finding with its file and symbol and the rule it breaks (doctrine, pattern, or
+reference section).
+
+- [ ] **Core purity** (architecture §1): outside `#[cfg(test)]` and `tests/`, the core crate
+      uses no `std::fs`, `std::env`, `std::process`, or UI/terminal crate, and `cargo check -p
+      <core> --target wasm32-unknown-unknown` passes (it writes only `target/`).
+- [ ] **Gates** (architecture §5): the no-fs gate and the serde round-trip tests exist and run
+      in CI.
+- [ ] **Session / Intent / Snapshot** (pattern 1): hosts dispatch intents and re-render from
+      snapshots; no host keeps a shadow model or re-checks a rule the core owns.
+- [ ] **One frontend bundle** (pattern 2): every web-based host embeds the same `web/dist`;
+      host differences sit behind host-flag adapters, never a forked source.
+- [ ] **Ceded concerns** (pattern 3): no host re-implements dirty/undo/save, menus, or file
+      permissions that its platform owns.
+- [ ] **Release** (packaging-release.md): version bumps are synchronized across every
+      manifest, and versions are build-stamped, not hand-edited in code.
+- [ ] **Host seams**: each host has its doc (`TAURI.md`, `VSCODE.md`, …), and hand-edits inside
+      generated projects are recorded as reapply-after-regen.
+- [ ] Each item under §Common Mistakes.
