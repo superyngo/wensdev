@@ -41,7 +41,7 @@ be renumbered to keep a domain organized.
 _Avoid_: Category, section, area
 
 **Grade**:
-The importance tag on a principle or a **Rule** — `MUST`, `SHOULD`, or `CONSIDER` — that determines what
+The importance tag on a principle or a **Rule** or a **Rule** — `MUST`, `SHOULD`, or `CONSIDER` — that determines what
 deviating from it costs (an ADR, a commit-body reason, or nothing).
 _Avoid_: Severity, priority, level
 
@@ -97,4 +97,15 @@ _Avoid_: Principle (for repo-guides), guideline, policy
 **Namespace** (repo-guides):
 The prefix of a **Rule** ID: `docs` (layout and lifecycle), `conduct` (core agent conduct), or a
 profile name (`dev`, `ops`, `nest`). A rule is core only if it applies under every registered profile.
+_Avoid_: Area, domain, category
+
+**Rule** (repo-guides):
+One statement in `repo-guides` with a stable ID `<namespace>.<name>`, a **Grade**, and — for conduct
+rules — a `Leaves:` field naming the **Lifecycle class** it writes (or `none`). IDs are never
+renumbered, reused, or given a new meaning; a retired ID maps to its successor. See ADR 0008.
+_Avoid_: Principle (that is `repo-docs` / `wens-dev-principles`), guideline
+
+**Namespace** (repo-guides):
+The prefix of a **Rule** ID: `docs`, `conduct`, or a profile name (`dev`, `ops`, `nest`). A rule is in
+`docs`/`conduct` only if it applies to every registered profile.
 _Avoid_: Area, domain, category
