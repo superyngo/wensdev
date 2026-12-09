@@ -317,3 +317,4 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### 2026-12-09
 
 - feat!: retire the `my-home` skill (ADR 0007); the life base, renamed `~/wenest`, is the one assistant entry point. Spec marked Retired; README, CONTEXT, plugin description updated; BACKLOG T4 and T10 record what is reusable from it and the owner's decisions on the base.
+- docs(plan): T10 evidence path `~/life` → `~/wenest` (the base was renamed; wenest ADR 0004).
