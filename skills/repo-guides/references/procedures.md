@@ -70,7 +70,7 @@ Then link both ways: the record links the note; the note's `## Cases` links the 
 - [ ] Scratch triaged: a conclusion is an `audit/` record, a recurring check is tooling, the rest
       stays in one dated task directory whose path is stated (`docs.audit`).
 - [ ] Changelog entry under today's `### YYYY-MM-DD`; indexes and affected docs updated.
-- [ ] One commit for the task (`conduct.task-close`).
+- [ ] One commit for the task (`conduct.task-commit`).
 
 ## Sweep tmp
 

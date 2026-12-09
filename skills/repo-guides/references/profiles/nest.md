@@ -39,13 +39,12 @@ folder, its first commit naming the origin; add a row to the matching index area
 |---|---|---|---|---|
 | `nest.owner-scope` | MUST | The owner decides scope; do not pre-plan or add items unasked | none | — |
 | `nest.file-every-fact` | MUST | Every new fact, date, decision, or contact is written to its area file, log, decision, or glossary in the same turn; one that cannot be filed yet goes to the service inbox | Living canonical, Living tracker, Event log, Decision, Capture queue | `conduct.record-now` |
-| `nest.service-inbox` | MUST | At session start, before other work: if `service-inbox/` holds anything besides its `README.md`, list it to the owner, file each item into the owning repo's backlog or debug record or into an area, merge repeats, and remove each once filed | Living canonical, Living tracker, Event log | — |
 | `nest.memo-extract` | SHOULD | When the owner says "memo", write it to `memo/` as given, then extract the actionable facts into the area | Human-owned, Living canonical | — |
 | `nest.reply-language` | SHOULD | Reply in the owner's language; documents follow the repo's recorded content language | none | — |
 
 ## Cadences
 
-- Session start, before other work: the service inbox (`nest.service-inbox`); then the weekly
+- Session start, before other work: the service inbox (`conduct.service-inbox`); then the weekly
   rewrite if `NOW.md`'s `Week of` is over 7 days old.
 - Weekly rewrite: rewrite `NOW.md`, re-check waiting rows, resolve passed key dates into their
   areas, check each `incubator/` project against the fledge criteria.

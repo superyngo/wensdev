@@ -4,7 +4,7 @@ description: "Per-repo guide = document layout plus the agent conduct paired wit
 argument-hint: "[init|audit|update]"
 allowed-tools: Read, Grep, Glob, Bash, Write, Edit
 metadata:
-  version: "2.0.1"
+  version: "3.0.0"
   capabilities: "init audit update guide"
 ---
 
@@ -18,7 +18,7 @@ A repo opts in with two lines in root `CONTEXT.md`. The `Guide:` line carries th
 version (`metadata.version` above) as of the repo's last `init` or `update`:
 
 ```
-Guide: repo-guides 2.0.0
+Guide: repo-guides 3.0.0
 Profile: ops
 ```
 
@@ -66,7 +66,7 @@ When user-level instructions (a global `CLAUDE.md`) cover the same ground, the s
 | Write a spec, plan, debug, or audit record | `docs.freeze`, `docs.status-line`, `docs.filename-lifecycle` | templates §Status line |
 | Decide whether something needs an ADR | `docs.adr-scope`, `docs.deviation-adr` | the profile's Decision scope |
 | Act: change something, connect somewhere, record a fact | [core/conduct.md](references/core/conduct.md) + the profile's Conduct | — |
-| Finish a task | `conduct.task-close`, `conduct.record-now`, `docs.tmp` | procedures §Task close |
+| Finish a task | `conduct.task-commit`, `conduct.record-now`, `docs.tmp` | procedures §Task close |
 | Add a tool, a repo routine, or a service inbox | `docs.tools`, `docs.repo-skills`, `docs.service-inbox` | the profile's Layout |
 | Clean `docs/tmp/` | `docs.tmp`, `conduct.no-destroy` | procedures §Sweep tmp |
 
@@ -77,8 +77,9 @@ One registry: [references/profiles/README.md](references/profiles/README.md) (`d
 ## Citation and versioning
 
 - Cite a rule as `repo-guides <id>` (`repo-guides conduct.approve-change`). IDs are never
-  renumbered, reused, or given a new meaning; a changed rule is a new ID and the old one moves to
-  the Retired table below.
+  renumbered, reused, or given a new meaning. A tightened rule (stricter, or a higher grade) is a
+  new ID and the old one moves to the Retired table below; a relaxation or a clarification keeps
+  its ID, since no compliant repo becomes non-compliant.
 - The version is semver in `metadata.version`; history is [CHANGELOG.md](CHANGELOG.md).
   **MAJOR** only when a compliant repo would become non-compliant: a new or changed MUST, or a
   layout change; it ships `references/migrations/v<M-1>-to-v<M>.md`. **MINOR**: new
@@ -115,3 +116,7 @@ One registry: [references/profiles/README.md](references/profiles/README.md) (`d
 | `nest.no-secrets` | `conduct.no-secrets` | 2.0.0 |
 | `ops.backup-first` | `conduct.backup-outside-git` | 2.0.0 |
 | `ops.read-only-first` | `conduct.read-only-first` | 2.0.0 |
+| `conduct.task-close` | `conduct.task-commit` | 3.0.0 |
+| `ops.service-inbox` | `conduct.service-inbox` | 3.0.0 |
+| `nest.service-inbox` | `conduct.service-inbox` | 3.0.0 |
+| `dev.bugfix-gate` | `dev.bugfix-report` | 3.0.0 |

@@ -6,7 +6,7 @@ lives in [`../reference/`](../reference/README.md).
 
 ## In progress
 
-- [2026-12-09-conduct-rules.md](2026-12-09-conduct-rules.md) — conduct rules whole-set audit (T18); findings await the owner's selection
+_None._
 
 ## Landed
 
@@ -14,6 +14,7 @@ lives in [`../reference/`](../reference/README.md).
 |---|---|---|
 | 2026-09-09 | [2026-09-09-skills-consolidation.md](2026-09-09-skills-consolidation.md) | Resolved (2026-09-09) |
 | 2026-10-13 | [2026-10-13-tui-demo-mobile-view-evaluation.md](2026-10-13-tui-demo-mobile-view-evaluation.md) | Resolved (2026-10-14) |
+| 2026-12-09 | [2026-12-09-conduct-rules.md](2026-12-09-conduct-rules.md) | Resolved (2026-12-09) |
 
 Note on 2026-09-09-skills-consolidation: follow-ups closed 2026-09-09 — `LICENSE` added; the
 only identity actually surviving F8 into `git-workflow` was the MIT copyright-holder fallback,

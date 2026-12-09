@@ -348,3 +348,4 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - docs(plan): close T11 — every repo keeps its instructions in `AGENTS.md` with `CLAUDE.md` = `@AGENTS.md`; macmini-ops on repo-guides 2.0.0 `ops`
 - docs(reference): instruction-file loading matrix for Claude Code and omp; `repo-guides` 2.0.1 cites it; close T20
 - docs(audit): conduct rules whole-set audit (T18), 12 findings and 2 decisions awaiting the owner
+- feat(repo-guides): 3.0.0 lands the T18 conduct audit (task-commit and service-inbox MUST in core, dev.bugfix-report, new SHOULDs, relaxations keep their IDs); T18 closed

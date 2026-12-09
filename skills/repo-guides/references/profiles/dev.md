@@ -21,7 +21,10 @@ The repo ships software: there is code, a build, and releases or versions.
 | ID | Grade | Rule | Leaves | Tightens |
 |---|---|---|---|---|
 | `dev.plan-before-code` | MUST | Before writing code, present the plan (files, approach, checks) and wait for approval | Working record | `conduct.approve-change` |
-| `dev.bugfix-gate` | MUST | A bug fix starts with diagnosis and a report (symptom, layer, hypothesis, evidence, planned fix, verification), then waits for approval | Working record | `conduct.approve-change` |
+| `dev.bugfix-report` | MUST | A bug fix starts with diagnosis and a report (symptom, layer, hypothesis, evidence, planned fix, verification); the report ends the turn, with no further investigation or code, and waits for approval; no fix is exempt, however obvious or small | Working record | `conduct.approve-change` |
+| `dev.minimal-change` | SHOULD | Touch only what the request needs: no unasked feature, abstraction, refactor, or reformatting; unrelated dead code is mentioned, not deleted | none | — |
+| `dev.sync-first` | SHOULD | Before starting, check `git status` and fetch; the branch is not behind its remote | none | — |
+| `dev.self-review` | SHOULD | Before calling a task done, review its diff against the spec or approved plan | none | — |
 | `dev.engineering` | SHOULD | Follow `wens-dev-principles` for UI, CLI, debugging, performance, and multi-agent work | none | — |
 
 ## Cadences

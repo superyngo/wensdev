@@ -1,5 +1,31 @@
 # Changelog — repo-guides
 
+## [3.0.0] - 2026-12-09
+
+MAJOR: a 2.x repo must pin new MUST rules; see
+[references/migrations/v2-to-v3.md](references/migrations/v2-to-v3.md). Findings and decisions:
+wensdev `docs/audit/2026-12-09-conduct-rules.md` (T18).
+
+- `core/conduct.md` states that the guide is the home of every rule a repo relies on; an
+  owner's global prompt only adds personal habits.
+- Clarified or relaxed in place (IDs kept): `conduct.align-first` exempts a request that changes
+  nothing; `conduct.approve-change`: an approved plan covers the steps it lists;
+  `conduct.no-destroy` allows a deletion the owner names explicitly.
+- Tightened under new IDs: `conduct.task-close` (SHOULD) → `conduct.task-commit` (MUST);
+  `dev.bugfix-gate` → `dev.bugfix-report` (the report ends the turn; no fix exempt).
+- Merged: `ops.service-inbox` and `nest.service-inbox` → core `conduct.service-inbox` (MUST, for a
+  repo that has or reads a service inbox).
+- New SHOULD: `conduct.owner-word`, `dev.minimal-change`, `dev.sync-first`, `dev.self-review`.
+- `docs.instruction-file`: the one-line `CLAUDE.md` is always present; `--guide-repo` notes a repo
+  without one.
+- Versioning: a tightened rule is a new ID; a relaxation or a clarification keeps its ID.
+
+### Artifacts
+
+- `instructions` v3 → v4: pins `conduct.task-commit` and `conduct.service-inbox` added;
+  `ops.service-inbox` / `nest.service-inbox` / `dev.bugfix-gate` pins replaced; the
+  `align-first`, `approve-change`, `no-destroy` lines reworded.
+
 ## [2.0.1] - 2026-12-09
 
 - Instruction template prose states what Claude Code and omp load (one-line `CLAUDE.md` read

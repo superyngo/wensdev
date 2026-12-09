@@ -31,7 +31,6 @@ trail left on the host (marker, backup path). A MOP that will recur becomes a ru
 | `ops.scope` | MUST | Stay inside the responsibility matrix: on another owner's layer, read-only diagnosis only; never list or read other people's home directories or `/root` | none | — |
 | `ops.elevate-per-command` | MUST | Never log in as root; elevate per command with `sudo`, never `su`; no `sudo` on another owner's layer without approval of that command | Working record | — |
 | `ops.security-tooling` | MUST | Never transfer binaries or unknown scripts without approval; avoid patterns endpoint security flags (bursts of connections, obfuscated one-liners, many subprocesses); never paste malware samples, describe them | none | — |
-| `ops.service-inbox` | MUST | At session start, before other work: if the service inbox this repo reads (its own, or the one `CONTEXT.md` names) holds messages, list them to the owner, file each where its truth lives (backlog row, debug record, runbook), merge repeats, and remove each once filed | Living tracker, Working record, Living canonical | — |
 | `ops.dry-run` | SHOULD | Use the tool's preview or dry-run mode where it has one | Working record | — |
 | `ops.follow-playbook` | SHOULD | Execute from the written MOP or runbook; a deviation edits the step first | Working record, Living canonical | — |
 | `ops.pilot-then-batch` | SHOULD | Run on one host first; corrections edit the steps before the batch | Working record | — |
@@ -39,7 +38,7 @@ trail left on the host (marker, backup path). A MOP that will recur becomes a ru
 
 ## Cadences
 
-- Session start, before other work: the service inbox (`ops.service-inbox`).
+- Session start, before other work: the service inbox (`conduct.service-inbox`).
 - First session of each week: tmp sweep, BACKLOG review (re-check Pending verification against
   the window calendar), lifecycle check (missing `Status:`, executed plans still `Draft`).
 - Window close-out: plan `Status:`, its index row, the BACKLOG row, `CHANGELOG.md`, the roll-up.

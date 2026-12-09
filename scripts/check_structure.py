@@ -223,6 +223,8 @@ def check_guide_repo(repo, rules, fails, skill):
     inst = "\n".join((repo / f).read_text(encoding="utf-8") for f in found)
     if "CLAUDE.md" in found and (repo / "CLAUDE.md").read_text(encoding="utf-8").strip() != "@AGENTS.md":
         print(f"note: {repo.name}: CLAUDE.md is not the single line @AGENTS.md (docs.instruction-file)")
+    elif "CLAUDE.md" not in found:
+        print(f"note: {repo.name}: no CLAUDE.md with the single line @AGENTS.md (docs.instruction-file)")
     for rid in set(re.findall(r"`([a-z]+\.[a-z][a-z-]*)`", inst)) | set(
             re.findall(r"^\s*-?\s*Overrides:\s*([a-z]+\.[a-z-]+)", inst, re.M)):
         if rid.split(".")[0] in {"docs", "conduct", prof.group(1)} and rid not in rules:

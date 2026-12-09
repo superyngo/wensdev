@@ -43,7 +43,7 @@ Layout rows.
 ## Agent instruction file (`AGENTS.md`)
 
 ```markdown
-<!-- repo-guides template instructions v3 -->
+<!-- repo-guides template instructions v4 -->
 # AGENTS
 
 Start at [CONTEXT.md](CONTEXT.md). Guide: repo-guides <version>, Profile: ops.
@@ -52,13 +52,15 @@ Follow the conduct of that profile (`repo-guides` skill, references/profiles/ops
 ## Pinned MUST rules
 
 - `conduct.record-now` — write findings, decisions, follow-ups to their file in the same turn.
-- `conduct.align-first` — state facts and unknowns; confirm understanding before execution.
-- `conduct.approve-change` — every change waits for explicit approval of that action.
+- `conduct.align-first` — state facts and unknowns; confirm understanding before execution (pure questions exempt).
+- `conduct.approve-change` — every change waits for explicit approval; an approved plan covers only its listed steps.
 - `conduct.scratch-not-evidence` — committed docs never cite gitignored scratch.
-- `conduct.no-destroy` — no permanent deletion; trash or archive.
+- `conduct.no-destroy` — no permanent deletion unless the owner names it; trash or archive.
 - `conduct.verify-real` — claim done only after checking the real result, not an exit code.
 - `conduct.no-secrets` — no secret written or printed; never guess one; ask the owner.
 - `conduct.backup-outside-git` — back up anything git does not track before changing it.
+- `conduct.task-commit` — each task ends with its changelog entry, docs, and one commit before the next.
+- `conduct.service-inbox` — if the repo has or reads a service inbox, triage it at session start, before other work.
 - <every MUST row of the profile's Conduct table, same form>
 
 ## This repo

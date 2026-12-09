@@ -1,5 +1,5 @@
 # Conduct rules: whole-set audit (T18)
-Status: In progress — findings await the owner's selection
+Status: Resolved (2026-12-09)
 
 Every conduct rule of `repo-guides` 2.0.1 (core and the `dev`, `ops`, `nest` profiles, 27
 rules), checked for overlap, gaps, grade, and fit with the live instruction files.
@@ -10,9 +10,10 @@ rules), checked for overlap, gaps, grade, and fit with the live instruction file
   §Conduct; related docs rules `docs.tmp`, `docs.changelog`, `docs.instruction-file`,
   `docs.service-inbox` in `references/core/docs.md`; versioning in `skills/repo-guides/SKILL.md`
   (a new or changed MUST is MAJOR; a changed rule is a new ID).
-- Owner's global prompt: `~/.local/share/agm/prompts/MASTER.md` (loaded as
-  `~/.claude/CLAUDE.md` and `~/.omp/agent/SYSTEM.md`, so only by this owner's Claude Code and
-  omp).
+- Owner's global prompt: `~/.local/share/agm/prompts/MASTER.md`, the agm **Prompt**, linked as
+  each tool's user-level file: `~/.claude/CLAUDE.md`, `~/.codex/AGENTS.md`,
+  `~/.gemini/GEMINI.md`, `~/.omp/agent/SYSTEM.md`. So it reaches this owner's tools on this
+  machine only. It is not under git.
 - Repo instruction files on the guide: `~/wenest/AGENTS.md` (nest), `~/repos/macmini-ops/AGENTS.md`
   (ops). These are the only repos on `repo-guides`; the dev repos in `~/repos` still follow the
   frozen `repo-docs`, so a MAJOR change today costs a re-pin in these two only.
@@ -60,9 +61,10 @@ MASTER's "never clean up a scratch file you handed the user".
 ## Findings
 
 ### F1 — The split between the global prompt and the guide is unstated
-MASTER carries conduct the guide lacks (F7, F8). An agent without MASTER (Codex, another
-person's agent, possibly omp task subagents) sees only the repo's instruction file, so a rule
-held only in MASTER does not reach it. **Proposal:** one paragraph in `core/conduct.md`: the guide
+MASTER carries conduct the guide lacks (F7, F8). An agent without MASTER (on another machine,
+another person's, a cloud or CI agent) sees only the repo's instruction file, so a rule held only
+in MASTER does not reach it. (The first draft listed Codex here; on this machine agm links MASTER
+into Codex and Gemini too.) **Proposal:** one paragraph in `core/conduct.md`: the guide
 holds what any agent in the repo must follow; a personal global prompt may add habits (request
 classification, tooling preferences) but is never the only home of a rule a repo relies on.
 PATCH.
@@ -138,3 +140,11 @@ SHOULD change: MINOR.
   "a relaxation keeps its ID; a tightening is a new ID"; (b) new IDs, MAJOR.
 - **D2 — bundle:** MINOR now (F1, F3, F7, F8, F12, plus F2/F4 under D1a → 2.1.0); the MAJOR set
   (F6, F10, F11) now as 3.0.0, later, or not at all.
+
+## Outcome
+
+The owner adopted F1–F12, chose D1 (a) and D2 now: `repo-guides` 3.0.0 lands every finding, with
+[migrations/v2-to-v3.md](../../skills/repo-guides/references/migrations/v2-to-v3.md); wenest and
+macmini-ops re-pinned to 3.0.0. New IDs: `conduct.task-commit`, `conduct.service-inbox`,
+`conduct.owner-word`, `dev.bugfix-report`, `dev.minimal-change`, `dev.sync-first`,
+`dev.self-review`.
