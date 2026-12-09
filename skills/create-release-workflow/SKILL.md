@@ -4,7 +4,7 @@ description: Use when generating a GitHub Actions release workflow (.github/work
 allowed-tools: Read, Write, Edit, Bash, Grep, Glob, AskUserQuestion
 argument-hint: "[init|audit|update]"
 metadata:
-  version: "1.1.0"
+  version: "1.1.1"
   capabilities: "init audit update debug"
 ---
 
@@ -143,62 +143,11 @@ a same-OS CI workflow as a sufficient gate for a build step that also runs cross
 
 ## VirusTotal Scan (Windows artifacts)
 
-Always emit this whenever the matrix includes a Windows target. Unsigned Rust `.exe`s trip
-SmartScreen and AV heuristics; a public VirusTotal report linked from the release lets users
-check a download before trusting it, and surfaces a false positive before users report it.
-
-- **Where:** in the publish job, after artifacts are downloaded into the release directory and
-  before `softprops/action-gh-release`. Scan only the Windows artifacts.
-- **Secret:** `VT_API_KEY` (free VirusTotal account key). Guard the step with
-  `if: env.VT_API_KEY != ''` so a fork or a repo without the key still releases. If the secret
-  lives in a GitHub **environment** (e.g. `release`), the job MUST declare `environment:
-  release` — environment secrets are invisible to jobs that don't, and the guard then skips
-  the scan silently.
-- **Rate:** `request_rate: 4` — the free public API allows 4 requests/minute.
-- **Links into the body:** the action's `update_release_body` only works on `release` events,
-  not on a tag-push workflow. Format the `analysis` output (`file=url,file=url`) into markdown
-  yourself and splice it into `body:`.
-- **Non-blocking:** upload only. Analysis finishes asynchronously on VirusTotal; never gate the
-  release on detection counts.
-
-```yaml
-  release:
-    needs: [build]
-    runs-on: ubuntu-latest
-    environment: release          # only if VT_API_KEY is an environment secret
-    env:
-      VT_API_KEY: ${{ secrets.VT_API_KEY }}
-    steps:
-      # ... checkout, download artifacts into release_files/, SHA256SUMS ...
-      - name: VirusTotal scan (Windows)
-        id: virustotal
-        if: env.VT_API_KEY != ''
-        uses: crazy-max/ghaction-virustotal@v5
-        with:
-          vt_api_key: ${{ env.VT_API_KEY }}
-          request_rate: 4
-          files: |
-            release_files/*-windows-*
-      - name: Format VirusTotal links
-        id: vt_links
-        env:
-          ANALYSIS: ${{ steps.virustotal.outputs.analysis }}
-        run: |
-          {
-            echo "body<<EOF"
-            if [ -n "$ANALYSIS" ]; then
-              echo "## 🛡️ VirusTotal"
-              echo
-              echo "$ANALYSIS" | tr ',' '\n' | while read -r line; do
-                [ -z "$line" ] && continue
-                echo "- [$(basename "${line%%=*}")](${line#*=})"
-              done
-              echo
-            fi
-            echo "EOF"
-          } >> "$GITHUB_OUTPUT"
-      # Create Release: add `${{ steps.vt_links.outputs.body }}` to `body:`
-```
+Windows legs present → always emit a VirusTotal scan of the Windows artifacts in the publish
+job, non-blocking, gated on `env.VT_API_KEY != ''` (`environment:` too, when the key is an
+environment secret), with its links spliced into the release `body:`. See
+[references/virustotal-scan.md](references/virustotal-scan.md) for the exact step placement
+and YAML.
 
 ## Workflow Requirements
 
@@ -212,62 +161,11 @@ check a download before trusting it, and surfaces a false positive before users 
 
 ## Version Consistency Gate
 
-Add a `verify-versions` job that every build job `needs:`, running before any platform starts
-building. Check every version-bearing file in the repo against the tag being released, and
-fail fast — not discovered N minutes into a multi-platform build, or worse, only at a
-store-publish step run hours/days later (see `publishing-platform-stores`'s checkout-`ref`/
-`tag` decoupling, whose whole reason to exist is this exact failure mode reaching all the way
-to store submission after a tag is already cut and a full matrix already built).
-
-- **Skip on dry runs.** Guard with `if: github.ref_type == 'tag'` — `workflow_dispatch` dry
-  runs execute on a branch, not a release tag, and have no tag-derived version to check
-  against. A skipped `needs:` dependency still counts as success for downstream jobs, so this
-  doesn't block dry-run builds.
-- **Every build/desktop job depends on it.** Add `needs: verify-versions` to each one (the
-  publish job's existing `needs: [<every build job>]` then chains through automatically).
-- **List every version-bearing file, not just `Cargo.toml`.** A workspace's crates typically
-  inherit `version.workspace = true` from the root `Cargo.toml`, so one check there covers all
-  of them — but a bundled web frontend (`web/package.json`), an editor extension
-  (`editors/vscode/package.json`), or any other manifest with its own independent version
-  field needs its own check line. Miss one and it silently drifts until something downstream
-  discovers it — a publish workflow's own version-validation step, a store's manifest-mismatch
-  rejection — by which point the tag is already cut and the full matrix already built.
-- **Check the changelog too.** Verify `CHANGELOG.md` has a `## [vX.Y.Z]` heading matching the
-  tag — catches "forgot to convert `[Unreleased]`" the same way.
-
-```yaml
-jobs:
-  verify-versions:
-    name: Verify version consistency
-    if: github.ref_type == 'tag'
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v5
-      - name: Check all version files + CHANGELOG match the tag
-        run: |
-          tag="${GITHUB_REF_NAME#v}"
-          fail=0
-          check() {
-            local label="$1" actual="$2"
-            if [ "$actual" != "$tag" ]; then
-              echo "::error::$label is '$actual', expected '$tag' (from tag ${GITHUB_REF_NAME})"
-              fail=1
-            fi
-          }
-          check "Cargo.toml [workspace.package].version" \
-            "$(grep -m1 '^version' Cargo.toml | sed -E 's/version = "(.*)"/\1/')"
-          # One `check` line per additional version-bearing file, e.g.:
-          # check "web/package.json .version" "$(node -p "require('./web/package.json').version")"
-          if ! grep -q "^## \[v${tag}\]" CHANGELOG.md; then
-            echo "::error::CHANGELOG.md has no '## [v${tag}]' section"
-            fail=1
-          fi
-          exit $fail
-
-  build:
-    needs: verify-versions
-    # ...
-```
+Add a `verify-versions` job, guarded by `if: github.ref_type == 'tag'`, that every build job
+`needs:`. It MUST check every version-bearing file in the repo (not just the root
+`Cargo.toml` — a workspace member, a bundled frontend, an editor extension can each carry its
+own version field) plus the `CHANGELOG.md` heading, against the tag. See
+[references/version-gate.md](references/version-gate.md) for the job and its script.
 
 ## Diagnosing a Failed Release Run
 
