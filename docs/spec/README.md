@@ -5,7 +5,9 @@ written, never rewritten. Current behavior lives in [`../reference/`](../referen
 
 ## In progress
 
-_None._
+| Date | Document | Status |
+|---|---|---|
+| 2026-12-09 | [repo-guides skill](2026-12-09-repo-guides-skill.md) | Draft |
 
 ## Landed
 
