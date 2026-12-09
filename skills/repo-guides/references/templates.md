@@ -69,8 +69,11 @@ Follow the conduct of that profile (`repo-guides` skill, references/profiles/ops
 
 Facts (hosts, owners, commands) are never restated here; link `docs/reference/`.
 
-`CLAUDE.md` is exactly one line, `@AGENTS.md` (`docs.instruction-file`). A markdown link in its
-place is not loaded.
+`CLAUDE.md` is exactly one line, `@AGENTS.md` (`docs.instruction-file`). Claude Code and omp both
+expand that import; both read a separate `CLAUDE.md` instead of `AGENTS.md` in the same folder, and
+neither follows a markdown link. Claude Code also skips an `AGENTS.md`-only repo below any folder
+holding a `CLAUDE.md`. Project skills both tools see go in `.claude/skills/`. Tested per tool and
+version: wensdev `docs/reference/instruction-file-loading.md`.
 
 ## Folder `README.md` (working-record folders)
 

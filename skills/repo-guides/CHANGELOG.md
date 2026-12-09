@@ -1,5 +1,12 @@
 # Changelog — repo-guides
 
+## [2.0.1] - 2026-12-09
+
+- Instruction template prose states what Claude Code and omp load (one-line `CLAUDE.md` read
+  as `AGENTS.md`; a separate `CLAUDE.md` or a link hides it; an ancestor `CLAUDE.md` hides an
+  `AGENTS.md`-only repo from Claude Code; project skills in `.claude/skills/`), citing wensdev
+  `docs/reference/instruction-file-loading.md` (T20). No artifact change.
+
 ## [2.0.0] - 2026-12-09
 
 MAJOR: a 1.x repo must pin new MUST rules; see
