@@ -342,3 +342,4 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - docs(plan): BACKLOG T10 records the owner's answers on the `nest` profile points; (5) and the two-inbox question stay open.
 - docs(plan): BACKLOG T10 records the owner's one-queue choice (retire `INBOX.md`); T20 adds that Claude Code does not discover `.agents/skills/`.
 - docs(plan): BACKLOG T10 records the owner's choices: tools unify in `scripts/` across profiles (host-OS dependencies for ops/nest), repo skills go to core as CONSIDER, core evaluated first.
+- feat(skills)!: repo-guides 2.0.0 — core carries the rules every profile shares (`conduct.verify-real`, `conduct.no-secrets`, `conduct.backup-outside-git`, `conduct.read-only-first`, `docs.tools` in `scripts/`, `docs.repo-skills`, `docs.service-inbox`, `docs.one-home`); `ops`/`nest` service-inbox MUST; `nest` settled; migration `v1-to-v2.md`; ADR 0011.

@@ -18,6 +18,9 @@ profile may map the working-record folders (`docs.profile`) but never changes th
 | `docs.status-line` | MUST | Line 2 of a Working record is `Status:` with `Draft`, `Approved`, `In progress`, `Shipped (YYYY-MM-DD)`, `Resolved (YYYY-MM-DD)`, `Superseded by <path>`, or `Abandoned` |
 | `docs.filename-lifecycle` | MUST | Dated `YYYY-MM-DD-kebab.md` ⇔ frozen; undated, named by role ⇔ living; a spec and its plan share the kebab title |
 | `docs.record-dir` | SHOULD | A record may own a same-basename directory for self-contained scripts and fixtures; it freezes with the record |
+| `docs.tools` | SHOULD | Reusable tools live in root `scripts/`; each opens with a header (purpose, usage, what it writes, callers) and never holds secrets; a tool run from outside the repo (launchd, another repo) is listed in `scripts/README.md` with a `Called by` column, and its callers use the absolute path. Dependencies: a profile with a build uses its toolchain; one without uses only what the host OS provides and no build step, and a tool that outgrows that moves to a dev repo |
+| `docs.repo-skills` | CONSIDER | A multi-step routine the repo repeats is a skill at `.agents/skills/<name>/SKILL.md`, hidden from the skill list where the tool supports it; `CONTEXT.md` `## Skills` indexes each with the owner's phrases and when it runs on its own, and the instruction file points there; a skill a second repo needs moves to the shared skills repo |
+| `docs.service-inbox` | CONSIDER | Messages from services and scripts to the owner land in one `service-inbox/` folder (Capture queue, gitignored except its `README.md`), written through one tool in `scripts/`, one line or file per message naming its source; another repo may read it, naming it in its `CONTEXT.md`; an item leaves when filed, a file to the OS trash |
 | `docs.index-in-progress` | SHOULD | Each folder `README.md` opens with `## In progress` listing unlanded records |
 | `docs.tmp` | SHOULD | `docs/tmp/` is scratch; `<agent>-scratch/` is gitignored with one dated directory per task; swept at the profile's cadence, triage first, approval every time |
 | `docs.audit` | SHOULD | A judgement anyone will cite or re-run is an `audit/` record; a recurring check is repo tooling; the author triages its scratch at task end |
@@ -31,6 +34,7 @@ profile may map the working-record folders (`docs.profile`) but never changes th
 | `docs.memo` | CONSIDER | `memo/` is human-owned free space: any form or language, not canonical, written by agents only on request |
 | `docs.note` | SHOULD | `note/` holds topic-named knowledge true beyond this repo, undated, ending in `## Cases`; no catch-all lessons file |
 | `docs.route-finding` | SHOULD | Route each finding by nature; a lesson that changes how work is done edits the procedure step itself; records and notes link both ways |
+| `docs.one-home` | SHOULD | Each fact has one home; a fact another repo or system owns is linked there, never copied; a copy found is merged into its home and replaced by a link |
 
 ## Why, in one line each
 
@@ -40,3 +44,8 @@ profile may map the working-record folders (`docs.profile`) but never changes th
 - One `AGENTS.md` serves every agent tool; Claude Code follows an `@` import but not a plain link, and skips an `AGENTS.md`-only folder below an ancestor `CLAUDE.md`.
 - One tracker: frozen records cannot be ticked off, so open work spread across them is unknowable.
 - An ADR for a procedure turns every improvement into a supersession chain nobody reads.
+- One `scripts/` in every profile: an agent finds tools in the same place in any repo, and the
+  `Called by` column is what breaks when a tool moves.
+- Repo skills are indexed in `CONTEXT.md` because agent tools discover different folders (Claude
+  Code lists `.claude/skills/`, not `.agents/skills/`); the index works for any agent.
+- One home: a copied fact goes stale silently in one of its places.

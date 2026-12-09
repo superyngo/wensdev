@@ -42,4 +42,4 @@ Changed meaning on the way: `docs.instruction-index` is MUST and pins MUST condu
 |---|---|
 | `dev` | `dev` |
 | `ops` | `ops` |
-| `life` | `nest` (layout carried over; see its `## Open`) |
+| `life` | `nest` (layout carried over, except `INBOX.md`: its lines go to `service-inbox/`, see [v1-to-v2.md](v1-to-v2.md) step 7) |

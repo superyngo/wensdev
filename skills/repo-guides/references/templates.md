@@ -43,7 +43,7 @@ Layout rows.
 ## Agent instruction file (`AGENTS.md`)
 
 ```markdown
-<!-- repo-guides template instructions v2 -->
+<!-- repo-guides template instructions v3 -->
 # AGENTS
 
 Start at [CONTEXT.md](CONTEXT.md). Guide: repo-guides <version>, Profile: ops.
@@ -56,6 +56,9 @@ Follow the conduct of that profile (`repo-guides` skill, references/profiles/ops
 - `conduct.approve-change` — every change waits for explicit approval of that action.
 - `conduct.scratch-not-evidence` — committed docs never cite gitignored scratch.
 - `conduct.no-destroy` — no permanent deletion; trash or archive.
+- `conduct.verify-real` — claim done only after checking the real result, not an exit code.
+- `conduct.no-secrets` — no secret written or printed; never guess one; ask the owner.
+- `conduct.backup-outside-git` — back up anything git does not track before changing it.
 - <every MUST row of the profile's Conduct table, same form>
 
 ## This repo

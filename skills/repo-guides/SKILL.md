@@ -4,7 +4,7 @@ description: "Per-repo guide = document layout plus the agent conduct paired wit
 argument-hint: "[init|audit|update]"
 allowed-tools: Read, Grep, Glob, Bash, Write, Edit
 metadata:
-  version: "1.2.0"
+  version: "2.0.0"
   capabilities: "init audit update guide"
 ---
 
@@ -18,7 +18,7 @@ A repo opts in with two lines in root `CONTEXT.md`. The `Guide:` line carries th
 version (`metadata.version` above) as of the repo's last `init` or `update`:
 
 ```
-Guide: repo-guides 1.1.0
+Guide: repo-guides 2.0.0
 Profile: ops
 ```
 
@@ -62,11 +62,12 @@ When user-level instructions (a global `CLAUDE.md`) cover the same ground, the s
 |---|---|---|
 | Set up a new repo, or move one from `repo-docs` | `docs.entry`, `docs.folder-set`, `docs.profile` | [procedures.md](references/procedures.md) §Initialize, [migrations/](references/migrations/from-repo-docs.md) |
 | Write `CONTEXT.md` or the agent instruction file | `docs.entry`, `docs.instruction-index`, `docs.instruction-file` | [templates.md](references/templates.md) |
-| Decide where a document, finding, or follow-up goes | `docs.route-finding`, `docs.reference-current`, `docs.note`, `docs.backlog` | procedures §Route a finding |
+| Decide where a document, finding, or follow-up goes | `docs.route-finding`, `docs.one-home`, `docs.reference-current`, `docs.note`, `docs.backlog` | procedures §Route a finding |
 | Write a spec, plan, debug, or audit record | `docs.freeze`, `docs.status-line`, `docs.filename-lifecycle` | templates §Status line |
 | Decide whether something needs an ADR | `docs.adr-scope`, `docs.deviation-adr` | the profile's Decision scope |
 | Act: change something, connect somewhere, record a fact | [core/conduct.md](references/core/conduct.md) + the profile's Conduct | — |
 | Finish a task | `conduct.task-close`, `conduct.record-now`, `docs.tmp` | procedures §Task close |
+| Add a tool, a repo routine, or a service inbox | `docs.tools`, `docs.repo-skills`, `docs.service-inbox` | the profile's Layout |
 | Clean `docs/tmp/` | `docs.tmp`, `conduct.no-destroy` | procedures §Sweep tmp |
 
 ## Profiles
@@ -108,3 +109,9 @@ One registry: [references/profiles/README.md](references/profiles/README.md) (`d
 
 | ID | Successor | Retired in |
 |---|---|---|
+| `dev.verify-real` | `conduct.verify-real` | 2.0.0 |
+| `ops.verify-real` | `conduct.verify-real` | 2.0.0 |
+| `ops.no-guess-secret` | `conduct.no-secrets` | 2.0.0 |
+| `nest.no-secrets` | `conduct.no-secrets` | 2.0.0 |
+| `ops.backup-first` | `conduct.backup-outside-git` | 2.0.0 |
+| `ops.read-only-first` | `conduct.read-only-first` | 2.0.0 |

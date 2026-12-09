@@ -1,5 +1,27 @@
 # Changelog — repo-guides
 
+## [2.0.0] - 2026-12-09
+
+MAJOR: a 1.x repo must pin new MUST rules; see
+[references/migrations/v1-to-v2.md](references/migrations/v1-to-v2.md) (ADR 0011).
+
+- Core conduct gains rules every profile shares: `conduct.verify-real` (MUST),
+  `conduct.no-secrets` (MUST), `conduct.backup-outside-git` (MUST), `conduct.read-only-first`
+  (SHOULD). Retired into them: `dev.verify-real`, `ops.verify-real`, `ops.no-guess-secret`,
+  `nest.no-secrets`, `ops.backup-first`, `ops.read-only-first`.
+- Core docs gains `docs.tools` (SHOULD: tools in root `scripts/` for every profile; profiles
+  without a build use what the host OS provides), `docs.repo-skills` (CONSIDER),
+  `docs.service-inbox` (CONSIDER), `docs.one-home` (SHOULD).
+- `ops.service-inbox` and `nest.service-inbox` (MUST): triage the service inbox at session start.
+- `nest`: `INBOX.md` retired, `service-inbox/` is the one intake; `incubator/<name>/` is Living
+  canonical with the fledge procedure; Cadences carry session start; `## Open` settled and removed.
+- Capture queue's default home is `service-inbox/`; its Layout row states whether it is tracked.
+
+### Artifacts
+
+- `instructions` v2 → v3: three pins added under `## Pinned MUST rules`
+  (`conduct.verify-real`, `conduct.no-secrets`, `conduct.backup-outside-git`).
+
 ## [1.2.0] - 2026-12-09
 
 - New rule `docs.instruction-file` (SHOULD): the instruction file is `AGENTS.md`; `CLAUDE.md`,

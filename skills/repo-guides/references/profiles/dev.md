@@ -22,7 +22,6 @@ The repo ships software: there is code, a build, and releases or versions.
 |---|---|---|---|---|
 | `dev.plan-before-code` | MUST | Before writing code, present the plan (files, approach, checks) and wait for approval | Working record | `conduct.approve-change` |
 | `dev.bugfix-gate` | MUST | A bug fix starts with diagnosis and a report (symptom, layer, hypothesis, evidence, planned fix, verification), then waits for approval | Working record | `conduct.approve-change` |
-| `dev.verify-real` | MUST | "Fixed" or "done" is claimed only after checking the built artifact or running app; green unit tests are not enough | Working record | — |
 | `dev.engineering` | SHOULD | Follow `wens-dev-principles` for UI, CLI, debugging, performance, and multi-agent work | none | — |
 
 ## Cadences
