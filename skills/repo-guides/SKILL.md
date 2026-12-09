@@ -4,7 +4,7 @@ description: Per-repo guide = document layout plus the agent conduct paired with
 argument-hint: "[init|audit|update]"
 allowed-tools: Read, Grep, Glob, Bash, Write, Edit
 metadata:
-  version: "1.1.0"
+  version: "1.1.1"
   capabilities: "init audit update guide"
 ---
 

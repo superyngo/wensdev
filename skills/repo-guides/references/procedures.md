@@ -33,10 +33,12 @@ without the owner's yes.
    MUST conduct rule of core or the profile is pinned in the instruction file
    (`docs.instruction-index`).
 4. **Templates.** For each marker whose `v<N>` is behind [templates.md](templates.md), take the
-   change from the `### Artifacts` lines. With the skill's git history available,
-   `git -C "$(dirname "$(realpath <skill>/SKILL.md)")" log -p -S 'template <name> v<N+1>' -- references/templates.md`
-   shows the exact diff of each step. Present the change as hunks. The owner accepts or skips each
-   one, and text outside the hunks stays as the owner wrote it.
+   change from the `### Artifacts` lines. With the skill's git history available, diff from just
+   before the commit that introduced `v<N+1>` to now, which covers every step to the current
+   version:
+   `d="$(dirname "$(realpath <skill>/SKILL.md)")"; c="$(git -C "$d" log --format=%H -S 'template <name> v<N+1>' -- references/templates.md | tail -1)"; git -C "$d" diff "$c^" HEAD -- references/templates.md`
+   Keep the hunks inside template `<name>`'s block and present them. The owner accepts or skips
+   each one, and text outside the hunks stays as the owner wrote it.
 5. **Close.** Restamp every reviewed marker `v<N> @<version>`. Set `Guide: repo-guides <version>`.
    Offer any template added since the baseline (a new `### Artifacts` entry), not ones the owner
    left out at `init`. Commit once with explicit paths, listing skipped hunks in the body.

@@ -1,5 +1,12 @@
 # Changelog — repo-guides
 
+## [1.1.1] - 2026-12-09
+
+- Fix: procedures §Update step 4 takes a template change as one diff from just before the
+  commit that introduced `v<N+1>` to `HEAD`. The old `git log -p -S` form missed every step
+  after `v<N+2>`, so a repo three or more template versions behind lost changes. Templates
+  unchanged.
+
 ## [1.1.0] - 2026-12-09
 
 - New capability `update` (`/repo-guides update`, procedures §Update): brings a repo set up by
