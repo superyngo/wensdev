@@ -336,6 +336,8 @@ development, operations, and others added later — is set by the repo's **profi
 - Trashing a `.git` copy or another backup in a sweep because it was 30 days old (violates 13).
 - A conclusion written in gitignored scratch and reported as done, so it is lost at the next
   sweep (violates 14).
+- A backlog row or reference entry citing evidence in gitignored scratch, so the living
+  document points at nothing after the next sweep; promote the evidence first (violates 14).
 - An agent parking its session notes or run output in `memo/`, or citing a memo as proof of
   what the code does (violates 22).
 - Writing a record in the conversation's language (e.g. Chinese) so glossary terms and greps no

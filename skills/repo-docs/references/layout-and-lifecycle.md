@@ -581,6 +581,8 @@ Rules that make it work:
   deliberately unfixed (a lenient parser both sides agree on, a token gap in one palette) belongs
   there with its reasoning, not in Open where it will be "fixed" into an inconsistency. A row with
   no trigger is not being watched — it is being forgotten in a nicer font.
+- **A profile may add a section** for work that is not a finding, such as the `ops` profile's
+  `## Recurring` duties. It never adds a fifth state for findings.
 - **Watching is also the SSOT for deferred dependency decisions.** A pinned or unmaintained
   dependency's *decision* ("do not migrate now, because…") lives in one row here; the agent
   instruction file keeps only the risk and links to it. Copied into two or three files, the copies
