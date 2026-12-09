@@ -341,3 +341,4 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - feat(skills): repo-guides 1.2.0 — new rule `docs.instruction-file` (SHOULD): `AGENTS.md` holds the instructions and `CLAUDE.md` is the single line `@AGENTS.md`; `init`, `audit` and the repo-docs migration follow it, and `check_structure.py --guide-repo` notes a `CLAUDE.md` that is anything else. wens-dev-principles and rust-crossplatform-app 1.1.1 stop naming `CLAUDE.md`. ADR 0010; BACKLOG T11 skills part done.
 - docs(plan): BACKLOG T10 records the owner's answers on the `nest` profile points; (5) and the two-inbox question stay open.
 - docs(plan): BACKLOG T10 records the owner's one-queue choice (retire `INBOX.md`); T20 adds that Claude Code does not discover `.agents/skills/`.
+- docs(plan): BACKLOG T10 records the owner's choices: tools unify in `scripts/` across profiles (host-OS dependencies for ops/nest), repo skills go to core as CONSIDER, core evaluated first.
