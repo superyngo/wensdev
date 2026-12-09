@@ -14,7 +14,7 @@ capabilities — `init`, `audit`, `debug`, `workflow`, `guide`, and `update` (br
 
 - `wens-dev-principles` (guide) — cross-project UI, CLI, debugging, performance, and multi-agent principles.
 - `repo-docs` (guide) — repository documentation layout and lifecycle: `CONTEXT.md`, the `docs/` folder set, ADRs and their scope, working records, `docs/note/` knowledge, backlog, changelog archiving; dev, ops, and life profiles.
-- `repo-guides` (init, audit, guide) — per-repo guide: document layout plus the agent conduct paired with it, by profile (dev, ops, nest), with stable rule IDs; successor to `repo-docs`.
+- `repo-guides` (init, audit, update, guide) — per-repo guide: document layout plus the agent conduct paired with it, by profile (dev, ops, nest), with stable rule IDs; successor to `repo-docs`.
 - `rust-crossplatform-app` (guide) — blueprint for one Rust codebase shipping to CLI/TUI/web/desktop/mobile/extension.
 - `tui-components` (guide) — ratatui component specs (menu, modal, toggle tree, sidebar navigation, split panes, floating windows, mobile view) and a web-UI-to-terminal vocabulary map.
 - `ui-design` (init, workflow, guide) — design-first static TSX + Tailwind mock-ups with tokens, typed states, screenshot review, and a GPUI/web handoff.

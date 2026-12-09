@@ -28,4 +28,4 @@ rule; `reference/`, `adr/`, `tmp/`, `memo/`, and `note/` are never mapped away.
 ## Adding a profile
 
 Build it from one real repo's practice. Write `<name>.md` to the contract, add a row above, use
-`<name>.*` as its rule namespace, and add a changelog entry. Adding a profile does not bump `v<N>`.
+`<name>.*` as its rule namespace, and add a changelog entry. Adding a profile is a MINOR version bump.

@@ -182,9 +182,39 @@ def check_guides(root, fails):
     return rules
 
 
-def check_guide_repo(repo, rules, fails):
-    """A target repo's instruction file: pinned IDs and Overrides: lines resolve; MUST conduct pinned."""
+def semver(v):
+    return tuple(int(x) for x in v.split("."))
+
+
+def check_guide_repo(repo, rules, fails, skill):
+    """A target repo: Guide: version and template markers vs the skill; pinned IDs and Overrides:
+    lines resolve; MUST conduct pinned. Behind-but-same-MAJOR is a note, not a failure."""
     text = (repo / "CONTEXT.md").read_text(encoding="utf-8")
+    cur = frontmatter((skill / "SKILL.md").read_text(encoding="utf-8"))["metadata.version"]
+    guide = re.search(r"^Guide:\s*repo-guides\s+(v1|\d+\.\d+\.\d+)\s*$", text, re.M)
+    if not guide:
+        fails.append(f"{repo}: needs 'Guide: repo-guides <version>' in CONTEXT.md")
+    else:
+        have = "1.0.0" if guide.group(1) == "v1" else guide.group(1)
+        if semver(have) > semver(cur):
+            fails.append(f"{repo}: Guide {have} is newer than repo-guides {cur}")
+        elif semver(have)[0] < semver(cur)[0]:
+            fails.append(f"{repo}: Guide {have} is a MAJOR behind repo-guides {cur}; run update")
+        elif have != cur:
+            print(f"note: {repo.name}: Guide {have} behind repo-guides {cur}; run update")
+    tmpl = {a: int(n) for _, a, n in MARKER.findall((skill / "references/templates.md").read_text(encoding="utf-8"))}
+    for md in sorted(repo.rglob("*.md")):
+        rel = md.relative_to(repo).as_posix()
+        if rel.startswith((".git/", "docs/tmp/")):
+            continue
+        for art, n, at in re.findall(r"<!--\s*repo-guides template ([a-z0-9-]+) v(\d+)(?: @(\d+\.\d+\.\d+))?\s*-->",
+                                     md.read_text(encoding="utf-8")):
+            if art not in tmpl:
+                fails.append(f"{rel}: unknown repo-guides template {art!r}")
+            elif int(n) > tmpl[art]:
+                fails.append(f"{rel}: template {art} v{n} is newer than v{tmpl[art]}")
+            elif int(n) < tmpl[art] or at != cur:
+                print(f"note: {rel}: template {art} v{n} @{at or '?'} behind v{tmpl[art]} @{cur}; run update")
     prof = re.search(r"^Profile:\s*(\S+)", text, re.M)
     found = [f for f in ("AGENTS.md", "CLAUDE.md") if (repo / f).is_file()]
     if not found or not prof:
@@ -252,7 +282,7 @@ def main(root, guide_repo=None):
 
     rules = check_guides(root, fails)
     if guide_repo:
-        check_guide_repo(guide_repo, rules, fails)
+        check_guide_repo(guide_repo, rules, fails, root / "skills" / "repo-guides")
     for x in fails:
         print(f"FAIL {x}")
     print("OK" if not fails else f"{len(fails)} failure(s)")

@@ -1,10 +1,11 @@
 ---
 name: repo-guides
 description: Per-repo guide = document layout plus the agent conduct paired with it, by profile — dev (software), ops (running systems), nest (personal base). Stable rule IDs (docs.*, conduct.*, <profile>.*), each conduct rule naming the record it leaves. Use when initializing or upgrading a repo's CONTEXT.md, AGENTS.md/CLAUDE.md and docs/ skeleton, when a repo declares `Guide: repo-guides`, when deciding where a document or finding goes, or how an agent must act (approval, recording, remote access) in that repo.
+argument-hint: "[init|audit|update]"
 allowed-tools: Read, Grep, Glob, Bash, Write, Edit
 metadata:
-  version: "1.0.0"
-  capabilities: "init audit guide"
+  version: "1.1.0"
+  capabilities: "init audit update guide"
 ---
 
 # Repo Guides
@@ -13,10 +14,11 @@ A repo adopts **one profile**. The profile gives it two things that fit together
 live (layout), and how an agent behaves there (conduct). Every conduct rule names the
 **lifecycle class** of the record it leaves, so behavior and layout cannot drift apart.
 
-A repo opts in with two lines in root `CONTEXT.md`:
+A repo opts in with two lines in root `CONTEXT.md`. The `Guide:` line carries this skill's
+version (`metadata.version` above) as of the repo's last `init` or `update`:
 
 ```
-Guide: repo-guides v1
+Guide: repo-guides 1.1.0
 Profile: ops
 ```
 
@@ -27,8 +29,9 @@ A repo still on `repo-docs` stays there until it migrates:
 
 | Capability | Entry | Where |
 |---|---|---|
-| `init` | A new repo, or a repo with no `CONTEXT.md` | [procedures §Initialize](references/procedures.md#initialize) |
-| `audit` | Checking a repo's documents against the guide | [procedures §Documentation audit](references/procedures.md#documentation-audit) |
+| `init` | `/repo-guides init`, or a repo with no `CONTEXT.md` | [procedures §Initialize](references/procedures.md#initialize) |
+| `audit` | `/repo-guides audit`: check a repo's documents and version against the guide | [procedures §Documentation audit](references/procedures.md#documentation-audit) |
+| `update` | `/repo-guides update`, or the `Guide:` line or a template marker is behind this version | [procedures §Update](references/procedures.md#update) |
 | `guide` | Deciding where a record goes or how to act in a `Guide: repo-guides` repo | §Find the rule |
 
 ## Layers
@@ -75,13 +78,17 @@ One registry: [references/profiles/README.md](references/profiles/README.md) (`d
 - Cite a rule as `repo-guides <id>` (`repo-guides conduct.approve-change`). IDs are never
   renumbered, reused, or given a new meaning; a changed rule is a new ID and the old one moves to
   the Retired table below.
-- `v<N>` in the `Guide:` line is bumped only when a compliant repo would become non-compliant: a
-  new or changed MUST, or a layout change. New SHOULD/CONSIDER rules, new profiles, and wording
-  do not bump. A bump ships `references/migrations/v<N>-to-v<N+1>.md`.
-- Templates carry `<!-- repo-guides template <name> v<N> -->` so a repo's copy shows its baseline.
+- The version is semver in `metadata.version`; history is [CHANGELOG.md](CHANGELOG.md).
+  **MAJOR** only when a compliant repo would become non-compliant: a new or changed MUST, or a
+  layout change; it ships `references/migrations/v<M-1>-to-v<M>.md`. **MINOR**: new
+  SHOULD/CONSIDER rules, new profiles, template changes `update` can carry. **PATCH**: wording.
+  A legacy `Guide: repo-guides v1` reads as `1.0.0`.
+- Templates carry `<!-- repo-guides template <name> v<N> -->`; a repo's copy is stamped
+  `… v<N> @<version> -->`, so it shows its baseline. `v<N>` bumps when that template changes,
+  and the changelog's `### Artifacts` says what `update` carries.
 - `scripts/check_structure.py` in the skill's repo checks IDs, `Leaves:`, `Tightens:`, the
-  Retired table, and profile sections. `--guide-repo <path>` checks a target repo's
-  `Overrides:` and pinned IDs.
+  Retired table, and profile sections. `--guide-repo <path>` checks a target repo's `Guide:`
+  line, markers, `Overrides:`, and pinned IDs.
 
 ## Extending
 

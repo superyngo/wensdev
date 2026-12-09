@@ -8,13 +8,42 @@ In the first commits, before the first feature or operation is recorded:
 
 1. `docs/reference/glossary.md` (`docs.glossary`).
 2. The folder set or the profile's layout, each `README.md` stub with an empty `## In progress`.
-3. `CONTEXT.md` and the instruction file from [templates.md](templates.md).
+3. `CONTEXT.md` and the instruction file from [templates.md](templates.md), each marker and the
+   `Guide:` line stamped with this skill's `metadata.version`.
 4. `CHANGELOG.md` with only `## [Unreleased]`; the empty backlog.
 5. `.gitignore` with `docs/tmp/*-scratch/`.
 
-- [ ] `CONTEXT.md` has `Guide:` and one `Profile:`; every folder row resolves.
+- [ ] `CONTEXT.md` has `Guide: repo-guides <version>` and one `Profile:`; every folder row resolves.
+- [ ] Every template marker carries `@<version>`.
 - [ ] The instruction file pins every MUST conduct rule of core and the profile.
 - [ ] Nothing outside `docs/` except root files and the profile's mapped paths.
+
+## Update
+
+Run when the owner asks (`/repo-guides update`), or when the repo's `Guide:` line or a template
+marker is behind this skill's `metadata.version`. The repo's own text is never overwritten
+without the owner's yes.
+
+1. **Baseline.** Read `Guide: repo-guides <version>` in `CONTEXT.md` (legacy `v1` = `1.0.0`)
+   and every `<!-- repo-guides template <name> v<N> @<version> -->` marker. A file made from a
+   template but without a marker is v0. A marker without `@` takes the `Guide:` version.
+2. **What changed.** Read the [skill changelog](../CHANGELOG.md) entries newer than the oldest
+   baseline. For each MAJOR crossed, apply `migrations/v<M-1>-to-v<M>.md` first.
+3. **Rules.** For every rule added or changed in those entries, check the repo against it. A new
+   MUST conduct rule of core or the profile is pinned in the instruction file
+   (`docs.instruction-index`).
+4. **Templates.** For each marker whose `v<N>` is behind [templates.md](templates.md), take the
+   change from the `### Artifacts` lines. With the skill's git history available,
+   `git -C "$(dirname "$(realpath <skill>/SKILL.md)")" log -p -S 'template <name> v<N+1>' -- references/templates.md`
+   shows the exact diff of each step. Present the change as hunks. The owner accepts or skips each
+   one, and text outside the hunks stays as the owner wrote it.
+5. **Close.** Restamp every reviewed marker `v<N> @<version>`. Set `Guide: repo-guides <version>`.
+   Offer any template added since the baseline (a new `### Artifacts` entry), not ones the owner
+   left out at `init`. Commit once with explicit paths, listing skipped hunks in the body.
+
+- [ ] `Guide:` equals this skill's `metadata.version`; every marker carries `@` that version.
+- [ ] Every MUST conduct rule of core and the profile is pinned.
+- [ ] Skipped hunks are named in the commit body.
 
 ## Route a finding
 
@@ -72,7 +101,9 @@ rg --files-without-match '^Status: ' docs/{spec,plan,debug,audit} --max-depth 1 
 Structure: every file indexed, filenames match their lifecycle, links and inline-code paths
 resolve, no History or TODO in reference. Accuracy: re-count counted claims, check behavior claims
 against reality and against other documents, diff the changelog against reference. Land it as
-`docs/audit/YYYY-MM-DD-documentation-audit.md` and schedule the defects.
+`docs/audit/YYYY-MM-DD-documentation-audit.md` and schedule the defects. Version: the `Guide:`
+line and template markers against this skill's `metadata.version`; anything behind is a defect
+whose fix is [§Update](#update).
 
 ## Archive the changelog
 

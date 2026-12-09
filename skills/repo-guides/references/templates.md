@@ -1,17 +1,19 @@
 # Templates
 
-Copy these; the strings are exact. Keep each marker line so the repo's copy shows its baseline.
+Copy these; the strings are exact. Keep each marker line and stamp it with this skill's
+`metadata.version` (`<!-- repo-guides template context v2 @1.1.0 -->`); `<version>` below is the
+same value. The stamp is the baseline `update` starts from.
 
 ## Root `CONTEXT.md`
 
 ```markdown
-<!-- repo-guides template context v1 -->
+<!-- repo-guides template context v2 -->
 # CONTEXT
 
 Entry point for all documentation. Root files (`README.md`, `CHANGELOG.md`, `LICENSE`) stay at
 the root; everything else lives under `docs/` or the profile's layout.
 
-Guide: repo-guides v1
+Guide: repo-guides <version>
 Profile: dev
 
 | Folder | Holds | Canonical? | Lifecycle |
@@ -41,10 +43,10 @@ Layout rows.
 ## Agent instruction file (`AGENTS.md` / `CLAUDE.md`)
 
 ```markdown
-<!-- repo-guides template instructions v1 -->
+<!-- repo-guides template instructions v2 -->
 # AGENTS
 
-Start at [CONTEXT.md](CONTEXT.md). Guide: repo-guides v1, Profile: ops.
+Start at [CONTEXT.md](CONTEXT.md). Guide: repo-guides <version>, Profile: ops.
 Follow the conduct of that profile (`repo-guides` skill, references/profiles/ops.md).
 
 ## Pinned MUST rules

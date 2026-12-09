@@ -6,7 +6,7 @@ profile may map the working-record folders (`docs.profile`) but never changes th
 | ID | Grade | Rule |
 |---|---|---|
 | `docs.entry` | MUST | Root `CONTEXT.md` is the one documentation entry: an index of folders (what, canonical?, lifecycle) and a reading order; glossary terms live in the glossary |
-| `docs.profile` | MUST | `CONTEXT.md` carries `Guide: repo-guides v<N>` and exactly one `Profile:` line |
+| `docs.profile` | MUST | `CONTEXT.md` carries `Guide: repo-guides <version>` (the skill version last aligned to; legacy `v1` = `1.0.0`) and exactly one `Profile:` line |
 | `docs.folder-set` | MUST | `docs/` holds `reference/`, `adr/`, `spec/`, `plan/`, `debug/`, `audit/`, `tmp/` (plus `note/`, `memo/` where used), or the profile's mapped layout; each but `tmp/` has an indexing `README.md`, updated in the same commit as the file; laid down at init |
 | `docs.instruction-index` | MUST | The agent instruction file is an index: entry, `Guide:`/`Profile:`, every MUST conduct rule pinned as `` `id` — one line ``, "follow the profile conduct", then repo rules one line each; facts live in `docs/reference/` |
 | `docs.language` | SHOULD | Documents are in English whatever the conversation language; `memo/` is exempt |
