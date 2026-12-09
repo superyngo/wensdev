@@ -344,3 +344,4 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - docs(plan): BACKLOG T10 records the owner's choices: tools unify in `scripts/` across profiles (host-OS dependencies for ops/nest), repo skills go to core as CONSIDER, core evaluated first.
 - feat(skills)!: repo-guides 2.0.0 — core carries the rules every profile shares (`conduct.verify-real`, `conduct.no-secrets`, `conduct.backup-outside-git`, `conduct.read-only-first`, `docs.tools` in `scripts/`, `docs.repo-skills`, `docs.service-inbox`, `docs.one-home`); `ops`/`nest` service-inbox MUST; `nest` settled; migration `v1-to-v2.md`; ADR 0011.
 - docs(plan): close T10 — `~/wenest` on repo-guides 2.0.0 `nest` (wenest `a671c85`), 1min-daily caller path (`f8eda1c`); T11 notes wenest done
+- docs: fix a wrong reference — macmini-ops has no OPS-23; ADR 0011 and the T10 Done row now point to T11, where macmini-ops adopts repo-guides 2.0.0 with its `AGENTS.md` move

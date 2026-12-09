@@ -47,6 +47,6 @@ these rules as shared.
 - Rule count 53 → 57. The `instructions` template goes to v3, adding three pins.
 - `~/wenest` migrates from `repo-docs` `life` to 2.0.0: `bin/` → `scripts/`, `INBOX.md` retired.
   `~/repos/1min-daily` updates its `inbox-add` path. `~/repos/macmini-ops` maps its inbox line
-  to `ops.service-inbox` when it adopts the guide (its OPS-23).
+  to `ops.service-inbox` when it adopts the guide (BACKLOG T11).
 - BACKLOG T18 still reviews the remaining conduct points: confirmations at face value, and the
   rest of the home-file rules.
