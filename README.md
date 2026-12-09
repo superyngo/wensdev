@@ -19,7 +19,7 @@ capabilities — `init`, `audit`, `debug`, `workflow`, `guide`, and `update` (br
 - `tui-components` (guide) — ratatui component specs (menu, modal, toggle tree, sidebar navigation, split panes, floating windows, mobile view) and a web-UI-to-terminal vocabulary map.
 - `ui-design` (init, workflow, guide) — design-first static TSX + Tailwind mock-ups with tokens, typed states, screenshot review, and a GPUI/web handoff.
 - `vscode-dev-experience-pack` (debug) — VS Code extension debugging and data-collection playbooks.
-- `create-release-workflow` (init, debug) — generate a multi-platform Rust GitHub Actions release workflow.
+- `create-release-workflow` (init, audit, update, debug) — generate a multi-platform Rust GitHub Actions release workflow.
 - `publishing-platform-stores` (init) — wire store submission (Microsoft Store, App Store, VS Marketplace, etc.) into a release pipeline.
 - `git-workflow` (init, workflow) — initialize a GitHub repo or Gist; commit, push, tag, and cut a release.
 - `slow-down` (guide) — early-stage ideation at the user's thinking pace, so they clarify the idea and decide in conversation.

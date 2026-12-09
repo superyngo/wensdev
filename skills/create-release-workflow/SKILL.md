@@ -2,9 +2,10 @@
 name: create-release-workflow
 description: Use when generating a GitHub Actions release workflow (.github/workflows/release.yml) for a Rust project with multi-platform binary builds (Linux/Windows/macOS, gnu/musl, x86/arm) triggered by v*.*.* tags
 allowed-tools: Read, Write, Edit, Bash, Grep, Glob, AskUserQuestion
+argument-hint: "[init|audit|update]"
 metadata:
-  version: "1.0.0"
-  capabilities: "init debug"
+  version: "1.1.0"
+  capabilities: "init audit update debug"
 ---
 
 # Create Release Workflow (Rust)
@@ -14,6 +15,8 @@ metadata:
 | Capability | Entry | Where |
 |---|---|---|
 | `init` | A Rust project needs a tag-triggered multi-platform release workflow | §Required Inputs through §Output |
+| `audit` | `/create-release-workflow audit`, or "check my release workflow" | §Audit |
+| `update` | `/create-release-workflow update` in a repo whose `release.yml` this skill generated | §Update |
 | `debug` | A release run failed | §Diagnosing a Failed Release Run |
 
 ## Overview
@@ -27,7 +30,7 @@ Generates a complete `.github/workflows/release.yml` for cross-platform Rust bin
 - Release is triggered by pushing `v*.*.*` tags
 - Need SHA256SUMS, tar.gz packaging, and auto-generated changelogs
 
-**Don't use for:** non-Rust projects, library-only crates (no binary), or projects that already have a working release workflow (edit instead).
+**Don't use for:** non-Rust projects or library-only crates (no binary). A project that already has a release workflow gets §Audit or §Update, not a fresh one.
 
 ## Required Inputs
 
@@ -299,3 +302,46 @@ partial release ever gets published. This makes failures cheap to fix forward:
 ## Output
 
 Emit the complete YAML file. No truncation, no placeholders left unresolved — substitute every `<...>` with the user's answers.
+
+The first line is the artifact marker, stamped with this skill's `metadata.version`:
+
+```yaml
+# create-release-workflow template release v1 @<version>
+```
+
+## Audit
+
+Read-only: report each item as pass or fail with the line it rests on, and change nothing. The
+target is `.github/workflows/release.yml`, or whichever workflow the `v*.*.*` tag triggers.
+
+- [ ] Marker `release v<N> @<version>` on line 1. Missing is v0; behind this skill's version
+      → recommend §Update.
+- [ ] A tag push triggers it on `v*.*.*` (a stricter pattern such as `v[0-9]*.*.*` passes);
+      `fail-fast: false`; `permissions: contents: write, actions: write`.
+- [ ] `verify-versions` is guarded by `if: github.ref_type == 'tag'`, every build job `needs:`
+      it, it has one `check` line per version-bearing manifest in the repo, and it checks the
+      `CHANGELOG.md` heading (§Version Consistency Gate).
+- [ ] The publish job `needs:` every build job.
+- [ ] Every `apt-get` step has the timeout + retry loop (§Cross-Compilation).
+- [ ] Windows legs present: a repo-root `.gitattributes` with `* text=auto eol=lf`, and the
+      VirusTotal step guarded by `env.VT_API_KEY != ''`, with `environment:` when the key is an
+      environment secret and the links spliced into `body:` (§VirusTotal Scan).
+- [ ] Artifacts are named per §Release Artifacts, and `SHA256SUMS` is emitted.
+- [ ] `dtolnay/rust-toolchain@stable` and `softprops/action-gh-release@v3`.
+
+## Update
+
+`release.yml` is a generated artifact, so `update` applies changes to it, never a regenerated
+file.
+
+1. Read the marker on line 1. No marker is v0 with an unknown baseline.
+2. Read [CHANGELOG.md](CHANGELOG.md) from the marker's `@` version onward (the whole file if
+   unknown) and collect the `### Artifacts` lines for `release`. MAJOR steps crossed follow
+   `references/migrations/` first.
+3. Unknown baseline: run §Audit, and each failing item is a change. Known baseline: each
+   collected line is a change. Take the binary name, targets, and features from the file; don't
+   re-ask what it already shows.
+4. Show each change as a hunk the owner accepts or skips. The owner's own jobs, steps, and env
+   survive.
+5. Stamp line 1 `# create-release-workflow template release v1 @<version>`. Commit once with
+   explicit paths, naming skipped hunks in the body.
