@@ -2,9 +2,18 @@
 name: rust-crossplatform-app
 description: Use when starting, structuring, or extending a Rust application that targets any combination of CLI, TUI, web (wasm), desktop (Tauri), mobile, VS Code extension, or browser extension — covering workspace/folder layout, headless-core architecture, tech selection and recommended stack, per-platform best practices, and end-to-end packaging/store publishing. Apply for questions like "how should I structure this Rust app", "add a web/desktop/mobile/extension host", "which GUI/wasm/TUI stack", or "how do I ship this to <platform/store>".
 allowed-tools: Read, Write, Edit, Bash, Grep, Glob, AskUserQuestion
+metadata:
+  version: "1.0.0"
+  capabilities: "guide"
 ---
 
 # Rust Cross-Platform App Development
+
+## Capabilities
+
+| Capability | Entry | Where |
+|---|---|---|
+| `guide` | Structuring or extending a Rust app across CLI, TUI, web, desktop, mobile, extension | §The doctrine, §References |
 
 ## Overview
 

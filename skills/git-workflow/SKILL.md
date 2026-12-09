@@ -3,6 +3,9 @@ name: git-workflow
 description: Use when initializing a GitHub repository or Gist for the current directory, or when committing, pushing, and cutting a tagged release with changelog and version bumps. Covers git init, gh pre-flight checks, skeleton file generation (README, CHANGELOG, LICENSE, .gitignore, PRIVACY.md), remote creation, branch/remote sync, quality gates, semver bump, tagging, and GitHub Release creation.
 argument-hint: "[init|gist|release] [version]"
 allowed-tools: Read, Write, Edit, Bash, Grep, Glob, AskUserQuestion, mcp__github__create_pull_request, mcp__github__list_tags, mcp__github__get_latest_release
+metadata:
+  version: "1.0.0"
+  capabilities: "init workflow"
 ---
 
 # Git / GitHub Repository Workflow
@@ -19,6 +22,13 @@ If the argument is missing, pick by state: no git repo or no `origin` remote →
 remote exists → **Release**. If still ambiguous, ask.
 
 ---
+
+## Capabilities
+
+| Capability | Entry | Where |
+|---|---|---|
+| `init` | `/git-workflow init`, or a directory with no `origin` remote | §Init mode |
+| `workflow` | `/git-workflow gist`, `/git-workflow release [version]` | §Gist mode, §Release mode |
 
 ## Shared: Pre-flight
 

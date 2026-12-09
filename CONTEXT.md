@@ -24,7 +24,9 @@ Profile: dev
 `SKILL.md` router plus whatever `references/` — and, where a decision needed recording, its own
 `CONTEXT.md` and `docs/adr/` — it needs to travel as a self-contained unit. See
 [ADR 0001](docs/adr/0001-skills-carry-their-own-docs-payload.md) for why those live inside the
-skill rather than here.
+skill rather than here. Each skill also carries a semver `metadata.version`, a `CHANGELOG.md`,
+and declared capabilities ([ADR 0009](docs/adr/0009-skills-carry-a-version-and-capabilities.md);
+shape in [`docs/reference/skill-anatomy.md`](docs/reference/skill-anatomy.md)).
 
 | Skill | Scope |
 |---|---|

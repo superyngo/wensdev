@@ -2,6 +2,9 @@
 name: repo-guides
 description: Per-repo guide = document layout plus the agent conduct paired with it, by profile — dev (software), ops (running systems), nest (personal base). Stable rule IDs (docs.*, conduct.*, <profile>.*), each conduct rule naming the record it leaves. Use when initializing or upgrading a repo's CONTEXT.md, AGENTS.md/CLAUDE.md and docs/ skeleton, when a repo declares `Guide: repo-guides`, when deciding where a document or finding goes, or how an agent must act (approval, recording, remote access) in that repo.
 allowed-tools: Read, Grep, Glob, Bash, Write, Edit
+metadata:
+  version: "1.0.0"
+  capabilities: "init audit guide"
 ---
 
 # Repo Guides
@@ -19,6 +22,14 @@ Profile: ops
 
 A repo still on `repo-docs` stays there until it migrates:
 [references/migrations/from-repo-docs.md](references/migrations/from-repo-docs.md).
+
+## Capabilities
+
+| Capability | Entry | Where |
+|---|---|---|
+| `init` | A new repo, or a repo with no `CONTEXT.md` | [procedures §Initialize](references/procedures.md#initialize) |
+| `audit` | Checking a repo's documents against the guide | [procedures §Documentation audit](references/procedures.md#documentation-audit) |
+| `guide` | Deciding where a record goes or how to act in a `Guide: repo-guides` repo | §Find the rule |
 
 ## Layers
 

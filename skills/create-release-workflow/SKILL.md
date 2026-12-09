@@ -2,9 +2,19 @@
 name: create-release-workflow
 description: Use when generating a GitHub Actions release workflow (.github/workflows/release.yml) for a Rust project with multi-platform binary builds (Linux/Windows/macOS, gnu/musl, x86/arm) triggered by v*.*.* tags
 allowed-tools: Read, Write, Edit, Bash, Grep, Glob, AskUserQuestion
+metadata:
+  version: "1.0.0"
+  capabilities: "init debug"
 ---
 
 # Create Release Workflow (Rust)
+
+## Capabilities
+
+| Capability | Entry | Where |
+|---|---|---|
+| `init` | A Rust project needs a tag-triggered multi-platform release workflow | §Required Inputs through §Output |
+| `debug` | A release run failed | §Diagnosing a Failed Release Run |
 
 ## Overview
 

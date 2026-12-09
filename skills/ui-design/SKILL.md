@@ -2,6 +2,9 @@
 name: ui-design
 description: Use when designing new UI or changing the look of existing UI before writing app code for it, when working in a static design system (design/system, design/pages, TSX + Tailwind mock-ups), when adding design tokens or components, or when handing an approved design to app code (GPUI, React, native). Also when setting up such a design system in a new repo.
 allowed-tools: Read, Grep, Glob, Edit, Write, Bash
+metadata:
+  version: "1.0.0"
+  capabilities: "init workflow guide"
 ---
 
 # UI Design
@@ -12,6 +15,14 @@ from OpenCut's `ui-design` skill and tightened where that repo's rules went unen
 
 Paths below assume the default layout (`design/system/` source, `design/pages/` build output);
 a repo may relocate them — read its `CONTEXT.md` first.
+
+## Capabilities
+
+| Capability | Entry | Where |
+|---|---|---|
+| `init` | A repo with no design system | [scripts/scaffold/](scripts/scaffold/README.md) |
+| `workflow` | Designing or changing UI: design, build, review, hand off | §Hard rules 1 and 8; [review.md](references/review.md), [handoff.md](references/handoff.md) |
+| `guide` | Choosing tokens, layout, or types for a mock-up | §Which reference |
 
 ## Hard rules
 

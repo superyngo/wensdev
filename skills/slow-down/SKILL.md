@@ -2,6 +2,9 @@
 name: slow-down
 description: Match the user's thinking pace in early-stage ideation, so they clarify the idea and make the decisions themselves in conversation. Use when the user says slow down / 慢一點 / 先別做 / 我還在想, or is brainstorming a project before any spec or plan exists.
 allowed-tools: Read, Grep, Glob
+metadata:
+  version: "1.0.0"
+  capabilities: "guide"
 ---
 
 # Slow Down
@@ -10,6 +13,12 @@ The agent is sharp; the user is still thinking. Stay sharp, and take **small ste
 thinking speed sets the pace, and every turn leaves room for their next thought. The goal is an
 idea the user owns, reached at the user's pace — the agent keeps its full insight and spends it
 one move at a time.
+
+## Capabilities
+
+| Capability | Entry | Where |
+|---|---|---|
+| `guide` | The owner asks to slow down, or is still shaping an idea | §Each turn, §Three moves |
 
 ## Each turn
 

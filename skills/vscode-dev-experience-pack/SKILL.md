@@ -2,12 +2,21 @@
 name: vscode-dev-experience-pack
 description: Use when doing VS Code extension development tasks, especially debugging runtime issues, setting up reproducible extension-host tests, collecting evidence programmatically, or preparing VSIX validation workflows. Triggers on requests like "VS Code extension debug", "symbols/hover/diagnostics failed", "automate VS Code data collection", or "stabilize VSIX build/test flow".
 allowed-tools: Bash, Read, Write
+metadata:
+  version: "1.0.0"
+  capabilities: "debug"
 ---
 
 # vscode-dev-experience-pack
 
 Concise entrypoint for VS Code extension development and debugging.
 Use this file to route the task to the right reference doc.
+
+## Capabilities
+
+| Capability | Entry | Where |
+|---|---|---|
+| `debug` | An extension misbehaves at runtime or only in the VSIX | §Dispatch Rules, §Reference Map |
 
 ## When to Use
 - Extension runtime bugs in VS Code (native providers, webview bridge, wasm/module loading).

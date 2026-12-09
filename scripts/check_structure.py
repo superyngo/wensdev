@@ -12,7 +12,12 @@ import sys
 from pathlib import Path
 
 DESC_LIMIT = 550
-REQUIRED = ("name", "description", "allowed-tools")
+REQUIRED = ("name", "description", "allowed-tools", "metadata.version", "metadata.capabilities")
+PRIMARY = {"init", "audit", "debug", "workflow", "guide"}
+SECONDARY = {"update"}
+SEMVER = re.compile(r"^(\d+)\.(\d+)\.(\d+)$")
+CHANGELOG_HEAD = re.compile(r"^## \[(\d+\.\d+\.\d+)\] - \d{4}-\d{2}-\d{2}$", re.M)
+MARKER = re.compile(r"(?:<!--|^[ \t]*#|^[ \t]*//)[ \t]*([a-z0-9-]+) template ([a-z0-9-]+) v(\d+)\b", re.M)
 LINK = re.compile(r"\[[^\]]*\]\(([^)#][^)]*)\)")
 FENCE = re.compile(r"^\s*```")
 
@@ -34,12 +39,59 @@ def frontmatter(text):
     end = text.find("\n---\n", 3)
     if end == -1:
         return None
-    out = {}
+    out, parent = {}, None
     for line in text[4:end].splitlines():
-        if ":" in line and not line.startswith(" "):
-            k, v = line.split(":", 1)
-            out[k.strip()] = v.strip()
+        if ":" not in line:
+            continue
+        k, v = (x.strip() for x in line.split(":", 1))
+        if not line.startswith(" "):
+            out[k], parent = v, (k if not v else None)
+        elif parent:
+            out[f"{parent}.{k}"] = v.strip("\"'")
     return out
+
+
+def check_skill_meta(s, fm, fails):
+    """ADR 0009: semver version, capabilities, Capabilities table, skill changelog, migrations, markers."""
+    ver = SEMVER.match(fm.get("metadata.version", ""))
+    if not ver:
+        fails.append(f"{s.name}: metadata.version {fm.get('metadata.version')!r} is not semver")
+    caps = fm.get("metadata.capabilities", "").split()
+    for c in sorted(set(caps) - PRIMARY - SECONDARY):
+        fails.append(f"{s.name}: unknown capability {c!r}")
+    if not set(caps) & PRIMARY:
+        fails.append(f"{s.name}: no primary capability")
+    if "update" in caps and "init" not in caps:
+        fails.append(f"{s.name}: capability update requires init")
+    body = (s / "SKILL.md").read_text(encoding="utf-8")
+    rows = [r[0].strip("`") for h, r in tables(body) if h[0] == "Capability"]
+    if sorted(rows) != sorted(caps):
+        fails.append(f"{s.name}: Capabilities table {sorted(rows)} != metadata {sorted(caps)}")
+    log = s / "CHANGELOG.md"
+    if not log.is_file():
+        fails.append(f"{s.name}: no CHANGELOG.md")
+    elif ver:
+        head = CHANGELOG_HEAD.search(log.read_text(encoding="utf-8"))
+        if not head or head.group(1) != ver.group(0):
+            fails.append(f"{s.name}: CHANGELOG.md top entry {head and head.group(1)!r} != {ver.group(0)}")
+    if ver:
+        for m in range(2, int(ver.group(1)) + 1):
+            if not (s / "references/migrations" / f"v{m - 1}-to-v{m}.md").is_file():
+                fails.append(f"{s.name}: MAJOR {m} has no references/migrations/v{m - 1}-to-v{m}.md")
+    seen = {}
+    for f in sorted(p for p in s.rglob("*") if p.is_file() and p.name != "CHANGELOG.md"
+                    and "migrations" not in p.parts):
+        try:
+            text = f.read_text(encoding="utf-8")
+        except UnicodeDecodeError:
+            continue
+        for owner, art, n in MARKER.findall(text):
+            if owner != s.name:
+                fails.append(f"{f.relative_to(s.parent)}: marker names skill {owner!r}")
+            elif seen.setdefault(art, n) != n:
+                fails.append(f"{s.name}: artifact {art} marked both v{seen[art]} and v{n}")
+    if "update" in caps and not seen:
+        fails.append(f"{s.name}: capability update but no artifact marker")
 
 
 GRADES = {"CONSIDER": 0, "SHOULD": 1, "MUST": 2}
@@ -170,6 +222,7 @@ def main(root, guide_repo=None):
         n = len(fm.get("description", ""))
         if n > DESC_LIMIT:
             fails.append(f"{s.name}: description {n} chars > {DESC_LIMIT}")
+        check_skill_meta(s, fm, fails)
 
     # every relative markdown link resolves
     for md in root.rglob("*.md"):

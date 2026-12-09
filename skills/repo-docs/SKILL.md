@@ -2,6 +2,9 @@
 name: repo-docs
 description: Repository documentation layout and lifecycle, for dev, ops (maintenance), and life (personal base) repos. Use when creating, moving, indexing, or auditing a repo's documents — CONTEXT.md, the docs/ folder set, glossary, ADRs and when not to write one, specs, plans, debug and audit records, Status lines, BACKLOG.md, CHANGELOG, docs/tmp, docs/memo, docs/note topic knowledge — when initializing a repo's docs skeleton, and when deciding where a finding, lesson, decision, or follow-up goes. Frozen; successor: repo-guides.
 allowed-tools: Read, Grep, Glob, Bash, Write, Edit
+metadata:
+  version: "1.0.0"
+  capabilities: "guide"
 ---
 
 # Repository Documentation
@@ -15,6 +18,12 @@ This file is a router. The 25 principles are in
 [references/principles.md](references/principles.md); templates, commands, and checklists are in
 [references/layout-and-lifecycle.md](references/layout-and-lifecycle.md); what each folder holds
 in a given kind of repo is in [references/profiles/](references/profiles/README.md).
+
+## Capabilities
+
+| Capability | Entry | Where |
+|---|---|---|
+| `guide` | A repo that does not declare `Guide: repo-guides`; frozen, new repos use `repo-guides` | §Find the rule |
 
 ## Grades
 
