@@ -41,7 +41,7 @@ be renumbered to keep a domain organized.
 _Avoid_: Category, section, area
 
 **Grade**:
-The importance tag on a principle — `MUST`, `SHOULD`, or `CONSIDER` — that determines what
+The importance tag on a principle or a **Rule** — `MUST`, `SHOULD`, or `CONSIDER` — that determines what
 deviating from it costs (an ADR, a commit-body reason, or nothing).
 _Avoid_: Severity, priority, level
 
@@ -85,3 +85,16 @@ living tracker, working record, event log, decision, capture queue, scratch, hum
 outside git). A profile that maps the folder set assigns each mapped folder or file exactly one,
 and that class's rules apply. See [ADR 0006](../adr/0006-repo-docs-profiles-may-map-the-folder-set.md).
 _Avoid_: Folder type, kind
+
+**Rule** (repo-guides):
+One entry in `repo-guides`, cited `repo-guides <id>`. Has a stable ID `<namespace>.<name>` that is
+never renumbered, reused, or given a new meaning (a changed meaning retires the ID for a new one), a
+**Grade**, and — for conduct rules — a `Leaves:` field naming the **Lifecycle class** it writes, or
+`none`. A profile rule that strengthens a core rule names it in `Tightens:`.
+Distinct from a `repo-docs` / `wens-dev-principles` principle, which is numbered.
+_Avoid_: Principle (for repo-guides), guideline, policy
+
+**Namespace** (repo-guides):
+The prefix of a **Rule** ID: `docs` (layout and lifecycle), `conduct` (core agent conduct), or a
+profile name (`dev`, `ops`, `nest`). A rule is core only if it applies under every registered profile.
+_Avoid_: Area, domain, category
