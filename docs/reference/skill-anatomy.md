@@ -111,6 +111,12 @@ syntax: `<!-- <skill> template <artifact> v<N> -->`, `# <skill> template <artifa
   `<!-- repo-guides template context v1 @1.1.0 -->`. A missing marker counts as v0. A missing
   `@` means the baseline is unknown.
 
+`scripts/check_structure.py --artifacts <repo>` scans one target repo's own files for every
+`<skill> template <artifact> v<N>` marker, across all skills, and reports each one behind the
+skill's current `v<N>` or `@` version (note) or ahead of either, or naming an unknown skill or
+artifact (failure). It cannot see an artifact with no marker at all (v0) — only that a marker
+was never stamped.
+
 ## Update
 
 A skill with `update` carries its own procedure (ADR 0009), in this shape:

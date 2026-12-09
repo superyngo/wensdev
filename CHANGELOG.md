@@ -350,3 +350,4 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - docs(audit): conduct rules whole-set audit (T18), 12 findings and 2 decisions awaiting the owner
 - feat(repo-guides): 3.0.0 lands the T18 conduct audit (task-commit and service-inbox MUST in core, dev.bugfix-report, new SHOULDs, relaxations keep their IDs); T18 closed
 - fix(create-release-workflow): 1.1.1 — the VirusTotal and Version Consistency Gate snippets move to `references/`; `SKILL.md` keeps a short summary and routes to them; close T15
+- feat(scripts): `check_structure.py --artifacts <repo>` scans a target repo's own files for every `<skill> template <artifact> v<N>` marker across all skills and reports each behind the skill's current `v<N>` or `@` version; `docs/reference/skill-anatomy.md` documents it; close T14

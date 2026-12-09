@@ -18,6 +18,10 @@ SECONDARY = {"update"}
 SEMVER = re.compile(r"^(\d+)\.(\d+)\.(\d+)$")
 CHANGELOG_HEAD = re.compile(r"^## \[(\d+\.\d+\.\d+)\] - \d{4}-\d{2}-\d{2}$", re.M)
 MARKER = re.compile(r"(?:<!--|^[ \t]*#|^[ \t]*//)[ \t]*([a-z0-9-]+) template ([a-z0-9-]+) v(\d+)\b", re.M)
+ARTIFACT_MARKER = re.compile(
+    r"(?:<!--|^[ \t]*#|^[ \t]*//)[ \t]*([a-z0-9-]+) template ([a-z0-9-]+) v(\d+)(?: @(\d+\.\d+\.\d+))?\b",
+    re.M,
+)
 LINK = re.compile(r"\[[^\]]*\]\(([^)#][^)]*)\)")
 FENCE = re.compile(r"^\s*```")
 
@@ -234,8 +238,59 @@ def check_guide_repo(repo, rules, fails, skill):
             fails.append(f"{repo}: MUST rule {rid} not pinned")
 
 
-def main(root, guide_repo=None):
+def artifact_catalog(skills):
+    """Current v<N> per (skill, artifact), from each skill's own files (ADR 0009 markers)."""
+    catalog = {}
+    for s in skills:
+        for f in sorted(p for p in s.rglob("*") if p.is_file() and p.name != "CHANGELOG.md"
+                        and "migrations" not in p.parts):
+            try:
+                text = f.read_text(encoding="utf-8")
+            except UnicodeDecodeError:
+                continue
+            for owner, art, n in MARKER.findall(text):
+                if owner == s.name:
+                    catalog[(owner, art)] = int(n)
+    return catalog
+
+
+def check_artifacts(repo, catalog, versions, fails):
+    """A target repo's own files: every <skill> template <artifact> v<N>[ @x.y.z] marker vs the
+    skill's current artifact version and metadata.version. An unknown skill/artifact or a
+    version newer than the skill's own is a failure; behind or missing @ is a note — a marker
+    with no @ at all (stamped before the skill tracked it) can't be told from one on v0."""
+    for p in sorted(repo.rglob("*")):
+        if not p.is_file():
+            continue
+        rel = p.relative_to(repo).as_posix()
+        if rel.startswith((".git/", "docs/tmp/", "node_modules/", "target/")):
+            continue
+        try:
+            text = p.read_text(encoding="utf-8")
+        except UnicodeDecodeError:
+            continue
+        for owner, art, n, at in ARTIFACT_MARKER.findall(text):
+            if owner not in versions:
+                fails.append(f"{rel}: unknown skill {owner!r}")
+                continue
+            key = (owner, art)
+            if key not in catalog:
+                fails.append(f"{rel}: {owner}: unknown artifact {art!r}")
+                continue
+            cur_n, cur_v = catalog[key], versions[owner]
+            if int(n) > cur_n:
+                fails.append(f"{rel}: {owner} template {art} v{n} is newer than v{cur_n}")
+            elif int(n) < cur_n:
+                print(f"note: {rel}: {owner} template {art} v{n} behind v{cur_n}")
+            elif not at:
+                print(f"note: {rel}: {owner} template {art} v{n} missing @version (current @{cur_v})")
+            elif at != cur_v:
+                print(f"note: {rel}: {owner} template {art} v{n} @{at} behind @{cur_v}")
+
+
+def main(root, guide_repo=None, artifacts_repo=None):
     fails = []
+    versions = {}
     skills = sorted(p for p in (root / "skills").iterdir() if p.is_dir())
     print(f"skills: {len(skills)}")
 
@@ -257,6 +312,7 @@ def main(root, guide_repo=None):
         if n > DESC_LIMIT:
             fails.append(f"{s.name}: description {n} chars > {DESC_LIMIT}")
         check_skill_meta(s, fm, fails)
+        versions[s.name] = fm.get("metadata.version")
 
     # every relative markdown link resolves
     for md in root.rglob("*.md"):
@@ -287,6 +343,8 @@ def main(root, guide_repo=None):
     rules = check_guides(root, fails)
     if guide_repo:
         check_guide_repo(guide_repo, rules, fails, root / "skills" / "repo-guides")
+    if artifacts_repo:
+        check_artifacts(artifacts_repo, artifact_catalog(skills), versions, fails)
     for x in fails:
         print(f"FAIL {x}")
     print("OK" if not fails else f"{len(fails)} failure(s)")
@@ -296,8 +354,13 @@ def main(root, guide_repo=None):
 if __name__ == "__main__":
     args = sys.argv[1:]
     repo = None
+    artifacts = None
     if "--guide-repo" in args:
         i = args.index("--guide-repo")
         repo = Path(args[i + 1]).resolve()
         del args[i:i + 2]
-    sys.exit(main(Path(args[0] if args else ".").resolve(), repo))
+    if "--artifacts" in args:
+        i = args.index("--artifacts")
+        artifacts = Path(args[i + 1]).resolve()
+        del args[i:i + 2]
+    sys.exit(main(Path(args[0] if args else ".").resolve(), repo, artifacts))
