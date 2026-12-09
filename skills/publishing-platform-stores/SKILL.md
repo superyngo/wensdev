@@ -2,9 +2,10 @@
 name: publishing-platform-stores
 description: Use when adding a GitHub Actions workflow that publishes desktop, mobile, or extension builds (editor plugins, app plugins, or browser extensions) to a platform store (Microsoft Store, Mac App Store, Steam, Google Play, Apple App Store, VS Marketplace, Open VSX, Obsidian, Chrome Web Store, Edge Add-ons, Firefox AMO) — or wiring a new store into an existing tag-triggered release pipeline.
 allowed-tools: Read, Write, Edit, Bash, Grep, Glob, AskUserQuestion
+argument-hint: "[init|audit|update]"
 metadata:
-  version: "1.0.0"
-  capabilities: "init"
+  version: "1.1.0"
+  capabilities: "init audit update"
 ---
 
 # Publishing to Platform Stores
@@ -14,6 +15,8 @@ metadata:
 | Capability | Entry | Where |
 |---|---|---|
 | `init` | Wiring a store into a tag-triggered release pipeline | §Core Pattern, §Checklist: Wiring a New Store |
+| `audit` | `/publishing-platform-stores audit`, or "check my store publishing" | §Audit |
+| `update` | `/publishing-platform-stores update` in a repo whose publish workflows this skill wrote | §Update |
 
 ## Overview
 
@@ -110,8 +113,9 @@ one. Load the reference file only for the store you're integrating.
 
 **Extending to a new store ("other"):** add `references/<category>-<store>.md` following the
 same shape (mechanism → CI approach → required secrets → workflow snippet → gotchas → official
-docs) and one row to the table above. The skill body itself never grows — only the table and
-the reference set.
+docs) and one row to the table above. The workflow snippet's first line is its marker,
+`# publishing-platform-stores template publish-<store> v1 @<version>`. The skill body itself
+never grows for a store — only the table and the reference set.
 
 ## Checklist: Wiring a New Store
 
@@ -125,11 +129,19 @@ the reference set.
    `MSIX_SUBMISSION_CLIENT_SECRET`).
 4. Add one dispatch line to `publish-gate.yml`:
    `gh workflow run publish-<store>.yml --repo "${{ github.repository }}" --ref main -f tag="$TAG" -f run_id="$RUN_ID"`.
+   A new `publish-gate.yml` starts with its marker, stamped with this skill's
+   `metadata.version`:
+
+   ```yaml
+   # publishing-platform-stores template publish-gate v1 @<version>
+   ```
+
    Give `publish-gate.yml` itself a `workflow_dispatch` trigger too (`tag`, `run_id` inputs,
    same `if: github.event_name == 'workflow_dispatch' || (...)` pattern), so the whole
    approval gate can be re-run manually for an already-built release — e.g. re-approving after
    a downstream publish failure — without waiting for a fresh `Release` `workflow_run` event.
-5. Write `publish-<store>.yml`: `workflow_dispatch` inputs `tag` + `run_id` (artifact-only
+5. Write `publish-<store>.yml` from the store reference's snippet, keeping its marker line first
+   with `@<version>` stamped: `workflow_dispatch` inputs `tag` + `run_id` (artifact-only
    stores that just re-upload what `release.yml` built) or `tag` + optional `ref` defaulting to
    `tag`, plus an optional unused `run_id` so the gate's single dispatch line is accepted
    (source-building stores — see Decouple checkout `ref` above) →
@@ -153,3 +165,45 @@ the reference set.
 | Treating store CLI/API version pins loosely | Pin third-party GitHub Actions to a specific tag; expiring OAuth refresh tokens (Chrome), rotating API keys (Edge), and session files (Steam `config.vdf`) all need scheduled secret rotation, not "set once" |
 | Version drift between the tag and the store manifest | Obsidian requires the release tag to equal `manifest.json`'s `version` verbatim (no `v` prefix); VS Marketplace/Open VSX need `package.json`'s version to match the app tag if versioned in lockstep — verify in CI before publishing, fail loud on mismatch |
 | Source-building publish workflow's checkout `ref` hardcoded to the same `inputs.tag` used for version validation | Add a separate `ref` input defaulting to `tag` (`ref: ${{ inputs.ref \|\| inputs.tag }}`) — a post-tag version-file fix then only needs a different `ref`, not moving/retagging the whole app release and re-running the entire build matrix |
+
+## Audit
+
+Read-only: report each item as pass or fail with the file and line it rests on, and change
+nothing. The targets are `publish-gate.yml`, every `publish-*.yml`, and the release workflow.
+
+- [ ] `publish-gate.yml` and each `publish-*.yml` have their marker on line 1. Missing is v0;
+      behind this skill's version → recommend §Update.
+- [ ] No store is published from the build workflow itself.
+- [ ] `publish-gate.yml` runs on the release workflow's `workflow_run: completed`, guarded by
+      `conclusion == 'success' && event == 'push'`, and also has `workflow_dispatch` (`tag`,
+      `run_id`).
+- [ ] One approval: a single `publish-gate` environment, or one `publish-gate-<store>`
+      environment per store job when publishing is selective (ADR 0002).
+- [ ] The gate dispatches every `publish-*.yml` in the repo, and nothing it dispatches is
+      missing.
+- [ ] Artifact stores take `workflow_dispatch` `tag` + `run_id` and download with
+      `run-id: inputs.run_id`. Source-building stores take `tag` + optional `ref`, check out
+      `ref: ${{ inputs.ref || inputs.tag }}`, and check their manifest version against `tag`
+      before upload, failing loud.
+- [ ] Third-party actions are pinned to a tag or SHA; secrets are named `<STORE>_<FIELD>`; a
+      hard-to-reverse submit has a `dry_run` input.
+- [ ] Each store's file matches its reference's §Workflow and §Gotchas (runner OS, auth flow).
+- [ ] The project's release-status map lists every store that has a publish workflow.
+
+## Update
+
+The publish workflows are generated artifacts, so `update` applies changes to them, never
+regenerated files.
+
+1. Read the marker on line 1 of `publish-gate.yml` and each `publish-*.yml`. No marker is v0
+   with an unknown baseline.
+2. Read [CHANGELOG.md](CHANGELOG.md) from the oldest `@` version onward (the whole file if
+   unknown) and collect the `### Artifacts` lines for each file present. MAJOR steps crossed
+   follow `references/migrations/` first.
+3. Unknown baseline: run §Audit for that file, and each failing item is a change. Known
+   baseline: each collected line is a change. A store added to the skill since is listed for
+   the owner, not written.
+4. Show each change as a hunk the owner accepts or skips. The owner's own steps, inputs, and
+   env survive.
+5. Restamp each reviewed marker `v<N> @<version>`. Commit once with explicit paths, naming
+   skipped hunks in the body.

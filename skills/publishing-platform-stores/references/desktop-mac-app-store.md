@@ -44,6 +44,7 @@ Store.
 Runs on **`macos-latest`** only (signing and upload tools are Apple-platform-only).
 
 ```yaml
+# publishing-platform-stores template publish-mac-app-store v1 @<version>
 jobs:
   publish:
     runs-on: macos-latest

@@ -32,6 +32,7 @@ Google Play Developer API (`edits.*` endpoints). CI wrapper: the GitHub Action
 ## Workflow
 
 ```yaml
+# publishing-platform-stores template publish-play v1 @<version>
 jobs:
   publish:
     runs-on: ubuntu-latest

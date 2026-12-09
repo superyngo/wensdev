@@ -45,6 +45,7 @@ No first-party Mozilla action. Community options wrap `web-ext sign` /
 ## Workflow
 
 ```yaml
+# publishing-platform-stores template publish-firefox v1 @<version>
 jobs:
   publish:
     runs-on: ubuntu-latest

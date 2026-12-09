@@ -45,6 +45,7 @@ tokens on a new integration.
 ## Workflow
 
 ```yaml
+# publishing-platform-stores template publish-chrome v1 @<version>
 jobs:
   publish:
     runs-on: ubuntu-latest

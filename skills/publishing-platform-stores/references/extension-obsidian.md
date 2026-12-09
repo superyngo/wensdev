@@ -75,6 +75,7 @@ second, differently-tagged GitHub Release *is* the submission here — there's j
 party on the other end of it (see "Submit" in `CONTEXT.md`):
 
 ```yaml
+# publishing-platform-stores template publish-obsidian v1 @<version>
 name: Publish to Obsidian
 on:
   workflow_dispatch:

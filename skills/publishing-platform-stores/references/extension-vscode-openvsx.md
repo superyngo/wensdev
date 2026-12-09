@@ -25,6 +25,7 @@ publisher APIs, both take a prebuilt `.vsix` and a personal access token.
 ## Workflow
 
 ```yaml
+# publishing-platform-stores template publish-vscode v1 @<version>
 name: Publish VS Code Extension
 on:
   workflow_dispatch:

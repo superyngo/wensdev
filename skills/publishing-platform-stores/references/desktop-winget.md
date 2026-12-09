@@ -39,6 +39,7 @@ Runs on **`windows-latest`** — `komac`/`winget-releaser`'s manifest validation
 Windows package-manager ecosystem and is documented and tested against that runner.
 
 ```yaml
+# publishing-platform-stores template publish-winget v1 @<version>
 name: Publish to winget
 on:
   workflow_dispatch:

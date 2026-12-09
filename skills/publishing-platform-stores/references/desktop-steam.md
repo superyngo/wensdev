@@ -37,6 +37,7 @@ live per Steamworks branch config immediately (unlike Apple/Google review queues
 ## Workflow
 
 ```yaml
+# publishing-platform-stores template publish-steam v1 @<version>
 jobs:
   publish:
     runs-on: ubuntu-latest

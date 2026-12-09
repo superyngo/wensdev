@@ -46,6 +46,7 @@ needs `libsecret` + a D-Bus Secret Service daemon that headless Ubuntu runners d
 Windows DPAPI works headless with no extra setup.
 
 ```yaml
+# publishing-platform-stores template publish-msstore v1 @<version>
 name: Publish to Microsoft Store
 on:
   workflow_dispatch:

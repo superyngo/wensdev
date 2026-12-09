@@ -41,6 +41,7 @@ Two auth generations, both currently documented:
 ## Workflow
 
 ```yaml
+# publishing-platform-stores template publish-edge v1 @<version>
 jobs:
   publish:
     runs-on: ubuntu-latest
