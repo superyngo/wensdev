@@ -1,3 +1,4 @@
+// ui-design template page v1
 import type { Child, Markup } from "@design/jsx/jsx-runtime";
 
 /// The light sheet a design page is drawn on: title, one-line subtitle, sections.

@@ -17,7 +17,7 @@ capabilities — `init`, `audit`, `debug`, `workflow`, `guide`, and `update` (br
 - `repo-guides` (init, audit, update, guide) — per-repo guide: document layout plus the agent conduct paired with it, by profile (dev, ops, nest), with stable rule IDs; successor to `repo-docs`.
 - `rust-crossplatform-app` (guide) — blueprint for one Rust codebase shipping to CLI/TUI/web/desktop/mobile/extension.
 - `tui-components` (guide) — ratatui component specs (menu, modal, toggle tree, sidebar navigation, split panes, floating windows, mobile view) and a web-UI-to-terminal vocabulary map.
-- `ui-design` (init, workflow, guide) — design-first static TSX + Tailwind mock-ups with tokens, typed states, screenshot review, and a GPUI/web handoff.
+- `ui-design` (init, update, workflow, guide) — design-first static TSX + Tailwind mock-ups with tokens, typed states, screenshot review, and a GPUI/web handoff.
 - `vscode-dev-experience-pack` (debug) — VS Code extension debugging and data-collection playbooks.
 - `create-release-workflow` (init, audit, update, debug) — generate a multi-platform Rust GitHub Actions release workflow.
 - `publishing-platform-stores` (init, audit, update) — wire store submission (Microsoft Store, App Store, VS Marketplace, etc.) into a release pipeline.

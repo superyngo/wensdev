@@ -3,8 +3,8 @@ name: ui-design
 description: Use when designing new UI or changing the look of existing UI before writing app code for it, when working in a static design system (design/system, design/pages, TSX + Tailwind mock-ups), when adding design tokens or components, or when handing an approved design to app code (GPUI, React, native). Also when setting up such a design system in a new repo.
 allowed-tools: Read, Grep, Glob, Edit, Write, Bash
 metadata:
-  version: "1.0.0"
-  capabilities: "init workflow guide"
+  version: "1.1.0"
+  capabilities: "init update workflow guide"
 ---
 
 # UI Design
@@ -21,6 +21,7 @@ a repo may relocate them — read its `CONTEXT.md` first.
 | Capability | Entry | Where |
 |---|---|---|
 | `init` | A repo with no design system | [scripts/scaffold/](scripts/scaffold/README.md) |
+| `update` | `/ui-design update` in a repo whose `design/` came from the scaffold | §Update |
 | `workflow` | Designing or changing UI: design, build, review, hand off | §Hard rules 1 and 8; [review.md](references/review.md), [handoff.md](references/handoff.md) |
 | `guide` | Choosing tokens, layout, or types for a mock-up | §Which reference |
 
@@ -54,6 +55,32 @@ a repo may relocate them — read its `CONTEXT.md` first.
 | Build, screenshot and self-review before reporting | [references/review.md](references/review.md) |
 | Handing an approved design to app code; Tailwind → GPUI / React mapping | [references/handoff.md](references/handoff.md) |
 | Setting up the design system in a repo that has none | [scripts/scaffold/](scripts/scaffold/README.md) |
+
+## Update
+
+The scaffold files that carry `// ui-design template <artifact> v<N> @<version>` on line 1
+(`deno.json`, `build.ts`, `shot.ts`, `jsx/jsx-runtime.ts`, `components/page.tsx`) are copied
+templates. The example tokens, styles, component, and page are the repo's own; `update` never
+touches them.
+
+1. Find the markers under the design root (`design/` unless the repo's `CONTEXT.md` says
+   otherwise). A scaffold file without one is v0: the template as it was before markers.
+2. Read [CHANGELOG.md](CHANGELOG.md) from the oldest `@` version onward (the whole file if
+   unknown). MAJOR steps crossed follow `references/migrations/` first.
+3. For each file behind, take the template's change since its `v<N>`, from the parent of the
+   commit that introduced `v<N+1>` to now:
+
+   ```sh
+   d="$(dirname "$(realpath <skill>/SKILL.md)")"; f=scripts/scaffold/<path>
+   c="$(git -C "$d" log --format=%H -S 'ui-design template <artifact> v<N+1>' -- "$f" | tail -1)"
+   git -C "$d" diff "$c^" HEAD -- "$f"
+   ```
+
+   A v0 file works the same way with `N = 0`. No git history: use the `### Artifacts` lines.
+   A hunk that no longer fits the file is shown with the repo's lines, for the owner to merge.
+4. Show each change as a hunk the owner accepts or skips. Owner edits outside the hunks survive.
+5. Restamp each reviewed marker `v<N> @<version>`, run `deno task build`, and commit once with
+   explicit paths, naming skipped hunks in the body.
 
 ## Related skills
 

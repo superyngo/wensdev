@@ -1,3 +1,4 @@
+// ui-design template jsx-runtime v1
 // Renders JSX straight to HTML/SVG markup at build time. No virtual DOM, no client JS.
 
 export class Markup {

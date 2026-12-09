@@ -1,3 +1,4 @@
+// ui-design template shot v1
 // Screenshots built pages with headless Chrome at a fixed width.
 // Usage: deno task shot [page ...]   (no arguments: every built page)
 // Set CHROME to override the browser path.

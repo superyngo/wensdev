@@ -1,3 +1,4 @@
+// ui-design template build v1
 // Renders every page in pages/ to a standalone, script-free HTML file in ../pages/.
 // Run with: deno task build  (type check, lint and fmt run first)
 

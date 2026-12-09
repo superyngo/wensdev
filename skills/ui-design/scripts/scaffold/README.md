@@ -10,6 +10,15 @@ deno task shot           # headless Chrome → pages/<page>.png
 
 Add `design/pages/` to `.gitignore`; it is build output.
 
+Stamp the five template markers with this skill's `metadata.version`. Those files belong to the
+scaffold, and `/ui-design update` keeps them current; every other file is an example you
+replace:
+
+```sh
+perl -pi -e 's|^(// ui-design template [a-z-]+ v\d+)$|$1 @<version>|' \
+  deno.json system/build.ts system/shot.ts system/jsx/jsx-runtime.ts system/components/page.tsx
+```
+
 | File | Role |
 |---|---|
 | `deno.json` | Strict TS, JSX runtime, pinned Tailwind, `check` / `build` / `shot` tasks |
