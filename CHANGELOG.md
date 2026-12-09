@@ -319,3 +319,4 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - feat!: retire the `my-home` skill (ADR 0007); the life base, renamed `~/wenest`, is the one assistant entry point. Spec marked Retired; README, CONTEXT, plugin description updated; BACKLOG T4 and T10 record what is reusable from it and the owner's decisions on the base.
 - docs(plan): T10 evidence path `~/life` → `~/wenest` (the base was renamed; wenest ADR 0004).
 - docs(plan): add T11 — standardize agent instruction files from `CLAUDE.md` to `AGENTS.md` across repos (owner request; survey and open design points in the row).
+- docs(plan): T10 point (7) — wenest repo skills (wenest ADR 0005) have no slot in the life profile.
