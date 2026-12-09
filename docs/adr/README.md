@@ -16,5 +16,6 @@ that skill's own `docs/adr/` — see 0001.
 | [0005](0005-repo-docs-gains-profiles-note-folder-and-adr-scope.md) | `repo-docs` gains profiles, an optional `docs/note/` folder, finding routing, and an ADR scope test | Implemented (2026-11-19) |
 | [0006](0006-repo-docs-profiles-may-map-the-folder-set.md) | A `repo-docs` profile may map the folder set onto a domain layout through lifecycle classes; adds the `life` profile and the event-log class | Implemented (2026-11-19) |
 | [0007](0007-retire-my-home.md) | Retire `my-home`; the life base (renamed `~/wenest`) is the one assistant entry point, not a global one | Implemented (2026-12-09) |
+| [0008](0008-repo-guides-succeeds-repo-docs.md) | `repo-guides` succeeds `repo-docs` beside it: each profile ships layout and paired conduct; stable slug IDs, `Guide:` opt-in line | Accepted (2026-12-09) |
 
 Partial supersessions: none.

@@ -1,0 +1,142 @@
+# Templates
+
+Copy these; the strings are exact. Keep each marker line so the repo's copy shows its baseline.
+
+## Root `CONTEXT.md`
+
+```markdown
+<!-- repo-guides template context v1 -->
+# CONTEXT
+
+Entry point for all documentation. Root files (`README.md`, `CHANGELOG.md`, `LICENSE`) stay at
+the root; everything else lives under `docs/` or the profile's layout.
+
+Guide: repo-guides v1
+Profile: dev
+
+| Folder | Holds | Canonical? | Lifecycle |
+|---|---|---|---|
+| [`docs/reference/`](docs/reference/README.md) | Current state: glossary, per-subsystem contracts | Yes | Living canonical |
+| [`docs/adr/`](docs/adr/README.md) | Decisions expensive to reverse | No, historical | Decision |
+| [`docs/spec/`](docs/spec/README.md) | Designs before implementation | No, historical | Working record |
+| [`docs/plan/`](docs/plan/README.md) | Plans derived from a spec | No, historical | Working record |
+| [`docs/plan/BACKLOG.md`](docs/plan/BACKLOG.md) | The one tracker of open work | No, live state | Living tracker |
+| [`docs/debug/`](docs/debug/README.md) | Investigations with repro material | No, historical | Working record |
+| [`docs/audit/`](docs/audit/README.md) | Sweeps and verification runs | No, historical | Working record |
+| [`docs/note/`](docs/note/README.md) | Topic knowledge true beyond this repo | Yes, for what it states | Living canonical |
+| [`docs/memo/`](docs/memo/README.md) | The human's notes | No | Human-owned |
+| `docs/tmp/` | Scratch; `<agent>-scratch/` gitignored | No | Scratch |
+
+## Reading order
+
+1. [`docs/reference/glossary.md`](docs/reference/glossary.md)
+2. [`docs/reference/README.md`](docs/reference/README.md)
+3. [`docs/adr/README.md`](docs/adr/README.md)
+4. `CHANGELOG.md`, then [`docs/plan/BACKLOG.md`](docs/plan/BACKLOG.md)
+```
+
+Under a profile that maps the layout, replace the working-record rows with the profile's
+Layout rows.
+
+## Agent instruction file (`AGENTS.md` / `CLAUDE.md`)
+
+```markdown
+<!-- repo-guides template instructions v1 -->
+# AGENTS
+
+Start at [CONTEXT.md](CONTEXT.md). Guide: repo-guides v1, Profile: ops.
+Follow the conduct of that profile (`repo-guides` skill, references/profiles/ops.md).
+
+## Pinned MUST rules
+
+- `conduct.record-now` — write findings, decisions, follow-ups to their file in the same turn.
+- `conduct.align-first` — state facts and unknowns; confirm understanding before execution.
+- `conduct.approve-change` — every change waits for explicit approval of that action.
+- `conduct.scratch-not-evidence` — committed docs never cite gitignored scratch.
+- `conduct.no-destroy` — no permanent deletion; trash or archive.
+- <every MUST row of the profile's Conduct table, same form>
+
+## This repo
+
+- <repo rule, one line, linking docs/reference/… or docs/adr/…>
+- Overrides: docs.language — <reason>
+```
+
+Facts (hosts, owners, commands) are never restated here; link `docs/reference/`.
+
+## Folder `README.md` (working-record folders)
+
+```markdown
+<!-- repo-guides template folder-readme v1 -->
+# Specs
+
+Design records written before implementation. Frozen once landed; current state lives in
+[`../reference/`](../reference/README.md).
+
+## In progress
+
+- [2026-09-02-action-menu.md](2026-09-02-action-menu.md) — `Draft`
+
+## Landed
+
+| Date | Document | Status |
+|---|---|---|
+```
+
+`plan/README.md` adds a line naming the living `BACKLOG.md`. `adr/README.md` is a
+`# | Decision | Status` table with `Proposed`, `Implemented (YYYY-MM-DD)`, `Superseded by NNNN`.
+`memo/README.md` states: human-owned, not canonical, agents write only on request.
+`note/README.md` is a `Note | Topic` table; every note ends with `## Cases`.
+
+## Status line
+
+Line 2 of every working record, right after the H1:
+
+```markdown
+# Centralized action menu
+Status: Shipped (2026-08-30)
+```
+
+Values: `Draft`, `Approved`, `In progress`, `Shipped (YYYY-MM-DD)` (spec, plan),
+`Resolved (YYYY-MM-DD)` (debug, audit, backlog), `Superseded by <relative path>`, `Abandoned`.
+No line means `In progress`.
+
+## Glossary entry
+
+```markdown
+**Node**:
+Any single element in the config tree.
+_Avoid_: Entry, item.
+```
+
+`_Avoid_:` is mandatory (`_Avoid_: —` when empty); terms used inside a definition are bolded.
+
+## Backlog
+
+```markdown
+<!-- repo-guides template backlog v1 -->
+# Backlog
+Status: In progress
+
+## Open
+| ID | Opened | Verified | Pri | Finding | Evidence | Effort | Acceptance |
+|---|---|---|---|---|---|---|---|
+
+## Pending verification
+| Item | Closed by | Verifies when | Fallback |
+|---|---|---|---|
+
+## Awaiting external
+| Item | Blocked on | Ready when |
+|---|---|---|
+
+## Watching
+| Item | Why not now | Trigger | Re-read |
+|---|---|---|---|
+
+## Done
+| ID | Finding | Closed by |
+|---|---|---|
+```
+
+A profile may add a section for non-findings (ops `## Recurring`) and its own columns (nest).

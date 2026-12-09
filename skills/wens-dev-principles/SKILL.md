@@ -19,7 +19,8 @@ require (the `debug` and `perf` domains). Concrete ratatui component specs that 
 domain (menu, modal, toggle tree, sidebar) live in the `tui-components` skill. How pixel UI
 *looks*, and how that look is agreed before code, lives in the `ui-design` skill. Repository
 documentation layout — `CONTEXT.md`, `docs/`, ADRs, backlog, changelog — lives in the
-`repo-docs` skill.
+`repo-docs` skill; its successor `repo-guides` pairs that layout with a per-profile agent conduct
+baseline.
 
 ## How to Use
 

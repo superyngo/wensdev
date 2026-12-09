@@ -42,7 +42,113 @@ def frontmatter(text):
     return out
 
 
-def main(root):
+GRADES = {"CONSIDER": 0, "SHOULD": 1, "MUST": 2}
+RULE_ID = re.compile(r"^`([a-z]+)\.([a-z][a-z-]*)`$")
+CELL = re.compile(r"(?<!\\)\|")
+REQUIRED_PROFILE = ("## Applies when", "## Layout", "## Conduct")
+
+
+def tables(text):
+    """Yield (header cells, row cells) for each markdown table row in prose."""
+    header = None
+    for line in prose(text):
+        s = line.strip()
+        if not s.startswith("|"):
+            header = None
+            continue
+        cells = [c.strip() for c in CELL.split(s.strip("|"))]
+        if header is None:
+            header = cells
+        elif not set(s) <= set("|-: "):
+            yield header, cells
+
+
+def guide_rules(skill):
+    """Rule rows of repo-guides: {id: {grade, leaves, tightens, file}}, plus duplicate IDs."""
+    rules, dups = {}, []
+    for md in sorted((skill / "references").rglob("*.md")):
+        if "migrations" in md.parts:
+            continue
+        for head, row in tables(md.read_text(encoding="utf-8")):
+            if "Grade" not in head or not RULE_ID.match(row[0]):
+                continue
+            rid = row[0].strip("`")
+            col = dict(zip(head, row))
+            if rid in rules:
+                dups.append(rid)
+            rules[rid] = {"grade": col.get("Grade"), "leaves": col.get("Leaves"),
+                          "tightens": (col.get("Tightens") or "—").strip("`"), "file": md.name}
+    return rules, dups
+
+
+def check_guides(root, fails):
+    skill = root / "skills" / "repo-guides"
+    if not skill.is_dir():
+        return {}
+    rules, dups = guide_rules(skill)
+    fails += [f"repo-guides: duplicate rule ID {d}" for d in dups]
+    classes = {r[0] for h, r in tables((skill / "references/core/classes.md").read_text(encoding="utf-8"))
+               if h[0] == "Class"}
+    profiles = {r[0].strip("`") for h, r in tables((skill / "references/profiles/README.md")
+                .read_text(encoding="utf-8")) if h[0] == "Profile"}
+    written = set()
+    for rid, r in rules.items():
+        ns = rid.split(".")[0]
+        if ns not in {"docs", "conduct"} | profiles:
+            fails.append(f"repo-guides: {rid} has unknown namespace")
+        if r["grade"] not in GRADES:
+            fails.append(f"repo-guides: {rid} grade {r['grade']!r}")
+        if ns != "docs":
+            if r["leaves"] is None:
+                fails.append(f"repo-guides: {rid} has no Leaves")
+            elif r["leaves"] != "none":
+                for c in (x.strip() for x in r["leaves"].split(",")):
+                    if c in classes:
+                        written.add(c)
+                    else:
+                        fails.append(f"repo-guides: {rid} Leaves unknown class {c!r}")
+        t = r["tightens"]
+        if t != "—":
+            if t not in rules:
+                fails.append(f"repo-guides: {rid} tightens unknown {t}")
+            elif GRADES.get(r["grade"], -1) < GRADES.get(rules[t]["grade"], 9):
+                fails.append(f"repo-guides: {rid} is looser than {t}")
+    fails += [f"repo-guides: no rule leaves class {c!r}" for c in sorted(classes - written)]
+    for p in profiles:
+        text = (skill / "references/profiles" / f"{p}.md").read_text(encoding="utf-8")
+        heads = [l for l in text.splitlines() if l.startswith("## ")]
+        if [h for h in heads if h in REQUIRED_PROFILE] != list(REQUIRED_PROFILE):
+            fails.append(f"repo-guides: profile {p} lacks required sections in order")
+    for h, r in tables((skill / "SKILL.md").read_text(encoding="utf-8")):
+        if h[0] == "ID" and r[0]:
+            old, new = r[0].strip("`"), r[1].strip("`")
+            if old in rules:
+                fails.append(f"repo-guides: retired {old} still in a rule table")
+            if new not in rules:
+                fails.append(f"repo-guides: retired {old} successor {new} missing")
+    print(f"repo-guides rules: {len(rules)}, classes written: {len(written)}/{len(classes)}")
+    return rules
+
+
+def check_guide_repo(repo, rules, fails):
+    """A target repo's instruction file: pinned IDs and Overrides: lines resolve; MUST conduct pinned."""
+    text = (repo / "CONTEXT.md").read_text(encoding="utf-8")
+    prof = re.search(r"^Profile:\s*(\S+)", text, re.M)
+    found = [f for f in ("AGENTS.md", "CLAUDE.md") if (repo / f).is_file()]
+    if not found or not prof:
+        fails.append(f"{repo}: needs Profile: in CONTEXT.md and an AGENTS.md/CLAUDE.md")
+        return
+    inst = "\n".join((repo / f).read_text(encoding="utf-8") for f in found)
+    for rid in set(re.findall(r"`([a-z]+\.[a-z][a-z-]*)`", inst)) | set(
+            re.findall(r"^\s*-?\s*Overrides:\s*([a-z]+\.[a-z-]+)", inst, re.M)):
+        if rid.split(".")[0] in {"docs", "conduct", prof.group(1)} and rid not in rules:
+            fails.append(f"{repo}: cites unknown rule {rid}")
+    for rid, r in rules.items():
+        if r["grade"] == "MUST" and rid.split(".")[0] in {"conduct", prof.group(1)} and f"`{rid}`" not in inst:
+            fails.append(f"{repo}: MUST rule {rid} not pinned")
+
+
+def main(root, guide_repo=None):
     fails = []
     skills = sorted(p for p in (root / "skills").iterdir() if p.is_dir())
     print(f"skills: {len(skills)}")
@@ -91,6 +197,9 @@ def main(root):
                 for s in skills)
     print(f"resident description budget: {total} chars")
 
+    rules = check_guides(root, fails)
+    if guide_repo:
+        check_guide_repo(guide_repo, rules, fails)
     for x in fails:
         print(f"FAIL {x}")
     print("OK" if not fails else f"{len(fails)} failure(s)")
@@ -98,4 +207,10 @@ def main(root):
 
 
 if __name__ == "__main__":
-    sys.exit(main(Path(sys.argv[1] if len(sys.argv) > 1 else ".").resolve()))
+    args = sys.argv[1:]
+    repo = None
+    if "--guide-repo" in args:
+        i = args.index("--guide-repo")
+        repo = Path(args[i + 1]).resolve()
+        del args[i:i + 2]
+    sys.exit(main(Path(args[0] if args else ".").resolve(), repo))

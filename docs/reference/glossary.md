@@ -41,7 +41,7 @@ be renumbered to keep a domain organized.
 _Avoid_: Category, section, area
 
 **Grade**:
-The importance tag on a principle — `MUST`, `SHOULD`, or `CONSIDER` — that determines what
+The importance tag on a principle or a **Rule** or a **Rule** — `MUST`, `SHOULD`, or `CONSIDER` — that determines what
 deviating from it costs (an ADR, a commit-body reason, or nothing).
 _Avoid_: Severity, priority, level
 
@@ -77,6 +77,8 @@ A repo's primary kind of work (`dev`, `ops`, `life`, …), declared on a `Profil
 folder holds, the cadences, and the ADR scope for that domain, and may map the folder set
 through **Lifecycle classes** (ADR 0006); never the lifecycle rules.
 Distinct from a **Domain** of `wens-dev-principles`.
+In `repo-guides` (`skills/repo-guides/references/profiles/`), exactly one per repo; it also
+carries that domain's conduct rules, and `life` is named `nest`.
 _Avoid_: Domain, mode, flavor
 
 **Lifecycle class** (repo-docs):
@@ -84,4 +86,18 @@ One of the closed list in `skills/repo-docs/references/profiles/README.md` (livi
 living tracker, working record, event log, decision, capture queue, scratch, human-owned,
 outside git). A profile that maps the folder set assigns each mapped folder or file exactly one,
 and that class's rules apply. See [ADR 0006](../adr/0006-repo-docs-profiles-may-map-the-folder-set.md).
+`repo-guides` keeps the same list in `skills/repo-guides/references/core/classes.md`.
 _Avoid_: Folder type, kind
+
+**Rule** (repo-guides):
+One entry in `repo-guides`, cited `repo-guides <id>`. Has a stable ID `<namespace>.<name>` that is
+never renumbered, reused, or given a new meaning (a changed meaning retires the ID for a new one), a
+**Grade**, and — for conduct rules — a `Leaves:` field naming the **Lifecycle class** it writes, or
+`none`. A profile rule that strengthens a core rule names it in `Tightens:`.
+Distinct from a `repo-docs` / `wens-dev-principles` principle, which is numbered.
+_Avoid_: Principle (for repo-guides), guideline, policy
+
+**Namespace** (repo-guides):
+The prefix of a **Rule** ID: `docs` (layout and lifecycle), `conduct` (core agent conduct), or a
+profile name (`dev`, `ops`, `nest`). A rule is core only if it applies under every registered profile.
+_Avoid_: Area, domain, category
