@@ -169,7 +169,10 @@ pub fn snap(v: u16, lines: &[u16]) -> u16 {
 - [ ] Right-click on a title, on the desktop, and on a taskbar button opens three different menus.
 - [ ] 0×0, 1×1, 24×6 desks render, tile, and cascade without panic.
 
-## Reference
-
-Worked demo ([wens-tui-lab](https://github.com/superyngo/wens-tui-lab)): `src/desk.rs` (model + geometry), `src/desk_input.rs`
-(sessions, keys, menus), `src/ui.rs` `render_desk`, and `src/tests.rs` (desktop section).
+Lab ([wens-tui-lab](https://github.com/superyngo/wens-tui-lab)): `src/desk.rs` (model + geometry: `moved`, `resized`, `snap_zone`, `handles`),
+`src/desk_input.rs` (`WinDrag` sessions, `desk_mouse`, `desk_key`, `desk_context`), `src/ui.rs`
+`render_desk`. Tests in `src/tests.rs`: `overlapping_windows_hit_the_top_one_and_click_raises`,
+`title_drag_moves_with_grab_offset_and_esc_restores`, `corner_resize_keeps_opposite_corner_and_minimum`,
+`drag_to_left_edge_snaps_to_half_and_restores_on_drag`, `taskbar_button_minimizes_active_then_restores`,
+`right_click_menus_follow_the_target`, `taskbar_button_menu_differs_from_title_and_desktop_menus`,
+`desk_tiny_screens_do_not_panic`; unit tests in `src/desk.rs`.

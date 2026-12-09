@@ -136,6 +136,17 @@ Subtractions are safe: each follows a check guaranteeing the minuend is larger.
 - [ ] Width and split survive a restart; collapsed survives a restart.
 - [ ] At 6 rows tall only the first section renders, without panic.
 
+Lab ([wens-tui-lab](https://github.com/superyngo/wens-tui-lab)): `src/sidebar.rs` (`SidebarState`, `sidebar_layout`, `section_split`,
+`width_at_pointer`), `src/gallery.rs` (`gallery_key`, `gallery_mouse`, `row_style`, `Prefs`) in
+the gallery mode. The lab shows persistence as `Prefs::to_text` / `Prefs::parse` round-trips and
+writes no file. Below 65 columns the lab switches to its mobile view, so the automatic rail is
+checked on the layout and the rail in a frame comes from `ctrl-b`. Tests: in `src/sidebar.rs`
+`thirty_columns_is_the_rail_and_main_keeps_twenty`, `stored_width_is_clamped_at_layout_time_not_rewritten`,
+`six_rows_drops_the_second_section`; in `src/tests.rs` `collapsed_sidebar_is_the_rail_and_rail_rows_navigate`,
+`sidebar_divider_drag_stops_at_min_main_and_esc_restores`, `cursor_active_and_hover_rows_are_distinct_with_and_without_color`,
+`esc_returns_the_cursor_to_the_active_row`, `width_split_collapsed_and_tree_survive_a_restart`,
+`six_rows_tall_renders_only_the_first_section`.
+
 ## Reference
 
 herdr `collapsed_sidebar_sections`, `workspace_active_background`, `render_sidebar` in

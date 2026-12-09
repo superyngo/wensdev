@@ -3,7 +3,7 @@ name: tui-components
 description: Use when building, reviewing, or choosing Rust ratatui TUI components — menu, dropdown, modal/confirm, toggle tree, sidebar, split panes with draggable dividers, floating windows, mobile view (bottom sheet, swipe, tab bar), toast, tabs, key-hint bar — or mapping web UI vocabulary to terminal equivalents. Covers state/render/hit-test contracts, keyboard, mouse and touch behavior, CJK width, theming, and crate-vs-self-write.
 allowed-tools: Read, Grep, Glob
 metadata:
-  version: "1.1.1"
+  version: "1.1.2"
   capabilities: "audit guide"
 ---
 
@@ -57,7 +57,8 @@ project, then the spec of the component you are building.
 ## References
 
 - **[wens-tui-lab](https://github.com/superyngo/wens-tui-lab)** — runnable worked example of
-  the specs (tile, desk, mobile modes) with TestBackend and pty tests.
+  the specs (tile, desk, gallery, mobile modes) with TestBackend and pty tests. Each component
+  spec ends its Acceptance with a `Lab:` paragraph naming the lab files, symbols, and tests.
 - **[references/contracts.md](references/contracts.md)** — rules every component obeys:
   anatomy, frame hit map, overlay stack and focus, baseline keymap, mouse, geometry safety,
   CJK width, theme roles, persisting UI state by identity, testing, drag sessions, touch input.

@@ -170,6 +170,14 @@ All events go to the dialog while it is open (contracts C3).
 - [ ] Long content scrolls with Up/Down and PgUp/PgDn; the action row stays visible.
 - [ ] Button hit rects come from the frame hit map; clicking the center of each activates it.
 
+Lab ([wens-tui-lab](https://github.com/superyngo/wens-tui-lab)): `src/dialog.rs` (`frame`, `action_row`), `src/ui.rs` `render_confirm`,
+`render_layout_dialog`, `render_info`, `too_small_fallback`; the info dialog opens from the
+gallery's modal page (`Overlay::Info`). The info dialog's close button is a `Cancel`; the lab has
+no `DialogKind`. Tests in `src/tests.rs`: `destructive_confirm_ignores_reflex_enter`,
+`esc_cancels_a_dialog_from_every_button_focus`, `modal_swallows_keys_and_outside_clicks`,
+`click_outside_a_confirm_does_nothing`, `info_dialog_scrolls_with_the_action_row_fixed_and_outside_click_closes`,
+`dialog_at_20x6_falls_back_and_esc_still_cancels`, `every_dialog_button_center_activates_it`.
+
 ## Reference
 
 herdr `centered_popup_rect`, `modal_stack_areas`, `close_button_rect` in `src/ui/widgets.rs`;

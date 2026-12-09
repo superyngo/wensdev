@@ -186,6 +186,13 @@ pub fn menu_rect<A>(anchor: MenuAnchor, items: &[MenuItem<A>], screen: Rect) -> 
 - [ ] Second click on the trigger closes it.
 - [ ] A CJK label is not clipped mid-glyph; the border is intact.
 
+Lab ([wens-tui-lab](https://github.com/superyngo/wens-tui-lab)): `src/menu.rs` (`Menu`, `MenuAnchor::Pointer` / `Below`, `rect`, `render`), the
+right-click menus in `src/app.rs` `open_context`, and the dropdown on the gallery's menu page
+(`src/gallery.rs` `open_dropdown`). Tests: in `src/menu.rs` `opens_on_first_enabled_and_wraps_skipping_disabled`,
+`bottom_right_pointer_stays_on_screen`; in `src/tests.rs` `context_menu_keys_move_wrap_and_activate`,
+`dropdown_row_two_activates_and_disabled_row_is_muted`, `dropdown_on_the_last_row_opens_above_and_second_click_closes`,
+`menu_border_click_is_consumed_and_outside_click_does_not_act`, `dropdown_cjk_label_is_whole_and_the_border_intact`.
+
 ## Reference
 
 herdr `render_context_menu` (pointer anchor, min width 14, clamp) and `render_global_menu`

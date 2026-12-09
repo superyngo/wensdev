@@ -180,8 +180,14 @@ presets:
 - [ ] Every preset's panes and dividers sum to the area exactly.
 - [ ] 0×0, 1×1 and 24×6 render without panic.
 
+Lab ([wens-tui-lab](https://github.com/superyngo/wens-tui-lab)): `src/tile.rs` (`Node`, `split_rect`, `layout`, `ratio_at_pointer`, `Preset`),
+`src/app.rs` (`DividerDrag`, `open_context`, `apply_preset`). Tests in `src/tests.rs`:
+`divider_drag_resizes_and_esc_restores`, `right_click_pane_opens_its_menu_and_row_click_activates`,
+`right_click_elsewhere_retargets_menu`, `layout_dialog_second_click_applies_and_keeps_identity`,
+`tiny_and_zero_screens_do_not_panic`; in `src/tile.rs`: `drag_ratio_respects_min_pane`,
+`every_preset_sums_to_the_area_at_several_sizes`.
+
 ## Reference
 
 herdr `src/layout.rs` (`Node`, `TileLayout`, `collect_splits`, `set_ratio_at`, `split_rect`) and
-`src/ui/panes.rs` (`add_split_border_cells`: one shared divider cell). Worked demo
-([wens-tui-lab](https://github.com/superyngo/wens-tui-lab)): `src/tile.rs`, `src/app.rs`, `src/tests.rs`.
+`src/ui/panes.rs` (`add_split_border_cells`: one shared divider cell).

@@ -65,7 +65,8 @@ closes it.
 - [ ] `←` reveals the selected row's actions without a mouse. Esc hides them.
 - [ ] Deleting the revealed row's item drops the reveal and doesn't show a strip on the next row.
 
-## Reference
-
-[wens-tui-lab](https://github.com/superyngo/wens-tui-lab) `src/mobile.rs`: `push_row`, `set_reveal`, `tick`, and the `Down`/`Drag`/`Up`
-arms of `mobile_mouse`.
+Lab ([wens-tui-lab](https://github.com/superyngo/wens-tui-lab)): `src/mobile.rs` `push_row`, `set_reveal`, `tick`, and the `Down`/`Drag`/`Up` arms
+of `mobile_mouse`. Tests in `src/tests.rs`: `reveal_animates_open_within_four_ticks`,
+`tap_more_reveals_actions_and_close_offers_undo`, `real_drag_reveals_and_settles`,
+`short_drag_settles_closed_without_opening_the_detail`, `first_tap_on_another_row_only_closes_the_strip`,
+`keyboard_paths`, `deleting_the_revealed_item_drops_the_reveal`.

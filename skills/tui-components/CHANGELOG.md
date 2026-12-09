@@ -1,5 +1,12 @@
 # Changelog — tui-components
 
+## [1.1.2] - 2026-12-09
+
+- Every component spec (all nine) ends its Acceptance with a `Lab:` paragraph naming the
+  wens-tui-lab files, symbols, and the tests that check each item; the old worked-demo lines in
+  §Reference are merged into it. sidebar-nav and toggle-tree gain a lab implementation (the lab's
+  new gallery mode). SKILL.md lists the gallery mode. No rule or contract changed.
+
 ## [1.1.1] - 2026-12-09
 
 - Every `wens-dev-principles ui N` citation (SKILL.md, contracts.md, ecosystem.md, catalog.md,

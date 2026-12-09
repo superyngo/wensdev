@@ -91,7 +91,8 @@ slides off an item before lifting doesn't run it.
 - [ ] With more items than fit, the wheel scrolls inside the sheet and Cancel stays visible.
 - [ ] A sheet with zero items still renders (grabber, title, Cancel) without panicking at 24×6.
 
-## Reference
-
-[wens-tui-lab](https://github.com/superyngo/wens-tui-lab) `src/mobile.rs`: `render_sheet`, `sheet_activate`, the sheet branch of
-`mobile_key`.
+Lab ([wens-tui-lab](https://github.com/superyngo/wens-tui-lab)): `src/mobile.rs` `render_sheet`, `sheet_activate`, the sheet branches of `wheel` and
+`mobile_key`. Tests in `src/tests.rs`: `sheet_scrim_grabber_and_items`,
+`expanded_sheet_keeps_a_scrim_row_and_wheel_scrolls_inside`, `scrim_tap_over_a_row_closes_without_reaching_it`,
+`every_mobile_target_is_at_least_two_rows`, `destructive_sheet_items_use_the_danger_style`,
+`zero_item_sheet_still_has_grabber_title_and_cancel_at_24x6`.

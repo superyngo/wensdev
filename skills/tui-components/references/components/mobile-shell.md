@@ -140,8 +140,15 @@ The phone may have a hardware keyboard or the Termux extra-keys row.
 - [ ] 5 wheel events scroll 1 row. Wheel-up at the top shows the pull indicator and refreshes.
 - [ ] A press released over a different target does nothing (tap cancel).
 
+Lab ([wens-tui-lab](https://github.com/superyngo/wens-tui-lab)): `src/mobile.rs` (`Mobile` state, `is_mobile`, `mobile_mouse`, `wheel`,
+`render_list`). Tests in `src/tests.rs`: `narrow_width_or_force_selects_mobile_view`,
+`row_tap_pushes_detail_and_back_pops`, `tap_more_reveals_actions_and_close_offers_undo`,
+`undo_restores_position_and_focus_exactly`, `every_mobile_target_is_at_least_two_rows`,
+`fab_lifts_above_snackbar_and_tiny_sizes_render`, `wheel_is_damped_and_overscroll_refreshes`,
+`overscroll_shows_the_pull_indicator_before_refreshing`, `release_off_target_cancels_tap`;
+`scripts/pty/s5.json` (43×39 → 43×21 run).
+
 ## Reference
 
-Worked demo: [wens-tui-lab](https://github.com/superyngo/wens-tui-lab) `src/mobile.rs` (state, input, render), `src/tests.rs`
-(mobile section), `scripts/pty/s5.json` (43×39 → 43×21 run). Prior art: herdr's mobile header
+Prior art: herdr's mobile header
 and full-screen switcher (`src/client/shell/mobile.rs` in the herdr fork).

@@ -142,6 +142,17 @@ focused child visible under the collapsed parent per `visible_rows`.
 - [ ] A collapsed parent shows the most urgent child status.
 - [ ] Clicking the glyph toggles; clicking the label only focuses.
 
+Lab ([wens-tui-lab](https://github.com/superyngo/wens-tui-lab)): `src/tree.rs` (`visible_rows`, `rollup`, `TreeState`: `left`, `right`, `toggle`,
+`reload`, `collapsed_sorted`), rendered in the gallery sidebar's second section
+(`src/gallery.rs` `render_tree`). Tests: in `src/tree.rs` `collapse_and_expand_round_trip`,
+`collapsing_from_elsewhere_keeps_the_focused_child_visible`, `left_goes_to_parent_then_collapses_and_right_reverses`,
+`reload_in_another_order_keeps_collapsed_groups`, `reload_moves_a_vanished_focus_to_its_parent`,
+`persisted_collapsed_set_is_sorted_ids`, `collapsed_parent_rolls_up_the_most_urgent_status`; in
+`src/tests.rs` `tree_glyph_toggles_and_label_only_focuses`,
+`mouse_collapse_keeps_the_focused_child_visible_and_rolls_up_status`,
+`tree_keyboard_left_focuses_parent_then_collapses`, `reload_in_another_order_keeps_collapsed_groups_and_focus`,
+`width_split_collapsed_and_tree_survive_a_restart`.
+
 ## Reference
 
 herdr `workspace_entries`, `displayed_workspace_status`, `render_parent_group_toggle` in
