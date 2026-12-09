@@ -8,7 +8,9 @@ The living backlog is [BACKLOG.md](BACKLOG.md) — undated, never frozen while w
 
 ## In progress
 
-_None._
+| Date | Document | Status |
+|---|---|---|
+| 2026-12-09 | [2026-12-09-skill-versions-and-capabilities.md](2026-12-09-skill-versions-and-capabilities.md) | In progress — batch 1 |
 
 ## Landed
 

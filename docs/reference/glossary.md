@@ -10,8 +10,9 @@ it. Named in kebab-case matching its directory.
 _Avoid_: Module, plugin, pack
 
 **SKILL.md**:
-The single required file in a skill: YAML frontmatter (`name`, `description`, optionally
-`allowed-tools`, `argument-hint`) followed by the router body. Always this exact filename.
+The single required file in a skill: YAML frontmatter (`name`, `description`, `allowed-tools`,
+`metadata.version`, `metadata.capabilities`, optionally `argument-hint`) followed by the router
+body. Always this exact filename.
 _Avoid_: Manifest, index, entrypoint file
 
 **Description**:
@@ -57,6 +58,32 @@ sub-heading. The `## [Unreleased]` spelling is a tooling contract, not a style c
 tooling converts it and a CI gate greps for what it becomes. See
 [ADR 0002](../adr/0002-changelog-uses-keep-a-changelog-headings.md).
 _Avoid_: Release note, update entry
+
+**Skill version**:
+The semver string in a skill's `metadata.version`. MAJOR means a repo aligned by the skill would
+become non-compliant (ships a migration file), MINOR means new guidance or an artifact change
+`update` can carry, PATCH means wording. Distinct from an **Artifact marker**'s `v<N>`. See
+[ADR 0009](../adr/0009-skills-carry-a-version-and-capabilities.md).
+_Avoid_: Release, revision
+
+**Skill changelog**:
+`skills/<name>/CHANGELOG.md`: one `## [x.y.z] - YYYY-MM-DD` entry per **Skill version**, newest
+first, no `[Unreleased]`. What `update` reads to learn what changed. Distinct from a
+**Changelog entry** in the repo `CHANGELOG.md`.
+_Avoid_: Release notes
+
+**Capability**:
+An entry point a skill declares in `metadata.capabilities`: primary `init`, `audit`, `debug`,
+`workflow`, `guide`; secondary `update` (requires `init`). Listed in the body's
+`## Capabilities` table. Not to be confused with a `git-workflow` mode (`gist`, `release`),
+which is how one capability is invoked.
+_Avoid_: Attribute, feature, mode
+
+**Artifact marker**:
+The comment `<skill> template <artifact> v<N>` on a file or block a skill writes into another
+repo. In the target repo it also carries `@<skill version>`, the version that repo was last
+aligned to. A missing marker counts as v0.
+_Avoid_: Stamp, header, template version
 
 **Working record**:
 A document in `docs/spec/`, `docs/plan/`, `docs/debug/`, or `docs/audit/`. Opens with a

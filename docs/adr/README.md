@@ -17,5 +17,6 @@ that skill's own `docs/adr/` — see 0001.
 | [0006](0006-repo-docs-profiles-may-map-the-folder-set.md) | A `repo-docs` profile may map the folder set onto a domain layout through lifecycle classes; adds the `life` profile and the event-log class | Implemented (2026-11-19) |
 | [0007](0007-retire-my-home.md) | Retire `my-home`; the life base (renamed `~/wenest`) is the one assistant entry point, not a global one | Implemented (2026-12-09) |
 | [0008](0008-repo-guides-succeeds-repo-docs.md) | `repo-guides` succeeds `repo-docs` beside it: each profile ships layout and paired conduct; stable slug IDs, `Guide:` opt-in line | Accepted (2026-12-09) |
+| [0009](0009-skills-carry-a-version-and-capabilities.md) | Every skill carries `metadata.version` (semver), a skill `CHANGELOG.md`, declared capabilities (`init` `audit` `debug` `workflow` `guide`, secondary `update`), and artifact markers stamped `@<version>` | Accepted (2026-12-09) |
 
-Partial supersessions: none.
+Partial supersessions: 0009 restates 0008 decision 4 (`v<N>` bump → semver MAJOR).

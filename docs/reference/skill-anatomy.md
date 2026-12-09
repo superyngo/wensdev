@@ -8,6 +8,7 @@ The required shape of a skill in this repo. Enforced by
 ```
 skills/<name>/
   SKILL.md            required
+  CHANGELOG.md        required — one entry per version (§Version)
   references/*.md     optional — detail the router points at
   CONTEXT.md          optional — a glossary for the skill's own domain vocabulary
   docs/adr/*.md       optional — decisions about the pattern the skill teaches
@@ -23,7 +24,18 @@ skills/<name>/
 | `name` | yes | Matches the directory name exactly |
 | `description` | yes | Trigger conditions, not a summary. Keep under ~550 characters — every skill's description is resident in the agent's context on every request |
 | `allowed-tools` | yes | The narrowest set the skill actually needs |
-| `argument-hint` | only for command-shaped skills | e.g. `[init\|gist\|release] [version]` |
+| `argument-hint` | only for command-shaped skills | e.g. `[init\|audit\|update]`; lists the capabilities invoked by name |
+| `metadata.version` | yes | Semver string, e.g. `"1.1.0"` (§Version) |
+| `metadata.capabilities` | yes | Space-separated string, e.g. `"init audit update"` (§Capabilities) |
+
+`metadata` is the Agent Skills spec map of string values; `version` and `capabilities` are two
+entries under it, indented two spaces:
+
+```yaml
+metadata:
+  version: "1.0.0"
+  capabilities: "init audit guide"
+```
 
 ## Body
 
@@ -39,3 +51,79 @@ The body is a router. It states when the skill applies, then dispatches to refer
   links.
 - Every skill that presupposes or hands off to another names it, so no skill is reachable only
   by the agent guessing it exists.
+
+## Capabilities
+
+| Capability | Kind | Means |
+|---|---|---|
+| `init` | primary | Sets something up in a target repo: files, a workflow, a scaffold |
+| `audit` | primary | Checks a target repo or code against the skill and reports. Read-only |
+| `debug` | primary | Diagnoses a failure in the skill's domain |
+| `workflow` | primary | Runs a multi-step procedure (release, design-review-handoff, …) |
+| `guide` | primary | Knowledge or conduct the agent consults while working |
+| `update` | secondary | Brings a repo set up by `init` up to the current skill version (§Update) |
+
+- At least one primary. `update` requires `init`.
+- Declare only what the body implements.
+- The body has a `## Capabilities` table whose first column lists exactly the declared set, in
+  backticks, with the entry point and the section or reference that implements each one:
+
+  ```
+  | Capability | Entry | Where |
+  |---|---|---|
+  | `init` | `/repo-guides init`, or a repo with no `CONTEXT.md` | procedures §Initialize |
+  ```
+
+## Version
+
+- **MAJOR:** a repo aligned by `init`/`update` would become non-compliant, or an artifact needs
+  manual migration. Ships `references/migrations/v<M-1>-to-v<M>.md`, one per step.
+- **MINOR:** a new capability, rule, or artifact, or an artifact change that `update` can carry.
+- **PATCH:** wording or a fix with no artifact change.
+
+Every commit that changes a skill's payload bumps `metadata.version` and adds a
+`CHANGELOG.md` entry. The top entry always equals `metadata.version`:
+
+```
+# Changelog — <name>
+
+## [1.1.0] - 2026-12-09
+
+- What changed, for someone whose repo was set up by this skill.
+
+### Artifacts
+
+- `context` v1 → v2: what `update` must carry into an existing copy.
+```
+
+The skill changelog has no `[Unreleased]` section: a skill commit is live once it lands (agm
+symlinks the skill). The repo `CHANGELOG.md` keeps its own form (ADR 0002).
+
+## Artifact markers
+
+Every file or block a skill writes into another repo carries a marker in that file's comment
+syntax: `<!-- <skill> template <artifact> v<N> -->`, `# <skill> template <artifact> v<N>`, or
+`// …`.
+
+- **In the skill:** `v<N>` only. `<artifact>` is unique within the skill. `v<N>` is bumped when
+  that artifact's content changes, and the bump is listed under `### Artifacts`.
+- **When written into a target repo:** the current skill version is stamped as well, e.g.
+  `<!-- repo-guides template context v1 @1.1.0 -->`. A missing marker counts as v0. A missing
+  `@` means the baseline is unknown.
+
+## Update
+
+A skill with `update` carries its own procedure (ADR 0009), in this shape:
+
+1. Find the skill's markers in the target repo. Note each artifact's `v<N>` and `@` version.
+2. Read the skill `CHANGELOG.md` from the oldest `@` onward (the whole file if unknown). For
+   each MAJOR crossed, follow its migration file first.
+3. For each artifact behind, get the change to apply:
+   - **Copied template:** the template's diff from its old `v<N>` to now, taken from
+     `git -C "$(realpath <skill dir>)" log -p -- <template file>`. If there is no git history,
+     use the `### Artifacts` lines.
+   - **Generated artifact:** apply the `### Artifacts` lines.
+4. Show each change as a hunk the owner accepts or skips. Owner edits survive. Skipped hunks are
+   reported.
+5. Restamp the markers `v<N> @<current version>`. Offer any new artifacts. Commit once with
+   explicit paths.
