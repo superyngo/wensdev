@@ -1,5 +1,11 @@
 # Changelog — repo-guides
 
+## [3.1.1] - 2026-12-09
+
+- Fix: `scripts/skeleton.py` pinned each MUST rule in `AGENTS.md` as "`<id>` — see repo-guides
+  references/…"; it now writes the instructions template's one-line text for core rules and the
+  profile Conduct table's Rule text for profile rules (T21). No artifact or rule change.
+
 ## [3.1.0] - 2026-12-09
 
 - New `archive` entry point (capability `workflow`): `/repo-guides archive` routes to the

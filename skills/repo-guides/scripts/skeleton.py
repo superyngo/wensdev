@@ -4,8 +4,8 @@ CONTEXT.md, AGENTS.md, CLAUDE.md, CHANGELOG.md, the profile's folders with a stu
 the BACKLOG, and .gitignore. Create-if-absent: an existing file is left untouched and listed as
 skipped, so running this again on an already-initialized repo creates nothing.
 
-Reads this skill's own references/ at run time (templates.md markers and versions, core and
-profile MUST rules, the profile's Layout table) — nothing here is a copy of their text.
+Reads this skill's own references/ at run time (templates.md markers, versions and pinned-rule text, the
+profile's MUST rules and Layout table) — nothing here is a copy of their text.
 
 Usage: uv run --python 3.14 python3 skeleton.py <repo> --profile dev|ops
 """
@@ -31,6 +31,20 @@ def template_versions():
 
 def must_ids(path):
     return MUST_ID.findall(path.read_text(encoding="utf-8"))
+
+
+def template_pins():
+    """{id: text} from the `- `id` — text` lines of templates.md's instructions template."""
+    text = (SKILL / "references/templates.md").read_text(encoding="utf-8")
+    block = text.split("repo-guides template instructions v")[1].split("```")[0]
+    return dict(re.findall(r"^- `([a-z]+\.[a-z-]+)` — (.+)$", block, re.M))
+
+
+def profile_rules(profile):
+    """{id: Rule column} for the MUST rows of the profile's Conduct table, in the template's form."""
+    text = (SKILL / f"references/profiles/{profile}.md").read_text(encoding="utf-8")
+    rows = re.findall(r"^\|\s*`([a-z]+\.[a-z-]+)`\s*\|\s*MUST\s*\|\s*([^|]+?)\s*\|", text, re.M)
+    return {rid: rule[0].lower() + rule[1:].rstrip(".") + "." for rid, rule in rows}
 
 
 def layout_rows(profile):
@@ -120,8 +134,9 @@ def main(repo, profile):
         f"4. `CHANGELOG.md`, then [`docs/{backlog_rel}`](docs/{backlog_rel})\n")
     write_if_absent(repo / "CONTEXT.md", context, created, skipped)
 
-    pins = [f"- `{rid}` — see repo-guides references/core/conduct.md" for rid in core_musts]
-    pins += [f"- `{rid}` — see repo-guides references/profiles/{profile}.md" for rid in prof_musts]
+    core_text, prof_text = template_pins(), profile_rules(profile)
+    pins = [f"- `{rid}` — {core_text[rid]}" for rid in core_musts]
+    pins += [f"- `{rid}` — {prof_text[rid]}" for rid in prof_musts]
     agents = (
         f"<!-- repo-guides template instructions v{tmpl['instructions']} @{version} -->\n"
         "# AGENTS\n\n"
