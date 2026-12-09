@@ -9,9 +9,10 @@ last checked against the tree — not when it was opened.
 
 | ID | Opened | Verified | Pri | Finding | Evidence | Effort | Acceptance |
 |---|---|---|---|---|---|---|---|
-| T1 | 2026-10-12 | 2026-10-12 | P3 | `tui-components` specs have no runnable examples (phase P1) | `docs/spec/2026-10-12-tui-components-skill.md` §Later phases | M | A separate repo runs one example per Specified component plus a gallery; each spec's Acceptance links to its example |
-| T2 | 2026-10-12 | 2026-10-12 | P3 | No reusable crate extracted from the examples (phase P2) | same spec | L | Crate publishes theme roles, overlay stack, frame hit map, popup geometry; examples depend on it |
-| T3 | 2026-10-12 | 2026-10-12 | P3 | Catalog rows still `Mapped`, not `Specified` (phase P3) | `skills/tui-components/references/catalog.md` | L | Toast, tabs, breadcrumb, tooltip, command palette, key-hint bar, table, checkbox/radio/toggle, progress/spinner each have a spec |
+| T1 | 2026-10-12 | 2026-12-09 | P3 | `tui-components` specs lack a runnable example for every Specified component (phase P1). [wens-tui-lab](https://github.com/superyngo/wens-tui-lab) (built 2026-10-14, after this row) covers 7 of 9; sidebar-nav and toggle-tree are absent, and menu-dropdown.md and modal-dialog.md do not link it | wens-tui-lab `README.md` §Layout; the worked-demo line at the end of each `skills/tui-components/references/components/*.md` | M | Owner re-scope 2026-12-09: wens-tui-lab is the example repo and the gallery. Every Specified component runs in a lab mode (a new `gallery` mode for those outside tile/desk/mobile) with tests for its Acceptance items; each spec's Acceptance links its lab file + symbol |
+| T2 | 2026-10-12 | 2026-12-09 | P3 | Shared pieces live as modules of the lab's bin crate, with the lab as the only consumer (phase P2) | wens-tui-lab `src/hitmap.rs` `HitMap`, `src/geom.rs`, `src/theme.rs` `Theme`, `src/app.rs` `Overlay` (one slot, not yet a stack) | L | Owner 2026-12-09: after T3, the lab is a cargo workspace with an unpublished crate (`publish = false`) holding theme roles, overlay stack, frame hit map, popup geometry; the lab binary depends on it |
+| T3 | 2026-10-12 | 2026-12-09 | P3 | Nine catalog rows still `Mapped`, not `Specified` (phase P3) | `skills/tui-components/references/catalog.md` | L | Toast, tabs, breadcrumb, tooltip, command palette, key-hint bar, table, checkbox/radio/toggle, progress/spinner each have a spec written from a lab implementation with tests (owner 2026-12-09), in three batches |
+| T21 | 2026-12-09 | 2026-12-09 | P3 | `repo-guides` `scripts/skeleton.py` writes each pinned MUST line as "`<id>` — see repo-guides references/…" instead of the instructions template's one-line rule text; found adopting repo-guides in wens-tui-lab, whose `AGENTS.md` was then written by hand | `skills/repo-guides/scripts/skeleton.py` (pinned-rules block); `references/templates.md` template instructions v4 | S | On an empty dir, the generated `AGENTS.md` pins carry the template's text for core rules and the profile Conduct table's Rule text for profile rules (bug: report and approval before the fix) |
 
 ## Pending verification
 
@@ -27,7 +28,7 @@ last checked against the tree — not when it was opened.
 
 | Item | Why not now | Trigger | Re-read |
 |---|---|---|---|
-| `tui-components/references/ecosystem.md` versions | Checked 2026-10-12 against ratatui 0.30 | ratatui 0.31 or 1.0 release | 2026-10-12 |
+| `tui-components/references/ecosystem.md` versions | Checked 2026-10-12 against ratatui 0.30; latest stable is still 0.30.2 on 2026-12-09, 0.31 unreleased | ratatui 0.31 or 1.0 release | 2026-12-09 |
 
 ## Done
 
