@@ -1,0 +1,168 @@
+#!/usr/bin/env python3
+"""Lays down the repo-guides skeleton (procedures.md §Initialize) for a `dev` or `ops` repo:
+CONTEXT.md, AGENTS.md, CLAUDE.md, CHANGELOG.md, the profile's folders with a stub README each,
+the BACKLOG, and .gitignore. Create-if-absent: an existing file is left untouched and listed as
+skipped, so running this again on an already-initialized repo creates nothing.
+
+Reads this skill's own references/ at run time (templates.md markers and versions, core and
+profile MUST rules, the profile's Layout table) — nothing here is a copy of their text.
+
+Usage: uv run --python 3.14 python3 skeleton.py <repo> --profile dev|ops
+"""
+import argparse
+import re
+import sys
+from pathlib import Path
+
+SKILL = Path(__file__).resolve().parent.parent
+MARKER = re.compile(r"<!--\s*repo-guides template ([a-z0-9-]+) v(\d+)\s*-->")
+MUST_ID = re.compile(r"^\|\s*`([a-z]+\.[a-z-]+)`\s*\|\s*MUST\s*\|", re.M)
+
+
+def current_version():
+    text = (SKILL / "SKILL.md").read_text(encoding="utf-8")
+    return re.search(r'version:\s*"([\d.]+)"', text).group(1)
+
+
+def template_versions():
+    text = (SKILL / "references/templates.md").read_text(encoding="utf-8")
+    return dict(MARKER.findall(text))
+
+
+def must_ids(path):
+    return MUST_ID.findall(path.read_text(encoding="utf-8"))
+
+
+def layout_rows(profile):
+    """[Folder, Class, Holds] rows from the profile's `## Layout` table."""
+    text = (SKILL / f"references/profiles/{profile}.md").read_text(encoding="utf-8")
+    section = text.split("## Layout")[1].split("## Conduct")[0]
+    rows = []
+    for line in section.splitlines():
+        line = line.strip()
+        if not line.startswith("|") or set(line) <= set("|- "):
+            continue
+        cells = [c.strip().strip("`") for c in line.strip("|").split("|")]
+        if cells[0] != "Folder":
+            rows.append(cells)
+    return rows
+
+
+def write_if_absent(path, content, created, skipped):
+    if path.exists():
+        skipped.append(str(path))
+        return
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(content, encoding="utf-8")
+    created.append(str(path))
+
+
+def canon(cls):
+    return {"Living canonical": "Yes", "Living tracker": "No, live state"}.get(
+        cls, "No, historical" if cls in ("Working record", "Decision") else "No")
+
+
+def main(repo, profile):
+    version = current_version()
+    tmpl = template_versions()
+    created, skipped = [], []
+
+    core_musts = must_ids(SKILL / "references/core/conduct.md")
+    prof_musts = must_ids(SKILL / f"references/profiles/{profile}.md")
+
+    folders, backlog_rel = [], "plan/BACKLOG.md"
+    for folder, cls, holds in layout_rows(profile):
+        if "optional" in holds.lower() or "<" in folder:
+            continue  # service-inbox/ (ops, optional), plan/<ROLL-UP>.md (a pattern, not a file)
+        if folder.endswith("BACKLOG.md"):
+            backlog_rel = folder
+            continue
+        folders.append((folder.rstrip("/"), cls, holds))
+    # Never mapped away by any profile (profiles/README.md §File contract); not in a Layout table.
+    folders.append(("adr", "Decision", "Decisions expensive to reverse, never edited, only superseded."))
+    folders.append(("memo", "Human-owned", "The human's notes; not canonical, agents write only on request."))
+
+    for name, cls, holds in folders:
+        title = name.replace("-", " ").title()
+        if name == "adr":
+            body = f"# Decisions\n\n{holds}\n\n| # | Decision | Status |\n|---|---|---|\n"
+        else:
+            body = f"# {title}\n\n{holds}\n\n## In progress\n\n(none yet)\n"
+        write_if_absent(repo / "docs" / name / "README.md", body, created, skipped)
+
+    backlog_body = (
+        "# Backlog\nStatus: In progress\n\n## Open\n"
+        "| ID | Opened | Verified | Pri | Finding | Evidence | Effort | Acceptance |\n"
+        "|---|---|---|---|---|---|---|---|\n\n## Pending verification\n"
+        "| Item | Closed by | Verifies when | Fallback |\n|---|---|---|---|\n\n"
+        "## Awaiting external\n| Item | Blocked on | Ready when |\n|---|---|---|\n\n"
+        "## Watching\n| Item | Why not now | Trigger | Re-read |\n|---|---|---|---|\n\n"
+        "## Done\n| ID | Finding | Closed by |\n|---|---|---|\n")
+    write_if_absent(repo / "docs" / backlog_rel,
+                     f"<!-- repo-guides template backlog v{tmpl['backlog']} @{version} -->\n" + backlog_body,
+                     created, skipped)
+
+    rows = [f"| `docs/{n}/` | {h} | {canon(c)} | {c} |" for n, c, h in folders]
+    rows.append(f"| `docs/{backlog_rel}` | The one open-work tracker | No, live state | Living tracker |")
+    rows.append("| `docs/tmp/` | Scratch; `<agent>-scratch/` gitignored | No | Scratch |")
+    context = (
+        f"<!-- repo-guides template context v{tmpl['context']} @{version} -->\n"
+        "# CONTEXT\n\n"
+        "Entry point for all documentation. Root files (`README.md`, `CHANGELOG.md`, `LICENSE`) stay\n"
+        "at the root; everything else lives under `docs/`.\n\n"
+        f"Guide: repo-guides {version}\n"
+        f"Profile: {profile}\n\n"
+        "| Folder | Holds | Canonical? | Lifecycle |\n|---|---|---|---|\n" + "\n".join(rows) + "\n\n"
+        "## Reading order\n\n"
+        "1. [`docs/reference/glossary.md`](docs/reference/glossary.md)\n"
+        "2. [`docs/reference/README.md`](docs/reference/README.md)\n"
+        "3. [`docs/adr/README.md`](docs/adr/README.md)\n"
+        f"4. `CHANGELOG.md`, then [`docs/{backlog_rel}`](docs/{backlog_rel})\n")
+    write_if_absent(repo / "CONTEXT.md", context, created, skipped)
+
+    pins = [f"- `{rid}` — see repo-guides references/core/conduct.md" for rid in core_musts]
+    pins += [f"- `{rid}` — see repo-guides references/profiles/{profile}.md" for rid in prof_musts]
+    agents = (
+        f"<!-- repo-guides template instructions v{tmpl['instructions']} @{version} -->\n"
+        "# AGENTS\n\n"
+        f"Start at [CONTEXT.md](CONTEXT.md). Guide: repo-guides {version}, Profile: {profile}.\n"
+        f"Follow the conduct of that profile (`repo-guides` skill, references/profiles/{profile}.md).\n\n"
+        "## Pinned MUST rules\n\n" + "\n".join(pins) + "\n\n"
+        "## This repo\n\n"
+        "- <repo rule, one line, linking docs/reference/… or docs/adr/…>\n")
+    write_if_absent(repo / "AGENTS.md", agents, created, skipped)
+    write_if_absent(repo / "CLAUDE.md", "@AGENTS.md\n", created, skipped)
+    write_if_absent(repo / "CHANGELOG.md", "# Changelog\n\n## [Unreleased]\n", created, skipped)
+    write_if_absent(repo / "docs/reference/glossary.md",
+                     "# Glossary\n\nTerms for this repo's own domain vocabulary.\n", created, skipped)
+
+    gi, line = repo / ".gitignore", "docs/tmp/*-scratch/"
+    if gi.exists():
+        text = gi.read_text(encoding="utf-8")
+        if line in text.splitlines():
+            skipped.append(str(gi))
+        else:
+            gi.write_text(text.rstrip("\n") + f"\n{line}\n", encoding="utf-8")
+            created.append(f"{gi} (appended)")
+    else:
+        gi.write_text(line + "\n", encoding="utf-8")
+        created.append(str(gi))
+
+    print(f"created: {len(created)}")
+    for c in created:
+        print(f"  + {c}")
+    print(f"skipped (already present): {len(skipped)}")
+    return 0
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("repo", type=Path)
+    ap.add_argument("--profile", required=True, choices=["dev", "ops", "nest"])
+    args = ap.parse_args()
+    if args.profile == "nest":
+        print("nest is not laid out by this script: its areas/, NOW.md, and incubator/ shape is "
+              "built from one real repo's practice (profiles/README.md §Adding a profile), and "
+              "~/wenest, the one nest repo, already exists. See references/profiles/nest.md.")
+        sys.exit(1)
+    sys.exit(main(args.repo.resolve(), args.profile))

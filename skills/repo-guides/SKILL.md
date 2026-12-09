@@ -1,11 +1,11 @@
 ---
 name: repo-guides
 description: "Per-repo guide = document layout plus the agent conduct paired with it, by profile — dev (software), ops (running systems), nest (personal base). Stable rule IDs (docs.*, conduct.*, <profile>.*), each conduct rule naming the record it leaves. Use when initializing or upgrading a repo's CONTEXT.md, AGENTS.md/CLAUDE.md and docs/ skeleton, when a repo declares `Guide: repo-guides`, when deciding where a document or finding goes, or how an agent must act (approval, recording, remote access) in that repo."
-argument-hint: "[init|audit|update]"
+argument-hint: "[init|audit|update|archive]"
 allowed-tools: Read, Grep, Glob, Bash, Write, Edit
 metadata:
-  version: "3.0.0"
-  capabilities: "init audit update guide"
+  version: "3.1.0"
+  capabilities: "init audit update guide workflow"
 ---
 
 # Repo Guides
@@ -32,6 +32,7 @@ A repo still on `repo-docs` stays there until it migrates:
 | `init` | `/repo-guides init`, or a repo with no `CONTEXT.md` | [procedures §Initialize](references/procedures.md#initialize) |
 | `audit` | `/repo-guides audit`: check a repo's documents and version against the guide | [procedures §Documentation audit](references/procedures.md#documentation-audit) |
 | `update` | `/repo-guides update`, or the `Guide:` line or a template marker is behind this version | [procedures §Update](references/procedures.md#update) |
+| `workflow` | `/repo-guides archive` | [procedures §Archive the changelog](references/procedures.md#archive-the-changelog) |
 | `guide` | Deciding where a record goes or how to act in a `Guide: repo-guides` repo | §Find the rule |
 
 ## Layers

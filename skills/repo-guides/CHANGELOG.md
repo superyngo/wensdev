@@ -1,5 +1,14 @@
 # Changelog — repo-guides
 
+## [3.1.0] - 2026-12-09
+
+- New `archive` entry point (capability `workflow`): `/repo-guides archive` routes to the
+  existing [procedures §Archive the changelog](references/procedures.md#archive-the-changelog).
+- New `scripts/skeleton.py <repo> --profile dev|ops`: create-if-absent, lays down
+  procedures §Initialize's skeleton (CONTEXT.md, AGENTS.md, CLAUDE.md, CHANGELOG.md, the
+  profile's folders with a stub README, BACKLOG.md, `.gitignore`), reading this skill's own
+  references/ at run time. `nest` is not scripted. Close T4.
+
 ## [3.0.0] - 2026-12-09
 
 MAJOR: a 2.x repo must pin new MUST rules; see

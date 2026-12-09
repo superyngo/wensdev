@@ -4,7 +4,10 @@ Each is done when every box is ticked.
 
 ## Initialize
 
-In the first commits, before the first feature or operation is recorded:
+In the first commits, before the first feature or operation is recorded. `dev` and `ops`:
+`uv run --python 3.14 python3 <skill dir>/scripts/skeleton.py <repo> --profile dev|ops` lays
+down steps 1-5 below, create-if-absent — safe to run again, and to run after hand-editing some
+of it. `nest` is not scripted (built from one real repo's practice; see profiles/nest.md).
 
 1. `docs/reference/glossary.md` (`docs.glossary`).
 2. The folder set or the profile's layout, each `README.md` stub with an empty `## In progress`.
