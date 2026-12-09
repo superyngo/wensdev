@@ -98,11 +98,11 @@ A collapsed parent summarizes what it hides: child count, and the most urgent ch
   `last_child` and the ancestors' `last_child`, computed in the flatten pass, never by
   looking at neighboring rows during render.
 - Toggle glyph `▾` expanded / `▸` collapsed, in `accent`, on rows with children; leaves get a
-  blank of the same width so labels align. ASCII fallback `v` / `>` (`wens-dev-principles ui 20`).
+  blank of the same width so labels align. ASCII fallback `v` / `>` (`wens-dev-principles ui.degrade`).
 - The glyph cell is its own hit target ("toggle row id"); the rest of the row is "select row
   id" (contracts C2). herdr places the toggle at the row's right edge
   (`render_parent_group_toggle`); left of the label is the common default.
-- Focus row: strong treatment (`ui 5`). Scroll with sticky cursor (`ui 7`).
+- Focus row: strong treatment (`ui.focus-visible`). Scroll with sticky cursor (`ui.sticky-cursor`).
 
 ## Input
 
@@ -123,7 +123,7 @@ focused child visible under the collapsed parent per `visible_rows`.
 
 ## Edge cases
 
-- Data reload reorders or removes nodes: collapsed and focused state follow ids (`ui 8`). If
+- Data reload reorders or removes nodes: collapsed and focused state follow ids (`ui.confirm-destructive`). If
   the focused id vanished, focus its former parent, else the row now at the same index, else
   the last row.
 - Deep trees on narrow screens: cap indentation (e.g. at half the width) and truncate labels by

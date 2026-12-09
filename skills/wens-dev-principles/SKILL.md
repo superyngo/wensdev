@@ -3,7 +3,7 @@ name: wens-dev-principles
 description: Use when building or reviewing any user-facing UI (TUI, web, touch, app shell) — keyboard navigation, lists, text input, focus/selection, popups, inline editing, reorderable lists, cross-platform sharing, i18n, PWA. Also CLI conventions, debugging discipline (evidence, real-artifact verification, parity), performance work, and multi-agent execution in worktrees. Applies even when the user never says "principles".
 allowed-tools: Read, Grep, Glob
 metadata:
-  version: "1.1.1"
+  version: "2.0.0"
   capabilities: "audit guide"
 ---
 
@@ -45,7 +45,7 @@ as `**[MUST]**` / `**[SHOULD]**` / `**[CONSIDER]**` immediately after its number
 
 | Grade | Meaning | Deviating |
 |---|---|---|
-| `MUST` | Violating it is a bug — the user directly experiences breakage or lost work/state. | Record an ADR (`repo-docs 15`–17). |
+| `MUST` | Violating it is a bug — the user directly experiences breakage or lost work/state. | Record an ADR (`repo-guides docs.deviation-adr`, `docs.adr-scope`). |
 | `SHOULD` | Default behavior. Deviation is not automatically wrong but needs a stated reason. | One-line reason in the commit body. |
 | `CONSIDER` | A recommendation to adopt where it fits; not a default. | No justification needed. |
 
@@ -67,12 +67,12 @@ follow ADR 0009 (`metadata.version`, [CHANGELOG.md](CHANGELOG.md)).
 
 | Topic | Reference | Principles |
 |---|---|---|
-| Single source of truth; cross-platform adaptation order; native surfaces; About/Help panel | [references/ui/single-source-and-cross-platform.md](references/ui/single-source-and-cross-platform.md) | 1, 2, 3, 18 |
-| Selection state model (committed + preview two-set) | [references/ui/list-selection-model.md](references/ui/list-selection-model.md) | 6 |
-| Sticky-cursor viewport scrolling; preserving scroll across view swaps | [references/ui/scrollable-list-viewport.md](references/ui/scrollable-list-viewport.md) | 7, 8 |
-| Text field contract: move + select + edit + clipboard | [references/ui/text-editing-contract.md](references/ui/text-editing-contract.md) | 10 |
-| Popup / re-render / event contract for pointer UIs | [references/ui/pointer-ui-gotchas.md](references/ui/pointer-ui-gotchas.md) | 15, 19 |
-| Downward-move index correction | [references/ui/reorder-index-offsets.md](references/ui/reorder-index-offsets.md) | 17 |
+| Single source of truth; cross-platform adaptation order; native surfaces; About/Help panel | [references/ui/single-source-and-cross-platform.md](references/ui/single-source-and-cross-platform.md) | `ui.single-source`, `ui.adapt-order`, `ui.native-surfaces`, `ui.about-panel` |
+| Selection state model (committed + preview two-set) | [references/ui/list-selection-model.md](references/ui/list-selection-model.md) | `ui.two-set-selection` |
+| Sticky-cursor viewport scrolling; preserving scroll across view swaps | [references/ui/scrollable-list-viewport.md](references/ui/scrollable-list-viewport.md) | `ui.sticky-cursor`, `ui.confirm-destructive` |
+| Text field contract: move + select + edit + clipboard | [references/ui/text-editing-contract.md](references/ui/text-editing-contract.md) | `ui.text-editing` |
+| Popup / re-render / event contract for pointer UIs | [references/ui/pointer-ui-gotchas.md](references/ui/pointer-ui-gotchas.md) | `ui.toggle-close`, `ui.resize-aware` |
+| Downward-move index correction | [references/ui/reorder-index-offsets.md](references/ui/reorder-index-offsets.md) | `ui.reorder-index` |
 
 ## Debug Deep References
 
@@ -84,26 +84,34 @@ follow ADR 0009 (`metadata.version`, [CHANGELOG.md](CHANGELOG.md)).
 
 | Topic | Reference | Principles |
 |---|---|---|
-| Bench harness, phase-profile table, cost-model traps, perf-report template | [references/perf/measurement-playbook.md](references/perf/measurement-playbook.md) | 1, 2, 4, 7, 8, 11, 12, 13 |
+| Bench harness, phase-profile table, cost-model traps, perf-report template | [references/perf/measurement-playbook.md](references/perf/measurement-playbook.md) | `perf.phase-profile`, `perf.degrading-axis`, `perf.context-first`, `perf.identical-output`, `perf.report-regression`, `perf.bench-harness`, `perf.measure-fallback`, `perf.ceiling-fails` |
 
 ## Citation Contract
 
-Principles are cited **by domain and number** across this repo — ADRs, specs, and code comments
-carry `wens-dev-principles <domain> <n>` (e.g. `wens-dev-principles ui 7`,
-`wens-dev-principles debug 3`). A citation with no domain — `wens-dev-principles <n>` or the
-legacy `ui-design-principles <n>`, the former skill name — means the `ui` domain.
-`wens-dev-principles docs <n>` means `repo-docs <n>`: the `docs` domain moved to that skill
-with its numbers unchanged. Numbers
-are ordered by section within each domain and may be renumbered to keep it organized; when you
-do, update every reference inside this skill (indexes, `(violates N)`, Deep References tables)
-in the same change.
+Principles are cited **by domain and ID** — ADRs, specs, and code comments carry
+`wens-dev-principles <domain>.<slug>` (e.g. `` `wens-dev-principles ui.focus-visible` ``,
+`` `wens-dev-principles debug.moving-instrument` ``). `wens-dev-principles docs <n>` still means
+`repo-docs <n>`: that domain moved to its own frozen skill, numbers unchanged.
+
+- **IDs are never renumbered, reused, or given a new meaning.** A principle whose rule tightens
+  (stricter wording, a higher grade) gets a new ID and the old one moves to the Retired table
+  below; a relaxation or a clarification keeps its ID, since nothing that complied becomes
+  non-compliant.
+- A pre-2.0.0 citation — `wens-dev-principles <domain> <n>`, or the legacy
+  `ui-design-principles <n>` meaning `ui` — maps through
+  [references/migrations/v1-to-v2.md](references/migrations/v1-to-v2.md).
+
+## Retired
+
+| ID | Successor | Retired in |
+|---|---|---|
 
 ## Adding a Domain
 
-Add `references/<domain>/principles.md`, number its principles in that file's own namespace, and
-add one row to Domains. Deep material goes in sibling files under the same folder; each domain
-also gets a `## <Domain> Deep References` table if it has sibling files. Keep this file a
-router — no principle text inline.
+Add `references/<domain>/principles.md`, give its principles `<domain>.<slug>` IDs directly (no
+number to assign), and add one row to Domains. Deep material goes in sibling files under the
+same folder; each domain also gets a `## <Domain> Deep References` table if it has sibling
+files. Keep this file a router — no principle text inline.
 
 ## Audit
 
@@ -114,6 +122,6 @@ Read-only: check code, a change, or a repo against the domains that apply, and c
    `agents`.
 2. Walk each domain's principle list, `MUST` first, then `SHOULD`, plus its Common Mistakes.
    Open a deep reference when a principle's contract is in play.
-3. Report one row per finding: `wens-dev-principles <domain> <n>`, grade, file and symbol,
+3. Report one row per finding: `wens-dev-principles <domain>.<slug>`, grade, file and symbol,
    what breaks. A deviation already recorded (an ADR for `MUST`, a commit reason for `SHOULD`)
    is listed as accepted, not as a finding. `CONSIDER` items are suggestions only.

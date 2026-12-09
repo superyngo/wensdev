@@ -105,7 +105,7 @@ a fixed number of columns (a sidebar), store that side as `Fixed(cols)` instead 
 ## Render
 
 1. Each pane fills its rect. Row 0 is the title row. The focused pane's title uses the focus style
-   (`accent` bg, C8) and the others use `selection_bg`. That gives one strong focus (`ui 5`) and no
+   (`accent` bg, C8) and the others use `selection_bg`. That gives one strong focus (`ui.focus-visible`) and no
    per-pane borders.
 2. Dividers are drawn last as `│` / `─` in `muted`. A hovered divider, or the one being dragged,
    switches to the heavy glyph (`┃` / `━`) in `accent`. That is the only resize affordance a
@@ -127,7 +127,7 @@ a fixed number of columns (a sidebar), store that side as `Fixed(cols)` instead 
 | Tab / Shift-Tab | Next / previous pane in tree order |
 | `\|` / `-` (or `v` / `s`) | Split the focused pane right / down; the new pane takes focus |
 | `x` | Close the focused pane, confirmed with a destructive dialog ([modal-dialog](modal-dialog.md)) |
-| `[` / `]` | Nudge the split directly containing the focused pane by ±5% (keyboard path for the drag, `ui 11`) |
+| `[` / `]` | Nudge the split directly containing the focused pane by ±5% (keyboard path for the drag, `ui.overflow-scrolls`) |
 | `m` / Menu key | Open the focused pane's context menu at its top-left corner (keyboard path for right-click) |
 | Resize | Cancel any drag; ratios keep the proportions |
 
@@ -151,10 +151,10 @@ presets:
   the focused pane first so it lands in the main slot. Mint new ids for empty slots.
 - When a preset has fewer slots than there are panes, it closes panes. The footer says so in
   `danger` ("applying closes 2 panes") and the primary button switches to the destructive style
-  (`ui 8`).
+  (`ui.confirm-destructive`).
 - The preview calls the same `layout()` function inside the dialog, so the preview cannot drift
   from the real result.
-- Clicking a row selects it. A second click on the selected row applies it (`ui 15`). Enter applies.
+- Clicking a row selects it. A second click on the selected row applies it (`ui.toggle-close`). Enter applies.
   Mouse wheel moves the highlight.
 - Below the dialog's minimum (about 30×8, where the list, footer and actions all fit), use the
   status-line fallback ([modal-dialog](modal-dialog.md) edge case) rather than a cut-off box.

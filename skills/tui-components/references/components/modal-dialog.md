@@ -1,7 +1,7 @@
 # Modal / Dialog / Confirm
 
 A centered overlay that captures all input until dismissed: information panels, forms, and
-confirmations of destructive actions (`wens-dev-principles ui 8`). Web terms covered: Pop-up,
+confirmations of destructive actions (`wens-dev-principles ui.confirm-destructive`). Web terms covered: Pop-up,
 Modal, Dialog, Button (action row), inline confirm.
 
 **Build or buy:** self-write the frame (geometry below) and its action row; adopt `tui-popup`
@@ -116,7 +116,7 @@ pub fn dialog_areas(inner: Rect, header: u16, footer: u16, actions: u16, gap: u1
 
 Sizing: request the content's natural size (longest line in display width + 4; lines + chrome)
 capped at roughly 80% of the screen; the cap is applied by `centered_rect`. Content that does
-not fit scrolls (`wens-dev-principles ui 11`) with a scrollbar.
+not fit scrolls (`wens-dev-principles ui.overflow-scrolls`) with a scrollbar.
 
 Action buttons: cancel right-aligned, primary left-aligned in the actions row; each button is
 ` {key} {label} `, width measured in display width. herdr: `close_button_rect`,
@@ -155,7 +155,7 @@ All events go to the dialog while it is open (contracts C3).
   line ("terminal too small — esc to cancel"); input still works; Esc still cancels.
 - Async work behind Confirm (deleting files): keep the dialog open with a footer
   "working…", disable buttons, close on completion; on failure show the error in the footer and
-  keep the dialog so the user can retry (`wens-dev-principles ui 9`).
+  keep the dialog so the user can retry (`wens-dev-principles ui.keep-work`).
 - Content changes while open (the target vanished): replace the content with the reason and
   degrade to `Info`.
 

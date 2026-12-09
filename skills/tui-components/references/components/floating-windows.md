@@ -47,7 +47,7 @@ pub struct Desk {
   drift out of sync.
 - `raise(id)` moves the window to the end, focuses it, and un-minimizes it.
 - `minimize` and `close` move focus to the topmost visible window, so focus is never left on a
-  hidden or closed window (`ui 5`).
+  hidden or closed window (`ui.focus-visible`).
 - The taskbar lists windows in **creation (id) order**, not z-order. Raising a window must not
   reshuffle the buttons under the user's pointer.
 
@@ -130,13 +130,13 @@ pub fn snap(v: u16, lines: &[u16]) -> u16 {
 | Release | End; apply the edge-snap zone if any |
 | Esc during a drag | Restore the rect *and* the state captured at press (undoes the drag-unmaximize too) |
 | Click `_` / `□` / `×` | Minimize / maximize-restore toggle / close |
-| Click a taskbar button | Minimized → restore and raise; active and on top → minimize (`ui 15`); otherwise raise |
+| Click a taskbar button | Minimized → restore and raise; active and on top → minimize (`ui.toggle-close`); otherwise raise |
 | Left click on the desktop | Clear focus |
 | Right click window / title / edge | Window menu: Maximize or Restore, Minimize, Snap left/right half, Close. Right-click raises first so the menu acts on the visible window |
 | Right click desktop | New window, Tile windows, Cascade windows (disabled when no window is visible) |
 | Right click taskbar button | Restore or Minimize, Close window |
 | Tab / Shift-Tab | Raise the bottom-most window / send the top window to the back, which cycles the stack |
-| Arrows / Shift+arrows | Move / resize the focused window by one grid cell (keyboard path, `ui 11`) |
+| Arrows / Shift+arrows | Move / resize the focused window by one grid cell (keyboard path, `ui.overflow-scrolls`) |
 | `+` / `-` / `x` / `n` / `t` / `c` / `m` | Maximize toggle / minimize / close / new / tile / cascade / context menu |
 | Resize | Cancel any drag; render re-fits every window to the new desk |
 

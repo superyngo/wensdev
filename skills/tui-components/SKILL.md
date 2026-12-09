@@ -3,7 +3,7 @@ name: tui-components
 description: Use when building, reviewing, or choosing Rust ratatui TUI components — menu, dropdown, modal/confirm, toggle tree, sidebar, split panes with draggable dividers, floating windows, mobile view (bottom sheet, swipe, tab bar), toast, tabs, key-hint bar — or mapping web UI vocabulary to terminal equivalents. Covers state/render/hit-test contracts, keyboard, mouse and touch behavior, CJK width, theming, and crate-vs-self-write.
 allowed-tools: Read, Grep, Glob
 metadata:
-  version: "1.1.0"
+  version: "1.1.1"
   capabilities: "audit guide"
 ---
 
@@ -70,10 +70,10 @@ project, then the spec of the component you are building.
 ## Companion skills
 
 - `wens-dev-principles` (`ui` domain) owns the surface-independent rules these specs cite by
-  number: focus visibility (`ui 5`), sticky-cursor scrolling (`ui 7`, deep reference
-  `scrollable-list-viewport.md`), confirm + preserve state (`ui 8`), text-field contract
-  (`ui 10`), Esc peels one layer (`ui 14`), second-click toggle (`ui 15`), pure render (`ui 16`),
-  resize-aware (`ui 19`), `NO_COLOR` (`ui 20`). This skill does not restate them.
+  number: focus visibility (`ui.focus-visible`), sticky-cursor scrolling (`ui.sticky-cursor`, deep reference
+  `scrollable-list-viewport.md`), confirm + preserve state (`ui.confirm-destructive`), text-field contract
+  (`ui.text-editing`), Esc peels one layer (`ui.global-keys`), second-click toggle (`ui.toggle-close`), pure render (`ui.pure-render`),
+  resize-aware (`ui.resize-aware`), `NO_COLOR` (`ui.degrade`). This skill does not restate them.
 - `rust-crossplatform-app` owns where the TUI host sits in the workspace (thin host over a
   headless core); components here live in that host crate.
 
@@ -86,8 +86,8 @@ project, then the spec of the component you are building.
 - `area.width - 2` on a zero-width area: panic in debug, wrap in release (use `saturating_sub`).
 - Measuring labels with `str::len()` or `chars().count()` — CJK and emoji overflow the popup
   (use display width).
-- Collapsing a tree group that contains the focused row and losing the cursor (`ui 5`).
-- Keying collapsed/expanded state by row index — a reload expands the wrong group (`ui 8`).
+- Collapsing a tree group that contains the focused row and losing the cursor (`ui.focus-visible`).
+- Keying collapsed/expanded state by row index — a reload expands the wrong group (`ui.confirm-destructive`).
 - A modal that lets keys fall through to the pane underneath.
 - Pushing a container's hit rect after its rows: the hit map is last-wins, so the body swallows
   every row click (push body first, C2).

@@ -193,7 +193,7 @@ scroll.
 
 **Rule.** The variant that *works* localizes the mechanism faster than the one that fails —
 diff the two code paths first. Then verify on every engine you ship to, pre-fix build included
-(`wens-dev-principles debug 12`), and store the state you care about numerically
+(`wens-dev-principles debug.every-engine`), and store the state you care about numerically
 (`scrollTop` before/after), never as an impression.
 
 ## 14. Green on my machine, red on the release runner
@@ -209,7 +209,7 @@ symlink* on a runner where unprivileged symlink creation is unavailable, so `agm
 copy fallback ran instead. Every one was invisible locally because verification grepped the
 test output for `test result` lines — and a compile error never prints one.
 
-**Rule.** A test is evidence only where it has run (`wens-dev-principles debug 13`). Read the
+**Rule.** A test is evidence only where it has run (`wens-dev-principles debug.tests-where-run`). Read the
 full test output unfiltered; assert platform-agnostic properties (absolute, not inside config
 dir) or gate explicitly on the platform predicate with a comment naming the fallback; and do
 not tag a release until the release workflow has passed on every shipped platform at least

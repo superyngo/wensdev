@@ -6,7 +6,7 @@ modifiers and TUI fallbacks are called out explicitly because that is where most
 break.
 
 The baseline cursor-movement contract (arrows + Home/End; PgUp/PgDn for multi-line) is
-principle 10. This reference extends it with the selection + editing half.
+`ui.text-editing`. This reference extends it with the selection + editing half.
 
 ## State
 
@@ -23,7 +23,7 @@ A single-line or multi-line text input maintains:
 The caret and the selection are mutually exclusive in display: when `anchor.is_some()` render the
 range highlight and hide the caret (or draw it at the moving edge); when `anchor.is_none()` render
 the blinking caret at `cursor`. Never render both as the same style — that is the text-field
-analog of principle 5 (focus must be unambiguous).
+analog of `ui.focus-visible` (focus must be unambiguous).
 
 ## Cursor movement (single-line baseline)
 
@@ -120,7 +120,7 @@ delivers it. On web/native, expose the `Shift/Cmd/Ctrl` vocabulary as primary.
   selection for read).
 - **macOS GUI**: `Cmd+C/X/V/Z` have no SIGINT conflict — use them directly.
 
-### Clipboard failure must preserve work (principle 9)
+### Clipboard failure must preserve work (`ui.keep-work`)
 
 - **Failed paste** (clipboard has incompatible content, or a guard rejects it) leaves `value`,
   `cursor`, and `anchor` untouched and reports the reason in a status line/toast — never partially
@@ -153,8 +153,8 @@ delivers it. On web/native, expose the `Shift/Cmd/Ctrl` vocabulary as primary.
 - **IME composition**: during composition, the caret is hidden, the preedit text is rendered, and
   all movement/selection keys are routed to the IME, not the field. Committing composition pushes
   one undo entry for the whole composed string.
-- **Field refocus**: restoring focus to a field restores its `cursor` and `anchor` (by principle
-  8). Never reset the caret to offset 0 on focus.
+- **Field refocus**: restoring focus to a field restores its `cursor` and `anchor` (by
+  `ui.confirm-destructive`). Never reset the caret to offset 0 on focus.
 - **Password fields**: copy/cut on a masked field is disabled (or copies nothing) — never leak
   the secret through the clipboard silently. Paste remains enabled.
 

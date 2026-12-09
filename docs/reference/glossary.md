@@ -34,11 +34,11 @@ source of truth about itself.
 _Avoid_: Doc, guide, appendix
 
 **Domain**:
-A numbered namespace of principles inside `wens-dev-principles` — currently `ui`, `cli`,
-`debug`, `perf`, `agents`. (The former `docs` domain is now the `repo-docs` skill; see
+A namespace of principles inside `wens-dev-principles` — currently `ui`, `cli`, `debug`, `perf`,
+`agents`. (The former `docs` domain is now the `repo-docs` skill; see
 [ADR 0003](../adr/0003-docs-domain-becomes-the-repo-docs-skill.md).)
-Each has its own `references/<domain>/principles.md` and its own number sequence. Numbers may
-be renumbered to keep a domain organized.
+Each has its own `references/<domain>/principles.md`. Principles carry a stable `<domain>.<slug>`
+ID (never renumbered, reused, or given a new meaning — same policy as a `repo-guides` rule ID).
 _Avoid_: Category, section, area
 
 **Grade**:

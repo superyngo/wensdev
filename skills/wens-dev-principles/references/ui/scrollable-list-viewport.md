@@ -105,7 +105,7 @@ of yours runs. Four rules, each paid for by a shipped bug:
   selection *before* restoring scroll, and re-assert the restore after layout.
 
 Regression-test each swap direction by asserting the numeric `scrollTop` before and after, on
-every engine you ship to (`wens-dev-principles debug 12`).
+every engine you ship to (`wens-dev-principles debug.every-engine`).
 
 ## Implementation deliverables
 

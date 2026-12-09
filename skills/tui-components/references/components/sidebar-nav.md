@@ -6,7 +6,7 @@ narrow rail. Web terms covered: Sidebar, Hamburger menu (collapsed form), Navbar
 
 **Build or buy:** self-write the layout and section split; render each section with built-in
 `List` (or [toggle-tree](toggle-tree.md) when grouped). Scrolling follows
-`wens-dev-principles ui 7` (deep reference `scrollable-list-viewport.md`) — not restated here.
+`wens-dev-principles ui.sticky-cursor` (deep reference `scrollable-list-viewport.md`) — not restated here.
 
 ## State
 
@@ -25,7 +25,7 @@ pub struct SidebarState {
 ```
 
 Per section, the list state is the usual pair: the **selected id** (data) and the scroll offset
-(screen). Three row treatments must stay distinct (`wens-dev-principles ui 5`):
+(screen). Three row treatments must stay distinct (`wens-dev-principles ui.focus-visible`):
 
 | Treatment | Meaning | Style |
 |---|---|---|
@@ -124,7 +124,7 @@ Subtractions are safe: each follows a check guaranteeing the minuend is larger.
 - Active destination removed: activate the neighbor by id order; never leave the main area
   showing a dead target.
 - Very long lists: only the visible slice is rendered; scroll position preserved across
-  reloads (`ui 8`).
+  reloads (`ui.confirm-destructive`).
 - Persisted width larger than the current screen: clamp at layout time, keep the stored value.
 
 ## Acceptance

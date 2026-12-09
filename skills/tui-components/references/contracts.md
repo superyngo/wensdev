@@ -9,7 +9,7 @@ Snippets are reference implementations; each compiles and is unit-tested against
 |---|---|---|
 | State | Plain data: indices, scroll offsets, `HashSet<Id>`, open/closed | Hold widgets, terminal handles, or screen rects as truth |
 | Geometry | Pure `fn(area, &state, &content) -> Option<Rects>` | Read globals, allocate per cell, panic on small areas |
-| Render | Draw into `Buffer`; return the frame hit map | Mutate app state (`wens-dev-principles ui 16`) |
+| Render | Draw into `Buffer`; return the frame hit map | Mutate app state (`wens-dev-principles ui.pure-render`) |
 | Input | `fn(&mut state, event, &HitMap) -> Outcome` | Recompute geometry with different inputs than render |
 
 Prefer ratatui's `StatefulWidget` only when the state type is the component's own; app-level
@@ -81,10 +81,10 @@ impl<T: Clone> HitMap<T> {
   through to the layer underneath. A click outside a modal is consumed (dismiss or ignore,
   per spec) — it does not also act on what is under it.
 - Non-modal popups (menu, dropdown) close on: Esc, activation, click outside, second click on
-  the trigger (`wens-dev-principles ui 15`), resize.
-- Esc peels exactly one layer (`ui 14`). Closing an overlay restores focus to the control that
+  the trigger (`wens-dev-principles ui.toggle-close`), resize.
+- Esc peels exactly one layer (`ui.global-keys`). Closing an overlay restores focus to the control that
   opened it.
-- One strong focus treatment on screen (`ui 5`). An open modal owns it; the dimmed background
+- One strong focus treatment on screen (`ui.focus-visible`). An open modal owns it; the dimmed background
   keeps no competing cursor.
 
 ## C4. Baseline keymap
@@ -100,7 +100,7 @@ not one component.
 | End / `G` | Last item | Last item |
 | PgUp / PgDn | Move by visible page | Same |
 | Enter | Activate | Confirm the primary action |
-| Space | Toggle / cycle (`ui 12`) | Toggle |
+| Space | Toggle / cycle (`ui.space-cycles`) | Toggle |
 | Esc | Leave mode / clear filter | Close (one layer) |
 | Left / `h` | Tree: collapse, or go to parent | — |
 | Right / `l` | Tree: expand, or go to first child | — |
@@ -119,7 +119,7 @@ not). Movement keys never activate.
 - Wheel: scroll the region under the pointer, not the focused region.
 - Hover may move a menu's highlight (crossterm reports `MouseEventKind::Moved` only when the
   terminal sends motion events; never make hover the only path).
-- Every mouse affordance has a keyboard path (`ui 11`).
+- Every mouse affordance has a keyboard path (`ui.overflow-scrolls`).
 
 ## C6. Geometry safety
 
@@ -128,7 +128,7 @@ not). Movement keys never activate.
   minimum layout; render then draws nothing rather than a broken box.
 - Clamp popups into the screen: shift first, then shrink. Never let a rect extend past
   `area.right()` / `area.bottom()` — ratatui `Buffer` indexing panics out of bounds.
-- Recompute on every resize (`ui 19`); a resize closes anchored popups.
+- Recompute on every resize (`ui.resize-aware`); a resize closes anchored popups.
 
 ```rust
 use ratatui::layout::Rect;
@@ -198,8 +198,8 @@ Components take a palette of **roles**, never literal colors. Minimum role set (
 | `accent` | Highlight background, borders of the focused overlay, toggle glyphs |
 | `accent_fg` | Foreground on `accent` (contrast; herdr `panel_contrast_fg`) |
 | `panel_bg` | Overlay fill |
-| `selection_bg` | Selected-but-not-focused rows (weaker than the cursor, `ui 5`) |
-| `danger` / `warn` / `ok` | Destructive actions, warnings, success (`ui 20`) |
+| `selection_bg` | Selected-but-not-focused rows (weaker than the cursor, `ui.focus-visible`) |
+| `danger` / `warn` / `ok` | Destructive actions, warnings, success (`ui.degrade`) |
 
 The focused row is `accent` background + `accent_fg` + bold. Honor `NO_COLOR`: map every role
 to `Color::Reset` and express focus with `Modifier::REVERSED`.
@@ -207,7 +207,7 @@ to `Color::Reset` and express focus with `Modifier::REVERSED`.
 ## C9. UI state persisted by identity
 
 Collapsed groups, sidebar width, section split, and last selection persist by **stable id**,
-never by index (`ui 8`). Serialize sets sorted so the file is deterministic (herdr:
+never by index (`ui.confirm-destructive`). Serialize sets sorted so the file is deterministic (herdr:
 `ClientChromePreferences::collapsed_groups`). Ids that no longer exist are ignored on load and
 dropped on next save.
 
@@ -252,7 +252,7 @@ pub struct DividerDrag {
   is changing and how to cancel ("resizing 38% · release to keep · esc restores").
 - **Clamp every update** to the component's minimums. Never let the value pass a limit and
   then snap back.
-- Keyboard path (`ui 11`): every drag has a stepping key (`[` / `]`, arrows in a resize mode).
+- Keyboard path (`ui.overflow-scrolls`): every drag has a stepping key (`[` / `]`, arrows in a resize mode).
 
 Terminals report `Drag` only while a button is held, and only after `EnableMouseCapture`
 (xterm 1002/1003). `Moved` (hover) needs any-motion reporting, which crossterm requests. Some

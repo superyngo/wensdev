@@ -7,17 +7,17 @@ shell, on any platform.
 
 ## Index
 
-| # | Grade | Principle |
+| ID | Grade | Principle |
 |---|---|---|
-| 1 | SHOULD | Missing required arguments degrade to interactive selection or full help, never a bare error |
-| 2 | MUST | User-level application files follow the XDG Base Directory Specification, with per-platform defaults |
-| 3 | SHOULD | Ambient config that changes output has a session-only override flag, pinned in tests |
-| 4 | SHOULD | A suggested next step is a confirm prompt when it is the tool's own command, a printed command hint when it is external |
-| 5 | MUST | Every tool checks its runtime dependencies and reports each missing one with an install hint — no silent failure |
+| `cli.args-degrade` | SHOULD | Missing required arguments degrade to interactive selection or full help, never a bare error |
+| `cli.xdg-paths` | MUST | User-level application files follow the XDG Base Directory Specification, with per-platform defaults |
+| `cli.ambient-override` | SHOULD | Ambient config that changes output has a session-only override flag, pinned in tests |
+| `cli.next-step` | SHOULD | A suggested next step is a confirm prompt when it is the tool's own command, a printed command hint when it is external |
+| `cli.dependency-check` | MUST | Every tool checks its runtime dependencies and reports each missing one with an install hint — no silent failure |
 
 ## A. Argument handling
 
-1. **[SHOULD]** A command invoked without its required arguments does not print a one-line
+- **`cli.args-degrade`** **[SHOULD]** A command invoked without its required arguments does not print a one-line
    usage error and exit. It degrades along one of two paths, chosen by the shape of what is
    missing:
 
@@ -37,7 +37,7 @@ shell, on any platform.
 
 ## B. File placement
 
-2. **[MUST]** User-level application files go where the platform expects them, resolved in this
+- **`cli.xdg-paths`** **[MUST]** User-level application files go where the platform expects them, resolved in this
    order: (1) the XDG environment variable, if set; (2) the platform default below; (3) a
    legacy path the application previously used, read-only, migrated forward on first write.
    Never scatter dotfiles or state directories directly in `$HOME` on any platform, and never
@@ -60,7 +60,7 @@ shell, on any platform.
 
 ## C. Reproducible output
 
-3. **[SHOULD]** Anything ambient that can change what the program prints — language/locale from
+- **`cli.ambient-override`** **[SHOULD]** Anything ambient that can change what the program prints — language/locale from
    a user config file, timezone, color support, terminal width, editor, home directory — gets a
    session-only override flag (`--lang en`, `--no-color`, `--width`), and **every test that
    asserts user-visible text passes that flag**. Without it the assertion silently depends on
@@ -70,7 +70,7 @@ shell, on any platform.
 
 ## D. Follow-ups and dependencies
 
-4. **[SHOULD]** When a command detects that the user must do something else first or next, the
+- **`cli.next-step`** **[SHOULD]** When a command detects that the user must do something else first or next, the
    form of the hand-off depends on who owns that action:
 
    - **The tool's own command** (`<app> init` when the config is missing, `<app> login` when the
@@ -83,11 +83,11 @@ shell, on any platform.
      needed and how to get it; installing software, elevating privileges, or touching the
      system package manager is the user's call.
 
-   The prompt obeys principle 1's TTY rule: with no interactive terminal, or when the user
+   The prompt obeys `cli.args-degrade`'s TTY rule: with no interactive terminal, or when the user
    declines, fall back to the original error message naming the command to run, with a
    non-zero exit.
 
-5. **[MUST]** Any tool — binary, script, or task runner — that shells out to another program or
+- **`cli.dependency-check`** **[MUST]** Any tool — binary, script, or task runner — that shells out to another program or
    needs a system runtime checks for it and says so when it is missing. A dependency that is
    absent must never produce a silent failure: a skipped step, an empty result, an exit 0, or
    a bare `os error 2` / `command not found` the user has to decode.
@@ -96,7 +96,7 @@ shell, on any platform.
      shell, a known file for system runtimes (Windows VC++ Redistributable →
      `C:\Windows\System32\vcruntime140.dll`).
    - **Report only what is missing**, one line each: name, what needs it, and a
-     platform-specific install hint (principle 4's external-command form — `winget` on Windows,
+     platform-specific install hint (`cli.next-step`'s external-command form — `winget` on Windows,
      `brew` on macOS, the distro package manager on Linux). Keep detection and hints behind the
      platform boundary, not as `cfg`/`if os` checks scattered through callers.
    - **Run the check where the user will see it**: the setup command (`init`) and the bare
@@ -109,20 +109,20 @@ shell, on any platform.
 ## Common Mistakes
 
 - Exiting with `error: missing argument <TARGET>` when `<TARGET>` is one of four known values
-  the program could have offered as a menu (violates 1).
+  the program could have offered as a menu (violates `cli.args-degrade`).
 - Blocking on an interactive prompt inside CI because the TTY check was never written
-  (violates 1).
+  (violates `cli.args-degrade`).
 - Hardcoding `~/.config/<app>` on every platform, or dropping `~/.<app>rc` into `$HOME`
-  (violates 2).
+  (violates `cli.xdg-paths`).
 - Writing logs and history into the cache directory, so clearing the cache destroys them
-  (violates 2).
+  (violates `cli.xdg-paths`).
 - An integration test asserting a message in English with no `--lang` flag, so it reads the
-  developer's own config file and fails on a machine set to another language (violates 3).
+  developer's own config file and fails on a machine set to another language (violates `cli.ambient-override`).
 - Isolating integration tests with `HOME=<tmpdir>`: on Windows, `dirs::home_dir()` uses the
   Known Folder API and ignores `HOME`, so tests run against the real home and pass vacuously.
   Give the program its own override (`<APP>_HOME`) and set that in the test harness
-  (violates 3).
+  (violates `cli.ambient-override`).
 - Config missing → `error: run '<app> init' first` and exit, when the program could have asked
-  and run its own `init` in place (violates 4).
-- Running `winget`/`apt` on the user's behalf instead of printing the command (violates 4).
-- `git` absent → `os error 2`, or a sync step that silently does nothing (violates 5).
+  and run its own `init` in place (violates `cli.next-step`).
+- Running `winget`/`apt` on the user's behalf instead of printing the command (violates `cli.next-step`).
+- `git` absent → `os error 2`, or a sync step that silently does nothing (violates `cli.dependency-check`).

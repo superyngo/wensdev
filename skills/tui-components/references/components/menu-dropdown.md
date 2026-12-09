@@ -104,7 +104,7 @@ never apply to this target.
 - Below anchor: x = trigger x, y = trigger bottom; if the menu does not fit below but fits
   above, put its bottom edge at the trigger top. Then clamp.
 - If the clamped height is smaller than items + 2, the list scrolls (sticky cursor,
-  `wens-dev-principles ui 7`); never silently drop items.
+  `wens-dev-principles ui.sticky-cursor`); never silently drop items.
 
 ```rust
 use ratatui::layout::Rect;
@@ -162,7 +162,7 @@ pub fn menu_rect<A>(anchor: MenuAnchor, items: &[MenuItem<A>], screen: Rect) -> 
 | Left click on a row | Activate that row (if enabled), close |
 | Mouse move over a row | Highlight it (optional; terminals may not report motion) |
 | Left click outside | Close; the click is **consumed** (contracts C3) |
-| Second click on the trigger | Close (`wens-dev-principles ui 15`) |
+| Second click on the trigger | Close (`wens-dev-principles ui.toggle-close`) |
 | Right click elsewhere | Close this menu, open the context menu for the new target |
 | Resize | Close |
 

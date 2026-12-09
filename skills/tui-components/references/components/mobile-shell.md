@@ -54,7 +54,7 @@ snackbar shows.
   scroll.
 - **Screens.** A list screen, plus a detail screen pushed by tapping a row. An
   `Option<Item>` is enough at depth 2. Use a `Vec<Screen>` when deeper. If the item a pushed
-  screen shows is removed, pop that screen (`ui 5`).
+  screen shows is removed, pop that screen (`ui.focus-visible`).
 - **List rows** are 2 lines (title + muted subtitle). A 2-row row is the minimum touch height anyway, and it
   leaves room for state text. Each row has a trailing `  ⋯  ` button (5×2) (the tap path for [swipe-actions](swipe-actions.md)).
 - **Detail screens** show buttons that are full width and 2 rows tall. Destructive buttons use the

@@ -25,7 +25,7 @@ report the rects it drew (no way to build the frame hit map, C2).
 | Scroll view | `tui-scrollview` | 0.6.8 | 0.30-ready | Scrollable region larger than the viewport |
 | Scrollbar | `tui-scrollbar` | 0.2.8 | 0.30-ready | `tui-widgets` family |
 | Prompts | `tui-prompts` | 0.6.8 | 0.30-ready | Text/password prompts |
-| Single-line input | `tui-input` | 0.15.5 | 0.30-ready | Backend-agnostic input state; check against `wens-dev-principles ui 10` |
+| Single-line input | `tui-input` | 0.15.5 | 0.30-ready | Backend-agnostic input state; check against `wens-dev-principles ui.text-editing` |
 | Multi-line editor | `ratatui-textarea` | 0.9.3 | 0.30-ready | Official successor to `tui-textarea` |
 | Multi-line editor | `tui-textarea` | 0.7.0 | **0.29 only** | Do not adopt; use `ratatui-textarea` |
 | Vim-style editor | `edtui` | 0.11.7 | 0.30-ready | Modal editing |
@@ -36,7 +36,7 @@ report the rects it drew (no way to build the frame hit map, C2).
 | Confirm dialog | `tui-confirm-dialog` | 0.4.1 | 0.30-ready | Low adoption; self-write per [modal-dialog](components/modal-dialog.md) |
 | Focus + widget set | `rat-focus`, `rat-widget` | 2.1.1, 3.2.1 | 0.30-ready | Full framework with its own event model; adopt wholesale or not at all |
 | File explorer | `ratatui-explorer` | 0.3.0 | 0.30-ready | File picker |
-| Log view | `tui-logger` | 0.18.3 | 0.30-ready | In-app log pane (`wens-dev-principles ui 21`) |
+| Log view | `tui-logger` | 0.18.3 | 0.30-ready | In-app log pane (`wens-dev-principles ui.quiet-logging`) |
 | Big text | `tui-big-text` | 0.8.10 | 0.30-ready | Headers, splash |
 
 ## Reference application

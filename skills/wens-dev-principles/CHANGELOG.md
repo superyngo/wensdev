@@ -1,5 +1,15 @@
 # Changelog — wens-dev-principles
 
+## [2.0.0] - 2026-12-09
+
+- All 58 principles across the 5 domains cite a stable `<domain>.<slug>` ID instead of a number
+  (ADR 0009 ID policy, as `repo-guides`): Index tables, body markers, Deep References tables,
+  and every `(violates N)`/`principle N` cross-reference rewritten to match. A new `## Retired`
+  table tracks future ID changes. `references/migrations/v1-to-v2.md` maps every old number.
+- Grades table's deviation column cites `repo-guides docs.deviation-adr`/`docs.adr-scope`
+  instead of the frozen `repo-docs 15`–17 numbering.
+- No principle's grade or text changed.
+
 ## [1.1.1] - 2026-12-09
 
 - Wording: universal coding conduct is the agent instruction file's job (was "`CLAUDE.md`'s job"), matching `AGENTS.md` as the instruction file.

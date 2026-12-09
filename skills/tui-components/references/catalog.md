@@ -53,9 +53,9 @@ Spec status: **Specified** (has a spec under `components/`), **Mapped** (row onl
 | FAB | 7×3 rounded `+` box over the list's bottom-right corner (mobile view only), lifted above the snackbar | Adapt | [mobile-shell](components/mobile-shell.md) | Specified |
 | Swipe actions | Row slides aside to reveal buttons; tap ` ⋯ ` / `←` paths, real drag as an enhancement | Adapt | [swipe-actions](components/swipe-actions.md) | Specified |
 | Pull to refresh | Wheel-up overscroll at the list top, threshold-triggered | Adapt | [mobile-shell](components/mobile-shell.md) | Specified |
-| Checkbox / Radio | `[x]` / `(•)` rows; Space toggles (`wens-dev-principles ui 12`) | Direct | `tui-checkbox` or self-write | Mapped |
+| Checkbox / Radio | `[x]` / `(•)` rows; Space toggles (`wens-dev-principles ui.space-cycles`) | Direct | `tui-checkbox` or self-write | Mapped |
 | Toggle / Switch | `on`/`off` value cycled by Space | Direct | self-write | Mapped |
-| Input / Text field | Single-line or multi-line editor honoring `wens-dev-principles ui 10` | Direct | `tui-input`, `ratatui-textarea` | Mapped |
+| Input / Text field | Single-line or multi-line editor honoring `wens-dev-principles ui.text-editing` | Direct | `tui-input`, `ratatui-textarea` | Mapped |
 
 ## Status & indicators
 
@@ -72,13 +72,13 @@ These carry most of a TUI's usability and have no web-list row.
 
 | Component | Purpose | Spec / crate | Status |
 |---|---|---|---|
-| Key-hint bar | Persistent list of currently valid keys (`wens-dev-principles ui 14`) | self-write | Mapped |
+| Key-hint bar | Persistent list of currently valid keys (`wens-dev-principles ui.global-keys`) | self-write | Mapped |
 | Command palette | Fuzzy-filtered list of every action | self-write over [menu-dropdown](components/menu-dropdown.md) + input | Mapped |
-| Focus cycling | Tab/Shift-Tab between regions; one visible focus (`ui 5`) | `rat-focus` or self-write | Mapped |
-| Scroll viewport + scrollbar | Sticky-cursor list scrolling (`ui 7`) | built-in `Scrollbar`, `tui-scrollview` | Mapped |
+| Focus cycling | Tab/Shift-Tab between regions; one visible focus (`ui.focus-visible`) | `rat-focus` or self-write | Mapped |
+| Scroll viewport + scrollbar | Sticky-cursor list scrolling (`ui.sticky-cursor`) | built-in `Scrollbar`, `tui-scrollview` | Mapped |
 | Table | Column-aligned rows with a header | built-in `Table` | Mapped |
 | Search / filter | Inline query narrowing a list | `tui-input` + self-write filter | Mapped |
 | Split / resizable panes | Split tree with draggable one-cell dividers, preset layouts | [split-panes](components/split-panes.md) | Specified |
 | Floating window / desktop | Overlapping windows in z-order: move, resize, grid and edge snap, min/max/close | [floating-windows](components/floating-windows.md) | Specified |
 | Taskbar | One button per window in creation order; click raises / minimizes the active one | [floating-windows](components/floating-windows.md) | Specified |
-| Inline confirm | Destructive action confirmed in place (`ui 8`) | [modal-dialog](components/modal-dialog.md) | Specified |
+| Inline confirm | Destructive action confirmed in place (`ui.confirm-destructive`) | [modal-dialog](components/modal-dialog.md) | Specified |
