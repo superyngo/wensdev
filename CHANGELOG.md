@@ -337,3 +337,4 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - docs(plan): BACKLOG T18 — evaluate and optimize the `repo-guides` conduct guidance as a whole (core and profile rules against live instruction files).
 - fix(skills): `repo-guides` 1.1.2, `repo-docs` 1.0.1 — frontmatter `description` quoted so it parses as strict YAML; glossary **Grade** no longer reads "a **Rule** or a **Rule**"; the `repo-guides` Done row in BACKLOG renumbered T11 → T19 (ID clash with the open T11); BACKLOG T16 done.
 - docs(plan): BACKLOG T5 closed (fixed by `51f8808` on 2026-11-22, row left open); T18 raised to P2 (owner).
+- docs(plan): BACKLOG T10 lands now without an observation period, its points (9)–(10) move to T18; T11 records the owner's decision (`CLAUDE.md` = `@AGENTS.md`, skills first); new T20 — which instruction files each agent tool loads, with the Claude Code 2.1.340 results.
