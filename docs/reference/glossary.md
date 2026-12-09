@@ -42,7 +42,7 @@ be renumbered to keep a domain organized.
 _Avoid_: Category, section, area
 
 **Grade**:
-The importance tag on a principle or a **Rule** or a **Rule** — `MUST`, `SHOULD`, or `CONSIDER` — that determines what
+The importance tag on a principle or a **Rule** — `MUST`, `SHOULD`, or `CONSIDER` — that determines what
 deviating from it costs (an ADR, a commit-body reason, or nothing).
 _Avoid_: Severity, priority, level
 

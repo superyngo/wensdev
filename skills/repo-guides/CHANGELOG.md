@@ -1,5 +1,10 @@
 # Changelog — repo-guides
 
+## [1.1.2] - 2026-12-09
+
+- Frontmatter: `description` is quoted so the file parses as strict YAML (its unquoted `: ` broke
+  `yaml.safe_load`; lenient loaders such as omp accepted it). Wording unchanged.
+
 ## [1.1.1] - 2026-12-09
 
 - Fix: procedures §Update step 4 takes a template change as one diff from just before the
