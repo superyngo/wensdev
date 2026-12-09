@@ -347,3 +347,4 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - docs: fix a wrong reference — macmini-ops has no OPS-23; ADR 0011 and the T10 Done row now point to T11, where macmini-ops adopts repo-guides 2.0.0 with its `AGENTS.md` move
 - docs(plan): close T11 — every repo keeps its instructions in `AGENTS.md` with `CLAUDE.md` = `@AGENTS.md`; macmini-ops on repo-guides 2.0.0 `ops`
 - docs(reference): instruction-file loading matrix for Claude Code and omp; `repo-guides` 2.0.1 cites it; close T20
+- docs(audit): conduct rules whole-set audit (T18), 12 findings and 2 decisions awaiting the owner

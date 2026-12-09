@@ -6,7 +6,7 @@ lives in [`../reference/`](../reference/README.md).
 
 ## In progress
 
-_None._
+- [2026-12-09-conduct-rules.md](2026-12-09-conduct-rules.md) — conduct rules whole-set audit (T18); findings await the owner's selection
 
 ## Landed
 
