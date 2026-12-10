@@ -13,12 +13,12 @@ when they contradict one, SKILL.md §Layers says which wins.
 | `conduct.record-now` | MUST | A finding, decision, or follow-up is written to its file in the same turn and the path is stated; nothing is "remembered for later" | Living tracker, Working record, Scratch |
 | `conduct.align-done` | MUST | Before proposing execution, state facts, scope, assumptions, unknowns, what done looks like, and how it will be checked, and confirm the user understands them; a request that changes nothing (a question, research, a consult) skips the confirmation | Working record |
 | `conduct.approve-change` | MUST | A change (files, config, systems) waits for explicit approval, unless it is inside the repo, undone by git, and of a kind the instruction file authorizes (`docs.authorization-list`), never a deletion, a secret, a push, or a remote connection; answers to questions are input, not approval; an approved plan covers the steps it lists, and a step outside it, or one that changed, needs its own approval | Working record |
-| `conduct.scratch-not-evidence` | MUST | A committed document never cites gitignored scratch; promote the evidence first | none |
+| `conduct.scratch-not-evidence` | MUST | A committed document never cites gitignored scratch; promote the evidence first. With `VCS: none`, a repo document outside `docs/tmp/` never cites `docs/tmp/` | none |
 | `conduct.no-destroy` | MUST | No permanent deletion of files, records, or data; move to the OS trash or archive. The one exception is a deletion the owner's instruction names explicitly, never inferred from context, a prior session, or a summary | Scratch |
 | `conduct.verify-real` | MUST | "Done" or "fixed" is claimed only after checking the real result (the built artifact or running app, the system's own state or log, the filed record), never from a command's exit or green unit tests alone | Working record |
 | `conduct.no-secrets` | MUST | No secret (password, token, key, ID, account, or card number) is written to the repo or printed; never guess or brute-force one; name where it is kept and ask the owner | Outside git |
 | `conduct.backup-outside-git` | MUST | Before changing anything git does not track (a file outside the repo, a config, a system), back it up and record the backup path | Working record, Event log |
-| `conduct.task-commit` | MUST | Each task ends with its changelog entry, affected docs and indexes updated, and one self-contained commit, before the next task starts | Living canonical |
+| `conduct.task-commit` | MUST | Each task ends with its changelog entry, affected docs and indexes updated, and one self-contained commit (with `VCS: none`, a task's unit is its changelog entry, and its undo is the task snapshot), before the next task starts | Living canonical |
 | `conduct.service-inbox` | MUST | If the repo has or reads a service inbox (its own `service-inbox/`, or the one `CONTEXT.md` names): at session start, before other work, if it holds anything besides its `README.md`, list it to the owner, file each item where its truth lives (backlog row, debug record, runbook, area file), merge repeats, and remove each once filed | Living tracker, Working record, Living canonical, Event log |
 | `conduct.read-only-first` | SHOULD | Diagnose read-only before proposing a change | Working record |
 | `conduct.owner-word` | SHOULD | When the owner says something is already done or confirmed, take it at face value; propose further checking (what, why, its cost) before running any | none |
@@ -36,7 +36,9 @@ when they contradict one, SKILL.md §Layers says which wins.
 - `no-destroy`: a recoverable mistake is a nuisance, an unrecoverable one is an incident.
 - `verify-real`: an exit code or a passing test describes the check, not the result.
 - `no-secrets`: a repo is copied, pushed, and read by agents; a secret in it cannot be taken back.
-- `backup-outside-git`: inside the repo git is the undo; outside it only a backup is.
+- `backup-outside-git`: inside the repo git is the undo; outside it only a backup is. With
+  `VCS: none` every repo file is outside git, and the task snapshot is its backup, added before
+  each file's first change.
 - `task-commit`: a task's changes carried into the next task cannot be reviewed or reverted alone.
 - `service-inbox`: a message no one triages is a message no one sent.
 - `read-only-first`: a change proposed before diagnosis fixes the guess, not the fault.

@@ -26,6 +26,7 @@ The repo ships software: there is code, a build, and releases or versions.
 | `dev.sync-first` | SHOULD | Before starting, check `git status` and fetch; the branch is not behind its remote | none | — |
 | `dev.diff-review` | SHOULD | Before calling a task done, its diff is reviewed against the spec or approved plan by a separate reviewer agent when one is available, else by the author | none | — |
 | `dev.engineering` | SHOULD | Follow `wens-dev-principles` for UI, CLI, debugging, performance, and multi-agent work | none | — |
+| `dev.remote` | SHOULD | The repo has a remote it pushes to; pushing still waits for approval (`conduct.approve-change`) | none | — |
 
 ## Cadences
 

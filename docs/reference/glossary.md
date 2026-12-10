@@ -135,3 +135,44 @@ The instruction file an agent tool loads for the user rather than for a repo
 from them or model how they are shared; `repo-guides` only states who wins when they contradict a
 repo rule ([ADR 0012](../adr/0012-skills-ignore-deployment-and-user-level-instructions.md)).
 _Avoid_: Main prompt, global prompt, master prompt, system prompt
+
+**VCS line** (repo-guides):
+`VCS: git` or `VCS: none` in a repo's `CONTEXT.md`, set from the **Workstation survey**
+(`docs.vcs`). An absent line means `git`. A rule worded for git applies through its `VCS: none`
+variant ([ADR 0015](../adr/0015-vcs-optional-core.md)).
+_Avoid_: Git mode, no-git flag
+
+**Task snapshot** (repo-guides):
+With `VCS: none`, a copy of each document a task changes, made before that file's first change,
+at `docs/tmp/snapshots/YYYY-MM-DD-<task-kebab>/` with relative paths kept, plus a `CREATED.md`
+listing files the task created; `Outside git` files are not copied. It is the task's undo; it turns Stale 30 days after the task's
+changelog entry.
+_Avoid_: Checkpoint, backup copy
+
+**Backup destination** (repo-guides):
+Where a repo with no remote is copied, and how, named in `CONTEXT.md` as `Backup:`; or
+`Backup: none — <reason>` when the owner declines (`docs.backup-destination`).
+_Avoid_: Remote, mirror
+
+**Workstation survey** (repo-guides):
+The read-only inventory of what a host offers (OS, shells, VCS, runtimes, package sources, Office
+and mail client, browsers, sync folders), run at `init` and offered at `update`, written to
+`docs/reference/workstation.md` ([ADR 0016](../adr/0016-init-survey-and-recommended-skills.md)).
+_Avoid_: Environment scan, host audit
+
+**Recommended skill** (repo-guides):
+A row of `skills/repo-guides/references/skills.md`: a skill offered per profile at `init`, with
+its source, pinned ref, license, and `Requires` tokens checked against the **Workstation survey**.
+_Avoid_: Default skill, bundled skill
+
+**Repo skill** (repo-guides):
+A skill a repo writes for its own routines, at `.agents/skills/<name>/`, hidden from the skill
+list where the tool supports it, indexed under `CONTEXT.md` `## Skills` `### Repo skills`
+(`docs.repo-skills`).
+_Avoid_: Local skill, project skill
+
+**Installed skill** (repo-guides):
+A **Recommended skill** copied unmodified, with its license, into a repo's
+`.agents/skills/<name>/` and listed under `### Installed skills` (`docs.skill-source`). Unlike a
+**Repo skill** it is not hidden: it is meant to trigger.
+_Avoid_: Vendored skill, plugin

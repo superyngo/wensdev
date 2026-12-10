@@ -4,7 +4,7 @@ description: "Per-repo guide = document layout plus the agent conduct paired wit
 argument-hint: "[init|audit|update|archive]"
 allowed-tools: Read, Grep, Glob, Bash, Write, Edit
 metadata:
-  version: "4.1.0"
+  version: "4.2.0"
   capabilities: "init audit update guide workflow"
 ---
 
@@ -29,7 +29,7 @@ A repo still on `repo-docs` stays there until it migrates:
 
 | Capability | Entry | Where |
 |---|---|---|
-| `init` | `/repo-guides init`, or a repo with no `CONTEXT.md` | [procedures §Initialize](references/procedures.md#initialize) |
+| `init` | `/repo-guides init`, or a repo with no `CONTEXT.md` | [procedures §Initialize](references/procedures.md#initialize): survey ([survey.md](references/survey.md)), skeleton, skills ([skills.md](references/skills.md)), backup |
 | `audit` | `/repo-guides audit`: check a repo's documents and version against the guide | [procedures §Documentation audit](references/procedures.md#documentation-audit) |
 | `update` | `/repo-guides update`, or the `Guide:` line or a template marker is behind this version | [procedures §Update](references/procedures.md#update) |
 | `workflow` | `/repo-guides archive` | [procedures §Archive the changelog](references/procedures.md#archive-the-changelog) |
@@ -66,7 +66,8 @@ the two applies. Where they are silent, or both can be followed, the guide appli
 
 | You are about to | Rules | Procedure or template |
 |---|---|---|
-| Set up a new repo, or move one from `repo-docs` | `docs.entry`, `docs.folder-set`, `docs.profile` | [procedures.md](references/procedures.md) §Initialize, [migrations/](references/migrations/from-repo-docs.md) |
+| Set up a new repo, or move one from `repo-docs` | `docs.entry`, `docs.folder-set`, `docs.profile`, `docs.vcs`, `docs.workstation` | [procedures.md](references/procedures.md) §Initialize, [migrations/](references/migrations/from-repo-docs.md) |
+| Install an outside skill, or keep a repo with no remote | `docs.skill-source`, `docs.backup-destination`, the profile's remote rule | [skills.md](references/skills.md), procedures §Initialize |
 | Write `CONTEXT.md` or the agent instruction file | `docs.entry`, `docs.instruction-index`, `docs.instruction-file`, `docs.authorization-list` | [templates.md](references/templates.md) |
 | Move a nest `incubator/` project into its own repo | `docs.folder-set`, `docs.one-home` | procedures §Fledge |
 | Decide where a document, finding, or follow-up goes | `docs.route-finding`, `docs.one-home`, `docs.reference-current`, `docs.note`, `docs.backlog` | procedures §Route a finding |

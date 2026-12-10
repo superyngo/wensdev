@@ -1,5 +1,32 @@
 # Changelog — repo-guides
 
+## [4.2.0] - 2026-12-10
+
+MINOR: a compliant git repo stays compliant; `update` offers the new SHOULD rules. Spec: wensdev
+`docs/spec/2026-12-10-repo-guides-work-profile-and-skills.md` §Phase 1 (T29); ADRs 0015–0017.
+
+- VCS optional: `CONTEXT.md` `VCS: git|none` (`docs.vcs`, absent = git). With `VCS: none` a task's
+  unit is its changelog entry and its undo the task snapshot under `docs/tmp/snapshots/`
+  (`conduct.task-commit`); `conduct.scratch-not-evidence`, `conduct.backup-outside-git` (why
+  line), `docs.tmp`, `docs.service-inbox`, `docs.authorization-list`, and class `Outside git`
+  gain their `VCS: none` wording, IDs kept.
+- New SHOULD: `docs.vcs`, `docs.backup-destination` (a repo with no remote names a `Backup:`),
+  `docs.workstation`, `docs.skill-source`, `dev.remote`, `ops.no-remote`, `nest.no-remote`.
+- procedures §Initialize is Survey → Skeleton → Skills → Backup; new §Survey with commands in
+  `references/survey.md` (macOS verified; Windows unverified); recommended skills in
+  `references/skills.md`; §Task close, §Update, §Sweep tmp (task snapshots: Backup for 30 days
+  after the task's changelog entry, then Stale, one batch), and §Fledge gain `VCS: none` steps.
+- `scripts/skeleton.py --vcs git|none` (none writes no `.gitignore`; omitted, it reads an existing
+  `CONTEXT.md` `VCS:` line, else git); `CONTEXT.md` carries `VCS:` and `## Skills`. §Initialize runs
+  it with `uv run --no-python-downloads`, or any Python 3 the survey found.
+
+### Artifacts
+
+- `context` v2 → v3: `VCS:` and `Backup:` lines, the `docs/tmp/` row names `snapshots/`, and
+  `## Skills` with `### Repo skills` and `### Installed skills` tables. A flat pre-4.2.0
+  `## Skills` table reads as repo skills.
+- New `workstation` v1: `docs/reference/workstation.md`, written by §Survey.
+
 ## [4.1.0] - 2026-12-10
 
 - dev profile §Cadences: a repo that cuts no releases sweeps `docs/tmp/` at its first session of

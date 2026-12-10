@@ -7,23 +7,27 @@ profile may map the working-record folders (`docs.profile`) but never changes th
 |---|---|---|
 | `docs.entry` | MUST | Root `CONTEXT.md` is the one documentation entry: an index of folders (what, canonical?, lifecycle) and a reading order; glossary terms live in the glossary |
 | `docs.profile` | MUST | `CONTEXT.md` carries `Guide: repo-guides <version>` (the skill version last aligned to; legacy `v1` = `1.0.0`) and exactly one `Profile:` line |
+| `docs.vcs` | SHOULD | `CONTEXT.md` carries `VCS: git` or `VCS: none` from the survey; an absent line means git. A rule worded for git applies through its `VCS: none` variant |
+| `docs.backup-destination` | SHOULD | A repo with no remote has a `Backup:` line in `CONTEXT.md`: a destination and method, or `none — <reason>`. A repo with a remote needs none. With git, it backs up by copy or `git bundle`, and its live `.git` never sits in a synced folder |
 | `docs.folder-set` | MUST | `docs/` holds `reference/`, `adr/`, `spec/`, `plan/`, `debug/`, `audit/`, `tmp/` (plus `note/`, `memo/` where used), or the profile's mapped layout; each but `tmp/` has an indexing `README.md`, updated in the same commit as the file; laid down at init |
 | `docs.instruction-index` | MUST | The agent instruction file is an index: entry, `Guide:`/`Profile:`, every MUST conduct rule pinned as `` `id` — one line ``, "follow the profile conduct", then repo rules one line each; facts live in `docs/reference/` |
-| `docs.authorization-list` | SHOULD | Kinds of change an agent makes without asking (`conduct.approve-change`) are listed only in the instruction file's `## Authorized without asking` section, one kind per line, each inside the repo and undone by git; no section means nothing is authorized; the list never covers what a profile rule holds for approval (`dev.plan-before-code`, `dev.bugfix-report`, `ops.remote-gate`) |
+| `docs.authorization-list` | SHOULD | Kinds of change an agent makes without asking (`conduct.approve-change`) are listed only in the instruction file's `## Authorized without asking` section, one kind per line, each inside the repo and undone by git; no section means nothing is authorized, and with `VCS: none` no change is undone by git, so the section stays absent; the list never covers what a profile rule holds for approval (`dev.plan-before-code`, `dev.bugfix-report`, `ops.remote-gate`) |
 | `docs.instruction-file` | SHOULD | The instruction file is `AGENTS.md`; `CLAUDE.md` is always present as the single line `@AGENTS.md`, so tools that read only `CLAUDE.md` (and omp subagents, which drop `AGENTS.md`) still get the rules |
 | `docs.language` | SHOULD | Documents are in English whatever the conversation language; `memo/` is exempt |
 | `docs.reference-current` | MUST | `reference/` (and every Living canonical file) describes current state only; no History section |
 | `docs.glossary` | MUST | `reference/glossary.md` is the first document; entries are `**Term**:`, a definition, `_Avoid_:`; a new term lands with its entry |
 | `docs.reference-split` | SHOULD | Reference is one file per subsystem, cross-linked; `reference/README.md` names machine-checked files and their checks |
+| `docs.workstation` | SHOULD | `docs/reference/workstation.md` holds one dated section per host from procedures §Survey. Paths are written with environment variables, never account names; a section is re-surveyed when a tool it lists turns out wrong |
 | `docs.freeze` | MUST | A Working record freezes on landing; afterwards only its `Status:` line and mechanical path repair change |
 | `docs.status-line` | MUST | Line 2 of a Working record is `Status:` with `Draft`, `Approved`, `In progress`, `Shipped (YYYY-MM-DD)`, `Resolved (YYYY-MM-DD)`, `Superseded by <path>`, or `Abandoned` |
 | `docs.filename-lifecycle` | MUST | Dated `YYYY-MM-DD-kebab.md` ⇔ frozen; undated, named by role ⇔ living; a spec and its plan share the kebab title |
 | `docs.record-dir` | SHOULD | A record may own a same-basename directory for self-contained scripts and fixtures; it freezes with the record |
 | `docs.tools` | SHOULD | Reusable tools live in root `scripts/`; each opens with a header (purpose, usage, what it writes, callers) and never holds secrets; a tool run from outside the repo (launchd, another repo) is listed in `scripts/README.md` with a `Called by` column, and its callers use the absolute path. Dependencies: a profile with a build uses its toolchain; one without uses only what the host OS provides and no build step, and a tool that outgrows that moves to a dev repo |
 | `docs.repo-skills` | CONSIDER | A multi-step routine the repo repeats is a skill at `.agents/skills/<name>/SKILL.md`, hidden from the skill list where the tool supports it; `CONTEXT.md` `## Skills` indexes each with the owner's phrases and when it runs on its own, and the instruction file points there; a skill a second repo needs moves to the shared skills repo |
-| `docs.service-inbox` | CONSIDER | Messages from services and scripts to the owner land in one `service-inbox/` folder (Capture queue, gitignored except its `README.md`), written through one tool in `scripts/`, one line or file per message naming its source; another repo may read it, naming it in its `CONTEXT.md`; an item leaves when filed, a file to the OS trash |
+| `docs.skill-source` | SHOULD | A skill installed from outside sits unmodified at `.agents/skills/<name>/` with its license file. `CONTEXT.md` `## Skills` lists it under `### Installed skills` (source, pinned ref, date, license, `Requires`); repo skills stay under `### Repo skills` with the columns of `docs.repo-skills`. An update replaces it whole at a new pinned ref |
+| `docs.service-inbox` | CONSIDER | Messages from services and scripts to the owner land in one `service-inbox/` folder (Capture queue, gitignored except its `README.md` where VCS is git), written through one tool in `scripts/`, one line or file per message naming its source; another repo may read it, naming it in its `CONTEXT.md`; an item leaves when filed, a file to the OS trash |
 | `docs.index-in-progress` | SHOULD | Each folder `README.md` opens with `## In progress` listing unlanded records |
-| `docs.tmp` | SHOULD | `docs/tmp/` is scratch; `<agent>-scratch/` is gitignored with one dated directory per task; swept at the profile's cadence, triage first, approval every time |
+| `docs.tmp` | SHOULD | `docs/tmp/` is scratch; `<agent>-scratch/` (gitignored where VCS is git) has one dated directory per task, and `docs/tmp/snapshots/` holds task snapshots; swept at the profile's cadence, triage first, approval every time |
 | `docs.audit` | SHOULD | A judgement anyone will cite or re-run is an `audit/` record; a recurring check is repo tooling; the author triages its scratch at task end |
 | `docs.deviation-adr` | MUST | Deviating from a MUST needs an ADR citing the ID; a standing SHOULD deviation is an `Overrides: <id> — reason` line in the instruction file |
 | `docs.adr-scope` | MUST | One ADR per decision that is expensive to reverse and meant to stay fixed, never for a procedure; never edited, only superseded |
@@ -50,3 +54,10 @@ profile may map the working-record folders (`docs.profile`) but never changes th
 - Repo skills are indexed in `CONTEXT.md` because agent tools discover different folders (Claude
   Code lists `.claude/skills/`, not `.agents/skills/`); the index works for any agent.
 - One home: a copied fact goes stale silently in one of its places.
+- `VCS:` is read before any git step, so a repo without git still has a defined undo: the task
+  snapshot.
+- A repo with no remote lives on one disk; git history on that disk is lost with the files.
+- A survey written down keeps the next session from guessing which tools exist, and from probing
+  the host again.
+- An installed skill kept unmodified at a pinned ref can be replaced whole and its license kept;
+  an edited copy can be neither.

@@ -1,13 +1,13 @@
 # Templates
 
 Copy these; the strings are exact. Keep each marker line and stamp it with this skill's
-`metadata.version` (`<!-- repo-guides template context v2 @1.1.0 -->`); `<version>` below is the
+`metadata.version` (`<!-- repo-guides template context v3 @4.2.0 -->`); `<version>` below is the
 same value. The stamp is the baseline `update` starts from.
 
 ## Root `CONTEXT.md`
 
 ```markdown
-<!-- repo-guides template context v2 -->
+<!-- repo-guides template context v3 -->
 # CONTEXT
 
 Entry point for all documentation. Root files (`README.md`, `CHANGELOG.md`, `LICENSE`) stay at
@@ -15,6 +15,8 @@ the root; everything else lives under `docs/` or the profile's layout.
 
 Guide: repo-guides <version>
 Profile: dev
+VCS: git
+Backup: <destination and method, or none — reason; only when the repo has no remote>
 
 | Folder | Holds | Canonical? | Lifecycle |
 |---|---|---|---|
@@ -27,7 +29,21 @@ Profile: dev
 | [`docs/audit/`](docs/audit/README.md) | Sweeps and verification runs | No, historical | Working record |
 | [`docs/note/`](docs/note/README.md) | Topic knowledge true beyond this repo | Yes, for what it states | Living canonical |
 | [`docs/memo/`](docs/memo/README.md) | The human's notes | No | Human-owned |
-| `docs/tmp/` | Scratch; `<agent>-scratch/` gitignored | No | Scratch |
+| `docs/tmp/` | Scratch; `<agent>-scratch/` gitignored (git); `snapshots/` task snapshots | No | Scratch |
+
+## Skills
+
+Read the matching skill's `SKILL.md` when what the owner says matches a row.
+
+### Repo skills
+
+| Skill | Owner says (examples) | Runs on its own when |
+|---|---|---|
+
+### Installed skills
+
+| Skill | Source (repo, path, pinned ref) | Installed | License | Requires |
+|---|---|---|---|---|
 
 ## Reading order
 
@@ -38,7 +54,37 @@ Profile: dev
 ```
 
 Under a profile that maps the layout, replace the working-record rows with the profile's
-Layout rows.
+Layout rows. `VCS:` comes from the survey (`docs.vcs`). Drop the `Backup:` line when the repo has
+a remote (`docs.backup-destination`); `skeleton.py` leaves it to §Initialize Backup. A skill row links `.agents/skills/<name>/SKILL.md`
+(`docs.repo-skills`, `docs.skill-source`).
+
+## Workstation (`docs/reference/workstation.md`)
+
+```markdown
+<!-- repo-guides template workstation v1 -->
+# Workstation
+
+What each host offers, from procedures §Survey (`docs.workstation`). Paths use environment
+variables. Re-survey a section when a tool it lists turns out wrong.
+
+## <host label> — surveyed YYYY-MM-DD
+
+| Item | Found | Version | Path | Fallback or note |
+|---|---|---|---|---|
+| OS | | | | |
+| Shell | | | | |
+| git | | | | |
+| python | | | | |
+| uv | | | | |
+| node / bun / deno | | | | |
+| Script hosts | | | | |
+| rg / fd / jq | | | | |
+| Package sources | | | | |
+| Office | | | | |
+| Mail client | | | | |
+| Browsers (bookmark stores) | | | | |
+| Sync folders | | | | Documents synced? |
+```
 
 ## Agent instruction file (`AGENTS.md`)
 
@@ -79,7 +125,9 @@ An authorization list, only if the owner writes one, is a last section
 `CLAUDE.md` is exactly one line, `@AGENTS.md` (`docs.instruction-file`). Claude Code and omp both
 expand that import; both read a separate `CLAUDE.md` instead of `AGENTS.md` in the same folder, and
 neither follows a markdown link. Claude Code also skips an `AGENTS.md`-only repo below any folder
-holding a `CLAUDE.md`. Project skills both tools see go in `.claude/skills/`. Tested per tool and
+holding a `CLAUDE.md`. Claude Code lists project skills only from `.claude/skills/`; repo-guides keeps repo and installed
+skills in `.agents/skills/` and reaches every tool through the `CONTEXT.md` `## Skills` index
+(`docs.repo-skills`, `docs.skill-source`). Tested per tool and
 version: wensdev `docs/reference/instruction-file-loading.md`.
 
 ## Folder `README.md` (working-record folders)

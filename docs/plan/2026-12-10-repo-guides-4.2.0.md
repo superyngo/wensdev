@@ -1,6 +1,6 @@
 # Plan: repo-guides 4.2.0 — VCS-optional core, init survey, skill install (T29 phase 1)
 
-Status: Draft
+Status: Shipped (2026-12-10)
 
 Spec: [`../spec/2026-12-10-repo-guides-work-profile-and-skills.md`](../spec/2026-12-10-repo-guides-work-profile-and-skills.md)
 §Phase 1 (Approved). Backlog row: T29. Target: `repo-guides` 4.1.0 → 4.2.0 (MINOR: new SHOULD
@@ -96,3 +96,7 @@ with one message each.
   in 4.3.0. 4.2.0 leaves that sentence out and 4.3.0 adds it, so no release cites an unknown ID.
 - **Size:** `survey.md` and `skills.md` load only at init and update, so the always-read part of
   the skill grows only by the new rules and procedure lines.
+- **Follow-ups found in review (not in this release):** the `instructions` template's pinned
+  one-liners for `conduct.task-commit` and `conduct.scratch-not-evidence` give only the git
+  reading; add a `VCS: none` suffix at the next `instructions` bump. wensdev's own `Guide:` stays
+  at 4.1.0 until its next `update`.

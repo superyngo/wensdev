@@ -411,3 +411,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   non-empty `Backup:`, and that `## Skills` links resolve to `.agents/skills/<name>/SKILL.md`, an
   installed skill also carrying its license file; a flat pre-4.2.0 table counts as repo skills
   (T29 phase 1, task A).
+- feat(repo-guides): 4.2.0 — VCS optional (`VCS: git|none`, task snapshot as undo, IDs kept),
+  remote policy per profile (`dev.remote`, `ops.no-remote`, `nest.no-remote`), `Backup:` for repos
+  with no remote, §Initialize as Survey → Skeleton → Skills → Backup with new
+  `references/survey.md` and `references/skills.md`, `context` v3 and new `workstation` v1
+  templates, `skeleton.py --vcs`. ADRs 0015–0017; glossary gains VCS line, Task snapshot, Backup
+  destination, Workstation survey, Recommended skill, Repo skill, Installed skill (T29 phase 1).

@@ -17,7 +17,7 @@ build, no releases; work happens in maintenance windows and often waits on other
 | `debug/` | Working record | Incidents and root cause, evidence described |
 | `audit/` | Working record | CVE responses, compliance scans, account reviews |
 | `note/` | Living canonical | Expected: tool and platform behavior that holds on any host |
-| `service-inbox/` | Capture queue | Optional (`docs.service-inbox`): messages from the services this repo runs, gitignored except `README.md`; or none, reading the inbox `CONTEXT.md` names |
+| `service-inbox/` | Capture queue | Optional (`docs.service-inbox`): messages from the services this repo runs, gitignored except `README.md` where VCS is git; or none, reading the inbox `CONTEXT.md` names |
 
 A plan goes `In progress` when its first step runs in production and freezes at `Shipped`. Each
 execution-log entry names time, host, who ran it, the approval, the privilege used, and the
@@ -35,6 +35,7 @@ trail left on the host (marker, backup path). A MOP that will recur becomes a ru
 | `ops.follow-playbook` | SHOULD | Execute from the written MOP or runbook; a deviation edits the step first | Working record, Living canonical | — |
 | `ops.pilot-then-batch` | SHOULD | Run on one host first; corrections edit the steps before the batch | Working record | — |
 | `ops.human-console` | SHOULD | Steps that need a console, GUI, or another person's hands go to the human as exact instructions; the pasted output goes in the log | Working record | — |
+| `ops.no-remote` | SHOULD | No git remote is added; history stays on the host, backed up per `docs.backup-destination` | none | — |
 
 ## Cadences
 

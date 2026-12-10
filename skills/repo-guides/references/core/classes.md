@@ -14,4 +14,4 @@ rules write each class) is derived by `scripts/check_structure.py`, not kept by 
 | Capture queue | `service-inbox/` | A living list emptied into other classes; an item leaves when filed; its Layout row states whether it is tracked in git (`docs.service-inbox`) |
 | Scratch | `tmp/` | `docs.tmp` |
 | Human-owned | `memo/` | `docs.memo` |
-| Outside git | — | Not committed; `CONTEXT.md` names where it is kept and how it is backed up |
+| Outside git | — | Not committed; `CONTEXT.md` names where it is kept and how it is backed up. With `VCS: none`, the class still marks material that is not a document, stored and backed up as `CONTEXT.md` names; task snapshots skip it |

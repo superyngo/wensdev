@@ -23,6 +23,9 @@ that skill's own `docs/adr/` — see 0001.
 | [0012](0012-skills-ignore-deployment-and-user-level-instructions.md) | Skills ignore how they are deployed and never take rules from user-level instructions; on a conflict the user-level instructions win, except the safety rules (no-destroy, no-secrets, backup-outside-git, ops remote-gate), where the stricter applies | Accepted (2026-12-10) |
 | [0013](0013-dev-tmp-sweep-without-releases.md) | A dev repo that cuts no releases sweeps `docs/tmp/` at its first session of each month; another cadence takes an `Overrides: docs.tmp` line | Accepted (2026-12-10) |
 | [0014](0014-retire-repo-docs.md) | `repo-docs` is retired: no repo uses it; its files stay read-only to resolve old `repo-docs <n>` citations until the owner names their removal | Accepted (2026-12-10) |
+| [0015](0015-vcs-optional-core.md) | repo-guides core works without a VCS: `VCS: git\|none`, rule IDs kept with `VCS: none` variants, the task snapshot as undo | Accepted (2026-12-10) |
+| [0016](0016-init-survey-and-recommended-skills.md) | `init` runs a read-only workstation survey and offers recommended skills, installed per approval into the repo's `.agents/skills/` | Accepted (2026-12-10) |
+| [0017](0017-remote-policy-per-profile.md) | Remote policy per profile (`dev.remote`, `ops.no-remote`, `nest.no-remote`); a repo with no remote names a `Backup:` | Accepted (2026-12-10) |
 
 Partial supersessions: 0009 restates 0008 decision 4 (`v<N>` bump → semver MAJOR). 0012 supersedes
 spec 2026-12-09-repo-guides-skill decision 16 and replaces the deployment reason in 0009's Context.

@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
 """Lays down the repo-guides skeleton (procedures.md §Initialize) for a `dev` or `ops` repo:
 CONTEXT.md, AGENTS.md, CLAUDE.md, CHANGELOG.md, the profile's folders with a stub README each,
-docs/note/ in every profile, docs/tmp/.gitkeep, scripts/README.md, the BACKLOG, and .gitignore. Create-if-absent: an existing file is left untouched and listed as
+docs/note/ in every profile, docs/tmp/.gitkeep, scripts/README.md, the BACKLOG, and (with --vcs git) .gitignore.
+Create-if-absent: an existing file is left untouched and listed as
 skipped, so running this again on an already-initialized repo creates nothing.
 
 Reads this skill's own references/ at run time (templates.md markers, versions and pinned-rule text, the
 profile's MUST rules and Layout table) — nothing here is a copy of their text.
 
-Usage: uv run --python 3.14 python3 skeleton.py <repo> --profile dev|ops
+Usage: uv run --python 3.14 python3 skeleton.py <repo> --profile dev|ops [--vcs git|none]
 """
 import argparse
 import re
@@ -83,7 +84,7 @@ def canon(cls):
         cls, "No, historical" if cls in ("Working record", "Decision") else "No")
 
 
-def main(repo, profile):
+def main(repo, profile, vcs="git"):
     version = current_version()
     tmpl = template_versions()
     created, skipped = [], []
@@ -134,7 +135,7 @@ def main(repo, profile):
 
     rows = [f"| `docs/{n}/` | {h} | {canon(c)} | {c} |" for n, c, h in folders]
     rows.append(f"| `docs/{backlog_rel}` | The one open-work tracker | No, live state | Living tracker |")
-    rows.append("| `docs/tmp/` | Scratch; `<agent>-scratch/` gitignored | No | Scratch |")
+    rows.append("| `docs/tmp/` | Scratch; `<agent>-scratch/` gitignored (git); `snapshots/` task snapshots | No | Scratch |")
     rows.append("| [`scripts/`](scripts/README.md) | Reusable tools, each with a header | Yes, for what it runs | Living canonical |")
     context = (
         f"<!-- repo-guides template context v{tmpl['context']} @{version} -->\n"
@@ -142,8 +143,15 @@ def main(repo, profile):
         "Entry point for all documentation. Root files (`README.md`, `CHANGELOG.md`, `LICENSE`) stay\n"
         "at the root; everything else lives under `docs/`.\n\n"
         f"Guide: repo-guides {version}\n"
-        f"Profile: {profile}\n\n"
+        f"Profile: {profile}\n"
+        f"VCS: {vcs}\n\n"
         "| Folder | Holds | Canonical? | Lifecycle |\n|---|---|---|---|\n" + "\n".join(rows) + "\n\n"
+        "## Skills\n\n"
+        "Read the matching skill's `SKILL.md` when what the owner says matches a row.\n\n"
+        "### Repo skills\n\n"
+        "| Skill | Owner says (examples) | Runs on its own when |\n|---|---|---|\n\n"
+        "### Installed skills\n\n"
+        "| Skill | Source (repo, path, pinned ref) | Installed | License | Requires |\n|---|---|---|---|---|\n\n"
         "## Reading order\n\n"
         "1. [`docs/reference/glossary.md`](docs/reference/glossary.md)\n"
         "2. [`docs/reference/README.md`](docs/reference/README.md)\n"
@@ -170,7 +178,9 @@ def main(repo, profile):
                      "# Glossary\n\nTerms for this repo's own domain vocabulary.\n", created, skipped)
 
     gi, line = repo / ".gitignore", "docs/tmp/*-scratch/"
-    if gi.exists():
+    if vcs == "none":
+        pass  # no VCS: nothing to ignore (docs.tmp)
+    elif gi.exists():
         text = gi.read_text(encoding="utf-8")
         if line in text.splitlines():
             skipped.append(str(gi))
@@ -192,10 +202,18 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("repo", type=Path)
     ap.add_argument("--profile", required=True, choices=["dev", "ops", "nest"])
+    ap.add_argument("--vcs", choices=["git", "none"],
+                    help="from the survey (docs.vcs); default: an existing CONTEXT.md's VCS: line, else git")
     args = ap.parse_args()
     if args.profile == "nest":
         print("nest is not laid out by this script: its areas/, NOW.md, and incubator/ shape is "
               "built from one real repo's practice (profiles/README.md §Adding a profile), and "
               "~/wenest, the one nest repo, already exists. See references/profiles/nest.md.")
         sys.exit(1)
-    sys.exit(main(args.repo.resolve(), args.profile))
+    repo = args.repo.resolve()
+    vcs = args.vcs
+    if vcs is None:
+        ctx = repo / "CONTEXT.md"
+        m = ctx.is_file() and re.search(r"^VCS:\s*(git|none)\s*$", ctx.read_text(encoding="utf-8"), re.M)
+        vcs = m.group(1) if m else "git"
+    sys.exit(main(repo, args.profile, vcs))
