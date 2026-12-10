@@ -364,3 +364,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - docs(tui-components): 1.4.0 — tooltip, table and command-palette specs written from wens-tui-lab (`a80e489`..`6832602`, 181 tests); catalog rows Tooltip, Table, Command palette Specified; close T3 (all nine rows done)
 - docs(plan): close BACKLOG T2 — wens-tui-lab `9055801` is a cargo workspace whose unpublished `wens-tui-kit` crate holds theme roles, frame hit map and popup geometry; the overlay stack moves to new T22 until overlays really nest
 - docs(plan): BACKLOG T22 (lab overlay stack) moves from Open to Watching — trigger-gated, and TUI work is not being pushed now
+- ADR 0012: skills ignore how they are deployed and take no rules from user-level instructions;
+  on a contradiction the user-level instructions win, except `conduct.no-destroy`,
+  `conduct.no-secrets`, `conduct.backup-outside-git`, and `ops.remote-gate`, where the stricter
+  applies. Supersedes the repo-guides spec's decision 16. Glossary gains **User-level
+  instructions**; BACKLOG T23 holds the standalone conduct review, to run with the two
+  agent-practice summaries in `~/wenest/areas/dev/log/`.

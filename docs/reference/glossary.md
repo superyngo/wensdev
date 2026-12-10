@@ -128,3 +128,10 @@ _Avoid_: Principle (for repo-guides), guideline, policy
 The prefix of a **Rule** ID: `docs` (layout and lifecycle), `conduct` (core agent conduct), or a
 profile name (`dev`, `ops`, `nest`). A rule is core only if it applies under every registered profile.
 _Avoid_: Area, domain, category
+
+**User-level instructions**:
+The instruction file an agent tool loads for the user rather than for a repo
+(`~/.claude/CLAUDE.md`, `~/.codex/AGENTS.md`, `~/.omp/agent/AGENTS.md`). Skills never take rules
+from them or model how they are shared; `repo-guides` only states who wins when they contradict a
+repo rule ([ADR 0012](../adr/0012-skills-ignore-deployment-and-user-level-instructions.md)).
+_Avoid_: Main prompt, global prompt, master prompt, system prompt

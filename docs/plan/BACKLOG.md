@@ -9,6 +9,7 @@ last checked against the tree — not when it was opened.
 
 | ID | Opened | Verified | Pri | Finding | Evidence | Effort | Acceptance |
 |---|---|---|---|---|---|---|---|
+| T23 | 2026-12-10 | 2026-12-10 | P2 | The `repo-guides` conduct rules (`core/conduct.md`, each profile's Conduct) were last reviewed against the owner's global prompt (`docs/audit/2026-12-09-conduct-rules.md`), not on their own merits (ADR 0012) | ADR 0012 decision 2; owner 2026-12-10: review together with the two agent-practice summaries in `~/wenest/areas/dev/log/` (`2026-12-10-addy-osmani-agent-ambition.md`, `2026-12-10-greg-isenberg-agent-setup.md`) | M | A dated `docs/audit/` record judging every conduct rule without reference to any user-level instructions, drawing on both summaries; each proposed rule change listed for owner approval, none applied by the audit itself |
 
 ## Pending verification
 

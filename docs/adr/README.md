@@ -20,5 +20,7 @@ that skill's own `docs/adr/` — see 0001.
 | [0009](0009-skills-carry-a-version-and-capabilities.md) | Every skill carries `metadata.version` (semver), a skill `CHANGELOG.md`, declared capabilities (`init` `audit` `debug` `workflow` `guide`, secondary `update`), and artifact markers stamped `@<version>` | Accepted (2026-12-09) |
 | [0010](0010-agents-md-is-the-instruction-file.md) | `AGENTS.md` holds the agent instructions; `CLAUDE.md`, where present, is the single line `@AGENTS.md` (`repo-guides` `docs.instruction-file`, SHOULD) | Implemented (2026-12-09) |
 | [0011](0011-repo-guides-2-core-carries-shared-rules.md) | `repo-guides` 2.0.0: core carries the rules every profile shares (verify-real, no-secrets, backup-outside-git, read-only-first, tools in `scripts/`, repo skills, service inbox, one home); `ops`/`nest` triage the service inbox at session start | Implemented (2026-12-09) |
+| [0012](0012-skills-ignore-deployment-and-user-level-instructions.md) | Skills ignore how they are deployed and never take rules from user-level instructions; on a conflict the user-level instructions win, except the safety rules (no-destroy, no-secrets, backup-outside-git, ops remote-gate), where the stricter applies | Accepted (2026-12-10) |
 
-Partial supersessions: 0009 restates 0008 decision 4 (`v<N>` bump → semver MAJOR).
+Partial supersessions: 0009 restates 0008 decision 4 (`v<N>` bump → semver MAJOR). 0012 supersedes
+spec 2026-12-09-repo-guides-skill decision 16 and replaces the deployment reason in 0009's Context.
