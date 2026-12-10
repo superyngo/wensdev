@@ -1,5 +1,5 @@
 # repo-guides: VCS-optional core, init survey, `work` profile, and three capability skills
-Status: Draft
+Status: Approved
 
 ## Goal
 
