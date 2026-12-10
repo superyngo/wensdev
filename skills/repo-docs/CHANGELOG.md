@@ -1,5 +1,10 @@
 # Changelog — repo-docs
 
+## [1.1.0] - 2026-12-10
+
+- Retired (wensdev ADR 0014): the description says so and points to `repo-guides`; the `guide`
+  capability now serves only that lookup. The skill is kept read-only to resolve old `repo-docs <n>` citations.
+
 ## [1.0.1] - 2026-12-09
 
 - Frontmatter: `description` is quoted so the file parses as strict YAML (its unquoted `: ` broke

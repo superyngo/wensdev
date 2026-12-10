@@ -9,7 +9,6 @@ last checked against the tree — not when it was opened.
 
 | ID | Opened | Verified | Pri | Finding | Evidence | Effort | Acceptance |
 |---|---|---|---|---|---|---|---|
-| T25 | 2026-12-10 | 2026-12-10 | P3 | Retire `repo-docs` (path B, owner 2026-12-10): live pointers moved to `repo-guides` 2026-12-10; the skill itself remains | T24 closed 2026-12-10, so unblocked; `skills/repo-docs/` | S | An ADR retiring `repo-docs`; `skills/repo-docs/` removed only once the owner names that removal explicitly; `from-repo-docs.md` kept as the map for frozen `repo-docs <n>` citations |
 
 ## Pending verification
 
@@ -32,6 +31,7 @@ last checked against the tree — not when it was opened.
 
 | ID | Finding | Closed by |
 |---|---|---|
+| T25 | `repo-docs` still loaded as a live guide after the last repo left it | ADR 0014: retired, files kept read-only for old `repo-docs <n>` citations; `repo-docs` 1.1.0, `slow-down` 1.0.2, `wens-dev-principles` 2.0.2; removal of `skills/repo-docs/` waits for the owner to name it |
 | T27 | `--guide-repo` on wensdev reported template markers quoted as examples (`templates.md`, `skill-anatomy.md`) as behind | `scripts/check_structure.py` `check_guide_repo` skips the skill's `templates.md` and inline-code spans; wensdev 0 notes, all 24 migrated repos plus wenest, macmini-ops, wens-tui-lab still OK |
 | T28 | The dev profile had no `docs/tmp/` sweep cadence for repos that cut no releases | ADR 0013, `repo-guides` 4.1.0 (monthly fallback); house-listings and sshdr `Overrides: docs.tmp`; wenskills monthly |
 | T24 | 24 repos in `~/repos` declared `Profile:` without `Guide: repo-guides` (still on the frozen `repo-docs`) | [`2026-12-10-migrate-repo-docs-repos.md`](2026-12-10-migrate-repo-docs-repos.md) §Result: 23 repo commits `docs: adopt repo-guides 4.0.0` plus wensdev's `AGENTS.md`; new ADRs bento 0011, wenlinks 0003, sshdr 0012; `house-listings` → `dev`; all 24 `--guide-repo` OK |

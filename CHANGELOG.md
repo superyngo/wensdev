@@ -398,3 +398,5 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   wenskills adopts monthly.
 - `check_structure.py --guide-repo` (T27): template markers in inline code and in `repo-guides`'
   own `templates.md` are no longer read as the repo's copies.
+- `repo-docs` retired (T25, ADR 0014): description and live pointers say so (`repo-docs` 1.1.0,
+  `slow-down` 1.0.2, `wens-dev-principles` 2.0.2); the files stay read-only for old citations.

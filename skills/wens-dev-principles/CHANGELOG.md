@@ -1,5 +1,9 @@
 # Changelog — wens-dev-principles
 
+## [2.0.2] - 2026-12-10
+
+- Pointer: `repo-docs` is retired (wensdev ADR 0014), no longer "still serves repos not yet migrated".
+
 ## [2.0.1] - 2026-12-10
 
 - Points to `repo-guides` instead of the frozen `repo-docs` (wensdev BACKLOG T25). No artifact change.

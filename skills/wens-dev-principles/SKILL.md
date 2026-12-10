@@ -3,7 +3,7 @@ name: wens-dev-principles
 description: Use when building or reviewing any user-facing UI (TUI, web, touch, app shell) — keyboard navigation, lists, text input, focus/selection, popups, inline editing, reorderable lists, cross-platform sharing, i18n, PWA. Also CLI conventions, debugging discipline (evidence, real-artifact verification, parity), performance work, and multi-agent execution in worktrees. Applies even when the user never says "principles".
 allowed-tools: Read, Grep, Glob
 metadata:
-  version: "2.0.1"
+  version: "2.0.2"
   capabilities: "audit guide"
 ---
 
@@ -29,8 +29,8 @@ require (the `debug` and `perf` domains). Concrete ratatui component specs that 
 domain (menu, modal, toggle tree, sidebar) live in the `tui-components` skill. How pixel UI
 *looks*, and how that look is agreed before code, lives in the `ui-design` skill. Repository
 documentation layout — `CONTEXT.md`, `docs/`, ADRs, backlog, changelog — lives in the
-`repo-guides` skill, which pairs that layout with a per-profile agent conduct baseline (its frozen
-predecessor `repo-docs` still serves repos not yet migrated).
+`repo-guides` skill, which pairs that layout with a per-profile agent conduct baseline (its predecessor
+`repo-docs` is retired).
 
 ## How to Use
 

@@ -1,9 +1,9 @@
 ---
 name: repo-docs
-description: "Repository documentation layout and lifecycle, for dev, ops (maintenance), and life (personal base) repos. Use when creating, moving, indexing, or auditing a repo's documents — CONTEXT.md, the docs/ folder set, glossary, ADRs and when not to write one, specs, plans, debug and audit records, Status lines, BACKLOG.md, CHANGELOG, docs/tmp, docs/memo, docs/note topic knowledge — when initializing a repo's docs skeleton, and when deciding where a finding, lesson, decision, or follow-up goes. Frozen; successor: repo-guides."
+description: "Retired (wensdev ADR 0014); use repo-guides for any repository documentation or agent-conduct question. Read this skill only to resolve a `repo-docs <n>` principle citation in an old record, after checking repo-guides' from-repo-docs.md map."
 allowed-tools: Read, Grep, Glob, Bash, Write, Edit
 metadata:
-  version: "1.0.1"
+  version: "1.1.0"
   capabilities: "guide"
 ---
 
@@ -23,7 +23,7 @@ in a given kind of repo is in [references/profiles/](references/profiles/README.
 
 | Capability | Entry | Where |
 |---|---|---|
-| `guide` | A repo that does not declare `Guide: repo-guides`; frozen, new repos use `repo-guides` | §Find the rule |
+| `guide` | Retired (ADR 0014): no repo uses this skill; read it only to resolve an old `repo-docs <n>` citation | §Find the rule |
 
 ## Grades
 

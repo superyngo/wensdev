@@ -3,7 +3,7 @@ name: slow-down
 description: Match the user's thinking pace in early-stage ideation, so they clarify the idea and make the decisions themselves in conversation. Use when the user says slow down / 慢一點 / 先別做 / 我還在想, or is brainstorming a project before any spec or plan exists.
 allowed-tools: Read, Grep, Glob
 metadata:
-  version: "1.0.1"
+  version: "1.0.2"
   capabilities: "guide"
 ---
 
@@ -55,4 +55,4 @@ switch to Offer.
 The user decides when to speed up ("ok, let's plan it", "go"). Then give a three-part recap —
 **Decided / Still open / Parking lot** — and suggest the next skill: `grilling` to stress-test
 the idea, `to-spec` or `feature-planning` to turn it into a spec or plan. In a repo that uses
-`repo-guides` (or the frozen `repo-docs`), offer to save the recap to `docs/memo/`.
+`repo-guides`, offer to save the recap to `docs/memo/`.
