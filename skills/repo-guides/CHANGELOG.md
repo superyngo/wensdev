@@ -1,5 +1,18 @@
 # Changelog — repo-guides
 
+## [4.4.0] - 2026-12-10
+
+MINOR: a template change `update` can carry. wensdev ADR 0019; plan
+`docs/plan/2026-12-10-repo-guides-4.4.0.md` (T29).
+
+- `SKILL.md` §Layers: user-level instructions no longer override the five `work` MUST rules
+  (`work.send-gate`, `work.data-boundary`, `work.classify-first`, `work.approved-software`, and `work.endpoint-safe`); the stricter applies.
+
+### Artifacts
+
+- `instructions` v6 → v7: the precedence line adds the five `work` MUST rules; the
+  `conduct.scratch-not-evidence` and `conduct.task-commit` lines give their `VCS: none` reading.
+
 ## [4.3.0] - 2026-12-10
 
 MINOR: a new profile; its MUST rules bind only repos that declare `Profile: work`. Spec: wensdev

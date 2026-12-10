@@ -4,7 +4,7 @@ description: "Per-repo guide = document layout plus the agent conduct paired wit
 argument-hint: "[init|audit|update|archive]"
 allowed-tools: Read, Grep, Glob, Bash, Write, Edit
 metadata:
-  version: "4.3.0"
+  version: "4.4.0"
   capabilities: "init audit update guide workflow"
 ---
 
@@ -50,7 +50,8 @@ changes a lifecycle rule.
 **User-level instructions** (the file an agent tool loads for the user, not for a repo) are
 outside this guide: its rules are designed on their own and never taken from them. When they
 contradict a guide rule, they win, except for the safety rules `conduct.no-destroy`,
-`conduct.no-secrets`, `conduct.backup-outside-git`, and `ops.remote-gate`, where the stricter of
+`conduct.no-secrets`, `conduct.backup-outside-git`, `ops.remote-gate`, and the `work` MUST rules
+(`work.send-gate`, `work.data-boundary`, `work.classify-first`, `work.approved-software`, and `work.endpoint-safe`), where the stricter of
 the two applies. Where they are silent, or both can be followed, the guide applies in full
 (wensdev ADR 0012).
 

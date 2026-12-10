@@ -4,7 +4,7 @@ Entry point for all documentation in `wensdev`, a bundled set of Claude/agent sk
 cross-project software development. Root-level files (`README.md`, `CHANGELOG.md`, `LICENSE`) stay here;
 everything else lives under `docs/` or inside a skill.
 
-Guide: repo-guides 4.1.0
+Guide: repo-guides 4.4.0
 Profile: dev
 
 | Folder | Holds | Canonical? | Lifecycle |
