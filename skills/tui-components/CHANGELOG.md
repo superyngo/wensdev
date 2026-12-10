@@ -1,5 +1,14 @@
 # Changelog — tui-components
 
+## [1.3.0] - 2026-12-10
+
+- Adds three component specs written from wens-tui-lab, a test per Acceptance item (T3 batch
+  b): `tabs.md` (pure layout, `‹` `›` overflow markers, sticky first tab, active always whole),
+  `choice-controls.md` (checkbox, derived tri-state "all", one-row radio group, switch,
+  disabled rows; Space advances any row), `breadcrumb.md` (path derived from the source's
+  focus, links to ancestors, middle fold into a `…` dropdown, `⌫` up). Catalog rows Tab,
+  Checkbox / Radio, Toggle / Switch and Breadcrumb are now Specified; Navbar points to tabs.
+
 ## [1.2.0] - 2026-12-10
 
 - Adds three component specs, each written from a wens-tui-lab implementation with a test per

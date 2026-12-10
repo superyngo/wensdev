@@ -13,11 +13,11 @@ Spec status: **Specified** (has a spec under `components/`), **Mapped** (row onl
 
 | Web term | Terminal equivalent | Disposition | Spec / crate | Status |
 |---|---|---|---|---|
-| Navbar | Top bar or tab bar, one row (two on touch) | Direct | built-in `Tabs` | Mapped |
+| Navbar | Top bar or tab bar, one row (two on touch) | Direct | built-in `Tabs`; view switcher = [tabs](components/tabs.md) | Mapped |
 | Sidebar | Vertical navigable list, optionally sectioned | Direct | [sidebar-nav](components/sidebar-nav.md) | Specified |
-| Breadcrumb | Path line in a header, `a › b › c`, segments clickable | Direct | self-write (one `Line`) | Mapped |
+| Breadcrumb | Path line in a header, `a › b › c`, segments clickable | Direct | [breadcrumb](components/breadcrumb.md) | Specified |
 | Hamburger menu | Collapsed sidebar (icon/one-char rail) or a launcher button opening a menu | Adapt | [sidebar-nav](components/sidebar-nav.md), [menu-dropdown](components/menu-dropdown.md) | Specified |
-| Tab | Tab bar switching panes in one region | Direct | built-in `Tabs` | Mapped |
+| Tab | Tab bar switching panes in one region | Direct | [tabs](components/tabs.md); built-in `Tabs` | Specified |
 | Bottom navigation / tab bar | One-row bottom tab bar replacing F-key mode switches on touch | Direct | [mobile-shell](components/mobile-shell.md) | Specified |
 | App bar / stack navigation | One-row header with ` ‹ ` back and ` ⋮ ` overflow; full-screen pushed screens | Direct | [mobile-shell](components/mobile-shell.md) | Specified |
 | Footer | Status line + key-hint bar | Adapt | self-write | Mapped |
@@ -53,8 +53,8 @@ Spec status: **Specified** (has a spec under `components/`), **Mapped** (row onl
 | FAB | 7×3 rounded `+` box over the list's bottom-right corner (mobile view only), lifted above the snackbar | Adapt | [mobile-shell](components/mobile-shell.md) | Specified |
 | Swipe actions | Row slides aside to reveal buttons; tap ` ⋯ ` / `←` paths, real drag as an enhancement | Adapt | [swipe-actions](components/swipe-actions.md) | Specified |
 | Pull to refresh | Wheel-up overscroll at the list top, threshold-triggered | Adapt | [mobile-shell](components/mobile-shell.md) | Specified |
-| Checkbox / Radio | `[x]` / `(•)` rows; Space toggles (`wens-dev-principles ui.space-cycles`) | Direct | `tui-checkbox` or self-write | Mapped |
-| Toggle / Switch | `on`/`off` value cycled by Space | Direct | self-write | Mapped |
+| Checkbox / Radio | `[x]` / `(•)` rows; Space toggles (`wens-dev-principles ui.space-cycles`) | Direct | [choice-controls](components/choice-controls.md); `tui-checkbox` | Specified |
+| Toggle / Switch | `on`/`off` value cycled by Space | Direct | [choice-controls](components/choice-controls.md) | Specified |
 | Input / Text field | Single-line or multi-line editor honoring `wens-dev-principles ui.text-editing` | Direct | `tui-input`, `ratatui-textarea` | Mapped |
 
 ## Status & indicators
