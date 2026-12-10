@@ -363,3 +363,4 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - docs(tui-components): 1.3.0 — tabs, choice-controls (checkbox / radio / switch) and breadcrumb specs written from wens-tui-lab (`229506f`..`ff0185d`, 147 tests); catalog rows Tab, Checkbox / Radio, Toggle / Switch, Breadcrumb Specified; T3 batch b
 - docs(tui-components): 1.4.0 — tooltip, table and command-palette specs written from wens-tui-lab (`a80e489`..`6832602`, 181 tests); catalog rows Tooltip, Table, Command palette Specified; close T3 (all nine rows done)
 - docs(plan): close BACKLOG T2 — wens-tui-lab `9055801` is a cargo workspace whose unpublished `wens-tui-kit` crate holds theme roles, frame hit map and popup geometry; the overlay stack moves to new T22 until overlays really nest
+- docs(plan): BACKLOG T22 (lab overlay stack) moves from Open to Watching — trigger-gated, and TUI work is not being pushed now

@@ -9,7 +9,6 @@ last checked against the tree — not when it was opened.
 
 | ID | Opened | Verified | Pri | Finding | Evidence | Effort | Acceptance |
 |---|---|---|---|---|---|---|---|
-| T22 | 2026-12-10 | 2026-12-10 | P3 | The lab's overlays are one `Option<Overlay>` slot, not a stack; split out of T2 because no overlay nests yet (contracts C3: a `Vec` only when nesting is real) | wens-tui-lab `src/app.rs` `App::overlay`, `Overlay` | M | When an overlay opens over another (e.g. a menu item opening a confirm that Esc returns from), `wens-tui-kit` gains the overlay stack, Esc peels one layer and focus returns to the opener |
 
 ## Pending verification
 
@@ -26,6 +25,7 @@ last checked against the tree — not when it was opened.
 | Item | Why not now | Trigger | Re-read |
 |---|---|---|---|
 | `tui-components/references/ecosystem.md` versions | Checked 2026-10-12 against ratatui 0.30; latest stable is still 0.30.2 on 2026-12-09, 0.31 unreleased | ratatui 0.31 or 1.0 release | 2026-12-09 |
+| T22 lab overlay stack: `wens-tui-kit` has no overlay stack; the lab keeps one `Option<Overlay>` slot (wens-tui-lab `src/app.rs` `App::overlay`, `Overlay`), split out of T2 | No overlay nests yet (contracts C3: a `Vec` only when nesting is real); owner 2026-12-10: TUI work is not being pushed now | An overlay opens over another (e.g. a menu item opening a confirm that Esc returns from); then the kit gains the stack, Esc peels one layer, focus returns to the opener | 2026-12-10 |
 
 ## Done
 
