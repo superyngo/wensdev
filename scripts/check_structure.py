@@ -206,6 +206,30 @@ def check_guide_repo(repo, rules, fails, skill):
             fails.append(f"{repo}: Guide {have} is a MAJOR behind repo-guides {cur}; run update")
         elif have != cur:
             print(f"note: {repo.name}: Guide {have} behind repo-guides {cur}; run update")
+    vcs = re.search(r"^VCS:[ \t]*(.*?)\s*$", text, re.M)
+    if vcs and vcs.group(1) not in ("git", "none"):
+        fails.append(f"{repo}: VCS: is {vcs.group(1)!r}, not git or none (docs.vcs)")
+    if re.search(r"^Backup:[ \t]*$", text, re.M):
+        fails.append(f"{repo}: Backup: is empty; name a destination or 'none — <reason>' (docs.backup-destination)")
+    skills = re.search(r"^## Skills\s*$(.*?)(?=^## |\Z)", text, re.M | re.S)
+    if skills:  # flat table (pre-4.2.0) counts as repo skills
+        part = "repo"
+        for line in skills.group(1).splitlines():
+            head = re.match(r"^### (Repo|Installed) skills\s*$", line)
+            if head:
+                part = head.group(1).lower()
+                continue
+            if not line.startswith("|"):
+                continue
+            for target in re.findall(r"\]\(([^)\s]+)\)", line):
+                m = re.fullmatch(r"\.agents/skills/([^/]+)/SKILL\.md", target)
+                if not m or not (repo / target).is_file():
+                    if m or ".agents/skills/" in target:
+                        fails.append(f"{repo}: ## Skills link {target} does not resolve to .agents/skills/<name>/SKILL.md")
+                    continue
+                if part == "installed" and not any(p.name.upper().startswith(("LICENSE", "LICENCE"))
+                                                   for p in (repo / target).parent.iterdir()):
+                    fails.append(f"{repo}: installed skill {m.group(1)} has no license file (docs.skill-source)")
     tmpl = {a: int(n) for _, a, n in MARKER.findall((skill / "references/templates.md").read_text(encoding="utf-8"))}
     for md in sorted(repo.rglob("*.md")):
         rel = md.relative_to(repo).as_posix()

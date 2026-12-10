@@ -407,3 +407,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `local-resources`, `office-automation`, `outlook-ops`.
 - docs(spec): T29 spec grill round (decisions 23–29) and approval; docs(plan): repo-guides 4.2.0
   plan (T29 phase 1, Draft) — `docs/plan/2026-12-10-repo-guides-4.2.0.md`.
+- chore(scripts): `check_structure.py --guide-repo` checks the `VCS:` value (`git` or `none`), a
+  non-empty `Backup:`, and that `## Skills` links resolve to `.agents/skills/<name>/SKILL.md`, an
+  installed skill also carrying its license file; a flat pre-4.2.0 table counts as repo skills
+  (T29 phase 1, task A).
