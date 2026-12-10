@@ -3,7 +3,7 @@ name: tui-components
 description: Use when building, reviewing, or choosing Rust ratatui TUI components — menu, dropdown, modal/confirm, toggle tree, sidebar, split panes with draggable dividers, floating windows, mobile view (bottom sheet, swipe, tab bar), toast, tabs, key-hint bar — or mapping web UI vocabulary to terminal equivalents. Covers state/render/hit-test contracts, keyboard, mouse and touch behavior, CJK width, theming, and crate-vs-self-write.
 allowed-tools: Read, Grep, Glob
 metadata:
-  version: "1.1.2"
+  version: "1.2.0"
   capabilities: "audit guide"
 ---
 
@@ -52,6 +52,9 @@ project, then the spec of the component you are building.
 | Mobile shell (phone terminals: app bar, tab bar, FAB, snackbar undo, pull-to-refresh) | [references/components/mobile-shell.md](references/components/mobile-shell.md) | Specified |
 | Bottom sheet / action sheet | [references/components/bottom-sheet.md](references/components/bottom-sheet.md) | Specified |
 | Swipe actions (row reveal) | [references/components/swipe-actions.md](references/components/swipe-actions.md) | Specified |
+| Key-hint bar (status-line key legend, clickable hints) | [references/components/key-hint-bar.md](references/components/key-hint-bar.md) | Specified |
+| Toast (corner notices, expiry, sticky errors) | [references/components/toast.md](references/components/toast.md) | Specified |
+| Progress bar / spinner (job state, unknown vs known size) | [references/components/progress-spinner.md](references/components/progress-spinner.md) | Specified |
 | Everything else in the web UI vocabulary | [references/catalog.md](references/catalog.md) | Mapped, not yet specified |
 
 ## References

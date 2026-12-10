@@ -31,7 +31,7 @@ Spec status: **Specified** (has a spec under `components/`), **Mapped** (row onl
 | Dialog | Modal with message + action buttons; confirm | Direct | [modal-dialog](components/modal-dialog.md) | Specified |
 | Tooltip | Hover popup (mouse) or status-line hint for the focused control (keyboard) | Adapt | self-write | Mapped |
 | Dropdown | Anchored menu below/above its trigger | Direct | [menu-dropdown](components/menu-dropdown.md) | Specified |
-| Toast | Corner overlay, auto-expiring, never takes focus | Direct | `ratatui-toaster` or self-write | Mapped |
+| Toast | Corner overlay, auto-expiring, never takes focus | Direct | [toast](components/toast.md); `ratatui-toaster` | Specified |
 | Snackbar | Bottom row with one action (UNDO), auto-expiring; replaces confirm dialogs on mobile | Direct | [mobile-shell](components/mobile-shell.md) | Specified |
 | Bottom sheet / action sheet | Bottom-anchored menu over a scrim, grabber toggles the detent; context menu on touch | Direct | [bottom-sheet](components/bottom-sheet.md) | Specified |
 
@@ -63,7 +63,7 @@ Spec status: **Specified** (has a spec under `components/`), **Mapped** (row onl
 |---|---|---|---|---|
 | Badge | One-cell glyph (`●`, count) beside a label | Direct | self-write | Mapped |
 | Chip / Tag | Short styled span, optionally clickable filter | Direct | self-write | Mapped |
-| Progress bar / Spinner | `Gauge` / `LineGauge`; throbber | Direct | built-in, `throbber-widgets-tui` | Mapped |
+| Progress bar / Spinner | `Gauge` / `LineGauge`; throbber | Direct | [progress-spinner](components/progress-spinner.md); built-in, `throbber-widgets-tui` | Specified |
 | Avatar | — | Skip | — | — |
 
 ## Terminal-only components (not in the web list)
@@ -72,7 +72,7 @@ These carry most of a TUI's usability and have no web-list row.
 
 | Component | Purpose | Spec / crate | Status |
 |---|---|---|---|
-| Key-hint bar | Persistent list of currently valid keys (`wens-dev-principles ui.global-keys`) | self-write | Mapped |
+| Key-hint bar | Persistent list of currently valid keys (`wens-dev-principles ui.global-keys`) | [key-hint-bar](components/key-hint-bar.md) | Specified |
 | Command palette | Fuzzy-filtered list of every action | self-write over [menu-dropdown](components/menu-dropdown.md) + input | Mapped |
 | Focus cycling | Tab/Shift-Tab between regions; one visible focus (`ui.focus-visible`) | `rat-focus` or self-write | Mapped |
 | Scroll viewport + scrollbar | Sticky-cursor list scrolling (`ui.sticky-cursor`) | built-in `Scrollbar`, `tui-scrollview` | Mapped |

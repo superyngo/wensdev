@@ -356,3 +356,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - docs(plan): BACKLOG re-verified T1–T3 against wens-tui-lab and rewrote T1/T2/T3 acceptance to the owner's 2026-12-09 decisions (lab is the example repo and gallery; specs written from lab code; unpublished workspace crate); new T21 (`skeleton.py` pins lack the rule text); ratatui Watching row re-read (0.30.2, 0.31 unreleased). Same pass, outside this repo: live old principle-number citations fixed (sshi `d2dbc7a`, wens-tui-lab `5114bf0`; frozen records left as is), wenest `97d62cb` and macmini-ops `70a9a09` re-pinned to repo-guides 3.1.0, wens-tui-lab `7bf0a10` adopts repo-guides 3.1.0 profile dev
 - fix(repo-guides): 3.1.1 — `scripts/skeleton.py` pins in `AGENTS.md` carry the template's rule text (core) and the profile Conduct table's Rule text, not a "see references" stub; close T21
 - docs(tui-components): 1.1.2 — every component spec's Acceptance ends with a `Lab:` paragraph (wens-tui-lab files, symbols, tests); the lab gains a gallery mode with sidebar-nav and toggle-tree (`dd4f2a3`) and tests for every earlier Acceptance item (`5af8a50`); close T1
+
+### 2026-12-10
+
+- docs(tui-components): 1.2.0 — key-hint-bar, toast and progress-spinner specs written from wens-tui-lab (`90e65c6`..`a80d4ee`, 126 tests); catalog rows Specified; T3 batch a

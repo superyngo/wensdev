@@ -1,5 +1,14 @@
 # Changelog — tui-components
 
+## [1.2.0] - 2026-12-10
+
+- Adds three component specs, each written from a wens-tui-lab implementation with a test per
+  Acceptance item (T3 batch a): `key-hint-bar.md` (hints derived from state, priority layout
+  that drops whole hints, click = keystroke), `toast.md` (corner stack, info/warning expiry,
+  sticky errors, `ctrl-x` keyboard dismissal, below overlays), `progress-spinner.md` (job
+  state machine, spinner while the size is unknown, gauge once known). Catalog rows Toast,
+  Progress bar / Spinner and Key-hint bar are now Specified; SKILL.md indexes them.
+
 ## [1.1.2] - 2026-12-09
 
 - Every component spec (all nine) ends its Acceptance with a `Lab:` paragraph naming the
