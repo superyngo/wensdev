@@ -9,7 +9,7 @@ last checked against the tree — not when it was opened.
 
 | ID | Opened | Verified | Pri | Finding | Evidence | Effort | Acceptance |
 |---|---|---|---|---|---|---|---|
-| T29 | 2026-12-10 | 2026-12-10 | P2 | No profile fits general project work on a company machine, and repo-guides assumes git, a known toolset, and no installed skills | `docs/spec/2026-12-10-repo-guides-work-profile-and-skills.md` (Approved); phase 1 shipped as repo-guides 4.2.0 (`docs/plan/2026-12-10-repo-guides-4.2.0.md`) | L | Spec approved; repo-guides 4.2.0 (VCS-optional core, survey, skill install) and 4.3.0 (`work` profile) shipped; `local-resources`, `office-automation`, `outlook-ops` shipped, each from its own spec |
+| T29 | 2026-12-10 | 2026-12-10 | P2 | No profile fits general project work on a company machine, and repo-guides assumes git, a known toolset, and no installed skills | `docs/spec/2026-12-10-repo-guides-work-profile-and-skills.md` (Approved); phase 1 shipped as repo-guides 4.2.0 (`docs/plan/2026-12-10-repo-guides-4.2.0.md`), phase 2 as 4.3.0 (`docs/plan/2026-12-10-repo-guides-4.3.0.md`) | L | Spec approved; repo-guides 4.2.0 (VCS-optional core, survey, skill install) and 4.3.0 (`work` profile) shipped; `local-resources`, `office-automation`, `outlook-ops` shipped, each from its own spec |
 
 ## Pending verification
 

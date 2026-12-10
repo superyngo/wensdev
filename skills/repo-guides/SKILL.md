@@ -1,10 +1,10 @@
 ---
 name: repo-guides
-description: "Per-repo guide = document layout plus the agent conduct paired with it, by profile — dev (software), ops (running systems), nest (personal base). Stable rule IDs (docs.*, conduct.*, <profile>.*), each conduct rule naming the record it leaves. Use when initializing or upgrading a repo's CONTEXT.md, AGENTS.md/CLAUDE.md and docs/ skeleton, when a repo declares `Guide: repo-guides`, when deciding where a document or finding goes, or how an agent must act (approval, recording, remote access) in that repo."
+description: "Per-repo guide = document layout plus the agent conduct paired with it, by profile — dev (software), ops (running systems), nest (personal base), work (employer project base). Stable rule IDs (docs.*, conduct.*, <profile>.*), each conduct rule naming the record it leaves. Use when initializing or upgrading a repo's CONTEXT.md, AGENTS.md/CLAUDE.md and docs/ skeleton, when a repo declares `Guide: repo-guides`, when deciding where a document or finding goes, or how an agent must act (approval, recording, remote access) in that repo."
 argument-hint: "[init|audit|update|archive]"
 allowed-tools: Read, Grep, Glob, Bash, Write, Edit
 metadata:
-  version: "4.2.0"
+  version: "4.3.0"
   capabilities: "init audit update guide workflow"
 ---
 
@@ -69,6 +69,7 @@ the two applies. Where they are silent, or both can be followed, the guide appli
 | Set up a new repo, or move one from `repo-docs` | `docs.entry`, `docs.folder-set`, `docs.profile`, `docs.vcs`, `docs.workstation` | [procedures.md](references/procedures.md) §Initialize, [migrations/](references/migrations/from-repo-docs.md) |
 | Install an outside skill, or keep a repo with no remote | `docs.skill-source`, `docs.backup-destination`, the profile's remote rule | [skills.md](references/skills.md), procedures §Initialize |
 | Write `CONTEXT.md` or the agent instruction file | `docs.entry`, `docs.instruction-index`, `docs.instruction-file`, `docs.authorization-list` | [templates.md](references/templates.md) |
+| Start a `work` project, or register an existing folder | `work.ask-location`, `work.project-index` | procedures §New project, §Adopt |
 | Move a nest `incubator/` project into its own repo | `docs.folder-set`, `docs.one-home` | procedures §Fledge |
 | Decide where a document, finding, or follow-up goes | `docs.route-finding`, `docs.one-home`, `docs.reference-current`, `docs.note`, `docs.backlog` | procedures §Route a finding |
 | Write a spec, plan, debug, or audit record | `docs.freeze`, `docs.status-line`, `docs.filename-lifecycle` | templates §Status line |
@@ -80,7 +81,7 @@ the two applies. Where they are silent, or both can be followed, the guide appli
 
 ## Profiles
 
-One registry: [references/profiles/README.md](references/profiles/README.md) (`dev`, `ops`, `nest`).
+One registry: [references/profiles/README.md](references/profiles/README.md) (`dev`, `ops`, `nest`, `work`).
 
 ## Citation and versioning
 
@@ -103,8 +104,8 @@ One registry: [references/profiles/README.md](references/profiles/README.md) (`d
 ## Extending
 
 - **Rule:** add a row to the right table with a new ID. Core only if it holds for every profile.
-- **Profile:** follow the contract in [profiles/README.md](references/profiles/README.md); build it
-  from one real repo's practice.
+- **Profile:** follow the contract in [profiles/README.md](references/profiles/README.md); unproven
+  points go in its `## Open`.
 - **Lifecycle class:** add a row to [core/classes.md](references/core/classes.md) and at least one
   rule whose `Leaves:` names it.
 

@@ -1,14 +1,16 @@
 #!/usr/bin/env python3
-"""Lays down the repo-guides skeleton (procedures.md §Initialize) for a `dev` or `ops` repo:
+"""Lays down the repo-guides skeleton (procedures.md §Initialize) for a `dev`, `ops`, or `work` repo:
 CONTEXT.md, AGENTS.md, CLAUDE.md, CHANGELOG.md, the profile's folders with a stub README each,
 docs/note/ in every profile, docs/tmp/.gitkeep, scripts/README.md, the BACKLOG, and (with --vcs git) .gitignore.
+`work` lays down the dev folder set for work on the base itself, plus NOW.md, service-inbox/,
+projects/README.md, the seeded playbooks, docs/reference/resources/, and docs/reference/security.md.
 Create-if-absent: an existing file is left untouched and listed as
 skipped, so running this again on an already-initialized repo creates nothing.
 
 Reads this skill's own references/ at run time (templates.md markers, versions and pinned-rule text, the
 profile's MUST rules and Layout table) — nothing here is a copy of their text.
 
-Usage: uv run --python 3.14 python3 skeleton.py <repo> --profile dev|ops [--vcs git|none]
+Usage: uv run --python 3.14 python3 skeleton.py <repo> --profile dev|ops|work [--vcs git|none]
 """
 import argparse
 import re
@@ -39,6 +41,20 @@ def template_pins():
     text = (SKILL / "references/templates.md").read_text(encoding="utf-8")
     block = text.split("repo-guides template instructions v")[1].split("```")[0]
     return dict(re.findall(r"^- `([a-z]+\.[a-z-]+)` — (.+)$", block, re.M))
+
+
+def template_body(name, version):
+    """The fenced body of templates.md's `name` template, its marker stamped with @version."""
+    text = (SKILL / "references/templates.md").read_text(encoding="utf-8")
+    body = re.search(r"```markdown\n(<!-- repo-guides template " + name + r" v\d+) -->\n(.*?)\n```", text, re.S)
+    return f"{body.group(1)} @{version} -->\n{body.group(2)}\n"
+
+
+def playbook_seeds():
+    """{type: [stage, ...]} from the seed-stage table after the playbook template."""
+    text = (SKILL / "references/templates.md").read_text(encoding="utf-8")
+    block = text.split("Seed stages")[1].split("\n## ")[0]
+    return {t: [x.strip() for x in st.split(";")] for t, st in re.findall(r"^\| `([a-z-]+)` \| (.+?) \|$", block, re.M)}
 
 
 def conflict_line():
@@ -93,7 +109,7 @@ def main(repo, profile, vcs="git"):
     prof_musts = must_ids(SKILL / f"references/profiles/{profile}.md")
 
     folders, backlog_rel = [], "plan/BACKLOG.md"
-    for folder, cls, holds in layout_rows(profile):
+    for folder, cls, holds in layout_rows("dev" if profile == "work" else profile):
         if "optional" in holds.lower() or "<" in folder:
             continue  # service-inbox/ (ops, optional), plan/<ROLL-UP>.md (a pattern, not a file)
         if folder.endswith("BACKLOG.md"):
@@ -103,7 +119,9 @@ def main(repo, profile, vcs="git"):
     # Never mapped away by any profile (profiles/README.md §File contract); not in a Layout table.
     folders.append(("adr", "Decision", "Decisions expensive to reverse, never edited, only superseded."))
     folders.append(("memo", "Human-owned", "The human's notes; not canonical, agents write only on request."))
-    if "note" not in [n for n, _, _ in folders]:  # dev lists note/ as optional; it is laid down anyway
+    if profile == "work":  # work's note/ holds domain knowledge (profiles/work.md Layout)
+        folders.append(("note", "Living canonical", "Domain knowledge: one folder per domain; its `README.md` holds principles, taste, and heuristics; topic notes end in `## Cases`."))
+    elif "note" not in [n for n, _, _ in folders]:  # dev lists note/ as optional; it is laid down anyway
         folders.append(("note", "Living canonical", "Topic knowledge true beyond this repo; each note ends with `## Cases`."))
 
     for name, cls, holds in folders:
@@ -113,7 +131,13 @@ def main(repo, profile, vcs="git"):
         elif name == "note":
             body = f"# Notes\n\n{holds}\n\n| Note | Topic |\n|---|---|\n"
         else:
-            body = f"# {title}\n\n{holds}\n\n## In progress\n\n(none yet)\n"
+            index = ""
+            if profile == "work" and name == "reference":
+                index = ("| File | Holds |\n|---|---|\n| [glossary.md](glossary.md) | Terms |\n"
+                         "| [security.md](security.md) | Company policy summary |\n"
+                         + "".join(f"| [playbooks/{k}.md](playbooks/{k}.md) | Playbook: {k} |\n" for k in playbook_seeds())
+                         + "| [resources/](resources/README.md) | Resource indexes |\n\n")
+            body = f"# {title}\n\n{holds}\n\n{index}## In progress\n\n(none yet)\n"
         write_if_absent(repo / "docs" / name / "README.md", body, created, skipped)
 
     backlog_body = (
@@ -134,6 +158,10 @@ def main(repo, profile, vcs="git"):
                      created, skipped)
 
     rows = [f"| `docs/{n}/` | {h} | {canon(c)} | {c} |" for n, c, h in folders]
+    if profile == "work":
+        rows += ["| [`NOW.md`](NOW.md) | This week's focus, deadlines, `## Recurring` | No, live state | Living tracker |",
+                 "| `service-inbox/` | Mail flagged for follow-up, script output, unfiled lines | No | Capture queue |",
+                 "| [`projects/`](projects/README.md) | One folder per project; the index lists external and linked ones; `files/` Outside git, backed up per `Backup:` | Yes | Living canonical |"]
     rows.append(f"| `docs/{backlog_rel}` | The one open-work tracker | No, live state | Living tracker |")
     rows.append("| `docs/tmp/` | Scratch; `<agent>-scratch/` gitignored (git); `snapshots/` task snapshots | No | Scratch |")
     rows.append("| [`scripts/`](scripts/README.md) | Reusable tools, each with a header | Yes, for what it runs | Living canonical |")
@@ -177,19 +205,21 @@ def main(repo, profile, vcs="git"):
     write_if_absent(repo / "docs/reference/glossary.md",
                      "# Glossary\n\nTerms for this repo's own domain vocabulary.\n", created, skipped)
 
-    gi, line = repo / ".gitignore", "docs/tmp/*-scratch/"
+    if profile == "work":
+        work_files(repo, version, created, skipped)
+
+    gi = repo / ".gitignore"
+    lines = ["docs/tmp/*-scratch/"] + (["service-inbox/*", "!service-inbox/README.md", "projects/*/files/"] if profile == "work" else [])
     if vcs == "none":
         pass  # no VCS: nothing to ignore (docs.tmp)
-    elif gi.exists():
-        text = gi.read_text(encoding="utf-8")
-        if line in text.splitlines():
+    else:
+        text = gi.read_text(encoding="utf-8") if gi.exists() else ""
+        missing = [ln for ln in lines if ln not in text.splitlines()]
+        if not missing:
             skipped.append(str(gi))
         else:
-            gi.write_text(text.rstrip("\n") + f"\n{line}\n", encoding="utf-8")
-            created.append(f"{gi} (appended)")
-    else:
-        gi.write_text(line + "\n", encoding="utf-8")
-        created.append(str(gi))
+            gi.write_text((text.rstrip("\n") + "\n" if text else "") + "\n".join(missing) + "\n", encoding="utf-8")
+            created.append(f"{gi}" + (" (appended)" if text else ""))
 
     print(f"created: {len(created)}")
     for c in created:
@@ -198,17 +228,37 @@ def main(repo, profile, vcs="git"):
     return 0
 
 
+def work_files(repo, version, created, skipped):
+    """The `work` paths outside the core folder set (profiles/work.md Layout)."""
+    write_if_absent(repo / "NOW.md",
+                     "# NOW\n\nWeek of YYYY-MM-DD\n\n## Focus\n\n| Item | Project | Due |\n|---|---|---|\n\n"
+                     "## Deadlines ahead\n\n## Recurring\n\n| Duty | Cadence | Next |\n|---|---|---|\n", created, skipped)
+    write_if_absent(repo / "service-inbox/README.md",
+                     "# Service inbox\n\nMail flagged for follow-up, script output, and the owner's unfiled lines "
+                     "(`docs.service-inbox`). Triaged at session start; each item is filed, then removed.\n", created, skipped)
+    write_if_absent(repo / "projects/README.md",
+                     "# Projects\n\nOne row per project (`work.project-index`); a linked repo is a link only.\n\n"
+                     "| Id | Type | Location | Location (variables) | Status |\n|---|---|---|---|---|\n", created, skipped)
+    for kind, stages in playbook_seeds().items():
+        body = template_body("playbook", version).replace("<type>", kind)
+        body = body.replace("1. <stage>", "\n".join(f"{i}. {s}" for i, s in enumerate(stages, 1)))
+        write_if_absent(repo / f"docs/reference/playbooks/{kind}.md", body, created, skipped)
+    write_if_absent(repo / "docs/reference/resources/README.md",
+                     "# Resources\n\nIndexes of file stores, bookmarks, mail folders, and file-type routes, "
+                     "written through `local-resources`.\n\n| Index | Covers |\n|---|---|\n", created, skipped)
+    write_if_absent(repo / "docs/reference/security.md", template_body("security", version), created, skipped)
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("repo", type=Path)
-    ap.add_argument("--profile", required=True, choices=["dev", "ops", "nest"])
+    ap.add_argument("--profile", required=True, choices=["dev", "ops", "nest", "work"])
     ap.add_argument("--vcs", choices=["git", "none"],
                     help="from the survey (docs.vcs); default: an existing CONTEXT.md's VCS: line, else git")
     args = ap.parse_args()
     if args.profile == "nest":
-        print("nest is not laid out by this script: its areas/, NOW.md, and incubator/ shape is "
-              "built from one real repo's practice (profiles/README.md §Adding a profile), and "
-              "~/wenest, the one nest repo, already exists. See references/profiles/nest.md.")
+        print("nest is not laid out by this script: its areas/, NOW.md, and incubator/ shape comes "
+              "from ~/wenest, the one nest repo, which already exists. See references/profiles/nest.md.")
         sys.exit(1)
     repo = args.repo.resolve()
     vcs = args.vcs

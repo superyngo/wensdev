@@ -33,7 +33,7 @@ shape in [`docs/reference/skill-anatomy.md`](docs/reference/skill-anatomy.md)).
 |---|---|
 | `wens-dev-principles` | UI, CLI, debugging, performance, and multi-agent principles |
 | `repo-docs` | Retired (ADR 0014): kept read-only to resolve old `repo-docs <n>` citations; use `repo-guides` |
-| `repo-guides` | Per-repo guide: document layout plus paired agent conduct by profile (dev, ops, nest), stable rule IDs; successor to `repo-docs` |
+| `repo-guides` | Per-repo guide: document layout plus paired agent conduct by profile (dev, ops, nest, work), stable rule IDs; successor to `repo-docs` |
 | `rust-crossplatform-app` | One Rust core shipping to CLI/TUI/web/desktop/mobile/extension |
 | `tui-components` | ratatui component specs: menu, modal, toggle tree, sidebar, split panes, floating windows, mobile view; web-UI vocabulary mapped to TUI |
 | `ui-design` | Design-first static mock-ups: tokens, page layout, TypeScript states, review, handoff to GPUI/web |

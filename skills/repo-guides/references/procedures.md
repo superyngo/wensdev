@@ -11,11 +11,13 @@ Survey → Skeleton → Skills → Backup.
 can run. It is held until the skeleton exists, then written to `docs/reference/workstation.md`
 (`docs.workstation`).
 
-**Skeleton.** `dev` and `ops`:
-`uv run --no-python-downloads --python 3.14 python3 <skill dir>/scripts/skeleton.py <repo> --profile dev|ops --vcs git|none`
-(or any Python 3 the survey found; the script uses only the standard library) lays down steps 1-5 below, create-if-absent — safe to run again, and to run after hand-editing
+**Skeleton.** `dev`, `ops`, and `work`:
+`uv run --no-python-downloads --python 3.14 python3 <skill dir>/scripts/skeleton.py <repo> --profile dev|ops|work --vcs git|none`
+(or any Python 3 the survey found; the script uses only the standard library) lays down steps 1-6 below, create-if-absent — safe to run again, and to run after hand-editing
 some of it. Without Python, the agent lays them down by hand from [templates.md](templates.md).
-`nest` is not scripted (built from one real repo's practice; see profiles/nest.md).
+`nest` is not scripted (see profiles/nest.md). In `work`, the base path follows
+`work.base-local`, judged from the survey's sync-folder line, and the owner fills
+`docs/reference/security.md` before the Skills phase.
 
 1. `docs/reference/glossary.md` (`docs.glossary`).
 2. The folder set or the profile's layout, each `README.md` stub with an empty `## In progress`;
@@ -25,14 +27,20 @@ some of it. Without Python, the agent lays them down by hand from [templates.md]
    line stamped with this skill's `metadata.version`, `VCS:` from the survey; `CLAUDE.md` is the
    line `@AGENTS.md`.
 4. `CHANGELOG.md` with only `## [Unreleased]`; the empty backlog.
-5. Where VCS is git: `.gitignore` with `docs/tmp/*-scratch/`.
+5. Where VCS is git: `.gitignore` with `docs/tmp/*-scratch/`; in `work` also `service-inbox/*`,
+   `!service-inbox/README.md`, and `projects/*/files/`.
+6. In `work`: `NOW.md`, `service-inbox/README.md`, `projects/README.md`,
+   `docs/reference/resources/README.md` (shapes in `skeleton.py` `work_files`), the three seeded
+   playbooks from the `playbook` template and its seed table, and `docs/reference/security.md`
+   from the `security` template.
 
 **Skills.** Read [skills.md](skills.md) for the profile and drop entries whose `Requires`
 the survey fails. For each remaining entry, skip it if the agent already offers the skill;
 otherwise ask the owner. Download only what the owner approves, at the pinned ref (a download is
 a remote connection, `conduct.approve-change`), then record it (`docs.skill-source`) and confirm
 the instruction file points to `## Skills` (`docs.repo-skills`), since not every agent tool loads
-`.agents/skills/`.
+`.agents/skills/`. A `work` repo fetches into `docs/tmp/` first, reports the skill's scripts and
+network calls, and installs on a second approval (`work.approved-software`).
 
 **Backup.** In dev, propose a remote (`dev.remote`). With no remote, the owner names the destination or declines with a reason
 (`docs.backup-destination`).
@@ -58,7 +66,7 @@ optional. It records only what a decision uses: each item maps to a `Requires` t
 
 Never in the survey: `Win32_Product` (it triggers MSI repair), `-ExecutionPolicy Bypass`,
 `-EncodedCommand`, WSH scripts, network calls, installs (uv can fetch Python without admin; that
-is an install, gated by `conduct.approve-change`), starting Office apps, reading file or mail
+is an install, gated by `conduct.approve-change` and, in `work`, `work.approved-software`), starting Office apps, reading file or mail
 content. Browser profile display names and sync-folder names can carry a person's or company's
 name; they are recorded as directory ids and environment-variable paths.
 
@@ -89,6 +97,44 @@ A nest `incubator/<name>/` becomes its own repo once the owner approves (profile
 - [ ] The new repo passes §Initialize's checklist.
 - [ ] Every file of `incubator/<name>/` has a home in the new repo or was dropped by the owner.
 - [ ] The nest index area links the new repo; no fact is left in both places.
+
+## New project
+
+`work` only.
+
+1. Ask the type (a playbook) and the location (`work.ask-location`).
+2. Create `projects/<YYYY>-<kebab>/` from the `project-readme` template, with a `BACKLOG.md` of
+   Open, Awaiting external, Watching, Done;
+   add its row to `projects/README.md`.
+3. For an outside location, create the folder only on approval, then run [§Adopt](#adopt)
+   steps 4–6.
+
+- [ ] `README.md` has `Location:` and `Type:`; `projects/README.md` lists the project.
+
+## Adopt
+
+Registering an existing folder the owner names as an external project. `work` only; nest may use
+it later. The agent never scans for folders.
+
+1. Look at the folder read-only.
+2. If it has a `CONTEXT.md` with `Guide:`, it is a linked repo: add a link row to
+   `projects/README.md` and stop.
+3. Create `projects/<id>/`, seeded from what the owner confirms; add its row to
+   `projects/README.md` (`Location` absolute and in variable form).
+4. Propose the pointer file (template `pointer`). Name any sharing or sync on the folder (the
+   pointer exposes the base path), and wait for approval. If an `AGENTS.md` or `CLAUDE.md`
+   already exists, write nothing and report it.
+5. Write `AGENTS.md`: prose naming the base path, the absolute path of `<base>/CONTEXT.md`,
+   `projects/<id>/`, that relative links in the imported file resolve against `<base>`, and
+   "records go to the base"; it ends with `@<base>/AGENTS.md` (spaces escaped `\ `), which only
+   Claude Code follows, so the prose alone must suffice for other tools. Claude Code loads the import only after
+   the owner allows external imports in that folder's first interactive session (`claude -p`
+   never asks, and skips it). Write `CLAUDE.md` = `@AGENTS.md`.
+6. Write a log entry "adopted" with the path and whether a pointer was written.
+
+- [ ] `Location:` is the real absolute path; `projects/README.md` adds its environment-variable
+      form.
+- [ ] Both pointer files were written, or neither, and the log says which.
 
 ## Update
 
@@ -184,7 +230,10 @@ rg --files-without-match '^Status: ' docs/{spec,plan,debug,audit} --max-depth 1 
 Structure: every file indexed, filenames match their lifecycle, links and inline-code paths
 resolve, no History or TODO in reference. Accuracy: re-count counted claims, check behavior claims
 against reality and against other documents, diff the changelog against reference; `CLAUDE.md`
-is `@AGENTS.md` (`docs.instruction-file`). Land it as
+is `@AGENTS.md` (`docs.instruction-file`). In `work`, the location check, report only: an
+external project's `Location:` resolves and, where its adopt log says a pointer was written,
+both pointer files exist and match the `pointer` template; a linked repo's path resolves and its `CONTEXT.md` still has `Guide:` (if not, ask
+whether to [Adopt](#adopt) it). Land it as
 `docs/audit/YYYY-MM-DD-documentation-audit.md` and schedule the defects. Version: the `Guide:`
 line and template markers against this skill's `metadata.version`; anything behind is a defect
 whose fix is [§Update](#update).

@@ -86,6 +86,110 @@ variables. Re-survey a section when a tool it lists turns out wrong.
 | Sync folders | | | | Documents synced? |
 ```
 
+## Project `README.md` (`work`: `projects/<id>/README.md`)
+
+```markdown
+<!-- repo-guides template project-readme v1 -->
+# <Project title>
+
+Location: base
+Type: <playbook, e.g. research-report>
+Status: In progress
+
+## Goal
+
+## Stakeholders
+
+| Role | Interest |
+|---|---|
+
+## Current state
+
+## Deliverables
+
+Where each deliverable lives (`files/`, or a path under `Location:`), and its latest version.
+```
+
+`Location:` is `base` or the real absolute path (`work.ask-location`); the log, backlog, and
+decisions sit beside this file (`work.project-index`).
+
+## Playbook (`work`: `docs/reference/playbooks/<type>.md`)
+
+```markdown
+<!-- repo-guides template playbook v1 -->
+# Playbook: <type>
+
+When a project of this type runs. Lessons from retrospectives edit the stage they belong to
+(`work.retrospective`); no client names or figures (`work.portable-knowledge`).
+
+## Stages
+
+1. <stage>
+
+## Checklist
+
+## Deliverables
+
+## Pitfalls
+
+## Domain notes
+```
+
+Seed stages, filled into `## Stages` at init and refined by real projects:
+
+| Type | Stages |
+|---|---|
+| `research-report` | Question and scope; Sources; Analysis; Draft; Review; Deliver |
+| `event-plan` | Goal and audience; Budget and venue; Program and speakers; Invitations; Run of show; Follow-up |
+| `product-design` | Problem and users; Requirements; Concepts; Prototype and review; Specification; Handoff |
+
+## Security summary (`work`: `docs/reference/security.md`)
+
+```markdown
+<!-- repo-guides template security v1 -->
+# Security
+
+Company policy as it binds this base. Each line links its source; the owner fills this at init,
+before any install (`work.approved-software`).
+
+## Sources
+
+## Data classes and labels
+
+| Label | May go to | Never to |
+|---|---|---|
+
+## Approved tools
+
+## Approved services
+
+## Approved remotes
+
+## Standing deletions
+
+none
+```
+
+## Pointer file (`work`: an external project's folder)
+
+`AGENTS.md`:
+
+```markdown
+<!-- repo-guides template pointer v1 -->
+# AGENTS
+
+This folder holds the production files of project `<id>`. Its records live in the base at
+`<base>`: start at `<base>/CONTEXT.md`, and write progress (backlog, log, decisions) to
+`<base>/projects/<id>/`, never here. Relative links in the imported file below resolve against
+`<base>`. Records go to the base.
+
+@<base>/AGENTS.md
+```
+
+`CLAUDE.md` is the line `@AGENTS.md`. `<base>` is the real absolute path, spaces escaped `\ `
+in the import line only; only Claude Code follows the import, so the prose must suffice alone.
+Both files are written or neither (procedures §Adopt).
+
 ## Agent instruction file (`AGENTS.md`)
 
 ```markdown

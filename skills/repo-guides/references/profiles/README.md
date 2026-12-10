@@ -8,6 +8,7 @@ mixed content is handled by that profile's layout, never by stacking profiles.
 | `dev` | The repo ships software: code, a build, releases or versions | [dev.md](dev.md) |
 | `ops` | The repo runs existing systems: hosts, services, accounts, patches, compliance; no releases | [ops.md](ops.md) |
 | `nest` | The repo is a person's base, organized by subject, with an agent as assistant | [nest.md](nest.md) |
+| `work` | The repo is a person's base for project work on an employer's machine, under company security policy | [work.md](work.md) |
 
 ## File contract
 
@@ -27,5 +28,5 @@ rule; `reference/`, `adr/`, `tmp/`, `memo/`, and `note/` are never mapped away.
 
 ## Adding a profile
 
-Build it from one real repo's practice. Write `<name>.md` to the contract, add a row above, use
+State what is not yet proven by a real repo in its `## Open`. Write `<name>.md` to the contract, add a row above, use
 `<name>.*` as its rule namespace, and add a changelog entry. Adding a profile is a MINOR version bump.

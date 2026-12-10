@@ -1,5 +1,29 @@
 # Changelog — repo-guides
 
+## [4.3.0] - 2026-12-10
+
+MINOR: a new profile; its MUST rules bind only repos that declare `Profile: work`. Spec: wensdev
+`docs/spec/2026-12-10-repo-guides-work-profile-and-skills.md` §Phase 2 (T29); ADR 0018.
+
+- New profile `work` (`references/profiles/work.md`): a person's base for project work on an
+  employer's machine. Five MUST (`work.send-gate`, `work.data-boundary`, `work.classify-first`,
+  `work.approved-software`, `work.endpoint-safe`) and eleven SHOULD rules; projects in the base or
+  external with a pointer file; playbooks, domain notes, and a learning loop.
+- procedures: new §New project and §Adopt (`work`; nest may use Adopt later); §Initialize names
+  `work.base-local`, fills `security.md` before the Skills phase, and checks each install against
+  `work.approved-software`; §Documentation audit gains the `work` location check.
+- A new profile no longer needs a real repo first; it states unproven points in `## Open`
+  (profiles/README.md, SKILL.md §Extending, procedures §Initialize, `skeleton.py`).
+- `scripts/skeleton.py --profile work`: the dev folder set, `NOW.md`, `service-inbox/` (ignored
+  except `README.md` with git), `projects/README.md`, three seeded playbooks,
+  `docs/reference/resources/`, and `docs/reference/security.md`.
+
+### Artifacts
+
+- New `project-readme` v1, `playbook` v1 (with seed stages for `research-report`, `event-plan`,
+  `product-design`), `security` v1, and `pointer` v1. `update` carries none of them to dev, ops,
+  or nest repos.
+
 ## [4.2.0] - 2026-12-10
 
 MINOR: a compliant git repo stays compliant; `update` offers the new SHOULD rules. Spec: wensdev

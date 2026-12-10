@@ -126,7 +126,7 @@ _Avoid_: Principle (for repo-guides), guideline, policy
 
 **Namespace** (repo-guides):
 The prefix of a **Rule** ID: `docs` (layout and lifecycle), `conduct` (core agent conduct), or a
-profile name (`dev`, `ops`, `nest`). A rule is core only if it applies under every registered profile.
+profile name (`dev`, `ops`, `nest`, `work`). A rule is core only if it applies under every registered profile.
 _Avoid_: Area, domain, category
 
 **User-level instructions**:
@@ -176,3 +176,27 @@ A **Recommended skill** copied unmodified, with its license, into a repo's
 `.agents/skills/<name>/` and listed under `### Installed skills` (`docs.skill-source`). Unlike a
 **Repo skill** it is not hidden: it is meant to trigger.
 _Avoid_: Vendored skill, plugin
+
+**Base** (repo-guides):
+A person's single repo that indexes their projects, resources, and knowledge; `nest` and `work`
+each have one. It names the role, not a folder. External projects and linked repos are not part of
+it; it keeps their records.
+_Avoid_: Home repo, hub
+
+**External project** (repo-guides):
+A `work` project whose production files live outside the **Base**; its progress stays in the base's `projects/<id>/`.
+_Avoid_: Outside project
+
+**Linked repo** (repo-guides):
+A guide repo the **Base** lists in `projects/README.md` as a link only; its progress stays in that
+repo.
+_Avoid_: Sub-repo
+
+**Pointer file** (repo-guides):
+The pair in an **External project**'s folder: `AGENTS.md` (prose plus an import of
+`<base>/AGENTS.md`) and `CLAUDE.md` (`@AGENTS.md`). Both are written or neither.
+_Avoid_: Stub, redirect file
+
+**Adopt** (repo-guides):
+Registering an existing folder the owner names as an **External project** (procedures §Adopt).
+_Avoid_: Import, onboard

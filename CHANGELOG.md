@@ -419,3 +419,4 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   destination, Workstation survey, Recommended skill, Repo skill, Installed skill (T29 phase 1).
 - docs(plan): repo-guides 4.3.0 plan, T29 phase 2 (Draft)
 - chore(scripts): `--guide-repo` checks `Location:` in each `projects/*/README.md` of a `work` repo (T29 phase 2)
+- feat(repo-guides): 4.3.0 — `work` profile (5 MUST, 11 SHOULD), procedures §New project and §Adopt, location check in audit, templates `project-readme`, `playbook`, `security`, `pointer`, `skeleton.py --profile work`; a new profile no longer needs a real repo (ADR 0018); glossary gains Base, External project, Linked repo, Pointer file, Adopt (T29 phase 2)

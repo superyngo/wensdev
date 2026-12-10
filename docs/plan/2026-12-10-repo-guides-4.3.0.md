@@ -1,6 +1,6 @@
 # Plan: repo-guides 4.3.0 — the `work` profile (T29 phase 2)
 
-Status: Draft
+Status: Shipped (2026-12-10)
 
 Spec: [`../spec/2026-12-10-repo-guides-work-profile-and-skills.md`](../spec/2026-12-10-repo-guides-work-profile-and-skills.md)
 §Phase 2 (Approved). Backlog row: T29. Target: `repo-guides` 4.2.0 → 4.3.0 (MINOR: a new profile;
@@ -108,3 +108,20 @@ once fixed.
    needed.
 3. **`NOW.md` template:** nest has none; `work` adds `## Recurring`. Recommended: skeleton writes it
    inline (as `scripts/README.md` is), no template marker.
+
+## Results
+
+- §Adopt check on this Mac (Claude Code 2.1.340), base path with spaces: the pointer's
+  escaped-space import resolved to the base `AGENTS.md`. `claude -p` in the folder skipped it
+  (no prompt); after "Yes, allow external imports" in an interactive session, the base's codeword
+  was answered, and `claude -p` loaded it from then on. Recorded in procedures §Adopt step 5 and
+  profiles/work.md `## Open`.
+- The "existing `AGENTS.md` left untouched" check is agent conduct in §Adopt step 4; no script
+  writes pointer files, so there is nothing to run for it.
+- Review (`dev.diff-review`) fixes applied: by-hand init step 6 for `work`, `projects/*/files/`
+  ignored with git, §Adopt adds the index row (no `CONTEXT.md` path index), the spec's two-step
+  install wording, `work` named in the skill description and wensdev docs, and five nits.
+- **Open for the owner:** user-level instructions can still override the five `work` MUST rules;
+  the stricter-applies exception list (SKILL.md, `instructions` template) names only
+  `conduct.no-destroy`, `conduct.no-secrets`, `conduct.backup-outside-git`, `ops.remote-gate`.
+  Adding the `work` MUSTs needs an `instructions` bump and an ADR 0012 note; not in this release.
