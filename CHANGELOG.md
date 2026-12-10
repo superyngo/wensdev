@@ -400,3 +400,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   own `templates.md` are no longer read as the repo's copies.
 - `repo-docs` retired (T25, ADR 0014): description and live pointers say so (`repo-docs` 1.1.0,
   `slow-down` 1.0.2, `wens-dev-principles` 2.0.2); the files stay read-only for old citations.
+- docs(spec): repo-guides work profile and init survey (T29, Draft) —
+  `docs/spec/2026-12-10-repo-guides-work-profile-and-skills.md` plans three phases:
+  repo-guides 4.2.0 (VCS optional, remote policy per profile, workstation survey, recommended
+  skills installed at init), 4.3.0 (`work` profile with Adopt and pointer files), and new skills
+  `local-resources`, `office-automation`, `outlook-ops`.
