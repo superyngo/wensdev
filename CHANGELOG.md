@@ -405,3 +405,5 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   repo-guides 4.2.0 (VCS optional, remote policy per profile, workstation survey, recommended
   skills installed at init), 4.3.0 (`work` profile with Adopt and pointer files), and new skills
   `local-resources`, `office-automation`, `outlook-ops`.
+- docs(spec): T29 spec grill round (decisions 23–29) and approval; docs(plan): repo-guides 4.2.0
+  plan (T29 phase 1, Draft) — `docs/plan/2026-12-10-repo-guides-4.2.0.md`.
