@@ -209,10 +209,11 @@ def check_guide_repo(repo, rules, fails, skill):
     tmpl = {a: int(n) for _, a, n in MARKER.findall((skill / "references/templates.md").read_text(encoding="utf-8"))}
     for md in sorted(repo.rglob("*.md")):
         rel = md.relative_to(repo).as_posix()
-        if rel.startswith((".git/", "docs/tmp/")):
-            continue
+        if rel.startswith((".git/", "docs/tmp/")) or md.resolve() == (skill / "references/templates.md").resolve():
+            continue  # the template source itself is not a copy
+        body = re.sub(r"`[^`\n]*`", "", md.read_text(encoding="utf-8"))  # quoted examples are not markers
         for art, n, at in re.findall(r"<!--\s*repo-guides template ([a-z0-9-]+) v(\d+)(?: @(\d+\.\d+\.\d+))?\s*-->",
-                                     md.read_text(encoding="utf-8")):
+                                     body):
             if art not in tmpl:
                 fails.append(f"{rel}: unknown repo-guides template {art!r}")
             elif int(n) > tmpl[art]:

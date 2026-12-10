@@ -396,3 +396,5 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `repo-guides` 4.1.0 (T28, ADR 0013): the dev profile sweeps `docs/tmp/` monthly in a repo that
   cuts no releases; house-listings and sshdr keep their own cadence with `Overrides: docs.tmp`,
   wenskills adopts monthly.
+- `check_structure.py --guide-repo` (T27): template markers in inline code and in `repo-guides`'
+  own `templates.md` are no longer read as the repo's copies.
