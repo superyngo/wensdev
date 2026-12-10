@@ -374,3 +374,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   (ADR 0012); new procedures §Fledge for moving a nest `incubator/` project into its own repo
   with `init` first; `skeleton.py` also lays down `docs/note/`, `docs/tmp/.gitkeep`, and
   `scripts/README.md` in every profile.
+- `docs/reference/skill-anatomy.md`: the skill changelog's missing `[Unreleased]` section is
+  explained by the version bump on every payload commit, no longer by how skills are installed
+  (ADR 0012 decision 4; ADR 0009's decision unchanged).

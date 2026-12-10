@@ -96,8 +96,9 @@ Every commit that changes a skill's payload bumps `metadata.version` and adds a
 - `context` v1 → v2: what `update` must carry into an existing copy.
 ```
 
-The skill changelog has no `[Unreleased]` section: a skill commit is live once it lands (agm
-symlinks the skill). The repo `CHANGELOG.md` keeps its own form (ADR 0002).
+The skill changelog has no `[Unreleased]` section: every commit to a skill's payload bumps its
+version, so nothing is ever unreleased. How a skill is installed plays no part (ADR 0012). The
+repo `CHANGELOG.md` keeps its own form (ADR 0002).
 
 ## Artifact markers
 
