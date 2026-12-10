@@ -151,3 +151,7 @@ repo files disagree on a fact, report both and ask which holds before acting on 
 
 Any approved MAJOR proposals ship together as one MAJOR release, so the repos on the guide
 re-pin once.
+
+## Owner decision (2026-12-10)
+
+All seven proposals approved; P2 as option (b). Implementation is a separate step: BACKLOG T26.
