@@ -1,5 +1,23 @@
 # Changelog — repo-guides
 
+## [3.2.0] - 2026-12-10
+
+- User-level instructions (the file an agent tool loads for the user) are outside the guide.
+  `SKILL.md` §Layers: on a contradiction they win, except `conduct.no-destroy`,
+  `conduct.no-secrets`, `conduct.backup-outside-git`, and `ops.remote-gate`, where the stricter
+  applies (was: the stricter applies everywhere). `core/conduct.md` preamble no longer describes
+  how a global prompt is shared (wensdev ADR 0012).
+- New procedures §Fledge: a nest `incubator/` project runs §Initialize in its new repo first,
+  then its content is seeded into the new layout, with a checklist; `profiles/nest.md` links it.
+- `scripts/skeleton.py` and §Initialize lay down the whole structure up front: `docs/note/` in
+  every profile (dev listed it as optional), `docs/tmp/.gitkeep`, and root `scripts/README.md`
+  (`Tool | Purpose | Called by`), each indexed in `CONTEXT.md`. No rule change.
+
+### Artifacts
+
+- `instructions` v4 → v5: one line after "Follow the conduct…" stating the precedence of
+  user-level instructions.
+
 ## [3.1.1] - 2026-12-09
 
 - Fix: `scripts/skeleton.py` pinned each MUST rule in `AGENTS.md` as "`<id>` — see repo-guides

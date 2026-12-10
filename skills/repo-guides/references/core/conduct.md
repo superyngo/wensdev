@@ -4,10 +4,9 @@ How an agent acts in any repo on this guide. `Leaves` names the lifecycle class
 ([classes.md](classes.md)) of the record the rule produces, or `none` for a pure constraint.
 Every MUST row here is pinned in the repo's instruction file (`docs.instruction-index`).
 
-This guide is the home of every rule a repo relies on. An owner's global prompt (one file linked
-into each tool's user-level instructions) may add personal habits, such as request classification
-or tooling preferences. It reaches only that owner's tools on that machine; other machines, other
-people, and cloud or CI agents never see it. So a rule the repo needs is never held there alone.
+This guide is the home of every rule a repo relies on: the repo's instruction file is what every
+agent working in it reads. User-level instructions are not consulted when these rules are written;
+when they contradict one, SKILL.md §Layers says which wins.
 
 | ID | Grade | Rule | Leaves |
 |---|---|---|---|

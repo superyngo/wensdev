@@ -29,9 +29,10 @@ for a secret, only where it is kept is written (`conduct.no-secrets`). Tools liv
 
 **Fledging.** `incubator/README.md` holds the criteria for leaving the base (code with
 dependencies, a service, its own decisions, sessions of its own). When one holds, propose it; the
-owner decides. On approval: create the repo with `repo-guides init` (dev or ops) seeded from the
-folder, its first commit naming the origin; add a row to the matching index area; move
-`incubator/<name>/` to the OS trash. Its history stays in this repo's git log.
+owner decides. On approval, follow [procedures §Fledge](../procedures.md#fledge): `repo-guides init`
+(dev or ops) first, then the folder's content seeded into the new layout, the first commit naming
+the origin; then an index-area row here and `incubator/<name>/` to the OS trash. Its history stays
+in this repo's git log.
 
 ## Conduct
 

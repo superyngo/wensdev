@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Lays down the repo-guides skeleton (procedures.md §Initialize) for a `dev` or `ops` repo:
 CONTEXT.md, AGENTS.md, CLAUDE.md, CHANGELOG.md, the profile's folders with a stub README each,
-the BACKLOG, and .gitignore. Create-if-absent: an existing file is left untouched and listed as
+docs/note/ in every profile, docs/tmp/.gitkeep, scripts/README.md, the BACKLOG, and .gitignore. Create-if-absent: an existing file is left untouched and listed as
 skipped, so running this again on an already-initialized repo creates nothing.
 
 Reads this skill's own references/ at run time (templates.md markers, versions and pinned-rule text, the
@@ -38,6 +38,13 @@ def template_pins():
     text = (SKILL / "references/templates.md").read_text(encoding="utf-8")
     block = text.split("repo-guides template instructions v")[1].split("```")[0]
     return dict(re.findall(r"^- `([a-z]+\.[a-z-]+)` — (.+)$", block, re.M))
+
+
+def conflict_line():
+    """The instructions template's user-level-instructions precedence sentence, verbatim."""
+    text = (SKILL / "references/templates.md").read_text(encoding="utf-8")
+    block = text.split("repo-guides template instructions v")[1].split("## Pinned")[0]
+    return re.search(r"^User-level instructions win.*?applies\.$", block, re.M | re.S).group(0)
 
 
 def profile_rules(profile):
@@ -95,11 +102,15 @@ def main(repo, profile):
     # Never mapped away by any profile (profiles/README.md §File contract); not in a Layout table.
     folders.append(("adr", "Decision", "Decisions expensive to reverse, never edited, only superseded."))
     folders.append(("memo", "Human-owned", "The human's notes; not canonical, agents write only on request."))
+    if "note" not in [n for n, _, _ in folders]:  # dev lists note/ as optional; it is laid down anyway
+        folders.append(("note", "Living canonical", "Topic knowledge true beyond this repo; each note ends with `## Cases`."))
 
     for name, cls, holds in folders:
         title = name.replace("-", " ").title()
         if name == "adr":
             body = f"# Decisions\n\n{holds}\n\n| # | Decision | Status |\n|---|---|---|\n"
+        elif name == "note":
+            body = f"# Notes\n\n{holds}\n\n| Note | Topic |\n|---|---|\n"
         else:
             body = f"# {title}\n\n{holds}\n\n## In progress\n\n(none yet)\n"
         write_if_absent(repo / "docs" / name / "README.md", body, created, skipped)
@@ -112,6 +123,11 @@ def main(repo, profile):
         "## Awaiting external\n| Item | Blocked on | Ready when |\n|---|---|---|\n\n"
         "## Watching\n| Item | Why not now | Trigger | Re-read |\n|---|---|---|---|\n\n"
         "## Done\n| ID | Finding | Closed by |\n|---|---|---|\n")
+    write_if_absent(repo / "docs/tmp/.gitkeep", "", created, skipped)
+    write_if_absent(repo / "scripts/README.md",
+                     "# Scripts\n\nReusable tools (`docs.tools`). Each opens with a header: purpose, usage, what it\n"
+                     "writes, callers. A tool run from outside the repo lists its caller here; callers use the\n"
+                     "absolute path.\n\n| Tool | Purpose | Called by |\n|---|---|---|\n", created, skipped)
     write_if_absent(repo / "docs" / backlog_rel,
                      f"<!-- repo-guides template backlog v{tmpl['backlog']} @{version} -->\n" + backlog_body,
                      created, skipped)
@@ -119,6 +135,7 @@ def main(repo, profile):
     rows = [f"| `docs/{n}/` | {h} | {canon(c)} | {c} |" for n, c, h in folders]
     rows.append(f"| `docs/{backlog_rel}` | The one open-work tracker | No, live state | Living tracker |")
     rows.append("| `docs/tmp/` | Scratch; `<agent>-scratch/` gitignored | No | Scratch |")
+    rows.append("| [`scripts/`](scripts/README.md) | Reusable tools, each with a header | Yes, for what it runs | Living canonical |")
     context = (
         f"<!-- repo-guides template context v{tmpl['context']} @{version} -->\n"
         "# CONTEXT\n\n"
@@ -141,7 +158,8 @@ def main(repo, profile):
         f"<!-- repo-guides template instructions v{tmpl['instructions']} @{version} -->\n"
         "# AGENTS\n\n"
         f"Start at [CONTEXT.md](CONTEXT.md). Guide: repo-guides {version}, Profile: {profile}.\n"
-        f"Follow the conduct of that profile (`repo-guides` skill, references/profiles/{profile}.md).\n\n"
+        f"Follow the conduct of that profile (`repo-guides` skill, references/profiles/{profile}.md).\n"
+        f"{conflict_line()}\n\n"
         "## Pinned MUST rules\n\n" + "\n".join(pins) + "\n\n"
         "## This repo\n\n"
         "- <repo rule, one line, linking docs/reference/… or docs/adr/…>\n")

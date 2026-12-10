@@ -43,11 +43,13 @@ Layout rows.
 ## Agent instruction file (`AGENTS.md`)
 
 ```markdown
-<!-- repo-guides template instructions v4 -->
+<!-- repo-guides template instructions v5 -->
 # AGENTS
 
 Start at [CONTEXT.md](CONTEXT.md). Guide: repo-guides <version>, Profile: ops.
 Follow the conduct of that profile (`repo-guides` skill, references/profiles/ops.md).
+User-level instructions win a contradiction with this file, except for `conduct.no-destroy`,
+`conduct.no-secrets`, `conduct.backup-outside-git`, and `ops.remote-gate`: there the stricter applies.
 
 ## Pinned MUST rules
 
@@ -100,6 +102,7 @@ Design records written before implementation. Frozen once landed; current state 
 `# | Decision | Status` table with `Proposed`, `Implemented (YYYY-MM-DD)`, `Superseded by NNNN`.
 `memo/README.md` states: human-owned, not canonical, agents write only on request.
 `note/README.md` is a `Note | Topic` table; every note ends with `## Cases`.
+`scripts/README.md` is a `Tool | Purpose | Called by` table (`docs.tools`).
 
 ## Status line
 

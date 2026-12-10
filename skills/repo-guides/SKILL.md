@@ -4,7 +4,7 @@ description: "Per-repo guide = document layout plus the agent conduct paired wit
 argument-hint: "[init|audit|update|archive]"
 allowed-tools: Read, Grep, Glob, Bash, Write, Edit
 metadata:
-  version: "3.1.1"
+  version: "3.2.0"
   capabilities: "init audit update guide workflow"
 ---
 
@@ -47,7 +47,12 @@ changes a lifecycle rule.
 | Profile | [profiles/](references/profiles/README.md) | Layout mapping, cadences, decision scope, conduct for one kind of repo |
 | Repo | The repo's `AGENTS.md` (`CLAUDE.md` is the line `@AGENTS.md`) | Repo-specific rules, one line each, facts linked from `docs/reference/` |
 
-When user-level instructions (a global `CLAUDE.md`) cover the same ground, the stricter applies.
+**User-level instructions** (the file an agent tool loads for the user, not for a repo) are
+outside this guide: its rules are designed on their own and never taken from them. When they
+contradict a guide rule, they win, except for the safety rules `conduct.no-destroy`,
+`conduct.no-secrets`, `conduct.backup-outside-git`, and `ops.remote-gate`, where the stricter of
+the two applies. Where they are silent, or both can be followed, the guide applies in full
+(wensdev ADR 0012).
 
 ## Grades
 
@@ -63,6 +68,7 @@ When user-level instructions (a global `CLAUDE.md`) cover the same ground, the s
 |---|---|---|
 | Set up a new repo, or move one from `repo-docs` | `docs.entry`, `docs.folder-set`, `docs.profile` | [procedures.md](references/procedures.md) §Initialize, [migrations/](references/migrations/from-repo-docs.md) |
 | Write `CONTEXT.md` or the agent instruction file | `docs.entry`, `docs.instruction-index`, `docs.instruction-file` | [templates.md](references/templates.md) |
+| Move a nest `incubator/` project into its own repo | `docs.folder-set`, `docs.one-home` | procedures §Fledge |
 | Decide where a document, finding, or follow-up goes | `docs.route-finding`, `docs.one-home`, `docs.reference-current`, `docs.note`, `docs.backlog` | procedures §Route a finding |
 | Write a spec, plan, debug, or audit record | `docs.freeze`, `docs.status-line`, `docs.filename-lifecycle` | templates §Status line |
 | Decide whether something needs an ADR | `docs.adr-scope`, `docs.deviation-adr` | the profile's Decision scope |

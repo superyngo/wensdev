@@ -370,3 +370,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   applies. Supersedes the repo-guides spec's decision 16. Glossary gains **User-level
   instructions**; BACKLOG T23 holds the standalone conduct review, to run with the two
   agent-practice summaries in `~/wenest/areas/dev/log/`.
+- `repo-guides` 3.2.0: user-level instructions win a contradiction except for four safety rules
+  (ADR 0012); new procedures §Fledge for moving a nest `incubator/` project into its own repo
+  with `init` first; `skeleton.py` also lays down `docs/note/`, `docs/tmp/.gitkeep`, and
+  `scripts/README.md` in every profile.
