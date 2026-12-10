@@ -377,3 +377,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `docs/reference/skill-anatomy.md`: the skill changelog's missing `[Unreleased]` section is
   explained by the version bump on every payload commit, no longer by how skills are installed
   (ADR 0012 decision 4; ADR 0009's decision unchanged).
+- `git-workflow`, `slow-down`, `wens-dev-principles`: point to `repo-guides` instead of the
+  frozen `repo-docs` (PATCH each). BACKLOG T24 (migrate the 24 repos still on `repo-docs`) and
+  T25 (retire `repo-docs` after T24, removal only on the owner's explicit word).

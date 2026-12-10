@@ -4,7 +4,7 @@ description: Use when initializing a GitHub repository or Gist for the current d
 argument-hint: "[init|gist|release] [version]"
 allowed-tools: Read, Write, Edit, Bash, Grep, Glob, AskUserQuestion, mcp__github__create_pull_request, mcp__github__list_tags, mcp__github__get_latest_release
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
   capabilities: "init workflow"
 ---
 
@@ -77,7 +77,7 @@ and **visibility** (Public default / Private).
 
 Confirm which to generate; pre-select by project type and skip any that already exist. The
 `docs/` layout (`CONTEXT.md`, glossary, folder indexes, `BACKLOG.md`) is owned by
-`repo-docs`, §Repo initialization; lay it down in the same init.
+`repo-guides`, §Initialize (`repo-guides init`); lay it down in the same init.
 
 **README.md** — H1 project name, description, Usage, License. Include an Installation section
 only for binary projects.
@@ -266,7 +266,7 @@ Show last version + change summary + suggested version, then ask:
    ```
    Fallback: `https://github.com/<owner>/<repo>/releases/new?tag=vX.Y.Z`
 9. **Report** updated files, tag, push status, and the Release / Actions link.
-10. **Offer the scratch sweep** when the repo has `docs/tmp/`: `repo-docs`, §Sweeping tmp/. It
+10. **Offer the scratch sweep** when the repo has `docs/tmp/`: `repo-guides`, procedures §Sweep tmp. It
     reports a classification and waits for approval; it removes nothing unasked.
 
 ### R.6 Clean up the feature branch

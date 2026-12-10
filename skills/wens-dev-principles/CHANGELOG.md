@@ -1,5 +1,9 @@
 # Changelog — wens-dev-principles
 
+## [2.0.1] - 2026-12-10
+
+- Points to `repo-guides` instead of the frozen `repo-docs` (wensdev BACKLOG T25). No artifact change.
+
 ## [2.0.0] - 2026-12-09
 
 - All 58 principles across the 5 domains cite a stable `<domain>.<slug>` ID instead of a number
