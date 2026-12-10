@@ -15,5 +15,6 @@ The living backlog is [BACKLOG.md](BACKLOG.md) — undated, never frozen while w
 
 | Date | Document | Status |
 |---|---|---|
+| 2026-12-10 | [2026-12-10-migrate-repo-docs-repos.md](2026-12-10-migrate-repo-docs-repos.md) | Shipped (2026-12-10) |
 | 2026-12-09 | [2026-12-09-skill-versions-and-capabilities.md](2026-12-09-skill-versions-and-capabilities.md) | Shipped (2026-12-09) |
 | 2026-10-13 | [2026-10-13-tui-demo.md](2026-10-13-tui-demo.md) | Shipped (2026-10-14) |

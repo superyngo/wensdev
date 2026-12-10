@@ -388,3 +388,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `nest.file-dated-fact`, `nest.owner-decides`, `dev.diff-review`; `conduct.approve-change` gains
   an owner-written authorization list (`docs.authorization-list`); new SHOULD `conduct.handoff`,
   `conduct.report-conflict`; migration `v3-to-v4.md`; instructions template v6.
+- T24: the 24 repos still on the frozen `repo-docs` adopt `repo-guides` 4.0.0, one local commit
+  each (`docs/plan/2026-12-10-migrate-repo-docs-repos.md`); wensdev gains `AGENTS.md`
+  (instructions v6, dev pins, four repo rules) and `CLAUDE.md` = `@AGENTS.md`, `Guide:` in
+  `CONTEXT.md`. T25 unblocked; new BACKLOG T27 (checker notes on quoted template markers), T28
+  (dev tmp-sweep cadence without releases).
