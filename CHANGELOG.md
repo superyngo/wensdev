@@ -393,3 +393,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   (instructions v6, dev pins, four repo rules) and `CLAUDE.md` = `@AGENTS.md`, `Guide:` in
   `CONTEXT.md`. T25 unblocked; new BACKLOG T27 (checker notes on quoted template markers), T28
   (dev tmp-sweep cadence without releases).
+- `repo-guides` 4.1.0 (T28, ADR 0013): the dev profile sweeps `docs/tmp/` monthly in a repo that
+  cuts no releases; house-listings and sshdr keep their own cadence with `Overrides: docs.tmp`,
+  wenskills adopts monthly.

@@ -29,7 +29,8 @@ The repo ships software: there is code, a build, and releases or versions.
 
 ## Cadences
 
-- tmp sweep: after each release is cut.
+- tmp sweep: after each release is cut; a repo that cuts no releases sweeps at its first
+  session of each month.
 - Changelog archiving: on the first release of a new major series.
 
 ## Decision scope

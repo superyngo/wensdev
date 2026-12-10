@@ -1,5 +1,10 @@
 # Changelog — repo-guides
 
+## [4.1.0] - 2026-12-10
+
+- dev profile §Cadences: a repo that cuts no releases sweeps `docs/tmp/` at its first session of
+  each month (wensdev ADR 0013, BACKLOG T28).
+
 ## [4.0.0] - 2026-12-10
 
 MAJOR: a 3.x repo must re-pin; see
