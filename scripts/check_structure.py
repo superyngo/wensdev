@@ -249,6 +249,11 @@ def check_guide_repo(repo, rules, fails, skill):
     if not found or not prof:
         fails.append(f"{repo}: needs Profile: in CONTEXT.md and an AGENTS.md/CLAUDE.md")
         return
+    if prof.group(1) == "work":
+        for readme in sorted(repo.glob("projects/*/README.md")):
+            loc = re.search(r"^Location:[ \t]*(.*?)\s*$", readme.read_text(encoding="utf-8"), re.M)
+            if not loc or not re.match(r"base$|/|~/|[A-Za-z]:[\\/]", loc.group(1)):
+                fails.append(f"{readme.relative_to(repo).as_posix()}: needs 'Location: base' or an absolute path (work.ask-location)")
     inst = "\n".join((repo / f).read_text(encoding="utf-8") for f in found)
     if "CLAUDE.md" in found and (repo / "CLAUDE.md").read_text(encoding="utf-8").strip() != "@AGENTS.md":
         print(f"note: {repo.name}: CLAUDE.md is not the single line @AGENTS.md (docs.instruction-file)")

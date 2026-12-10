@@ -95,7 +95,7 @@ once fixed.
   folder with an existing `AGENTS.md` is left byte-identical.
 - A reviewer agent reads the B diff against spec §Phase 2 (`dev.diff-review`).
 
-## Open (owner decides before B)
+## Open (owner decided 2026-12-10: all three as recommended)
 
 1. **Playbook seeds:** the spec says the three playbooks are "seeded". Recommended: the
    `playbook` template plus 4–6 stage names per type (no checklists, no pitfalls), so the learning

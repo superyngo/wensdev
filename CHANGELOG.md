@@ -418,3 +418,4 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   templates, `skeleton.py --vcs`. ADRs 0015–0017; glossary gains VCS line, Task snapshot, Backup
   destination, Workstation survey, Recommended skill, Repo skill, Installed skill (T29 phase 1).
 - docs(plan): repo-guides 4.3.0 plan, T29 phase 2 (Draft)
+- chore(scripts): `--guide-repo` checks `Location:` in each `projects/*/README.md` of a `work` repo (T29 phase 2)
