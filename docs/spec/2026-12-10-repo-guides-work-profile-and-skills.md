@@ -31,25 +31,38 @@ Three phases, each with its own plan, commit, and version:
 
 These terms enter the repo-guides glossary in phase 1 or 2. They are defined here until then.
 
+- **Base**: a person's single repo that indexes their projects, resources, and knowledge; nest
+  and work both have one. The term names the role, not a folder: the repo may be named anything,
+  and this spec writes its path as `<base>`. External projects and linked repos are not part of
+  the base; the base keeps their records.
 - **VCS line**: `VCS: git` or `VCS: none` in `CONTEXT.md`. An absent line means `git`.
-- **Task snapshot**: with `VCS: none`, a copy of each file a task changes, added before that
+- **Task snapshot**: with `VCS: none`, a copy of each document a task changes, added before that
   file's first change, at `docs/tmp/snapshots/YYYY-MM-DD-<task-kebab>/` with relative paths
-  preserved; a `CREATED.md` there lists the files the task created.
-- **Backup destination**: where a repo with no remote is copied, and how; named in `CONTEXT.md`.
+  preserved; a `CREATED.md` there lists the files the task created. Files of class
+  `Outside git` are not copied (decision 27). It turns Stale 30 days after the task's changelog
+  entry.
+- **Backup destination**: where a repo with no remote is copied, and how; named in `CONTEXT.md`
+  as `Backup:`, or `Backup: none — <reason>` when the owner declines.
 - **Workstation survey**: the read-only inventory of what a host offers, written to
   `docs/reference/workstation.md`.
 - **Recommended skill**: an entry in repo-guides `references/skills.md`, listed per profile with
   its source, license, and `Requires` condition.
+- **Repo skill**: a skill the repo wrote for its own routines (`docs.repo-skills`), at
+  `.agents/skills/<name>/` and hidden from the skill list where the tool supports it.
 - **Installed skill**: a recommended skill copied unmodified into the repo's
-  `.agents/skills/<name>/`.
-- **External project**: a `work` project whose production files live outside the base repo.
-- **Pointer file**: the `AGENTS.md` placed in an external project's folder; it imports the base
-  repo's `AGENTS.md`.
+  `.agents/skills/<name>/`. It is not hidden: it is meant to trigger.
+- **External project**: a `work` project whose production files live outside the base.
+- **Linked repo**: a guide repo the base lists in `projects/README.md` as a link only; its
+  progress stays in that repo (decision 16).
+- **Pointer file**: the pair placed in an external project's folder: `AGENTS.md` (prose plus an
+  import of `<base>/AGENTS.md`) and `CLAUDE.md` (`@AGENTS.md`). Both are written or neither: if
+  either already exists, nothing is written.
 - **Adopt**: registering an existing folder as an external project.
 
 ## Decisions
 
 Answers marked "owner" are from the alignment on 2026-12-10, confirmed by the owner ("理解一致").
+Decisions 23–29 come from the grill session of the same day.
 
 | # | Question | Decision | Rejected alternative and why |
 |---|---|---|---|
@@ -75,6 +88,13 @@ Answers marked "owner" are from the alignment on 2026-12-10, confirmed by the ow
 | 20 | Location of a new project | The agent asks: inside the base (recommended) or a path the owner gives (owner) | Always inside: the owner's folder conventions differ per project |
 | 21 | One spec | This spec covers all three phases; each phase gets its own plan (owner, Q4) | Three specs now: decisions 4–11 cross the phases |
 | 22 | Survey depth | Only what a decision uses: each check maps to a `Requires` token or a script's need. Runtimes are recorded with versions; bun and deno included (owner, round 4) | Full inventory (Java, .NET, …): bloats the survey and its process bursts look like endpoint-security patterns; a token is added when a skill needs it |
+| 23 | Where the base lives | Default `%USERPROFILE%\Documents\<name>` (macOS `~/Documents/<name>`), judged by the resolved path: if Documents resolves into a sync folder (OneDrive Known Folder Move, iCloud Desktop & Documents), init explains and proposes `%USERPROFILE%\<name>`. An owner who still picks a synced path gets `VCS: none` and an `Overrides:` line (owner, Q1, Q15) | Base in a synced folder by default: a live `.git` there is corrupted by concurrent sync (decision 7) |
+| 24 | Backup policy | Whether a backup is needed depends on the remote, not on git: git history sits on the same disk. With a remote, no `Backup:`. With none, `Backup:` names a destination or reads `none — <reason>`. When a destination is named, the weekly `NOW.md` rewrite proposes a backup (dated folder, last 4 kept, older ones to the trash; `git bundle` plus working files with git, a plain copy with `VCS: none`) (owner, Q9, Q13) | "Git means no backup": a lost or reimaged laptop loses the history with the files |
+| 25 | Absolute paths | `workstation.md` writes paths with environment variables. `Location:` and the pointer file hold the real absolute path, since `@` imports expand no variables; `projects/README.md` adds the variable form beside it for a host move (owner, Q4) | Variables everywhere: the pointer import would not resolve |
+| 26 | Class `Outside git` with `VCS: none` | Name kept; its definition notes that the class still marks material that is not a document, stored and backed up as `CONTEXT.md` names (owner, Q5) | Rename: touches every `Leaves:` field and deployed repo for a wording gain |
+| 27 | Task snapshot scope and life | Documents only; `Outside git` files rely on `work.operate-on-copy` and the backup. Stale 30 days after the task's changelog entry; §Sweep tmp lists stale snapshots as one batch and moves them to the trash on one approval (owner, Q8, Q10) | Backup class for snapshots: never stale by age, so they pile up and need approval one by one |
+| 28 | Monthly location check | External project: `Location:` resolves, both files of the pointer file exist and match the template. Linked repo: path resolves and its `CONTEXT.md` still has `Guide:`; if not, ask whether to Adopt it. Report only (owner, Q11) | One check for both: they fail in different ways |
+| 29 | Shell tools in the survey | `rg`, `fd`, `jq`, each a `Requires` token, with fallbacks recorded (Windows `Select-String`, `Get-ChildItem`, `ConvertFrom-Json`; macOS `grep`, `find`, `plutil`). An install is proposed only when a package source works, approved per tool. Not surveyed: `fzf` (interactive), `sqlite3`, `7z` (no current user) (owner, Q14) | No shell tools: slow recursive PowerShell scans look like endpoint-security patterns |
 
 ## Phase 1: repo-guides 4.2.0 (core)
 
@@ -90,7 +110,7 @@ Clarified, ID kept:
 | `docs.tmp` | `<agent>-scratch/` is gitignored "where VCS is git"; `docs/tmp/snapshots/` holds task snapshots |
 | `docs.service-inbox` | "gitignored except its `README.md`" applies where VCS is git |
 | `docs.authorization-list` | Adds: with `VCS: none`, no change is undone by git, so the section stays absent |
-| Class `Outside git` | "With `VCS: none`, nothing is versioned; a path of this class is still listed with its backup" |
+| Class `Outside git` | "With `VCS: none`, the class still marks material that is not a document, stored and backed up as `CONTEXT.md` names; task snapshots skip it" (decision 26) |
 
 `conduct.approve-change` needs no edit: "undone by git" already withholds authorization when there
 is no git.
@@ -100,9 +120,9 @@ New:
 | ID | Grade | Rule |
 |---|---|---|
 | `docs.vcs` | SHOULD | `CONTEXT.md` carries `VCS: git` or `VCS: none` from the survey; an absent line means git. A rule worded for git applies through its `VCS: none` variant |
-| `docs.backup-destination` | SHOULD | A repo with no remote names its backup destination and method in `CONTEXT.md` (`Backup:`). With git, it backs up by copy or `git bundle`, and its live `.git` never sits in a synced folder |
-| `docs.workstation` | SHOULD | `docs/reference/workstation.md` holds one dated section per host from procedures §Survey. Paths are written with environment variables, never account names; a section is re-surveyed when a tool it lists turns out wrong |
-| `docs.skill-source` | SHOULD | A skill installed from outside sits unmodified at `.agents/skills/<name>/` with its license file. `CONTEXT.md` `## Skills` records source, pinned ref, date, license, and `Requires`. An update replaces it whole at a new pinned ref |
+| `docs.backup-destination` | SHOULD | A repo with no remote has a `Backup:` line in `CONTEXT.md`: a destination and method, or `none — <reason>`. A repo with a remote needs none. With git, it backs up by copy or `git bundle`, and its live `.git` never sits in a synced folder |
+| `docs.workstation` | SHOULD | `docs/reference/workstation.md` holds one dated section per host from procedures §Survey. Paths are written with environment variables, never account names (`Location:` and the pointer file excepted, decision 25); a section is re-surveyed when a tool it lists turns out wrong |
+| `docs.skill-source` | SHOULD | A skill installed from outside sits unmodified at `.agents/skills/<name>/` with its license file. `CONTEXT.md` `## Skills` lists it under `### Installed skills` (source, pinned ref, date, license, `Requires`); repo skills stay under `### Repo skills` with the columns of `docs.repo-skills`. An update replaces it whole at a new pinned ref |
 | `dev.remote` | SHOULD | The repo has a remote it pushes to; pushing still waits for approval (`conduct.approve-change`) |
 | `ops.no-remote` | SHOULD | No remote is added; history stays on the host, backed up per `docs.backup-destination` |
 | `nest.no-remote` | SHOULD | Same as `ops.no-remote` |
@@ -122,11 +142,13 @@ New:
    (`docs.repo-skills`), since not every agent tool loads `.agents/skills/`. A `work` repo fetches
    into `docs/tmp/` first, reports the skill's scripts and network calls, and installs on a
    second approval (`work.approved-software`).
-4. **Backup** (new): with no remote, the owner names the destination (`docs.backup-destination`).
+4. **Backup** (new): with no remote, the owner names the destination or declines with a reason
+   (`docs.backup-destination`).
 
 The checklist gains: `VCS:` set; `workstation.md` has a section for this host; every installed
-skill is in `## Skills`; `Backup:` is present when there is no remote. "Exist and are tracked"
-becomes "exist (and are tracked, where VCS is git)".
+skill is under `## Skills` `### Installed skills`; a `Backup:` line (destination or
+`none — <reason>`) is present when there is no remote. "Exist and are tracked" becomes "exist
+(and are tracked, where VCS is git)".
 
 New §Survey (commands in a new `references/survey.md`, loaded only at init and update):
 
@@ -136,10 +158,11 @@ New §Survey (commands in a new `references/survey.md`, loaded only at init and 
 | VCS, runtimes | `Get-Command git,python,py,uv,node,bun,deno,winget -ErrorAction SilentlyContinue`, compared against the list; each found one's `--version`; `py -0p` and `uv python list --only-installed` for Python installs. A `python` under `WindowsApps` is the Store alias and counts as absent | `xcode-select -p` before `python3`/`git` (without the tools, `/usr/bin/python3` opens an install prompt); then `command -v` and `--version` for the same list; `uv python list --only-installed` |
 | Package sources | `winget`, `scoop`, `choco` present; pip, uv, and npm registry and proxy settings read from config files or `pip config list`, `npm config get registry` (never a network call) | `brew` present; same config reads |
 | Script hosts | Recorded only: `cscript`/WSH present; never used for automation | `osascript` (JXA, used by `office-automation`) |
+| Shell tools | `Get-Command rg,fd,jq -ErrorAction SilentlyContinue` and `--version`; fallbacks `Select-String`, `Get-ChildItem`, `ConvertFrom-Json` | `command -v rg fd jq` and `--version`; fallbacks `grep`, `find`, `plutil` |
 | Office | ClickToRun configuration and Uninstall registry keys | `CFBundleShortVersionString` of each app in `/Applications` |
 | Mail client | `[Type]::GetTypeFromProgID('Outlook.Application')` (classic COM registered, app not started); `Get-AppxPackage Microsoft.OutlookForWindows` (new Outlook) | Outlook version; new vs legacy setting (to verify) |
 | Browsers | Profile directories and the `Bookmarks` file of Edge and Chrome; Firefox `places.sqlite` exists | Same; Safari `Bookmarks.plist` needs Full Disk Access (record it, never prompt) |
-| Sync folders | `$env:OneDrive`, `$env:OneDriveCommercial`, Documents redirected (`GetFolderPath('MyDocuments')`) | `~/Library/CloudStorage/` entries |
+| Sync folders | `$env:OneDrive`, `$env:OneDriveCommercial`; where Documents resolves (`[Environment]::GetFolderPath('MyDocuments')`) and whether that is inside a sync folder (decision 23) | `~/Library/CloudStorage/` entries; whether `~/Documents` is synced by iCloud Desktop & Documents |
 
 Never in the survey: `Win32_Product` (it triggers MSI repair), `-ExecutionPolicy Bypass`,
 `-EncodedCommand`, WSH scripts, network calls, installs (uv can fetch Python without admin; that
@@ -150,15 +173,17 @@ directory ids and environment-variable paths.
 
 §Task close, §Update step 5, §Sweep tmp, and §Fledge gain their `VCS: none` variant, worded as in
 `conduct.task-commit`: the changelog entry is the task's unit, the snapshot its undo, and `git rm`
-and `git check-ignore` do not apply. §Sweep tmp classes task snapshots as Backup.
+and `git check-ignore` do not apply. §Sweep tmp gives task snapshots their own class: Backup
+until 30 days after the task's changelog entry, then Stale, listed as one batch and moved to the
+trash on one approval (decision 27).
 
 ### Artifacts
 
 - `references/skills.md` (new): table `Name | Profiles | Source (repo, path, pinned ref) | License
   | Requires | Why`. `Requires` uses tokens checked against the survey: `os:windows`, `os:macos`,
-  `git`, `python`, `python:<pkg>`, `uv`, `node`, `bun`, `deno`, `libreoffice`, `office-com`,
-  `outlook-classic`, `osascript`. A runtime token may carry a floor, e.g. `python>=3.11`,
-  `node>=18`.
+  `git`, `python`, `python:<pkg>`, `uv`, `node`, `bun`, `deno`, `rg`, `fd`, `jq`, `libreoffice`,
+  `office-com`, `outlook-classic`, `osascript`. A runtime token may carry a floor, e.g.
+  `python>=3.11`, `node>=18`.
   Initial rows:
   - **dev:** `wens-dev-principles` (superyngo/wensdev, MIT).
   - **work:** anthropics/skills `xlsx` (`python:openpyxl python:pandas`; recalculation needs
@@ -166,7 +191,8 @@ and `git check-ignore` do not apply. §Sweep tmp classes task snapshots as Backu
     `python:python-pptx` plus `libreoffice`), all Apache-2.0.
   - Phase 3 adds `local-resources`, `office-automation`, and `outlook-ops`.
   - **ops, nest:** no rows yet.
-- `templates.md`: the `context` template gains `VCS:`, `Backup:`, and `## Skills` columns; new
+- `templates.md`: the `context` template gains `VCS:`, `Backup:`, and `## Skills` with
+  `### Repo skills` and `### Installed skills` tables; new
   template `workstation`. Template versions bump, and `### Artifacts` lists them for `update`.
 - `skeleton.py`: `--vcs git|none` (none skips `.gitignore` and the tracked check).
 - `check_structure.py --guide-repo`: `VCS:` value is `git` or `none`; git-only checks are skipped
@@ -189,8 +215,8 @@ indexes.
 |---|---|---|
 | `NOW.md` | Living tracker | This week's focus (≤ 10 rows linking project backlog rows), `Week of YYYY-MM-DD`, deadlines ahead, a `## Recurring` section for standing duties (weekly report, regular meetings) |
 | `service-inbox/` | Capture queue | Mail flagged for follow-up, script output, the owner's unfiled lines |
-| `projects/README.md` | Living canonical | Index: id, type, `Location`, status; a guide repo appears here as a link only (decision 16) |
-| `projects/<YYYY>-<kebab>/README.md` | Living canonical | `Location:` (`base` or an absolute path), `Type:` (a playbook), goal, stakeholders by role, current state, where deliverables are |
+| `projects/README.md` | Living canonical | Index: id, type, `Location` (absolute path, and its environment-variable form), status; a linked repo appears here as a link only (decision 16) |
+| `projects/<YYYY>-<kebab>/README.md` | Living canonical | `Location:` (`base` or an absolute path, decision 25), `Type:` (a playbook), goal, stakeholders by role, current state, where deliverables are |
 | `projects/<id>/BACKLOG.md` | Living tracker | Open, Awaiting external, Watching, Done |
 | `projects/<id>/log/YYYY-MM-DD-kebab.md` | Event log | Meeting, mail decision, deliverable sent (version and hash), review feedback, retrospective |
 | `projects/<id>/decisions/NNNN-kebab.md` | Decision | A project choice expensive to reverse |
@@ -227,13 +253,14 @@ or judgment becomes a taste line with a case. A domain that matures becomes a re
 | `work.portable-knowledge` | SHOULD | Playbooks and domain notes hold no client names, figures, or confidential specifics; those stay in the project | none | — |
 | `work.language` | SHOULD | Documents English first; Chinese is allowed as a secondary language, e.g. beside English or as the source's own wording (names, terms, titles, quotes); replies follow the owner's language | none | — |
 | `work.no-remote` | SHOULD | Same as `ops.no-remote`; a remote `security.md` approves is a standing `Overrides:` line | none | — |
+| `work.base-local` | SHOULD | The base sits on a local, non-synced path: `%USERPROFILE%\Documents\<name>` unless Documents resolves into a sync folder, then `%USERPROFILE%\<name>`; a synced base is `VCS: none` with an `Overrides:` line (decision 23) | Living canonical | — |
 
 **Cadences.**
 
 - Session start: the service inbox.
-- Weekly: rewrite `NOW.md`.
-- Monthly, at the first weekly rewrite: tmp sweep, a location check (every `Location:` and
-  pointer file still resolves), and the backup check.
+- Weekly: rewrite `NOW.md`; when `Backup:` names a destination, propose the backup (decision 24).
+- Monthly, at the first weekly rewrite: tmp sweep, the location check (decision 28), and the
+  backup check (the newest backup is at most 7 days old; skipped with `Backup: none`).
 - Project close: retrospective.
 
 **Decision scope.**
@@ -310,7 +337,8 @@ Each skill follows `docs/reference/skill-anatomy.md`, starts at 0.1.0, and is ad
 
 - **wenlinks (ops):** has a GitHub origin, so at its next `update` it adds
   `Overrides: ops.no-remote — <reason>` or removes the remote.
-- **wenest, macmini-ops, pg-shared:** no remote; at `update` they add `Backup:`.
+- **wenest, macmini-ops, pg-shared:** no remote; at `update` they add `Backup:` with a
+  destination or `none — <reason>`.
 - **Every repo at `update`:** offered the survey (`docs.workstation`), the `VCS:` line
   (`docs.vcs`; absent still means git), and a `## Skills` check against `references/skills.md`.
 - **Dev repos without a remote** get the `dev.remote` reminder at `update`.
