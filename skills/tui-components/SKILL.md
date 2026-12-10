@@ -3,7 +3,7 @@ name: tui-components
 description: Use when building, reviewing, or choosing Rust ratatui TUI components — menu, dropdown, modal/confirm, toggle tree, sidebar, split panes with draggable dividers, floating windows, mobile view (bottom sheet, swipe, tab bar), toast, tabs, key-hint bar — or mapping web UI vocabulary to terminal equivalents. Covers state/render/hit-test contracts, keyboard, mouse and touch behavior, CJK width, theming, and crate-vs-self-write.
 allowed-tools: Read, Grep, Glob
 metadata:
-  version: "1.3.0"
+  version: "1.4.0"
   capabilities: "audit guide"
 ---
 
@@ -58,6 +58,9 @@ project, then the spec of the component you are building.
 | Tabs (overflow markers, sticky scroll) | [references/components/tabs.md](references/components/tabs.md) | Specified |
 | Checkbox / radio / switch (tri-state "all", one-row radio) | [references/components/choice-controls.md](references/components/choice-controls.md) | Specified |
 | Breadcrumb (links to ancestors, middle fold) | [references/components/breadcrumb.md](references/components/breadcrumb.md) | Specified |
+| Tooltip (hover dwell, status-line hint) | [references/components/tooltip.md](references/components/tooltip.md) | Specified |
+| Table (column layout, priority drop, sort) | [references/components/table.md](references/components/table.md) | Specified |
+| Command palette (fuzzy action filter) | [references/components/command-palette.md](references/components/command-palette.md) | Specified |
 | Everything else in the web UI vocabulary | [references/catalog.md](references/catalog.md) | Mapped, not yet specified |
 
 ## References

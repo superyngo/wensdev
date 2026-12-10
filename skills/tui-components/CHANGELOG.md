@@ -1,5 +1,14 @@
 # Changelog — tui-components
 
+## [1.4.0] - 2026-12-10
+
+- Adds the last three component specs written from wens-tui-lab, a test per Acceptance item
+  (T3 batch c): `tooltip.md` (dwell-timed popup that is never in the hit map, status-line tip
+  on keyboard focus), `table.md` (sortable columns, sticky cursor, priority column drop),
+  `command-palette.md` (fuzzy subsequence filter over the status-bar menu's registry, a
+  deliberate baseline subset of `ui.text-editing` for the query). Catalog rows Tooltip, Table
+  and Command palette are now Specified — BACKLOG T3 closed, all nine rows it tracked done.
+
 ## [1.3.0] - 2026-12-10
 
 - Adds three component specs written from wens-tui-lab, a test per Acceptance item (T3 batch

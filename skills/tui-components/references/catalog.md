@@ -29,7 +29,7 @@ Spec status: **Specified** (has a spec under `components/`), **Mapped** (row onl
 | Pop-up | Any bordered overlay over `Clear` | Direct | [modal-dialog](components/modal-dialog.md) | Specified |
 | Modal | Overlay capturing all input until dismissed | Direct | [modal-dialog](components/modal-dialog.md) | Specified |
 | Dialog | Modal with message + action buttons; confirm | Direct | [modal-dialog](components/modal-dialog.md) | Specified |
-| Tooltip | Hover popup (mouse) or status-line hint for the focused control (keyboard) | Adapt | self-write | Mapped |
+| Tooltip | Hover popup (mouse) or status-line hint for the focused control (keyboard) | Adapt | [tooltip](components/tooltip.md) | Specified |
 | Dropdown | Anchored menu below/above its trigger | Direct | [menu-dropdown](components/menu-dropdown.md) | Specified |
 | Toast | Corner overlay, auto-expiring, never takes focus | Direct | [toast](components/toast.md); `ratatui-toaster` | Specified |
 | Snackbar | Bottom row with one action (UNDO), auto-expiring; replaces confirm dialogs on mobile | Direct | [mobile-shell](components/mobile-shell.md) | Specified |
@@ -73,10 +73,10 @@ These carry most of a TUI's usability and have no web-list row.
 | Component | Purpose | Spec / crate | Status |
 |---|---|---|---|
 | Key-hint bar | Persistent list of currently valid keys (`wens-dev-principles ui.global-keys`) | [key-hint-bar](components/key-hint-bar.md) | Specified |
-| Command palette | Fuzzy-filtered list of every action | self-write over [menu-dropdown](components/menu-dropdown.md) + input | Mapped |
+| Command palette | Fuzzy-filtered list of every action | [command-palette](components/command-palette.md) over [menu-dropdown](components/menu-dropdown.md) + input | Specified |
 | Focus cycling | Tab/Shift-Tab between regions; one visible focus (`ui.focus-visible`) | `rat-focus` or self-write | Mapped |
 | Scroll viewport + scrollbar | Sticky-cursor list scrolling (`ui.sticky-cursor`) | built-in `Scrollbar`, `tui-scrollview` | Mapped |
-| Table | Column-aligned rows with a header | built-in `Table` | Mapped |
+| Table | Column-aligned rows with a header | [table](components/table.md); built-in `Table` | Specified |
 | Search / filter | Inline query narrowing a list | `tui-input` + self-write filter | Mapped |
 | Split / resizable panes | Split tree with draggable one-cell dividers, preset layouts | [split-panes](components/split-panes.md) | Specified |
 | Floating window / desktop | Overlapping windows in z-order: move, resize, grid and edge snap, min/max/close | [floating-windows](components/floating-windows.md) | Specified |

@@ -361,3 +361,4 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - docs(tui-components): 1.2.0 — key-hint-bar, toast and progress-spinner specs written from wens-tui-lab (`90e65c6`..`a80d4ee`, 126 tests); catalog rows Specified; T3 batch a
 - docs(tui-components): 1.3.0 — tabs, choice-controls (checkbox / radio / switch) and breadcrumb specs written from wens-tui-lab (`229506f`..`ff0185d`, 147 tests); catalog rows Tab, Checkbox / Radio, Toggle / Switch, Breadcrumb Specified; T3 batch b
+- docs(tui-components): 1.4.0 — tooltip, table and command-palette specs written from wens-tui-lab (`a80e489`..`6832602`, 181 tests); catalog rows Tooltip, Table, Command palette Specified; close T3 (all nine rows done)
