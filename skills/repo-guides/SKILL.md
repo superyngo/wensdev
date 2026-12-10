@@ -4,7 +4,7 @@ description: "Per-repo guide = document layout plus the agent conduct paired wit
 argument-hint: "[init|audit|update|archive]"
 allowed-tools: Read, Grep, Glob, Bash, Write, Edit
 metadata:
-  version: "3.2.0"
+  version: "4.0.0"
   capabilities: "init audit update guide workflow"
 ---
 
@@ -67,13 +67,13 @@ the two applies. Where they are silent, or both can be followed, the guide appli
 | You are about to | Rules | Procedure or template |
 |---|---|---|
 | Set up a new repo, or move one from `repo-docs` | `docs.entry`, `docs.folder-set`, `docs.profile` | [procedures.md](references/procedures.md) §Initialize, [migrations/](references/migrations/from-repo-docs.md) |
-| Write `CONTEXT.md` or the agent instruction file | `docs.entry`, `docs.instruction-index`, `docs.instruction-file` | [templates.md](references/templates.md) |
+| Write `CONTEXT.md` or the agent instruction file | `docs.entry`, `docs.instruction-index`, `docs.instruction-file`, `docs.authorization-list` | [templates.md](references/templates.md) |
 | Move a nest `incubator/` project into its own repo | `docs.folder-set`, `docs.one-home` | procedures §Fledge |
 | Decide where a document, finding, or follow-up goes | `docs.route-finding`, `docs.one-home`, `docs.reference-current`, `docs.note`, `docs.backlog` | procedures §Route a finding |
 | Write a spec, plan, debug, or audit record | `docs.freeze`, `docs.status-line`, `docs.filename-lifecycle` | templates §Status line |
 | Decide whether something needs an ADR | `docs.adr-scope`, `docs.deviation-adr` | the profile's Decision scope |
 | Act: change something, connect somewhere, record a fact | [core/conduct.md](references/core/conduct.md) + the profile's Conduct | — |
-| Finish a task | `conduct.task-commit`, `conduct.record-now`, `docs.tmp` | procedures §Task close |
+| Finish a task, or stop one unfinished | `conduct.task-commit`, `conduct.record-now`, `conduct.handoff`, `docs.tmp` | procedures §Task close |
 | Add a tool, a repo routine, or a service inbox | `docs.tools`, `docs.repo-skills`, `docs.service-inbox` | the profile's Layout |
 | Clean `docs/tmp/` | `docs.tmp`, `conduct.no-destroy` | procedures §Sweep tmp |
 
@@ -127,3 +127,7 @@ One registry: [references/profiles/README.md](references/profiles/README.md) (`d
 | `ops.service-inbox` | `conduct.service-inbox` | 3.0.0 |
 | `nest.service-inbox` | `conduct.service-inbox` | 3.0.0 |
 | `dev.bugfix-gate` | `dev.bugfix-report` | 3.0.0 |
+| `conduct.align-first` | `conduct.align-done` | 4.0.0 |
+| `dev.self-review` | `dev.diff-review` | 4.0.0 |
+| `nest.owner-scope` | `nest.owner-decides` | 4.0.0 |
+| `nest.file-every-fact` | `nest.file-dated-fact` | 4.0.0 |

@@ -43,7 +43,7 @@ Layout rows.
 ## Agent instruction file (`AGENTS.md`)
 
 ```markdown
-<!-- repo-guides template instructions v5 -->
+<!-- repo-guides template instructions v6 -->
 # AGENTS
 
 Start at [CONTEXT.md](CONTEXT.md). Guide: repo-guides <version>, Profile: ops.
@@ -54,8 +54,8 @@ User-level instructions win a contradiction with this file, except for `conduct.
 ## Pinned MUST rules
 
 - `conduct.record-now` — write findings, decisions, follow-ups to their file in the same turn.
-- `conduct.align-first` — state facts and unknowns; confirm understanding before execution (pure questions exempt).
-- `conduct.approve-change` — every change waits for explicit approval; an approved plan covers only its listed steps.
+- `conduct.align-done` — state facts, unknowns, what done looks like and how it is checked; confirm understanding before execution (pure questions exempt).
+- `conduct.approve-change` — every change waits for explicit approval, except kinds listed under `## Authorized without asking`; an approved plan covers only its listed steps.
 - `conduct.scratch-not-evidence` — committed docs never cite gitignored scratch.
 - `conduct.no-destroy` — no permanent deletion unless the owner names it; trash or archive.
 - `conduct.verify-real` — claim done only after checking the real result, not an exit code.
@@ -72,6 +72,9 @@ User-level instructions win a contradiction with this file, except for `conduct.
 ```
 
 Facts (hosts, owners, commands) are never restated here; link `docs/reference/`.
+
+An authorization list, only if the owner writes one, is a last section
+`## Authorized without asking`, one kind of change per line (`docs.authorization-list`).
 
 `CLAUDE.md` is exactly one line, `@AGENTS.md` (`docs.instruction-file`). Claude Code and omp both
 expand that import; both read a separate `CLAUDE.md` instead of `AGENTS.md` in the same folder, and

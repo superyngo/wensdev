@@ -1,5 +1,5 @@
 # Conduct rules: review on their own merits (T23)
-Status: Draft (2026-12-10)
+Status: Resolved (2026-12-10)
 
 Every conduct rule of `repo-guides` 3.2.0 (core and the `dev`, `ops`, `nest` profiles, 30
 rules) judged on what it buys a repo and what it costs, with no reference to any user-level

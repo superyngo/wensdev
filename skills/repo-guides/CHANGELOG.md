@@ -1,5 +1,29 @@
 # Changelog — repo-guides
 
+## [4.0.0] - 2026-12-10
+
+MAJOR: a 3.x repo must re-pin; see
+[references/migrations/v3-to-v4.md](references/migrations/v3-to-v4.md). Findings and decisions:
+wensdev `docs/audit/2026-12-10-conduct-on-merits.md` (T23, proposals P1–P7, all approved).
+
+- Tightened under new IDs: `conduct.align-first` → `conduct.align-done` (also states what done
+  looks like and how it will be checked); `nest.file-every-fact` → `nest.file-dated-fact` (each
+  fact carries the date it was learned); `nest.owner-scope` → `nest.owner-decides` (never add to
+  the owner's files unasked; a suggestion goes in the reply, once); `dev.self-review` →
+  `dev.diff-review` (a separate reviewer agent when one is available).
+- Relaxed in place: `conduct.approve-change` exempts kinds of change the instruction file
+  authorizes, inside the repo and undone by git, never a deletion, a secret, a push, or a remote
+  connection. The ID is kept, per §Citation and versioning (the audit's P2 proposed a new one).
+- New SHOULD: `docs.authorization-list` (the list lives only in the instruction file's
+  `## Authorized without asking`; none means nothing is authorized; it never covers
+  `dev.plan-before-code`, `dev.bugfix-report`, or `ops.remote-gate`), `conduct.handoff`,
+  `conduct.report-conflict`.
+
+### Artifacts
+
+- `instructions` v5 → v6: the `conduct.align-first` pin becomes `conduct.align-done`; the
+  `conduct.approve-change` pin names the authorization list.
+
 ## [3.2.0] - 2026-12-10
 
 - User-level instructions (the file an agent tool loads for the user) are outside the guide.

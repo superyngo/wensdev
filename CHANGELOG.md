@@ -383,3 +383,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `docs/audit/2026-12-10-conduct-on-merits.md` (T23, Draft): every `repo-guides` conduct rule
   judged on its own merits with the Osmani and Isenberg write-ups as input; seven proposals
   (P1–P7) await the owner's decision, none applied.
+- `repo-guides` 4.0.0 (T26, closes T23): the seven approved proposals of
+  `docs/audit/2026-12-10-conduct-on-merits.md`. New IDs `conduct.align-done`,
+  `nest.file-dated-fact`, `nest.owner-decides`, `dev.diff-review`; `conduct.approve-change` gains
+  an owner-written authorization list (`docs.authorization-list`); new SHOULD `conduct.handoff`,
+  `conduct.report-conflict`; migration `v3-to-v4.md`; instructions template v6.

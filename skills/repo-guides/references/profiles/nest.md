@@ -38,8 +38,8 @@ in this repo's git log.
 
 | ID | Grade | Rule | Leaves | Tightens |
 |---|---|---|---|---|
-| `nest.owner-scope` | MUST | The owner decides scope; do not pre-plan or add items unasked | none | — |
-| `nest.file-every-fact` | MUST | Every new fact, date, decision, or contact is written to its area file, log, decision, or glossary in the same turn; one that cannot be filed yet goes to the service inbox | Living canonical, Living tracker, Event log, Decision, Capture queue | `conduct.record-now` |
+| `nest.owner-decides` | MUST | The owner decides scope: never add items or plans to the owner's files unasked; a suggestion goes in the reply, once | none | — |
+| `nest.file-dated-fact` | MUST | Every new fact, date, decision, or contact is written, with the date it was learned (a dated log entry already carries it), to its area file, log, decision, or glossary in the same turn; one that cannot be filed yet goes to the service inbox | Living canonical, Living tracker, Event log, Decision, Capture queue | `conduct.record-now` |
 | `nest.memo-extract` | SHOULD | When the owner says "memo", write it to `memo/` as given, then extract the actionable facts into the area | Human-owned, Living canonical | — |
 | `nest.reply-language` | SHOULD | Reply in the owner's language; documents follow the repo's recorded content language | none | — |
 
