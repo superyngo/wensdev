@@ -6,7 +6,9 @@ lives in [`../reference/`](../reference/README.md).
 
 ## In progress
 
-_None._
+| Date | Document | Status |
+|---|---|---|
+| 2026-12-10 | [2026-12-10-conduct-on-merits.md](2026-12-10-conduct-on-merits.md) | Draft (2026-12-10) |
 
 ## Landed
 

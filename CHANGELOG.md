@@ -380,3 +380,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `git-workflow`, `slow-down`, `wens-dev-principles`: point to `repo-guides` instead of the
   frozen `repo-docs` (PATCH each). BACKLOG T24 (migrate the 24 repos still on `repo-docs`) and
   T25 (retire `repo-docs` after T24, removal only on the owner's explicit word).
+- `docs/audit/2026-12-10-conduct-on-merits.md` (T23, Draft): every `repo-guides` conduct rule
+  judged on its own merits with the Osmani and Isenberg write-ups as input; seven proposals
+  (P1–P7) await the owner's decision, none applied.
