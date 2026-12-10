@@ -74,6 +74,7 @@ Answers marked "owner" are from the alignment on 2026-12-10, confirmed by the ow
 | 19 | Scope of Adopt | `work` only. procedures.md notes that nest may use it later (owner, Q8) | Both profiles now: nest has no demand yet |
 | 20 | Location of a new project | The agent asks: inside the base (recommended) or a path the owner gives (owner) | Always inside: the owner's folder conventions differ per project |
 | 21 | One spec | This spec covers all three phases; each phase gets its own plan (owner, Q4) | Three specs now: decisions 4–11 cross the phases |
+| 22 | Survey depth | Only what a decision uses: each check maps to a `Requires` token or a script's need. Runtimes are recorded with versions; bun and deno included (owner, round 4) | Full inventory (Java, .NET, …): bloats the survey and its process bursts look like endpoint-security patterns; a token is added when a skill needs it |
 
 ## Phase 1: repo-guides 4.2.0 (core)
 
@@ -132,14 +133,18 @@ New §Survey (commands in a new `references/survey.md`, loaded only at init and 
 | Item | Windows (read-only) | macOS (read-only) |
 |---|---|---|
 | OS, shell | `Win32_OperatingSystem`, `$PSVersionTable`, `Get-ExecutionPolicy -List` | `sw_vers`, `$SHELL` |
-| VCS, runtimes | `Get-Command git,python,py,uv,node,winget -ErrorAction SilentlyContinue`, compared against the list; a `python` under `WindowsApps` is the Store alias and counts as absent | `xcode-select -p` before `python3`/`git`: without the tools, `/usr/bin/python3` opens an install prompt |
+| VCS, runtimes | `Get-Command git,python,py,uv,node,bun,deno,winget -ErrorAction SilentlyContinue`, compared against the list; each found one's `--version`; `py -0p` and `uv python list --only-installed` for Python installs. A `python` under `WindowsApps` is the Store alias and counts as absent | `xcode-select -p` before `python3`/`git` (without the tools, `/usr/bin/python3` opens an install prompt); then `command -v` and `--version` for the same list; `uv python list --only-installed` |
+| Package sources | `winget`, `scoop`, `choco` present; pip, uv, and npm registry and proxy settings read from config files or `pip config list`, `npm config get registry` (never a network call) | `brew` present; same config reads |
+| Script hosts | Recorded only: `cscript`/WSH present; never used for automation | `osascript` (JXA, used by `office-automation`) |
 | Office | ClickToRun configuration and Uninstall registry keys | `CFBundleShortVersionString` of each app in `/Applications` |
 | Mail client | `[Type]::GetTypeFromProgID('Outlook.Application')` (classic COM registered, app not started); `Get-AppxPackage Microsoft.OutlookForWindows` (new Outlook) | Outlook version; new vs legacy setting (to verify) |
 | Browsers | Profile directories and the `Bookmarks` file of Edge and Chrome; Firefox `places.sqlite` exists | Same; Safari `Bookmarks.plist` needs Full Disk Access (record it, never prompt) |
 | Sync folders | `$env:OneDrive`, `$env:OneDriveCommercial`, Documents redirected (`GetFolderPath('MyDocuments')`) | `~/Library/CloudStorage/` entries |
 
 Never in the survey: `Win32_Product` (it triggers MSI repair), `-ExecutionPolicy Bypass`,
-`-EncodedCommand`, starting Office apps, reading file or mail content. Browser profile display
+`-EncodedCommand`, WSH scripts, network calls, installs (uv can fetch Python without admin; that
+is an install, gated by `conduct.approve-change` and `work.approved-software`), starting Office
+apps, reading file or mail content. Browser profile display
 names and sync-folder names can carry a person's or company's name; they are recorded as
 directory ids and environment-variable paths.
 
@@ -151,7 +156,9 @@ and `git check-ignore` do not apply. §Sweep tmp classes task snapshots as Backu
 
 - `references/skills.md` (new): table `Name | Profiles | Source (repo, path, pinned ref) | License
   | Requires | Why`. `Requires` uses tokens checked against the survey: `os:windows`, `os:macos`,
-  `git`, `python`, `python:<pkg>`, `node`, `libreoffice`, `office-com`, `outlook-classic`.
+  `git`, `python`, `python:<pkg>`, `uv`, `node`, `bun`, `deno`, `libreoffice`, `office-com`,
+  `outlook-classic`, `osascript`. A runtime token may carry a floor, e.g. `python>=3.11`,
+  `node>=18`.
   Initial rows:
   - **dev:** `wens-dev-principles` (superyngo/wensdev, MIT).
   - **work:** anthropics/skills `xlsx` (`python:openpyxl python:pandas`; recalculation needs
