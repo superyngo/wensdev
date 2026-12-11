@@ -1,2 +1,5 @@
 # Agent scratch directories (repo-docs 13)
 docs/tmp/*-scratch/
+
+# Python bytecode
+__pycache__/
