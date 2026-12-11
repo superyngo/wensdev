@@ -428,3 +428,4 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - docs(spec): repo-guides 5.0.0 task-centric `work` profile (T31, Draft)
 - docs(spec,plan): T31 spec Approved with Q1–Q5 decided; repo-guides 5.0.0 plan (Draft)
 - feat(repo-guides)!: 5.0.0 — task-centric `work` profile: one BACKLOG with a Project column, task records in `docs/plan/`, events in `docs/log/`, project pages in `docs/reference/projects/`, incubate and §Graduate; pointer files and §Adopt removed; `work.project-index` → `work.task-home`, `work.ask-location` → `work.file-refs`; `migrations/v4-to-v5.md`; ADR 0020; `check_structure.py --guide-repo` checks project pages for `Type:`/`Status:` (T31)
+- chore(guide): update wensdev to repo-guides 5.0.0 — restamp `CONTEXT.md` `Guide:` line and the `AGENTS.md` instructions v7 marker; dev profile needs no other change
