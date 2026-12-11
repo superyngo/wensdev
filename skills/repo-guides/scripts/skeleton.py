@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# /// script
+# requires-python = ">=3.9"
+# ///
 """Lays down the repo-guides skeleton (procedures.md §Initialize) for a `dev`, `ops`, or `work` repo:
 CONTEXT.md, AGENTS.md, CLAUDE.md, CHANGELOG.md, the profile's folders with a stub README each,
 docs/note/ in every profile, docs/tmp/.gitkeep, scripts/README.md, the BACKLOG, and (with --vcs git) .gitignore.
@@ -10,11 +13,12 @@ skipped, so running this again on an already-initialized repo creates nothing.
 Reads this skill's own references/ at run time (templates.md markers, versions and pinned-rule text, the
 profile's MUST rules and Layout table) — nothing here is a copy of their text.
 
-Usage: uv run --python 3.14 python3 skeleton.py <repo> --profile dev|ops|work [--vcs git|none]
+Usage: uv run --no-python-downloads skeleton.py <repo> --profile dev|ops|work [--vcs git|none]
 """
 import argparse
 import re
 import sys
+from datetime import date, timedelta
 from pathlib import Path
 
 SKILL = Path(__file__).resolve().parent.parent
@@ -230,8 +234,9 @@ def main(repo, profile, vcs="git"):
 
 def work_files(repo, version, created, skipped):
     """The `work` paths outside the core folder set (profiles/work.md Layout)."""
+    monday = date.today() - timedelta(days=date.today().weekday())
     write_if_absent(repo / "NOW.md",
-                     "# NOW\n\nWeek of YYYY-MM-DD\n\n## Focus\n\n| Item | Project | Due |\n|---|---|---|\n\n"
+                     f"# NOW\n\nWeek of {monday.isoformat()}\n\n## Focus\n\n| Item | Project | Due |\n|---|---|---|\n\n"
                      "## Deadlines ahead\n\n## Recurring\n\n| Duty | Cadence | Next |\n|---|---|---|\n", created, skipped)
     write_if_absent(repo / "service-inbox/README.md",
                      "# Service inbox\n\nMail flagged for follow-up, script output, and the owner's unfiled lines "

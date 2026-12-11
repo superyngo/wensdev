@@ -1,5 +1,24 @@
 # Changelog — repo-guides
 
+## [4.5.0] - 2026-12-11
+
+MINOR: a new SHOULD, a clarified SHOULD, and procedure and survey fixes; no compliant repo
+becomes non-compliant. From the first Windows run of the `work` profile (wensdev
+`docs/audit/2026-12-11-repo-guides-work-windows-field-report.md`, T30).
+
+- New core SHOULD `conduct.write-encoding`: shell file writes name their encoding, UTF-8 without BOM;
+  Windows PowerShell 5.1 defaults are never relied on.
+- `work.base-local` (clarified, same ID): the chosen path itself is checked, since under OneDrive
+  Known Folder Move the shell's Documents and `%USERPROFILE%\Documents` differ.
+- procedures §Initialize: `uv run --no-python-downloads <skill dir>/scripts/skeleton.py …` (no
+  `python3`, no fixed minor); checklist adds no leftover `<…>` placeholders and asking the owner
+  when git cannot read the user's identity.
+- survey.md: Windows column verified; OS from the `CurrentVersion` registry key instead of CIM;
+  `denied (sandbox)` recorded as unknown, never worked around; `winget` alias note; the base
+  path's sync and reparse-point check.
+- `scripts/skeleton.py`: PEP 723 `requires-python >=3.9`; `NOW.md` stamped with this week's
+  Monday.
+
 ## [4.4.0] - 2026-12-10
 
 MINOR: a template change `update` can carry. wensdev ADR 0019; plan

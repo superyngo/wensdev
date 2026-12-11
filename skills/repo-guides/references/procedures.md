@@ -12,8 +12,10 @@ can run. It is held until the skeleton exists, then written to `docs/reference/w
 (`docs.workstation`).
 
 **Skeleton.** `dev`, `ops`, and `work`:
-`uv run --no-python-downloads --python 3.14 python3 <skill dir>/scripts/skeleton.py <repo> --profile dev|ops|work --vcs git|none`
-(or any Python 3 the survey found; the script uses only the standard library) lays down steps 1-6 below, create-if-absent — safe to run again, and to run after hand-editing
+`uv run --no-python-downloads <skill dir>/scripts/skeleton.py <repo> --profile dev|ops|work --vcs git|none`
+(uv runs the file with any installed Python that meets its `requires-python`, so neither a
+`python3` command nor a fixed minor version is needed; without uv, any Python 3 the survey found;
+the script uses only the standard library) lays down steps 1-6 below, create-if-absent — safe to run again, and to run after hand-editing
 some of it. Without Python, the agent lays them down by hand from [templates.md](templates.md).
 `nest` is not scripted (see profiles/nest.md). In `work`, the base path follows
 `work.base-local`, judged from the survey's sync-folder line, and the owner fills
@@ -54,6 +56,10 @@ network calls, and installs on a second approval (`work.approved-software`).
 - [ ] The instruction file pins every MUST conduct rule of core and the profile.
 - [ ] `AGENTS.md` holds the instructions; `CLAUDE.md`, if present, is `@AGENTS.md`.
 - [ ] `scripts/`, `docs/note/`, and `docs/tmp/` exist (and are tracked, where VCS is git).
+- [ ] No `<…>` placeholder is left in `AGENTS.md`, `CONTEXT.md`, or `NOW.md`: each is filled or
+      its line removed.
+- [ ] Where git cannot read the user's identity (an agent sandbox may hide the global config),
+      the owner was asked how to commit; no identity was set on the agent's own guess.
 - [ ] Nothing outside `docs/` except root files, `scripts/`, `.agents/skills/`, and the
       profile's mapped paths.
 

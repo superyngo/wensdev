@@ -1,11 +1,14 @@
 #!/usr/bin/env python3
+# /// script
+# requires-python = ">=3.9"
+# ///
 """Structural checks for the wensdev skills repo.
 
 Recurring regression check for docs/reference/skill-anatomy.md; run before each skills commit.
 Copied 2026-11-20 from the frozen repro in docs/audit/2026-09-09-skills-consolidation/ (which
 stays as that audit's record); this copy additionally skips gitignored docs/tmp/ scratch.
 Standard library only, no build step.
-Usage: uv run --python 3.14 python3 scripts/check_structure.py [repo_root]
+Usage: uv run --no-python-downloads scripts/check_structure.py [repo_root]
 """
 import re
 import sys

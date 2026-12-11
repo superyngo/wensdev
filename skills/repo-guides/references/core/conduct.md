@@ -24,6 +24,7 @@ when they contradict one, SKILL.md §Layers says which wins.
 | `conduct.owner-word` | SHOULD | When the owner says something is already done or confirmed, take it at face value; propose further checking (what, why, its cost) before running any | none |
 | `conduct.handoff` | SHOULD | A session that stops with a task unfinished writes its state (decisions and why, what is done and not, key files, attempts that failed) to the task's plan, or to `docs/tmp/<agent>-scratch/` when it has none, and states the path | Working record, Scratch |
 | `conduct.report-conflict` | SHOULD | When two repo files disagree on a fact, report both to the owner and ask which holds before acting on either | none |
+| `conduct.write-encoding` | SHOULD | A file written through a shell names its encoding: UTF-8 without BOM unless the file's format needs another. Windows PowerShell 5.1 defaults are never relied on (`Set-Content` writes the ANSI code page, `Out-File` and `>` write UTF-16, `-Encoding utf8` adds a BOM); there use `[IO.File]::WriteAllText(<path>, <text>, [Text.UTF8Encoding]::new($false))` | none |
 
 ## Why, in one line each
 
@@ -45,3 +46,5 @@ when they contradict one, SKILL.md §Layers says which wins.
 - `owner-word`: re-checking what the owner already confirmed spends their time to doubt them.
 - `handoff`: the next session repeats every failed attempt it was not told about.
 - `report-conflict`: picking one of two disagreeing files silently spreads whichever was wrong.
+- `write-encoding`: a wrong default encoding corrupts every non-ASCII character, and nothing fails
+  until someone opens the file.

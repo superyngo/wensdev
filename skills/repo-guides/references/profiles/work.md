@@ -56,7 +56,7 @@ or judgment becomes a taste line with a case. A domain that matures becomes a re
 | `work.portable-knowledge` | SHOULD | Playbooks and domain notes hold no client names, figures, or confidential specifics; those stay in the project | none | — |
 | `work.language` | SHOULD | Documents English first; Chinese is allowed as a secondary language, e.g. beside English or as the source's own wording (names, terms, titles, quotes); replies follow the owner's language | none | — |
 | `work.no-remote` | SHOULD | Same as `ops.no-remote`; a remote `security.md` approves is a standing `Overrides:` line | none | — |
-| `work.base-local` | SHOULD | The base sits on a local, non-synced path: `%USERPROFILE%\Documents\<name>` (macOS `~/Documents/<name>`) unless Documents resolves into a sync folder, then `%USERPROFILE%\<name>`; a synced base is `VCS: none` with an `Overrides:` line | Living canonical | — |
+| `work.base-local` | SHOULD | The base sits on a local, non-synced path: `%USERPROFILE%\Documents\<name>` (macOS `~/Documents/<name>`) unless Documents resolves into a sync folder, then `%USERPROFILE%\<name>`. The chosen path itself is checked, not only the shell's Documents folder (under OneDrive Known Folder Move the two differ): it lies under no sync root, and neither it nor a parent is a reparse point; a synced base is `VCS: none` with an `Overrides:` line | Living canonical | — |
 
 ## Cadences
 

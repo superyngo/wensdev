@@ -10,7 +10,7 @@ investigation — lives in `../spec/`, `../plan/`, `../debug/`, or `../audit/`, 
 
 Machine-checked: `skill-anatomy.md`'s structural rules by
 [`../../scripts/check_structure.py`](../../scripts/check_structure.py)
-(`uv run --python 3.14 python3 scripts/check_structure.py`). The frozen original stays in
+(`uv run --no-python-downloads scripts/check_structure.py`). The frozen original stays in
 `../audit/2026-09-09-skills-consolidation/` as that audit's repro.
 
 See also [`../adr/`](../adr/README.md) for decision records.
