@@ -426,3 +426,4 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - feat(repo-guides): 4.5.0 — Windows field report fixes: core SHOULD `conduct.write-encoding`, `work.base-local` checks the path itself, skeleton run as `uv run --no-python-downloads <file>`, survey Windows column verified with registry OS row and `denied (sandbox)`, `NOW.md` dated; audit `2026-12-11-repo-guides-work-windows-field-report.md`; wensdev's `check_structure.py` command no longer needs `python3` or 3.14 (T30); T31 opened for the task-centric `work` redesign
 - docs(spec): repo-guides 5.0.0 task-centric `work` profile (T31, Draft)
+- docs(spec,plan): T31 spec Approved with Q1–Q5 decided; repo-guides 5.0.0 plan (Draft)

@@ -10,6 +10,7 @@ The living backlog is [BACKLOG.md](BACKLOG.md) — undated, never frozen while w
 
 | Date | Document | Status |
 |---|---|---|
+| 2026-12-11 | [repo-guides 5.0.0: task-centric work profile](2026-12-11-repo-guides-5.0.0.md) | Draft |
 
 ## Landed
 

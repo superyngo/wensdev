@@ -1,5 +1,5 @@
 # repo-guides 5.0.0: task-centric `work` profile
-Status: Draft
+Status: Approved
 
 ## Goal
 
@@ -173,7 +173,7 @@ The five MUST rules do not change, so `AGENTS.md` pins stay the same.
   (drop the pointer line; add "a record written in a work folder"), Open (drop the `@` import
   and fledging points; add the graduation questions below).
 - `templates.md`: `project-page` v1 replaces `project-readme` v1; `pointer` removed; a
-  `task-record` template if the ops plan shape is not enough (Open Q2).
+  new `task-record` v1 template (Open Q2).
 - `skeleton.py` `work_files`: `docs/plan/BACKLOG.md` with the Project column,
   `docs/reference/projects/README.md`, `docs/log/`, `projects/README.md` explaining incubation;
   `.gitignore` `projects/*/files/`.
@@ -201,15 +201,12 @@ The five MUST rules do not change, so `AGENTS.md` pins stay the same.
   leaves the files in the destination, the page under `docs/reference/projects/`, and
   `projects/<id>/` in the trash.
 
-## Open
+## Open (owner decided 2026-12-11: all five recommendations)
 
-To settle before the plan:
-
-- Q1. Project page status values: `Incubating | Active | Closed`, or reuse a core Status set?
-- Q2. Task record: reuse the ops plan shape as written in profiles/ops.md, or add a
-  `task-record` template?
-- Q3. Linked repo: keep it as a `## Files` row (a guide repo whose progress stays there), or
-  drop the term too?
-- Q4. Where `## Recurring` lives: stay in `NOW.md`, or move to BACKLOG as in ops?
-- Q5. `check_structure.py --guide-repo`: is a `Type:`/`Status:` check on project pages enough,
-  given that `## Files` paths belong to another host and cannot be checked here?
+- Q1. Project page status values: `Incubating | Active | Closed`.
+- Q2. Task record: a new `task-record` template; the ops MOP shape carries window fields `work`
+  does not need.
+- Q3. Linked repo: kept, as a `## Files` row; its progress stays in that repo.
+- Q4. `## Recurring` stays in `NOW.md`, as in 4.x.
+- Q5. `check_structure.py --guide-repo` checks only `Type:` and `Status:` on project pages; `## Files`
+  paths belong to another host.
