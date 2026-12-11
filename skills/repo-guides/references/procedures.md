@@ -31,8 +31,9 @@ some of it. Without Python, the agent lays them down by hand from [templates.md]
 4. `CHANGELOG.md` with only `## [Unreleased]`; the empty backlog.
 5. Where VCS is git: `.gitignore` with `docs/tmp/*-scratch/`; in `work` also `service-inbox/*`,
    `!service-inbox/README.md`, and `projects/*/files/`.
-6. In `work`: `NOW.md`, `service-inbox/README.md`, `projects/README.md`,
-   `docs/reference/resources/README.md` (shapes in `skeleton.py` `work_files`), the three seeded
+6. In `work`: `NOW.md`, `service-inbox/README.md`, `docs/plan/BACKLOG.md` with the `Project`
+   column, `docs/log/README.md`, `docs/reference/projects/README.md`, `projects/README.md`
+   (incubation only), `docs/reference/resources/README.md` (shapes in `skeleton.py` `work_files`), the three seeded
    playbooks from the `playbook` template and its seed table, and `docs/reference/security.md`
    from the `security` template.
 
@@ -106,41 +107,42 @@ A nest `incubator/<name>/` becomes its own repo once the owner approves (profile
 
 ## New project
 
-`work` only.
+`work` only. An existing project is recorded the same way, its folders listed in `## Files`.
 
-1. Ask the type (a playbook) and the location (`work.ask-location`).
-2. Create `projects/<YYYY>-<kebab>/` from the `project-readme` template, with a `BACKLOG.md` of
-   Open, Awaiting external, Watching, Done;
-   add its row to `projects/README.md`.
-3. For an outside location, create the folder only on approval, then run [§Adopt](#adopt)
-   steps 4–6.
+1. Ask the type (a playbook) and whether a work folder exists. Never scan for folders
+   (`work.file-refs`).
+2. With one: create `docs/reference/projects/<YYYY>-<kebab>.md` from the `project-page` template,
+   `Status: Active`, each location the owner names in `## Files` (real absolute path, sharing or
+   sync in Notes). A location that is itself a guide repo (a `CONTEXT.md` with `Guide:`) is a
+   linked repo: one `## Files` row; its progress stays there.
+3. Without one: create `projects/<YYYY>-<kebab>/README.md` from the same template,
+   `Status: Incubating`, with `projects/<id>/files/` as its `## Files` row, and the empty
+   `files/` folder.
+4. Add the row to `docs/reference/projects/README.md` and a first row to `docs/plan/BACKLOG.md`
+   with this Project id (`work.task-home`).
+5. Write nothing in a work folder; a new work folder is created only on approval.
 
-- [ ] `README.md` has `Location:` and `Type:`; `projects/README.md` lists the project.
+- [ ] The page has `Type:` and `Status:`; the index lists it; BACKLOG has a row for it.
+- [ ] No file was written outside the base.
 
-## Adopt
+## Graduate
 
-Registering an existing folder the owner names as an external project. `work` only; nest may use
-it later. The agent never scans for folders.
+`work` only. Runs when the owner names the work folder of an incubating project.
 
-1. Look at the folder read-only.
-2. If it has a `CONTEXT.md` with `Guide:`, it is a linked repo: add a link row to
-   `projects/README.md` and stop.
-3. Create `projects/<id>/`, seeded from what the owner confirms; add its row to
-   `projects/README.md` (`Location` absolute and in variable form).
-4. Propose the pointer file (template `pointer`). Name any sharing or sync on the folder (the
-   pointer exposes the base path), and wait for approval. If an `AGENTS.md` or `CLAUDE.md`
-   already exists, write nothing and report it.
-5. Write `AGENTS.md`: prose naming the base path, the absolute path of `<base>/CONTEXT.md`,
-   `projects/<id>/`, that relative links in the imported file resolve against `<base>`, and
-   "records go to the base"; it ends with `@<base>/AGENTS.md` (spaces escaped `\ `), which only
-   Claude Code follows, so the prose alone must suffice for other tools. Claude Code loads the import only after
-   the owner allows external imports in that folder's first interactive session (`claude -p`
-   never asks, and skips it). Write `CLAUDE.md` = `@AGENTS.md`.
-6. Write a log entry "adopted" with the path and whether a pointer was written.
+1. List what moves (the content of `projects/<id>/files/`) and where to, naming any sharing or
+   sync on the destination, and wait for approval (`work.file-refs`).
+2. Copy the files there and check the copy (count, size, and a hash per file), as
+   `work.operate-on-copy` asks; on any mismatch stop and report.
+3. Move `README.md` to `docs/reference/projects/<id>.md`, set `Status: Active`, and replace the
+   `projects/<id>/files/` row in `## Files` with the work folder.
+4. Move `projects/<id>/` to the OS trash (`conduct.no-destroy`); update the index row.
+5. Write nothing else in the work folder: no `AGENTS.md`, `CONTEXT.md`, or other agent file;
+   repo-guides is not run there.
+6. Log the graduation in `docs/log/YYYY-MM-DD-<id>-graduated.md` (source, destination, file
+   count).
 
-- [ ] `Location:` is the real absolute path; `projects/README.md` adds its environment-variable
-      form.
-- [ ] Both pointer files were written, or neither, and the log says which.
+- [ ] Every file is at its destination, or the owner dropped it.
+- [ ] No record is left in `projects/<id>/`; the work folder holds no agent file.
 
 ## Update
 
@@ -236,10 +238,9 @@ rg --files-without-match '^Status: ' docs/{spec,plan,debug,audit} --max-depth 1 
 Structure: every file indexed, filenames match their lifecycle, links and inline-code paths
 resolve, no History or TODO in reference. Accuracy: re-count counted claims, check behavior claims
 against reality and against other documents, diff the changelog against reference; `CLAUDE.md`
-is `@AGENTS.md` (`docs.instruction-file`). In `work`, the location check, report only: an
-external project's `Location:` resolves and, where its adopt log says a pointer was written,
-both pointer files exist and match the `pointer` template; a linked repo's path resolves and its `CONTEXT.md` still has `Guide:` (if not, ask
-whether to [Adopt](#adopt) it). Land it as
+is `@AGENTS.md` (`docs.instruction-file`). In `work`, the file-reference check, report only, never
+fixed silently: every path in a project page's `## Files` still exists where this host can reach
+it, and a linked repo's `CONTEXT.md` still has `Guide:`. Land it as
 `docs/audit/YYYY-MM-DD-documentation-audit.md` and schedule the defects. Version: the `Guide:`
 line and template markers against this skill's `metadata.version`; anything behind is a defect
 whose fix is [§Update](#update).

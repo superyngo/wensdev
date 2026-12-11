@@ -86,15 +86,14 @@ variables. Re-survey a section when a tool it lists turns out wrong.
 | Sync folders | | | | Documents synced? |
 ```
 
-## Project `README.md` (`work`: `projects/<id>/README.md`)
+## Project page (`work`: `docs/reference/projects/<id>.md`, or `projects/<id>/README.md` while incubating)
 
 ```markdown
-<!-- repo-guides template project-readme v1 -->
+<!-- repo-guides template project-page v1 -->
 # <Project title>
 
-Location: base
 Type: <playbook, e.g. research-report>
-Status: In progress
+Status: Active
 
 ## Goal
 
@@ -103,15 +102,56 @@ Status: In progress
 | Role | Interest |
 |---|---|
 
+## Files
+
+| What | Where | Notes |
+|---|---|---|
+
 ## Current state
 
-## Deliverables
+## Decisions
 
-Where each deliverable lives (`files/`, or a path under `Location:`), and its latest version.
+| Date | Decision | Record |
+|---|---|---|
 ```
 
-`Location:` is `base` or the real absolute path (`work.ask-location`); the log, backlog, and
-decisions sit beside this file (`work.project-index`).
+`Status:` is `Incubating`, `Active`, or `Closed`. `## Files` holds each location the owner names
+(`work.file-refs`): a real absolute path (with its environment-variable form where it helps), a
+mail folder, a chat channel, a linked repo, or `projects/<id>/files/` while incubating; Notes say
+whether it is shared or synced. Open tasks are not listed here: they are the BACKLOG rows whose
+Project is this id (`docs.one-home`). `## Decisions` links the task record that made each one.
+
+## Task record (`work`: `docs/plan/YYYY-MM-DD-kebab.md`)
+
+```markdown
+<!-- repo-guides template task-record v1 -->
+# <Task title>
+Status: Draft
+
+Project: <id, or base>
+
+## Evaluation
+
+What is asked, by whom, by when; options and the chosen approach.
+
+## Steps
+
+1. <step>
+
+## Decisions
+
+| Date | Decision | Why |
+|---|---|---|
+
+## Execution log
+
+| Date | Done | Output (location, version) |
+|---|---|---|
+```
+
+`Status:` (line 2, §Status line) goes `Draft` → `In progress` (the first step runs) →
+`Shipped (YYYY-MM-DD)` or `Abandoned`, frozen after
+(`work.task-home`). A deliverable sent names its version and hash in the execution log.
 
 ## Playbook (`work`: `docs/reference/playbooks/<type>.md`)
 
@@ -169,26 +209,6 @@ before any install (`work.approved-software`).
 
 none
 ```
-
-## Pointer file (`work`: an external project's folder)
-
-`AGENTS.md`:
-
-```markdown
-<!-- repo-guides template pointer v1 -->
-# AGENTS
-
-This folder holds the production files of project `<id>`. Its records live in the base at
-`<base>`: start at `<base>/CONTEXT.md`, and write progress (backlog, log, decisions) to
-`<base>/projects/<id>/`, never here. Relative links in the imported file below resolve against
-`<base>`. Records go to the base.
-
-@<base>/AGENTS.md
-```
-
-`CLAUDE.md` is the line `@AGENTS.md`. `<base>` is the real absolute path, spaces escaped `\ `
-in the import line only; only Claude Code follows the import, so the prose must suffice alone.
-Both files are written or neither (procedures §Adopt).
 
 ## Agent instruction file (`AGENTS.md`)
 
@@ -311,4 +331,5 @@ Status: In progress
 |---|---|---|
 ```
 
-A profile may add a section for non-findings (ops `## Recurring`) and its own columns (nest).
+A profile may add a section for non-findings (ops `## Recurring`) and its own columns (nest;
+`work` adds `Project` after `ID` in every table).

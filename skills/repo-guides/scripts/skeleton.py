@@ -6,7 +6,8 @@
 CONTEXT.md, AGENTS.md, CLAUDE.md, CHANGELOG.md, the profile's folders with a stub README each,
 docs/note/ in every profile, docs/tmp/.gitkeep, scripts/README.md, the BACKLOG, and (with --vcs git) .gitignore.
 `work` lays down the dev folder set for work on the base itself, plus NOW.md, service-inbox/,
-projects/README.md, the seeded playbooks, docs/reference/resources/, and docs/reference/security.md.
+docs/log/, docs/reference/projects/, projects/README.md (incubation), the seeded playbooks,
+docs/reference/resources/, and docs/reference/security.md; its BACKLOG gains a Project column.
 Create-if-absent: an existing file is left untouched and listed as
 skipped, so running this again on an already-initialized repo creates nothing.
 
@@ -123,6 +124,10 @@ def main(repo, profile, vcs="git"):
     # Never mapped away by any profile (profiles/README.md §File contract); not in a Layout table.
     folders.append(("adr", "Decision", "Decisions expensive to reverse, never edited, only superseded."))
     folders.append(("memo", "Human-owned", "The human's notes; not canonical, agents write only on request."))
+    if profile == "work":  # task records and event logs (profiles/work.md Layout)
+        folders = [(n, c, "Task records (`docs/plan/YYYY-MM-DD-kebab.md`, template `task-record`) and the one BACKLOG." if n == "plan" else h)
+                   for n, c, h in folders]
+        folders.append(("log", "Event log", "Events outside any task, one file each (`YYYY-MM-DD-kebab.md`) with a `Project:` line."))
     if profile == "work":  # work's note/ holds domain knowledge (profiles/work.md Layout)
         folders.append(("note", "Living canonical", "Domain knowledge: one folder per domain; its `README.md` holds principles, taste, and heuristics; topic notes end in `## Cases`."))
     elif "note" not in [n for n, _, _ in folders]:  # dev lists note/ as optional; it is laid down anyway
@@ -140,6 +145,7 @@ def main(repo, profile, vcs="git"):
                 index = ("| File | Holds |\n|---|---|\n| [glossary.md](glossary.md) | Terms |\n"
                          "| [security.md](security.md) | Company policy summary |\n"
                          + "".join(f"| [playbooks/{k}.md](playbooks/{k}.md) | Playbook: {k} |\n" for k in playbook_seeds())
+                         + "| [projects/](projects/README.md) | Project pages |\n"
                          + "| [resources/](resources/README.md) | Resource indexes |\n\n")
             body = f"# {title}\n\n{holds}\n\n{index}## In progress\n\n(none yet)\n"
         write_if_absent(repo / "docs" / name / "README.md", body, created, skipped)
@@ -152,6 +158,9 @@ def main(repo, profile, vcs="git"):
         "## Awaiting external\n| Item | Blocked on | Ready when |\n|---|---|---|\n\n"
         "## Watching\n| Item | Why not now | Trigger | Re-read |\n|---|---|---|---|\n\n"
         "## Done\n| ID | Finding | Closed by |\n|---|---|---|\n")
+    if profile == "work":  # every table gains Project after ID (templates.md §Backlog)
+        backlog_body = (backlog_body.replace("| ID |", "| ID | Project |").replace("| Item |", "| Item | Project |")
+                        .replace("\n|---|", "\n|---|---|"))
     write_if_absent(repo / "docs/tmp/.gitkeep", "", created, skipped)
     write_if_absent(repo / "scripts/README.md",
                      "# Scripts\n\nReusable tools (`docs.tools`). Each opens with a header: purpose, usage, what it\n"
@@ -165,7 +174,7 @@ def main(repo, profile, vcs="git"):
     if profile == "work":
         rows += ["| [`NOW.md`](NOW.md) | This week's focus, deadlines, `## Recurring` | No, live state | Living tracker |",
                  "| `service-inbox/` | Mail flagged for follow-up, script output, unfiled lines | No | Capture queue |",
-                 "| [`projects/`](projects/README.md) | One folder per project; the index lists external and linked ones; `files/` Outside git, backed up per `Backup:` | Yes | Living canonical |"]
+                 "| [`projects/`](projects/README.md) | Incubating projects only, until §Graduate; `files/` Outside git, backed up per `Backup:` | Yes | Living canonical |"]
     rows.append(f"| `docs/{backlog_rel}` | The one open-work tracker | No, live state | Living tracker |")
     rows.append("| `docs/tmp/` | Scratch; `<agent>-scratch/` gitignored (git); `snapshots/` task snapshots | No | Scratch |")
     rows.append("| [`scripts/`](scripts/README.md) | Reusable tools, each with a header | Yes, for what it runs | Living canonical |")
@@ -241,9 +250,14 @@ def work_files(repo, version, created, skipped):
     write_if_absent(repo / "service-inbox/README.md",
                      "# Service inbox\n\nMail flagged for follow-up, script output, and the owner's unfiled lines "
                      "(`docs.service-inbox`). Triaged at session start; each item is filed, then removed.\n", created, skipped)
+    write_if_absent(repo / "docs/reference/projects/README.md",
+                     "# Projects\n\nOne row per project; each page lists the project's file locations (`work.file-refs`). "
+                     "An incubating project links `projects/<id>/README.md`.\n\n"
+                     "| Id | Title | Type | Status |\n|---|---|---|---|\n", created, skipped)
     write_if_absent(repo / "projects/README.md",
-                     "# Projects\n\nOne row per project (`work.project-index`); a linked repo is a link only.\n\n"
-                     "| Id | Type | Location | Location (variables) | Status |\n|---|---|---|---|---|\n", created, skipped)
+                     "# Incubating projects\n\nA project with no work folder yet: `projects/<id>/README.md` (template `project-page`, "
+                     "`Status: Incubating`) and `files/`. It graduates when the owner names its work folder "
+                     "(procedures §Graduate); the index is `docs/reference/projects/README.md`.\n", created, skipped)
     for kind, stages in playbook_seeds().items():
         body = template_body("playbook", version).replace("<type>", kind)
         body = body.replace("1. <stage>", "\n".join(f"{i}. {s}" for i, s in enumerate(stages, 1)))

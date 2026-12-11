@@ -253,10 +253,11 @@ def check_guide_repo(repo, rules, fails, skill):
         fails.append(f"{repo}: needs Profile: in CONTEXT.md and an AGENTS.md/CLAUDE.md")
         return
     if prof.group(1) == "work":
-        for readme in sorted(repo.glob("projects/*/README.md")):
-            loc = re.search(r"^Location:[ \t]*(.*?)\s*$", readme.read_text(encoding="utf-8"), re.M)
-            if not loc or not re.match(r"base$|/|~/|[A-Za-z]:[\\/]", loc.group(1)):
-                fails.append(f"{readme.relative_to(repo).as_posix()}: needs 'Location: base' or an absolute path (work.ask-location)")
+        pages = [p for p in sorted(repo.glob("docs/reference/projects/*.md")) if p.name != "README.md"]
+        for page in pages + sorted(repo.glob("projects/*/README.md")):  # project pages (templates.md project-page)
+            body = page.read_text(encoding="utf-8")
+            if not re.search(r"^Type:[ \t]*\S", body, re.M) or not re.search(r"^Status:[ \t]*(Incubating|Active|Closed)[ \t]*$", body, re.M):
+                fails.append(f"{page.relative_to(repo).as_posix()}: a project page needs 'Type:' and 'Status: Incubating|Active|Closed' (work.file-refs)")
     inst = "\n".join((repo / f).read_text(encoding="utf-8") for f in found)
     if "CLAUDE.md" in found and (repo / "CLAUDE.md").read_text(encoding="utf-8").strip() != "@AGENTS.md":
         print(f"note: {repo.name}: CLAUDE.md is not the single line @AGENTS.md (docs.instruction-file)")

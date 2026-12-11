@@ -1,6 +1,6 @@
 # Plan: repo-guides 5.0.0: task-centric `work` profile (T31)
 
-Status: Draft
+Status: Shipped (2026-12-11)
 
 Spec: [`../spec/2026-12-11-repo-guides-work-task-centric.md`](../spec/2026-12-11-repo-guides-work-task-centric.md)
 (Approved 2026-12-11, open questions Q1–Q5 decided). Backlog row: T31. Target: `repo-guides`
@@ -79,4 +79,20 @@ One commit for steps 1–10 (`conduct.task-commit`):
 
 ## Results
 
-(Appended when shipped.)
+Shipped 2026-12-11 as one commit.
+
+- `check_structure.py` OK, rules 87; the two retired IDs only in SKILL.md §Retired.
+- `skeleton.py` into fresh temp folders: `work` created 27 files (`docs/log/`,
+  `docs/reference/projects/README.md`, incubation `projects/README.md`, BACKLOG `Project` column in
+  all five tables, `.gitignore` `projects/*/files/`, `NOW.md` `## Recurring`), `dev` and `ops` 17
+  each; `--guide-repo` OK on all three; a second `work` run created 0.
+- Dry run on the temp `work` base: a page with a work folder and an incubator both pass
+  `--guide-repo`; a page without `Status:` fails naming the file; §Graduate copied the files
+  (hashes equal), moved the page to `docs/reference/projects/`, and moved `projects/<id>/` aside
+  (a temp trash folder stood in for the OS trash); the destination holds only the moved file.
+- Reviewer agent: no blocking bug. Fixed before the commit: the migration now keeps 4.x linked repos
+  (index rows without a folder) as project pages, and moves `decisions/` files to `docs/log/`
+  before the folder is trashed; the task record puts `Status:` on line 2 and uses the core values
+  `Shipped (YYYY-MM-DD)` / `Abandoned` instead of the spec's `Done` / `Dropped`.
+- Follow-ups: wensdev's own `update` to 5.0.0 (owner approval); the company `work` base runs
+  `migrations/v4-to-v5.md` there.

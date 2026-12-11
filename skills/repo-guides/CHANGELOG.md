@@ -1,5 +1,30 @@
 # Changelog — repo-guides
 
+## [5.0.0] - 2026-12-11
+
+MAJOR: the `work` layout changes; migration in `references/migrations/v4-to-v5.md`. The `work`
+profile becomes task-centric (wensdev ADR 0020, spec
+`docs/spec/2026-12-11-repo-guides-work-task-centric.md`, T31). Other profiles change nothing but
+the version.
+
+- All tasks live in one `docs/plan/BACKLOG.md` with a `Project` column; work that spans sessions
+  or has a deliverable gets a task record `docs/plan/YYYY-MM-DD-kebab.md`; events outside any task
+  go to `docs/log/`.
+- A project is a page `docs/reference/projects/<id>.md` listing every file location the owner
+  names; `projects/<id>/` now holds only incubating projects.
+- `work.project-index` retires into `work.task-home`; `work.ask-location` retires into
+  `work.file-refs`. `work.mail-summary` and `work.retrospective` name the new paths.
+- procedures: §New project rewritten; new §Graduate (files to the work folder on approval, page
+  into `docs/reference/projects/`, incubator to the trash; repo-guides is not run there); §Adopt
+  removed; the monthly location check becomes the file-reference check.
+- `scripts/skeleton.py`: `work` lays down `docs/log/`, `docs/reference/projects/README.md`, the
+  incubation `projects/README.md`, and the BACKLOG `Project` column.
+
+### Artifacts
+
+- `project-page` v1 replaces `project-readme` v1; new `task-record` v1; `pointer` v1 removed.
+  Pointer files already written are reported for the owner to remove, never removed by `update`.
+
 ## [4.5.0] - 2026-12-11
 
 MINOR: a new SHOULD, a clarified SHOULD, and procedure and survey fixes; no compliant repo

@@ -4,7 +4,7 @@ description: "Per-repo guide = document layout plus the agent conduct paired wit
 argument-hint: "[init|audit|update|archive]"
 allowed-tools: Read, Grep, Glob, Bash, Write, Edit
 metadata:
-  version: "4.5.0"
+  version: "5.0.0"
   capabilities: "init audit update guide workflow"
 ---
 
@@ -70,7 +70,7 @@ the two applies. Where they are silent, or both can be followed, the guide appli
 | Set up a new repo, or move one from `repo-docs` | `docs.entry`, `docs.folder-set`, `docs.profile`, `docs.vcs`, `docs.workstation` | [procedures.md](references/procedures.md) §Initialize, [migrations/](references/migrations/from-repo-docs.md) |
 | Install an outside skill, or keep a repo with no remote | `docs.skill-source`, `docs.backup-destination`, the profile's remote rule | [skills.md](references/skills.md), procedures §Initialize |
 | Write `CONTEXT.md` or the agent instruction file | `docs.entry`, `docs.instruction-index`, `docs.instruction-file`, `docs.authorization-list` | [templates.md](references/templates.md) |
-| Start a `work` project, or register an existing folder | `work.ask-location`, `work.project-index` | procedures §New project, §Adopt |
+| Start or record a `work` project, or move an incubating one to its work folder | `work.task-home`, `work.file-refs` | procedures §New project, §Graduate |
 | Move a nest `incubator/` project into its own repo | `docs.folder-set`, `docs.one-home` | procedures §Fledge |
 | Decide where a document, finding, or follow-up goes | `docs.route-finding`, `docs.one-home`, `docs.reference-current`, `docs.note`, `docs.backlog` | procedures §Route a finding |
 | Write a spec, plan, debug, or audit record | `docs.freeze`, `docs.status-line`, `docs.filename-lifecycle` | templates §Status line |
@@ -134,3 +134,5 @@ One registry: [references/profiles/README.md](references/profiles/README.md) (`d
 | `dev.self-review` | `dev.diff-review` | 4.0.0 |
 | `nest.owner-scope` | `nest.owner-decides` | 4.0.0 |
 | `nest.file-every-fact` | `nest.file-dated-fact` | 4.0.0 |
+| `work.project-index` | `work.task-home` | 5.0.0 |
+| `work.ask-location` | `work.file-refs` | 5.0.0 |

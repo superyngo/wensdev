@@ -1,5 +1,5 @@
 # repo-guides 5.0.0: task-centric `work` profile
-Status: Approved
+Status: Shipped (2026-12-11)
 
 ## Goal
 

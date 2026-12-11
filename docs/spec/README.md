@@ -8,12 +8,12 @@ written, never rewritten. Current behavior lives in [`../reference/`](../referen
 | Date | Document | Status |
 |---|---|---|
 | 2026-12-10 | [repo-guides: VCS-optional core, init survey, work profile, capability skills](2026-12-10-repo-guides-work-profile-and-skills.md) | Approved |
-| 2026-12-11 | [repo-guides 5.0.0: task-centric work profile](2026-12-11-repo-guides-work-task-centric.md) | Approved |
 
 ## Landed
 
 | Date | Document | Status |
 |---|---|---|
+| 2026-12-11 | [repo-guides 5.0.0: task-centric work profile](2026-12-11-repo-guides-work-task-centric.md) | Shipped (2026-12-11) |
 | 2026-12-09 | [repo-guides skill](2026-12-09-repo-guides-skill.md) | Shipped (2026-12-09) |
 | 2026-11-20 | [my-home skill](2026-11-20-my-home-skill.md) | Retired (2026-12-09) |
 | 2026-11-12 | [repo-docs skill](2026-11-12-repo-docs-skill.md) | Shipped (2026-11-12) |

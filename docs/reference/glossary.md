@@ -179,24 +179,46 @@ _Avoid_: Vendored skill, plugin
 
 **Base** (repo-guides):
 A person's single repo that indexes their projects, resources, and knowledge; `nest` and `work`
-each have one. It names the role, not a folder. External projects and linked repos are not part of
-it; it keeps their records.
+each have one. It names the role, not a folder. In `work` it holds every task and project page;
+a project's files stay in the folders its **Project page** lists.
 _Avoid_: Home repo, hub
 
-**External project** (repo-guides):
-A `work` project whose production files live outside the **Base**; its progress stays in the base's `projects/<id>/`.
-_Avoid_: Outside project
+**Project page** (repo-guides):
+`docs/reference/projects/<id>.md` in a `work` **Base**: type, status, goal, stakeholders, every file
+location the owner names, current state, and the decisions with the **Task record** that made each.
+_Avoid_: Project README, project folder
+
+**Task record** (repo-guides):
+`docs/plan/YYYY-MM-DD-kebab.md` in a `work` **Base**, for work that spans sessions or has a
+deliverable: evaluation, steps, decisions, execution log, with `Status:` `Draft` → `In progress` →
+`Shipped (YYYY-MM-DD)` or `Abandoned`.
+_Avoid_: Ticket, job
+
+**Incubating project** (repo-guides):
+A `work` project with no work folder yet, kept in the **Base**'s `projects/<id>/` until it
+**Graduate**s.
+_Avoid_: Internal project, draft project
+
+**Graduate** (repo-guides):
+Moving an **Incubating project**'s files to the work folder the owner names, its README becoming
+the **Project page** (procedures §Graduate). Unlike nest fledging, repo-guides is not run there.
+_Avoid_: Fledge (nest only), promote
 
 **Linked repo** (repo-guides):
-A guide repo the **Base** lists in `projects/README.md` as a link only; its progress stays in that
-repo.
+A location on a **Project page** that is itself a guide repo; its progress stays in that repo.
 _Avoid_: Sub-repo
 
-**Pointer file** (repo-guides):
-The pair in an **External project**'s folder: `AGENTS.md` (prose plus an import of
-`<base>/AGENTS.md`) and `CLAUDE.md` (`@AGENTS.md`). Both are written or neither.
-_Avoid_: Stub, redirect file
+**External project** (repo-guides, retired in 5.0.0):
+In 4.x, a `work` project whose files lived outside the **Base**, with progress in `projects/<id>/`.
+Read in old records only; now every project has a **Project page**.
+_Avoid_: —
 
-**Adopt** (repo-guides):
-Registering an existing folder the owner names as an **External project** (procedures §Adopt).
-_Avoid_: Import, onboard
+**Pointer file** (repo-guides, retired in 5.0.0):
+In 4.x, the `AGENTS.md`/`CLAUDE.md` pair written in an external project's folder. No longer
+written; the 4-to-5 migration reports existing ones for the owner to remove.
+_Avoid_: —
+
+**Adopt** (repo-guides, retired in 5.0.0):
+In 4.x, registering an existing folder as an external project (procedures §Adopt, removed). Now
+procedures §New project.
+_Avoid_: —

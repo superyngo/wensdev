@@ -9,7 +9,6 @@ last checked against the tree — not when it was opened.
 
 | ID | Opened | Verified | Pri | Finding | Evidence | Effort | Acceptance |
 |---|---|---|---|---|---|---|---|
-| T31 | 2026-12-11 | 2026-12-11 | P2 | The `work` profile centers on `projects/<id>/` with one `Location:` and pointer files in external folders, but real work files are scattered across many places | Owner's Windows run (audit `2026-12-11-repo-guides-work-windows-field-report.md`); `skills/repo-guides/references/profiles/work.md` §Layout, procedures §New project, §Adopt | L | Spec then plan for 5.0.0, owner decisions of 2026-12-11: tasks as the core as in ops; project page `docs/reference/projects/<id>.md` with file references; one BACKLOG with a Project column and roll-ups; task records in `docs/plan/` for multi-session or deliverable work; `docs/log/` for events outside a task; project decisions written in task records and listed on the project page; `projects/` becomes an incubator, a graduating project moves to its work folder without running repo-guides there (unlike nest §Fledge); pointer files and §Adopt removed; ADR 0020 supersedes ADR 0018 decision 2; `migrations/v4-to-v5.md` (only skeleton-only bases exist) |
 
 ## Pending verification
 
@@ -33,6 +32,7 @@ last checked against the tree — not when it was opened.
 
 | ID | Finding | Closed by |
 |---|---|---|
+| T31 | The `work` profile centered on `projects/<id>/` with one `Location:` and pointer files in work folders, while real work files sit in many places | repo-guides 5.0.0; ADR 0020; plan `2026-12-11-repo-guides-5.0.0.md` |
 | T30 | The first Windows run of the `work` profile hit `python3`/fixed-minor failures in the skeleton command, OneDrive KFM ambiguity in `work.base-local`, sandbox-denied survey items, leftover placeholders, and PS 5.1 encoding defaults | repo-guides 4.5.0; audit `docs/audit/2026-12-11-repo-guides-work-windows-field-report.md` |
 | T29 | No profile fits general project work on a company machine, and repo-guides assumes git, a known toolset, and no installed skills | repo-guides 4.2.0 (VCS-optional core, survey, skill install), 4.3.0 (`work` profile), 4.4.0 (`work` MUSTs hold against user-level instructions, ADR 0019); plans `docs/plan/2026-12-10-repo-guides-4.{2,3,4}.0.md`. Acceptance narrowed by the owner 2026-12-10: spec §Phase 3 skills parked (Watching) |
 | T25 | `repo-docs` still loaded as a live guide after the last repo left it | ADR 0014: retired, files kept read-only for old `repo-docs <n>` citations; `repo-docs` 1.1.0, `slow-down` 1.0.2, `wens-dev-principles` 2.0.2; removal of `skills/repo-docs/` waits for the owner to name it |
