@@ -35,6 +35,20 @@ that does not read that directory:
 Without the CLI, clone the repo and copy or symlink `skills/<name>/` into one of the directories
 above.
 
+### As a plugin (Claude Code, omp, Codex)
+
+The repo is also a plugin marketplace (`.claude-plugin/marketplace.json`) holding one plugin,
+`wensdev`, with every skill ([ADR 0022](docs/adr/0022-claude-plugin-marketplace.md)):
+
+| Agent | Install | Update |
+|---|---|---|
+| Claude Code | `claude plugin marketplace add superyngo/wensdev`<br>`claude plugin install wensdev@wensdev` | `claude plugin marketplace update wensdev`<br>`claude plugin update wensdev@wensdev` |
+| omp | `omp plugin marketplace add superyngo/wensdev`<br>`omp plugin install wensdev@wensdev` | `omp plugin marketplace update wensdev`<br>`omp plugin upgrade wensdev@wensdev` |
+| Codex | `codex plugin marketplace add superyngo/wensdev`<br>`codex plugin add wensdev@wensdev` | `codex plugin marketplace upgrade wensdev`<br>`codex plugin add wensdev@wensdev` |
+
+Claude Code names plugin skills `/wensdev:<skill>` (for example `/wensdev:repo-guides init`). Use
+either the plugin or `npx skills` for a skill, not both, or the agent loads it twice.
+
 ## Skills
 
 Each skill carries a semver `metadata.version`, its own `CHANGELOG.md`, and declared

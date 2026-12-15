@@ -435,3 +435,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - docs: public install via `npx skills add superyngo/wensdev` (`README.md` `## Install`, agent ids and
   directories); `repo-docs` moves to `retired/repo-docs/` so installers ship only live skills
   (ADR 0021, amends 0014 decision 2; T32).
+- feat(plugin): the repo is a plugin marketplace for Claude Code, omp and Codex
+  (`.claude-plugin/marketplace.json`, one `wensdev` plugin); `plugin.json` drops `version` so installs
+  follow the commit, and its description drops `repo-docs`; `README.md` install/update table (ADR 0022,
+  supersedes 0009's `plugin.json` `0.1.0`; T33).

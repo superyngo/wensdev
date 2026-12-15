@@ -1,0 +1,14 @@
+{
+  "name": "wensdev",
+  "description": "Wen's cross-project software development skills, as one plugin.",
+  "owner": {
+    "name": "Wen"
+  },
+  "plugins": [
+    {
+      "name": "wensdev",
+      "source": "./",
+      "description": "Engineering principles, repo-guides, Rust cross-platform and TUI specs, UI mock-ups, VS Code extension debugging, release and store-publishing workflows, ideation mode."
+    }
+  ]
+}
