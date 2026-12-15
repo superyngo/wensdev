@@ -29,8 +29,10 @@ that skill's own `docs/adr/` — see 0001.
 | [0018](0018-work-profile-without-a-real-repo.md) | The `work` profile, built without a real repo; unproven points go in a profile's `## Open` | Accepted (2026-12-10) |
 | [0019](0019-work-safety-rules-hold-against-user-level-instructions.md) | The five `work` MUST rules join the stricter-applies list against user-level instructions; amends 0012 decision 3 | Accepted (2026-12-10) |
 | [0020](0020-work-profile-is-task-centric.md) | The `work` profile is task-centric: one BACKLOG, project pages, incubate and graduate, no pointer files; supersedes 0018 decision 2 | Accepted (2026-12-11) |
+| [0021](0021-public-distribution-via-npx-skills.md) | Skills are distributed publicly through `npx skills add superyngo/wensdev`; `repo-docs` moves to `retired/repo-docs/` and is not distributed; amends 0014 decision 2 | Implemented (2026-12-15) |
 
 Partial supersessions: 0009 restates 0008 decision 4 (`v<N>` bump → semver MAJOR). 0012 supersedes
 spec 2026-12-09-repo-guides-skill decision 16 and replaces the deployment reason in 0009's Context. 0019 amends 0012 decision 3
 (adds the five `work` MUST rules to the stricter-applies list). 0020 supersedes 0018 decision 2
-(the `work` project shape).
+(the `work` project shape). 0021 amends 0014 decision 2 (the retired files move to
+`retired/repo-docs/`).

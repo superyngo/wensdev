@@ -2,7 +2,8 @@
 
 Entry point for all documentation in `wensdev`, a bundled set of Claude/agent skills for
 cross-project software development. Root-level files (`README.md`, `CHANGELOG.md`, `LICENSE`) stay here;
-everything else lives under `docs/` or inside a skill.
+everything else lives under `docs/`, inside a skill, or under `retired/` (a retired skill kept
+read-only, never installed; [ADR 0021](docs/adr/0021-public-distribution-via-npx-skills.md)).
 
 Guide: repo-guides 5.0.0
 Profile: dev
@@ -32,7 +33,7 @@ shape in [`docs/reference/skill-anatomy.md`](docs/reference/skill-anatomy.md)).
 | Skill | Scope |
 |---|---|
 | `wens-dev-principles` | UI, CLI, debugging, performance, and multi-agent principles |
-| `repo-docs` | Retired (ADR 0014): kept read-only to resolve old `repo-docs <n>` citations; use `repo-guides` |
+| `repo-docs` | Retired (ADR 0014), moved to `retired/repo-docs/` and not distributed (ADR 0021): kept read-only to resolve old `repo-docs <n>` citations; use `repo-guides` |
 | `repo-guides` | Per-repo guide: document layout plus paired agent conduct by profile (dev, ops, nest, work), stable rule IDs; successor to `repo-docs` |
 | `rust-crossplatform-app` | One Rust core shipping to CLI/TUI/web/desktop/mobile/extension |
 | `tui-components` | ratatui component specs: menu, modal, toggle tree, sidebar, split panes, floating windows, mobile view; web-UI vocabulary mapped to TUI |

@@ -6,6 +6,35 @@ extensions, initializing a GitHub repo, cutting releases, and publishing to plat
 
 Start at [`CONTEXT.md`](CONTEXT.md) for how this repo is organized.
 
+## Install
+
+The skills follow the [Agent Skills](https://agentskills.io) layout (`skills/<name>/SKILL.md`), so
+any agent that loads skills can use them. The [`skills` CLI](https://github.com/vercel-labs/skills)
+(Node.js) installs them into each agent's skill directory:
+
+```sh
+npx skills add superyngo/wensdev --list                  # list the skills
+npx skills add superyngo/wensdev                         # pick skills and agents interactively
+npx skills add superyngo/wensdev -g -s repo-guides -a claude-code codex   # one skill, user-level
+npx skills update                                        # update installed skills
+```
+
+`-g` installs for your user. Without it, the skills go into the current project. A `-g` install
+puts the files in `~/.agents/skills/<name>/` and symlinks them into the directory of each agent
+that does not read that directory:
+
+| Agent | `-a` id | Reads the skill from |
+|---|---|---|
+| Claude Code | `claude-code` | `~/.claude/skills/` (symlink) |
+| Codex | `codex` | `~/.agents/skills/` |
+| OpenCode | `opencode` | `~/.agents/skills/` |
+| Gemini CLI | `gemini-cli` | `~/.agents/skills/` |
+| Antigravity (IDE / CLI `agy`) | `antigravity` / `antigravity-cli` | `~/.gemini/config/skills/` (symlink) |
+| omp | none: use `codex` | `~/.agents/skills/` |
+
+Without the CLI, clone the repo and copy or symlink `skills/<name>/` into one of the directories
+above.
+
 ## Skills
 
 Each skill carries a semver `metadata.version`, its own `CHANGELOG.md`, and declared
@@ -13,7 +42,6 @@ capabilities — `init`, `audit`, `debug`, `workflow`, `guide`, and `update` (br
 `init` to the current version); see [ADR 0009](docs/adr/0009-skills-carry-a-version-and-capabilities.md).
 
 - `wens-dev-principles` (audit, guide) — cross-project UI, CLI, debugging, performance, and multi-agent principles.
-- `repo-docs` — retired (ADR 0014); kept read-only to resolve old `repo-docs <n>` citations. Use `repo-guides`.
 - `repo-guides` (init, audit, update, guide) — per-repo guide: document layout plus the agent conduct paired with it, by profile (dev, ops, nest, work), with stable rule IDs; successor to `repo-docs`.
 - `rust-crossplatform-app` (audit, guide) — blueprint for one Rust codebase shipping to CLI/TUI/web/desktop/mobile/extension.
 - `tui-components` (audit, guide) — ratatui component specs (menu, modal, toggle tree, sidebar navigation, split panes, floating windows, mobile view) and a web-UI-to-terminal vocabulary map.
@@ -23,6 +51,10 @@ capabilities — `init`, `audit`, `debug`, `workflow`, `guide`, and `update` (br
 - `publishing-platform-stores` (init, audit, update) — wire store submission (Microsoft Store, App Store, VS Marketplace, etc.) into a release pipeline.
 - `git-workflow` (init, workflow) — initialize a GitHub repo or Gist; commit, push, tag, and cut a release.
 - `slow-down` (guide) — early-stage ideation at the user's thinking pace, so they clarify the idea and decide in conversation.
+
+`retired/repo-docs/` is the retired predecessor of `repo-guides` (ADR 0014). It is not installed;
+its files stay read-only to resolve old `repo-docs <n>` citations
+([ADR 0021](docs/adr/0021-public-distribution-via-npx-skills.md)).
 
 Migrated from `wenskills` on 2026-09-02, then consolidated from 8 skills to 6 on 2026-09-09
 (see [`docs/audit/2026-09-09-skills-consolidation.md`](docs/audit/2026-09-09-skills-consolidation.md)).

@@ -100,7 +100,7 @@ _Avoid_: Lessons learned, tip, knowledge-base article
 
 **Profile** (repo-docs):
 A repo's primary kind of work (`dev`, `ops`, `life`, …), declared on a `Profile:` line in its
-`CONTEXT.md`. A profile file under `skills/repo-docs/references/profiles/` sets what each docs
+`CONTEXT.md`. A profile file under `retired/repo-docs/references/profiles/` sets what each docs
 folder holds, the cadences, and the ADR scope for that domain, and may map the folder set
 through **Lifecycle classes** (ADR 0006); never the lifecycle rules.
 Distinct from a **Domain** of `wens-dev-principles`.
@@ -109,7 +109,7 @@ carries that domain's conduct rules, and `life` is named `nest`.
 _Avoid_: Domain, mode, flavor
 
 **Lifecycle class** (repo-docs):
-One of the closed list in `skills/repo-docs/references/profiles/README.md` (living canonical,
+One of the closed list in `retired/repo-docs/references/profiles/README.md` (living canonical,
 living tracker, working record, event log, decision, capture queue, scratch, human-owned,
 outside git). A profile that maps the folder set assigns each mapped folder or file exactly one,
 and that class's rules apply. See [ADR 0006](../adr/0006-repo-docs-profiles-may-map-the-folder-set.md).
