@@ -10,7 +10,6 @@ is the date the row was last checked against the tree — not when it was opened
 
 | ID | Opened | Verified | Pri | Finding | Evidence | Effort | Acceptance |
 |---|---|---|---|---|---|---|---|
-| T36 | 2026-12-16 | 2026-12-16 | P2 | Tag-pool design concept (resources classified only by path tags; tree, flat, and derived views) is approved (D1–D12) and checked by a script-level proof of concept, but not yet extracted into a skill | `docs/spec/2026-12-16-tag-pool-concept.md` §Decisions, §Next steps; `docs/plan/2026-12-16-taganize-design-skill.md` | M | `taganize-design` 1.0.0 ships per its plan (selftest passes, audit reproduces the PoC numbers); spec and plan Shipped |
 
 ## Pending verification
 
@@ -34,6 +33,7 @@ is the date the row was last checked against the tree — not when it was opened
 
 | ID | Finding | Closed by |
 |---|---|---|
+| T36 | Tag-pool design concept (resources classified only by path tags; tree, flat, and derived views) was approved (D1–D12) and checked by a script-level proof of concept, but not yet extracted into a skill | `taganize-design` 1.0.0 per plan `2026-12-16-taganize-design-skill.md`: `b2d6384` skill (31 rule IDs, references, `scripts/taganize.py` `selftest` + `audit`), `751e628` pointers (ui-design 1.1.1, tui-components 1.4.1, wens-dev-principles 2.0.3), `f8e28e7` design-first framing; verified 2026-12-16: `selftest` passes and `audit` on the real export reproduces the spec's PoC numbers; spec and plan Shipped |
 | T35 | §Update restamped every template marker, landed `task-record` copies included (breaks `docs.freeze`); `--guide-repo` and `--artifacts` also read quoted examples, a skill's own files, and landed records as stale copies | repo-guides 5.1.1 (procedures §Update baseline and checklist); `scripts/check_structure.py` `live`, `own_source`, `frozen`; verified 2026-12-16 on a temp work repo (6 cases) and 26 adopting repos, where only wensdev's false notes went away |
 | T34 | An adopting repo's reading order cost ~81 KB per cold start on wensdev, ~70% history | repo-guides 5.1.0: `fcf6450` plan, `1e0f14c` `docs.backlog-archive` + `docs.changelog-window` + `context` v4, `83d5011` `scripts/budget.py`, `069091c` `docs.summary-line`; wensdev updated in `chore(guide): update wensdev to repo-guides 5.1.0` (cold-start read 88.0 K → 33.5 K, `budget.py` flags none) |
 | T33 | Claude Code, omp and Codex had no native install for the repo, and the pinned `plugin.json` `0.1.0` would have frozen any plugin install | ADR 0022: `.claude-plugin/marketplace.json` (one `wensdev` plugin, source `./`), `plugin.json` without `version`, `README.md` install/update table. Checked 2026-12-15: `claude plugin validate .` passes with 10 `wensdev:` skills; installs from GitHub with an isolated config for Claude Code, omp (`--profile`) and Codex (`CODEX_HOME`) |
@@ -43,4 +43,3 @@ is the date the row was last checked against the tree — not when it was opened
 | T29 | No profile fits general project work on a company machine, and repo-guides assumes git, a known toolset, and no installed skills | repo-guides 4.2.0 (VCS-optional core, survey, skill install), 4.3.0 (`work` profile), 4.4.0 (`work` MUSTs hold against user-level instructions, ADR 0019); plans `docs/plan/2026-12-10-repo-guides-4.{2,3,4}.0.md`. Acceptance narrowed by the owner 2026-12-10: spec §Phase 3 skills parked (Watching) |
 | T25 | `repo-docs` still loaded as a live guide after the last repo left it | ADR 0014: retired, files kept read-only for old `repo-docs <n>` citations; `repo-docs` 1.1.0, `slow-down` 1.0.2, `wens-dev-principles` 2.0.2; removal of `skills/repo-docs/` waits for the owner to name it |
 | T27 | `--guide-repo` on wensdev reported template markers quoted as examples (`templates.md`, `skill-anatomy.md`) as behind | `scripts/check_structure.py` `check_guide_repo` skips the skill's `templates.md` and inline-code spans; wensdev 0 notes, all 24 migrated repos plus wenest, macmini-ops, wens-tui-lab still OK |
-| T28 | The dev profile had no `docs/tmp/` sweep cadence for repos that cut no releases | ADR 0013, `repo-guides` 4.1.0 (monthly fallback); house-listings and sshdr `Overrides: docs.tmp`; wenskills monthly |

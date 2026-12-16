@@ -398,3 +398,5 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   taganize-design (T36, plan step 2)
 - docs(taganize-design): frame the design as the core and `scripts/taganize.py` as an executable
   check of it, not code to ship; folded into the unreleased 1.0.0 (T36)
+- docs(plan): close T36: tag-pool spec and taganize-design plan Shipped (2026-12-16) and moved to
+  Landed; T36 Done, T28 archived to BACKLOG-done

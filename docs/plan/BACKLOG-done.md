@@ -5,6 +5,7 @@ recent (repo-guides `docs.backlog-archive`). Living tracker; no reading order li
 
 | ID | Finding | Closed by |
 |---|---|---|
+| T28 | The dev profile had no `docs/tmp/` sweep cadence for repos that cut no releases | ADR 0013, `repo-guides` 4.1.0 (monthly fallback); house-listings and sshdr `Overrides: docs.tmp`; wenskills monthly |
 | T24 | 24 repos in `~/repos` declared `Profile:` without `Guide: repo-guides` (still on the frozen `repo-docs`) | [`2026-12-10-migrate-repo-docs-repos.md`](2026-12-10-migrate-repo-docs-repos.md) §Result: 23 repo commits `docs: adopt repo-guides 4.0.0` plus wensdev's `AGENTS.md`; new ADRs bento 0011, wenlinks 0003, sshdr 0012; `house-listings` → `dev`; all 24 `--guide-repo` OK |
 | T23 | `repo-guides` conduct rules last reviewed against the owner's global prompt, not on their own merits | `docs/audit/2026-12-10-conduct-on-merits.md`: 30 rules judged, seven proposals (P1–P7), all approved by the owner |
 | T26 | Apply T23 proposals P1–P7 | `repo-guides` 4.0.0: new IDs `conduct.align-done`, `nest.file-dated-fact`, `nest.owner-decides`, `dev.diff-review` (old ones retired); `conduct.approve-change` relaxed in place with `docs.authorization-list` (ID kept per §Citation and versioning; the authorization list does not cover dev or ops approval gates); new SHOULD `conduct.handoff`, `conduct.report-conflict`; instructions template v6; `~/wenest`, `~/repos/macmini-ops`, `~/repos/wens-tui-lab` re-pinned, `--guide-repo` OK |

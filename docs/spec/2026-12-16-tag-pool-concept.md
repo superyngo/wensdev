@@ -1,6 +1,6 @@
 # Tag pool: resources classified only by path tags, with tree and flat views
-Status: Approved
-Summary: Define a design concept in which resources sit in one pool and are classified only by hierarchical path tags, browsed through derived tree and flat views, and check it with a script-level proof of concept on about 9,900 real bookmarks before it becomes a skill.
+Status: Shipped (2026-12-16)
+Summary: The one-pool, path-tag concept (D1–D12), checked by a proof of concept on about 9,900 real bookmarks, shipped as the `taganize-design` 1.0.0 skill.
 
 ## Goal
 

@@ -1,9 +1,9 @@
 # Plan: taganize-design skill 1.0.0 (T36)
 
-Status: Draft
-Summary: Ship `taganize-design` 1.0.0, a guide-and-audit skill that turns the approved tag-pool
-spec into a design model, the agent interface an implementation should offer, and a data-free
-stdlib reference core with a self-test and an audit command.
+Status: Shipped (2026-12-16)
+Summary: `taganize-design` 1.0.0 shipped with `guide` and `audit`: 31 rule IDs, references for the
+design and the agent interface, and a stdlib reference core that checks the design and audits a
+JSONL export, reproducing the spec's PoC numbers; three skills point to it.
 
 Backlog row: T36. Source: [tag-pool concept spec](../spec/2026-12-16-tag-pool-concept.md),
 Approved with D1–D12. Owner decisions 2026-12-16:
