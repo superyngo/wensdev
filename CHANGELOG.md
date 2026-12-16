@@ -400,3 +400,5 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   check of it, not code to ship; folded into the unreleased 1.0.0 (T36)
 - docs(plan): close T36: tag-pool spec and taganize-design plan Shipped (2026-12-16) and moved to
   Landed; T36 Done, T28 archived to BACKLOG-done
+- docs: CONTEXT and README describe the taganize-design reference core as a check of the design
+  and an audit tool, matching the skill
