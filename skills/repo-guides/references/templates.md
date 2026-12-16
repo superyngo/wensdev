@@ -1,13 +1,13 @@
 # Templates
 
 Copy these; the strings are exact. Keep each marker line and stamp it with this skill's
-`metadata.version` (`<!-- repo-guides template context v3 @4.2.0 -->`); `<version>` below is the
+`metadata.version` (`<!-- repo-guides template context v4 @5.1.0 -->`); `<version>` below is the
 same value. The stamp is the baseline `update` starts from.
 
 ## Root `CONTEXT.md`
 
 ```markdown
-<!-- repo-guides template context v3 -->
+<!-- repo-guides template context v4 -->
 # CONTEXT
 
 Entry point for all documentation. Root files (`README.md`, `CHANGELOG.md`, `LICENSE`) stay at
@@ -50,7 +50,8 @@ Read the matching skill's `SKILL.md` when what the owner says matches a row.
 1. [`docs/reference/glossary.md`](docs/reference/glossary.md)
 2. [`docs/reference/README.md`](docs/reference/README.md)
 3. [`docs/adr/README.md`](docs/adr/README.md)
-4. `CHANGELOG.md`, then [`docs/plan/BACKLOG.md`](docs/plan/BACKLOG.md)
+4. `CHANGELOG.md`: the three most recent `### YYYY-MM-DD` days, then
+   [`docs/plan/BACKLOG.md`](docs/plan/BACKLOG.md) above `## Done`
 ```
 
 Under a profile that maps the layout, replace the working-record rows with the profile's
@@ -274,7 +275,8 @@ Design records written before implementation. Frozen once landed; current state 
 |---|---|---|
 ```
 
-`plan/README.md` adds a line naming the living `BACKLOG.md`. `adr/README.md` is a
+`plan/README.md` adds a line naming the living `BACKLOG.md` and its Done archive
+`BACKLOG-done.md` (`docs.backlog-archive`). `adr/README.md` is a
 `# | Decision | Status` table with `Proposed`, `Implemented (YYYY-MM-DD)`, `Superseded by NNNN`.
 `memo/README.md` states: human-owned, not canonical, agents write only on request.
 `note/README.md` is a `Note | Topic` table; every note ends with `## Cases`.

@@ -7,7 +7,7 @@ rules write each class) is derived by `scripts/check_structure.py`, not kept by 
 | Class | Default home | Rules |
 |---|---|---|
 | Living canonical | `reference/`, `note/`, `CONTEXT.md` | Current state only, corrected in place (`docs.reference-current`) |
-| Living tracker | `plan/BACKLOG.md` | Rows in sections, moved to Done, never deleted; a roll-up only links into trackers (`docs.backlog`) |
+| Living tracker | `plan/BACKLOG.md`, `plan/BACKLOG-done.md` | Rows in sections, moved to Done, never deleted; old Done rows move to `BACKLOG-done.md`; a roll-up only links into trackers (`docs.backlog`, `docs.backlog-archive`) |
 | Working record | `spec/`, `plan/`, `debug/`, `audit/` | Dated, `Status:` on line 2, frozen on landing, indexed (`docs.freeze`, `docs.status-line`) |
 | Event log | — | Written after an event; dated, frozen on write, no `Status:`; the date-sorted listing is the index |
 | Decision | `adr/` | Numbered, never edited, only superseded, listed with status (`docs.adr-scope`, `docs.adr-index`) |

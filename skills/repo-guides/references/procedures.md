@@ -198,6 +198,8 @@ Then link both ways: the record links the note; the note's `## Cases` links the 
 - [ ] Scratch triaged: a conclusion is an `audit/` record, a recurring check is tooling, the rest
       stays in one dated task directory whose path is stated (`docs.audit`).
 - [ ] Changelog entry under today's `### YYYY-MM-DD`; indexes and affected docs updated.
+- [ ] Done holds at most 10 rows; older rows moved verbatim, order kept, to `BACKLOG-done.md`
+      beside the tracker (`docs.backlog-archive`).
 - [ ] One commit for the task (`conduct.task-commit`); with `VCS: none`, the changelog entry is
       the task's unit, and its task snapshot `docs/tmp/snapshots/YYYY-MM-DD-<task-kebab>/` holds
       a copy of every document it changed (relative paths kept, `Outside git` files skipped),
@@ -218,6 +220,9 @@ At the profile's cadence. Report and stop; approval every time.
    in one commit; untracked Stale and Regenerable → OS trash (`conduct.no-destroy`). With
    `VCS: none`, nothing is tracked: Stale goes to the OS trash, the snapshot batch on one
    approval.
+5. **Changelog window** (`docs.changelog-window`), in a repo that cuts no releases: list the
+   `## [Unreleased]` days older than 90 days in the same report; on approval move them per
+   §Archive the changelog.
 
 - [ ] Promote entries landed before their scratch copy moved.
 - [ ] No build output or backup in a tarball; nothing removed with `rm`.
@@ -248,4 +253,7 @@ whose fix is [§Update](#update).
 ## Archive the changelog
 
 Move a completed series (dev) or year (ops, nest) verbatim to `docs/reference/changelog/`, with an
-index `README.md`. Never archive the series the next tag belongs to.
+index `README.md`. Never archive the series the next tag belongs to. In a repo that cuts no
+releases, `## [Unreleased]` days older than 90 days move at the tmp sweep
+(`docs.changelog-window`): each to `docs/reference/changelog/YYYY.md` for the day's year, in the
+root file's order, the index listing each year file.

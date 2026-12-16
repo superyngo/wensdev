@@ -218,6 +218,17 @@ _Avoid_: Fledge (nest only), promote
 A location on a **Project page** that is itself a guide repo; its progress stays in that repo.
 _Avoid_: Sub-repo
 
+**Done archive** (repo-guides):
+`BACKLOG-done.md` beside a tracker: the Done rows beyond the 10 most recent, moved there verbatim
+at task close (`docs.backlog-archive`). A living tracker no reading order lists; moving a row
+there is not deleting it.
+_Avoid_: Backlog history, closed log
+
+**Changelog window** (repo-guides):
+The 90 days of `### YYYY-MM-DD` a repo that cuts no releases keeps under `## [Unreleased]`; older
+days move verbatim to `docs/reference/changelog/YYYY.md` at the tmp sweep (`docs.changelog-window`).
+_Avoid_: Changelog rotation, truncation
+
 **External project** (repo-guides, retired in 5.0.0):
 In 4.x, a `work` project whose files lived outside the **Base**, with progress in `projects/<id>/`.
 Read in old records only; now every project has a **Project page**.

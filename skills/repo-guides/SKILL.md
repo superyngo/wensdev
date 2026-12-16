@@ -4,7 +4,7 @@ description: "Per-repo guide = document layout plus the agent conduct paired wit
 argument-hint: "[init|audit|update|archive]"
 allowed-tools: Read, Grep, Glob, Bash, Write, Edit
 metadata:
-  version: "5.0.0"
+  version: "5.1.0"
   capabilities: "init audit update guide workflow"
 ---
 
@@ -77,6 +77,7 @@ the two applies. Where they are silent, or both can be followed, the guide appli
 | Decide whether something needs an ADR | `docs.adr-scope`, `docs.deviation-adr` | the profile's Decision scope |
 | Act: change something, connect somewhere, record a fact | [core/conduct.md](references/core/conduct.md) + the profile's Conduct | — |
 | Finish a task, or stop one unfinished | `conduct.task-commit`, `conduct.record-now`, `conduct.handoff`, `docs.tmp` | procedures §Task close |
+| Keep what an agent reads at start small (signal over history) | `docs.backlog-archive`, `docs.changelog-window` | templates `context` Reading order, procedures §Task close, §Sweep tmp |
 | Add a tool, a repo routine, or a service inbox | `docs.tools`, `docs.repo-skills`, `docs.service-inbox` | the profile's Layout |
 | Clean `docs/tmp/` | `docs.tmp`, `conduct.no-destroy` | procedures §Sweep tmp |
 

@@ -1,5 +1,26 @@
 # Changelog — repo-guides
 
+## [5.1.0] - 2026-12-16
+
+MINOR: new SHOULD rules and template changes that shrink what an agent reads at a cold start
+(wensdev plan `docs/plan/2026-12-16-repo-guides-context-budget.md`, T34). No compliant repo
+becomes non-compliant.
+
+- New SHOULD `docs.backlog-archive`: Done keeps its 10 most recent rows; older rows move verbatim
+  to `BACKLOG-done.md` beside the tracker at task close. `docs.backlog` clarified: that move is
+  not deleting.
+- New SHOULD `docs.changelog-window`: a repo that cuts no releases keeps 90 days under
+  `## [Unreleased]`; older days move to `reference/changelog/YYYY.md` at the tmp sweep.
+- procedures §Task close, §Sweep tmp (step 5), §Archive the changelog; `dev` cadence and `ops`
+  changelog line point to the window; `classes.md` Living tracker home adds `BACKLOG-done.md`.
+- `scripts/skeleton.py` writes the v4 reading order.
+
+### Artifacts
+
+- `context` v3 → v4: reading-order item 4 reads only the three most recent `### YYYY-MM-DD` days
+  of `CHANGELOG.md` and the BACKLOG above `## Done`. `update` rewrites that one item and the
+  marker; the rest of `CONTEXT.md` is untouched.
+
 ## [5.0.0] - 2026-12-11
 
 MAJOR: the `work` layout changes; migration in `references/migrations/v4-to-v5.md`. The `work`

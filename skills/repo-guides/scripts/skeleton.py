@@ -197,7 +197,8 @@ def main(repo, profile, vcs="git"):
         "1. [`docs/reference/glossary.md`](docs/reference/glossary.md)\n"
         "2. [`docs/reference/README.md`](docs/reference/README.md)\n"
         "3. [`docs/adr/README.md`](docs/adr/README.md)\n"
-        f"4. `CHANGELOG.md`, then [`docs/{backlog_rel}`](docs/{backlog_rel})\n")
+        "4. `CHANGELOG.md`: the three most recent `### YYYY-MM-DD` days, then\n"
+        f"   [`docs/{backlog_rel}`](docs/{backlog_rel}) above `## Done`\n")
     write_if_absent(repo / "CONTEXT.md", context, created, skipped)
 
     core_text, prof_text = template_pins(), profile_rules(profile)

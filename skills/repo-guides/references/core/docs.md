@@ -33,7 +33,9 @@ profile may map the working-record folders (`docs.profile`) but never changes th
 | `docs.adr-scope` | MUST | One ADR per decision that is expensive to reverse and meant to stay fixed, never for a procedure; never edited, only superseded |
 | `docs.adr-index` | MUST | `adr/README.md` is a `# \| Decision \| Status` table; files are `NNNN-kebab.md` |
 | `docs.changelog` | SHOULD | `CHANGELOG.md` has `## [Unreleased]` with `### YYYY-MM-DD` days plus the current series; older series or years archive verbatim under `reference/changelog/` |
-| `docs.backlog` | SHOULD | Exactly one living tracker of open work (`plan/BACKLOG.md` or as mapped), sections Open, Pending verification, Awaiting external, Watching, Done; rows are never deleted |
+| `docs.changelog-window` | SHOULD | A repo that cuts no releases (no released section in `CHANGELOG.md`) keeps 90 days of `### YYYY-MM-DD` under `## [Unreleased]`; at the tmp sweep older days move verbatim to `reference/changelog/YYYY.md` by the day's year |
+| `docs.backlog` | SHOULD | Exactly one living tracker of open work (`plan/BACKLOG.md` or as mapped), sections Open, Pending verification, Awaiting external, Watching, Done; rows are never deleted (moving Done rows under `docs.backlog-archive` is not deleting) |
+| `docs.backlog-archive` | SHOULD | Done keeps its 10 most recent rows; at task close older rows move verbatim, order kept, to `BACKLOG-done.md` beside the tracker, which no reading order lists |
 | `docs.cite-symbol` | SHOULD | Cite code by symbol, never `file:line`; counted claims are machine-checked or dropped |
 | `docs.periodic-audit` | CONSIDER | Audit living documents against reality for accuracy, not only links |
 | `docs.memo` | CONSIDER | `memo/` is human-owned free space: any form or language, not canonical, written by agents only on request |

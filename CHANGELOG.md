@@ -444,3 +444,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - docs(plan): repo-guides 5.1.0 context budget plan (T34, Approved); glossary gains Signal-to-noise
   ratio (SNR) as the primary measure for documents, rules, and skills.
+- feat(repo-guides): 5.1.0 — SHOULD `docs.backlog-archive` (Done keeps 10 rows, older ones move to
+  `BACKLOG-done.md`) and `docs.changelog-window` (a repo that cuts no releases keeps 90 days under
+  `## [Unreleased]`); `context` template v4 reads only the three latest changelog days and the
+  BACKLOG above `## Done`; glossary gains Done archive, Changelog window (T34 task 1)

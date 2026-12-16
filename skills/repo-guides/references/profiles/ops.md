@@ -54,7 +54,8 @@ trail left on the host (marker, backup path). A MOP that will recur becomes a ru
 
 No versions: `## [Unreleased]` with `### YYYY-MM-DD` days, recording actions on systems as well
 as doc changes (host, action, outcome, backlog ID). Prefixes: `ops(<system>):` for an executed
-change and its record, `docs(<folder>):` for documentation only. Archive by year when needed.
+change and its record, `docs(<folder>):` for documentation only. Days older than 90 days move at
+the tmp sweep (`docs.changelog-window`).
 
 ## Mistakes
 

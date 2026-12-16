@@ -32,7 +32,8 @@ The repo ships software: there is code, a build, and releases or versions.
 
 - tmp sweep: after each release is cut; a repo that cuts no releases sweeps at its first
   session of each month.
-- Changelog archiving: on the first release of a new major series.
+- Changelog archiving: on the first release of a new major series; a repo that cuts no releases
+  moves days older than 90 days at its tmp sweep (`docs.changelog-window`).
 
 ## Decision scope
 
