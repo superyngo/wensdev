@@ -1,0 +1,68 @@
+# Query
+
+The filter language of the flat view, also the one agents call ([agent-layer.md](agent-layer.md)).
+
+## Grammar
+
+Space-separated terms are ANDed. A term in double quotes may contain spaces. Inside a term, the
+escapes of `path.escape` apply, plus `\|` for a literal `|` and a backslash before a leading `-`,
+`+`, `*` or `(` that belongs to the name.
+
+| Term | Matches |
+|---|---|
+| `k` | Keyword: any resource with a path containing segment `k`, anywhere |
+| `a/b` | Rooted path: tagged `a/b` or anything below it (`path.ancestors-implied`) |
+| `*/x/y` | Path fragment: any path containing `x/y` as consecutive segments |
+| `a\|b` (inside one term) | OR of the alternatives |
+| `-t` | Excludes what `t` matches |
+| `+t` | Explicit include, same as `t` |
+| `(untagged)` | The untagged class (exact term only; it is not a keyword) |
+
+A term without `/` is always a keyword. `a/` is the rooted form of a single top-level segment: it
+matches what is tagged `a` or below, not every `a` anywhere. A rooted term with no segment (`/`)
+matches nothing.
+
+Example: `tools -dev` is every resource under any `tools` node except those that also carry
+`dev` anywhere.
+
+## Rules
+
+### `query.keywords` (MUST)
+
+The flat view splits every path into keywords. The same segment name is the same keyword wherever
+it sits: `dev/tools` and `software/tools` both answer `tools`. Keywords are never qualified by
+position in the flat view; that is what rooted and fragment terms are for.
+
+### `query.exclude` (MUST)
+
+Narrow a homonym by excluding its other context (`tools -dev`) instead of qualifying the keyword.
+Exclusion is AND NOT over the member sets, so it costs the same as an include.
+
+### `query.path-terms` (CONSIDER)
+
+An extra on top of keywords: rooted terms (`a/b`), fragment terms (`*/x/y`), and OR inside a
+term. Rooted terms give the folder meaning back when it matters; fragments find a pair of segments
+under any root.
+
+### `query.case-fold` (MUST)
+
+Matching ignores case by default; segments are stored and displayed as written. `Tools` and `tools`
+answer the same keyword, and `A/B` finds `a/b`. Fold with full Unicode case folding (`casefold`),
+not ASCII lowercasing. The health view lists the variants so they can be renamed to one spelling
+(`view.health`). Implementations may offer a case-sensitive switch (CONSIDER); with it on, every
+term compares exactly.
+
+## Evaluation
+
+Start from all live resources and apply each term as set algebra on bitmaps:
+
+| Term | Set |
+|---|---|
+| Keyword | The keyword's union of subtree sets, one lookup |
+| Rooted | Union of the subtree sets of the matching nodes (several nodes when case folding joins variants) |
+| Fragment | For each node carrying the last segment, its subtree set if its path ends with the fragment |
+| OR | Union |
+| Include / exclude | AND / AND NOT |
+
+The reference `Pool.term` and `Pool.query` implement this table; `Brute` in the same script is the
+linear-scan definition they are checked against.

@@ -1,0 +1,99 @@
+# Audit
+
+Read-only. Two targets: an implementation (code, UI, API) and a tag data set (an export). An
+implementation audit reports every rule in the index of `SKILL.md`; a rule with no evidence either
+way is `unknown`, not `pass`. A data audit reports only the rules its findings cite; the rest are
+about code and belong to an implementation audit.
+
+## Implementation audit
+
+For each rule ID, find the code that decides it and run its probe. Evidence is a file plus a symbol
+(function, class, handler), or the observed result of a probe on the running app.
+
+| Probe | Rules it settles |
+|---|---|
+| Tag a resource `a/b/c` only; filter `a`, then `a/b` | `path.ancestors-implied` |
+| Open `a` and `a/b` in the tree: is the resource listed there, or only at `a/b/c`? | `view.leaf-placement` |
+| Tag one resource `a/b/c` and `a/b/d`; read the count on `a/b` | `view.distinct-counts` |
+| Import a segment containing `/`; read it back in the tree and in a query | `path.escape`, `agent.path-strings` |
+| Put `tools` under two roots; query `tools`, then `tools -dev` | `query.keywords`, `query.exclude` |
+| Query `Tools` against a tag spelled `tools`; look for a case switch | `query.case-fold` |
+| Query `a/b` and `*/x/y` | `query.path-terms` |
+| Remove every tag from a resource; then drag it out of `(untagged)`; query `(UNTAGGED)` | `pool.untagged-inbox` |
+| Drag a resource to another node; then drag with the modifier | `op.drag-moves` |
+| Rename a node with many members; check that resources were not rewritten one by one | `op.node-ids`, `perf.interning` |
+| Move a folder onto a sibling with the same name; move `x/x` to the top level where `x` exists; move a folder under its own child | `op.folder-merge` |
+| Call an operation with a case variant of a stored path | `agent.path-strings` |
+| Create an empty tag with a description; run any clean-up | `pool.empty-tags`, `op.cleanup-empty`, `agent.descriptions` |
+| Read how sets and counts are computed: bitmap algebra, or a scan? | `perf.member-bitmaps`, `perf.ancestor-refresh` |
+| List the views on offer | `view.primary`, `view.filtered-tree`, `view.derived`, `view.health` |
+| List the agent-facing calls | `agent.small-calls` |
+
+To check a port of the reference core, replay `check_known` from `scripts/taganize.py` against the
+port, and keep an equivalent of `Pool.verify` running after every operation in its tests.
+
+## Data audit
+
+1. Export the collection to JSONL, one resource per line:
+   `{"id": "…", "tags": ["topic/dev/web", "list/Reading/I\\/O"], "key": "https://example.org/x"}`.
+   - Tags use `path.escape`. `key` is optional (normalized URL or content hash, `pool.identity`).
+   - Map tool-specific forms to path tags: a `namespace:value` tag becomes `namespace/value`, and
+     nested folder or list membership becomes `list/<parent>/…/<child>`.
+2. Run `uv run --no-python-downloads scripts/taganize.py audit export.jsonl` (Python 3.10 or
+   later). Options:
+   - `--examples N`: examples per finding (default 5);
+   - `--min-members N`: smallest identical-member group shown (default 2; 1 shows every group);
+   - `--max-depth N`: depth limit for over-deep leaves (default 6);
+   - `--case-sensitive`: the data with the case switch on;
+   - `--json`: machine-readable output.
+
+   Exit 0 is a report; exit 2 is an unreadable file or a malformed line, named by line number.
+3. Read the header numbers. All count the pool after import (redundant ancestor tags dropped,
+   untagged node excluded) unless noted:
+
+   | Number | Counts |
+   |---|---|
+   | `resources`, `untagged` | Resources, and those in the inbox |
+   | `nodes`, `leaves` | Trie nodes, and nodes with no child |
+   | `segments`, `keywords` | Distinct segments as written, and after case folding |
+   | `facet_roots` | Distinct first segments (any first segment is a facet root) |
+   | `max_leaf_depth`, `leaf_depth` | Deepest leaf, and leaves per depth |
+   | `tags_in`, `tag_assignments` | Tags in the file, and tags kept after import |
+
+4. Read each finding row. The unit is what the count counts:
+
+   | Finding | Count unit | Examples | Typical action |
+   |---|---|---|---|
+   | `path.ancestors-implied` | Redundant tags | Resource IDs | Drop them on import; nothing is lost |
+   | `path.escape` | Escaped segment occurrences | Tag paths | Check the paths read as intended (below) |
+   | `pool.identity` | Duplicate IDs + shared keys | `id … on lines …`, or IDs sharing a key | Copy tags onto the one kept, then delete source (`op.delete-source`) |
+   | `pool.untagged-inbox` | Resources | Resource IDs | Triage |
+   | `pool.untagged-inbox/reserved-name` | Tags | Resource IDs | Rename: the name is reserved, so these tags were dropped |
+   | `path.facet-roots` | Nodes | Tag paths | Move the misplaced node (the root is a valid target), or rename it |
+   | `view.health/single-member` | Leaves | Tag paths | Merge into a sibling or parent, or keep on purpose |
+   | `view.health/near-duplicate` | Groups | `a ~ b` | Rename to one exact spelling, which merges them ([views](views.md) has the heuristic) |
+   | `view.health/identical-members` | Groups | `a = b`, one node per chain | Merge, or keep and use exclusion filters |
+   | `view.health/over-deep` | Leaves | Tag paths | Flatten |
+   | `pool.empty-tags` | Nodes | Tag paths | Keep or clean up; never appears in an export of resources |
+
+   `path.escape` can only see delimiters that were escaped. A `/` the exporter failed to escape has
+   already become false hierarchy; look for it in the paths themselves (`I/O` showing up as a
+   folder `I` with a child `O`).
+
+   Findings overlap: a misspelled leaf is both near-duplicate and single-member. Fix facet reuse
+   and near-duplicates first, re-run, then read single-member and identical-member findings.
+5. Propose each change as one tag operation (`agent.small-calls`), for a person to approve.
+
+The report prints tag paths for tag findings and resource IDs for resource findings, never keys,
+titles or URLs. Tag names and IDs can still be private: keep the report where the data lives.
+
+## Report format
+
+```
+| Rule | Grade | Verdict | Evidence | Fix |
+|---|---|---|---|---|
+| `path.ancestors-implied` | MUST | fail | `store/filter.py` `match_tag` compares whole strings | Match on prefix segments |
+```
+
+Verdict is `pass`, `fail`, `partial`, `n/a` (the implementation does not offer the feature a
+CONSIDER rule describes), or `unknown`. List MUST failures first.

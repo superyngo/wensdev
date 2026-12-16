@@ -389,3 +389,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - docs(plan): taganize-design skill 1.0.0 plan (Draft, T36): guide + audit, design model and agent
   layer in references, data-free stdlib reference core (`selftest`, `audit <jsonl>`), pointers from
   ui-design, tui-components and wens-dev-principles
+- feat(taganize-design): new skill 1.0.0 (guide, audit) from the approved tag-pool spec (T36, plan
+  step 1): 31 rule IDs across model, views, query, operations, performance and agent layer;
+  stdlib reference core `scripts/taganize.py` with `selftest` (brute-force and full-recompute
+  checks, both case modes) and `audit` (health report for a JSONL tag export); registered in
+  README, CONTEXT and the plugin manifest

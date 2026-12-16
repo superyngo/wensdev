@@ -1,0 +1,93 @@
+---
+name: taganize-design
+description: Design model for organizers that keep every resource in one pool, classified only by hierarchical path tags (`a/b/c`) — implied ancestors, tree and flat views, keyword filters with exclusion, pivot/facet/health views, move/copy/rename semantics, bitmap and subtree-cache performance, and the interface agents use. Use when designing or reviewing a bookmark, note, file or media organizer that replaces folders with tags, or auditing an existing tag set.
+allowed-tools: Read, Grep, Glob, Bash
+metadata:
+  version: "1.0.0"
+  capabilities: "guide audit"
+---
+
+# taganize-design
+
+## Capabilities
+
+| Capability | Entry | Where |
+|---|---|---|
+| `guide` | Designing or reviewing a tag-based organizer: data model, views, filters, edits, index, agent API | §Doctrine, §Rules, [references/](references/) |
+| `audit` | `/taganize-design audit`: check an implementation against the rules, or a tag export with `scripts/taganize.py audit` | [references/audit.md](references/audit.md) |
+
+## Doctrine
+
+- **One pool.** A resource has no location. It carries path tags, and every folder is a view
+  computed from them, so a resource sits at many places at once.
+- **Ancestors are implied.** `a/b/c` answers `a` and `a/b`. The tree lists the resource only at
+  `a/b/c`, and every count is distinct.
+- **Two primary views.** Tree for browsing like folders; flat for keywords, where the same segment
+  name is the same keyword anywhere and exclusion (`tools -dev`) separates homonyms.
+- **Edits are local.** Resources point at node IDs. Drag moves, a modifier copies, a rename
+  touches one node, and the last tag removed lands in the untagged inbox.
+- **Speed comes from the representation:** interned node IDs, member bitmaps, and subtree caches
+  refreshed along one ancestor chain.
+- **Agents get small calls.** Escaped path strings, one level or one operation at a time, plus a
+  health view to propose clean-ups from.
+
+## Rules
+
+Grades: MUST (without it, it is not this model), SHOULD (deviate only with a recorded reason),
+CONSIDER (optional feature; when offered, build it this way). Audit reports cite these IDs; a rule
+with several checks cites `<rule>/<check>`, such as `view.health/near-duplicate`
+([views](references/views.md) lists the health checks).
+
+| ID | Grade | Rule | Reference |
+|---|---|---|---|
+| `pool.one-pool` | MUST | Resources live in one pool; tags are the only classification | [model](references/model.md) |
+| `pool.identity` | SHOULD | Stable IDs; a normalized URL or content hash catches duplicates | [model](references/model.md) |
+| `path.segments` | MUST | A tag is segments joined by `/`; any number of tags per resource | [model](references/model.md) |
+| `path.escape` | MUST | `\/` and `\\` escape the delimiter, on import and in every exchange | [model](references/model.md) |
+| `path.ancestors-implied` | MUST | `a/b/c` matches `a` and `a/b`; explicit prefix tags are redundant | [model](references/model.md) |
+| `path.facet-roots` | SHOULD | A first-segment keyword does not reappear as a later segment | [model](references/model.md) |
+| `pool.untagged-inbox` | MUST | One reserved `(untagged)` class; the last tag removed lands there | [model](references/model.md) |
+| `pool.empty-tags` | MUST | A tag may exist with no member, e.g. with only a description | [model](references/model.md) |
+| `view.primary` | MUST | Tree and flat views, both computed from the trie | [views](references/views.md) |
+| `view.leaf-placement` | MUST | The tree lists a resource only where it is tagged, never at ancestors | [views](references/views.md) |
+| `view.distinct-counts` | MUST | A count is the subtree set's size, never a sum of children | [views](references/views.md) |
+| `view.filtered-tree` | SHOULD | A filter result shown as a pruned, recounted tree | [views](references/views.md) |
+| `view.derived` | CONSIDER | Pivot, facets, saved query, crosstab, timeline | [views](references/views.md) |
+| `view.health` | SHOULD | Inbox, single-member, near-duplicate, identical-member, over-deep, facet reuse, duplicates, empty | [views](references/views.md) |
+| `query.keywords` | MUST | Paths split into keywords; the same name is the same keyword anywhere | [query](references/query.md) |
+| `query.exclude` | MUST | Homonyms are narrowed by exclusion, `tools -dev` | [query](references/query.md) |
+| `query.path-terms` | CONSIDER | Rooted `a/b`, fragment `*/x/y`, OR `a\|b` | [query](references/query.md) |
+| `query.case-fold` | MUST | Matching ignores case by default; segments stored as written; a case switch is optional | [query](references/query.md) |
+| `op.drag-moves` | MUST | Drag moves one tag; a modifier copies | [operations](references/operations.md) |
+| `op.delete-source` | CONSIDER | Deleting the resource is its own command | [operations](references/operations.md) |
+| `op.node-ids` | MUST | Resources refer to node IDs; a rename touches one node | [operations](references/operations.md) |
+| `op.folder-merge` | MUST | Moving or renaming onto an existing child's exact name merges; cycles refused | [operations](references/operations.md) |
+| `op.cleanup-empty` | CONSIDER | Removing empty tags is a command, never a side effect | [operations](references/operations.md) |
+| `op.alias` | CONSIDER | A renamed node keeps its old path as an alias | [operations](references/operations.md) |
+| `perf.interning` | SHOULD | Integer node IDs, interned segments, hashed child lookup | [performance](references/performance.md) |
+| `perf.member-bitmaps` | SHOULD | Direct and subtree bitmaps per node, unions per keyword; queries are set algebra | [performance](references/performance.md) |
+| `perf.ancestor-refresh` | SHOULD | Refresh only the edited node's ancestor chain; test against full recompute | [performance](references/performance.md) |
+| `perf.tagset-groups` | CONSIDER | Group resources by identical tag set | [performance](references/performance.md) |
+| `agent.small-calls` | SHOULD | List children, query, facets, one tag operation, health: each call small | [agent-layer](references/agent-layer.md) |
+| `agent.path-strings` | MUST | Agents exchange escaped path strings; node IDs stay internal; operations resolve exact spellings | [agent-layer](references/agent-layer.md) |
+| `agent.descriptions` | SHOULD | Tag descriptions come with list-children and form the taxonomy | [agent-layer](references/agent-layer.md) |
+
+## How to use
+
+- **Designing:** read [model](references/model.md), then [views](references/views.md),
+  [query](references/query.md) and [operations](references/operations.md). Read
+  [performance](references/performance.md) when choosing storage and the index, and
+  [agent-layer](references/agent-layer.md) when exposing the pool to agents.
+- **Building:** `scripts/taganize.py` is a reference core in standard-library Python 3.10 or
+  later (class `Pool`: trie, bitmaps, queries, every operation, `verify`). Port it, then keep its
+  checks green: `uv run --no-python-downloads scripts/taganize.py selftest` checks queries against
+  a brute-force scan and every operation against full recomputation.
+- **Auditing:** follow [audit](references/audit.md), for code or for a JSONL tag export.
+
+Out of scope: storage schema, sync, and the visual design of the views (`ui-design`).
+
+## Related skills
+
+- `ui-design`: the visual design of tree, flat and facet views.
+- `tui-components`: the toggle tree and list components for a terminal host.
+- `wens-dev-principles`: keyboard, list and drag behavior for the UI that hosts these views.
