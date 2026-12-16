@@ -236,6 +236,8 @@ rg --files-without-match '^Status: ' docs/{spec,plan,debug,audit} --max-depth 1 
 
 - [ ] Every folder `README.md` row agrees with its file's `Status:`.
 - [ ] No executed plan reads `Draft`; no evaluation left live after its MOP shipped.
+- [ ] Every unlanded record (`Draft`, `Approved`, `In progress`) has a `Summary:` line
+      (`docs.summary-line`); landed records are not backfilled.
 - [ ] No backlog row that reads done sits in Open; IDs are unique.
 
 ## Documentation audit

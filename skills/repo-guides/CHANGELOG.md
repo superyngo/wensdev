@@ -17,12 +17,18 @@ becomes non-compliant.
 - New `scripts/budget.py <repo>` (stdlib, read-only): bytes and ~tokens a cold start reads per
   reading-order file and in total, with flags for Done rows over 10, `## [Unreleased]` days past the
   window, and unresolved reading-order links; §Documentation audit runs it.
+- New SHOULD `docs.summary-line`: a `Summary:` line follows `Status:` in a Working record, the goal
+  while unlanded and the outcome once landed, so `rg '^(Status|Summary): '` judges a folder without
+  opening files; landed records are never backfilled (`docs.freeze`). §Lifecycle check lists
+  unlanded records without one.
 
 ### Artifacts
 
 - `context` v3 → v4: reading-order item 4 reads only the three most recent `### YYYY-MM-DD` days
   of `CHANGELOG.md` and the BACKLOG above `## Done`. `update` rewrites that one item and the
   marker; the rest of `CONTEXT.md` is untouched.
+- `task-record` v1 → v2: a `Summary:` line after `Status:`. `update` offers the line only to
+  unlanded task records; landed ones are frozen (`docs.freeze`) and keep their text.
 
 ## [5.0.0] - 2026-12-11
 

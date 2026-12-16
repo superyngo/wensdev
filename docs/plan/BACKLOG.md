@@ -9,6 +9,7 @@ last checked against the tree — not when it was opened.
 
 | ID | Opened | Verified | Pri | Finding | Evidence | Effort | Acceptance |
 |---|---|---|---|---|---|---|---|
+| T35 | 2026-12-16 | 2026-12-16 | P3 | §Update restamps every template marker, but a `task-record` copy is a Working record; once landed it is frozen (`docs.freeze`), so restamping or adding template text there breaks the freeze | `skills/repo-guides/references/procedures.md` §Update steps 4–5 and checklist "every marker carries `@` that version"; `references/templates.md` `task-record`; wensdev `scripts/check_structure.py --guide-repo .` reports "behind" for a marker quoted in the frozen `docs/spec/2026-12-11-repo-guides-work-task-centric.md` | S | §Update names which markers sit in records and skips landed ones; checklist and `--guide-repo` agree |
 | T34 | 2026-12-16 | 2026-12-16 | P1 | An adopting repo's `CONTEXT.md` reading order costs ~81 KB per cold start on wensdev, ~70% history: Done rows and Unreleased days never leave what is read at start, and no record can be judged without opening it | `skills/repo-guides/references/core/docs.md` `docs.backlog`, `docs.changelog`; `references/templates.md` `context` v3 reading order | M | Plan `docs/plan/2026-12-16-repo-guides-context-budget.md` §Acceptance: wensdev cold-start read ≤ 35 KB, `budget.py` flags nothing |
 
 ## Pending verification

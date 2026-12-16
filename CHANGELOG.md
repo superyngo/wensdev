@@ -451,3 +451,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - feat(repo-guides): 5.1.0 — `scripts/budget.py` reports a repo's cold-start read cost per
   reading-order file and flags Done rows over 10, stale `## [Unreleased]` days, unresolved links;
   §Documentation audit runs it; glossary gains Context budget (T34 task 2)
+- feat(repo-guides): 5.1.0 — SHOULD `docs.summary-line` (`Summary:` after `Status:`, goal then
+  outcome, never backfilled); `task-record` template v2; §Lifecycle check; glossary gains Summary
+  line; T35 opened (§Update vs frozen task-record markers) (T34 task 3)

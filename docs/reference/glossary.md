@@ -234,6 +234,12 @@ files its reading order names, in bytes and ~tokens (bytes / 4). Reported by
 `skills/repo-guides/scripts/budget.py`; the measure of **Signal-to-noise ratio (SNR)** at start.
 _Avoid_: Token count, context size
 
+**Summary line** (repo-guides):
+The `Summary:` line right after `Status:` in a **Working record**: one sentence, the goal while
+unlanded, the outcome once landed, then frozen (`docs.summary-line`). Lets
+`rg '^(Status|Summary): '` judge a folder without opening files. Never backfilled.
+_Avoid_: Abstract, TL;DR, description
+
 **External project** (repo-guides, retired in 5.0.0):
 In 4.x, a `work` project whose files lived outside the **Base**, with progress in `projects/<id>/`.
 Read in old records only; now every project has a **Project page**.

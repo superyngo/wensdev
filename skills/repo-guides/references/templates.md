@@ -125,9 +125,10 @@ Project is this id (`docs.one-home`). `## Decisions` links the task record that 
 ## Task record (`work`: `docs/plan/YYYY-MM-DD-kebab.md`)
 
 ```markdown
-<!-- repo-guides template task-record v1 -->
+<!-- repo-guides template task-record v2 -->
 # <Task title>
 Status: Draft
+Summary: <one sentence: the goal; rewritten to the outcome when it lands>
 
 Project: <id, or base>
 
@@ -289,11 +290,17 @@ Line 2 of every working record, right after the H1:
 ```markdown
 # Centralized action menu
 Status: Shipped (2026-08-30)
+Summary: One menu component replaces the four per-screen menus; shortcuts unchanged.
 ```
 
 Values: `Draft`, `Approved`, `In progress`, `Shipped (YYYY-MM-DD)` (spec, plan),
 `Resolved (YYYY-MM-DD)` (debug, audit, backlog), `Superseded by <relative path>`, `Abandoned`.
 No line means `In progress`.
+
+`Summary:` follows it (`docs.summary-line`): one sentence, the goal while the record is unlanded,
+rewritten to the outcome in the commit that lands it; then it freezes with the record. Records
+that landed without one stay without one. Before opening records, scan a folder with
+`rg '^(Status|Summary): ' docs/<folder>`.
 
 ## Glossary entry
 

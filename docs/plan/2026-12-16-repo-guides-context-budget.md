@@ -1,6 +1,7 @@
 # Plan: repo-guides 5.1.0: context budget (T34)
 
 Status: Approved
+Summary: Cut the cold-start read of an adopting repo by moving history out of what it reads, measure it, and summarize each record in one line.
 
 Backlog row: T34. Target: `repo-guides` 5.0.0 → 5.1.0 (MINOR: three new SHOULD rules, one
 clarified rule, template changes, one new script). Owner decisions 2026-12-16: one `BACKLOG-done.md`
