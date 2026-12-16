@@ -3,7 +3,7 @@ name: tui-components
 description: Use when building, reviewing, or choosing Rust ratatui TUI components — menu, dropdown, modal/confirm, toggle tree, sidebar, split panes with draggable dividers, floating windows, mobile view (bottom sheet, swipe, tab bar), toast, tabs, key-hint bar — or mapping web UI vocabulary to terminal equivalents. Covers state/render/hit-test contracts, keyboard, mouse and touch behavior, CJK width, theming, and crate-vs-self-write.
 allowed-tools: Read, Grep, Glob
 metadata:
-  version: "1.4.0"
+  version: "1.4.1"
   capabilities: "audit guide"
 ---
 
@@ -86,6 +86,8 @@ project, then the spec of the component you are building.
   resize-aware (`ui.resize-aware`), `NO_COLOR` (`ui.degrade`). This skill does not restate them.
 - `rust-crossplatform-app` owns where the TUI host sits in the workspace (thin host over a
   headless core); components here live in that host crate.
+- `taganize-design` owns the tag-pool model a toggle tree may browse (path tags, implied
+  ancestors, distinct counts, drag moves and copies); the toggle-tree spec here owns the component.
 
 ## Common Mistakes
 

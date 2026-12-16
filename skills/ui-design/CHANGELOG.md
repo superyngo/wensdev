@@ -1,5 +1,9 @@
 # Changelog — ui-design
 
+## [1.1.1] - 2026-12-16
+
+- Pointer: §Related skills names `taganize-design` for the data model behind tree and tag views.
+
 ## [1.1.0] - 2026-12-09
 
 - Adds `update` (§Update): carries scaffold changes into an existing `design/` as hunks the

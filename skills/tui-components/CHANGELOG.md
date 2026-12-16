@@ -1,5 +1,9 @@
 # Changelog — tui-components
 
+## [1.4.1] - 2026-12-16
+
+- Pointer: §Companion skills names `taganize-design` for the tag-pool model behind a toggle tree.
+
 ## [1.4.0] - 2026-12-10
 
 - Adds the last three component specs written from wens-tui-lab, a test per Acceptance item

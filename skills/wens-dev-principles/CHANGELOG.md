@@ -1,5 +1,9 @@
 # Changelog — wens-dev-principles
 
+## [2.0.3] - 2026-12-16
+
+- Pointer: §Overview names `taganize-design` for the data model of tag-based organizers.
+
 ## [2.0.2] - 2026-12-10
 
 - Pointer: `repo-docs` is retired (wensdev ADR 0014), no longer "still serves repos not yet migrated".

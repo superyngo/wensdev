@@ -3,7 +3,7 @@ name: ui-design
 description: Use when designing new UI or changing the look of existing UI before writing app code for it, when working in a static design system (design/system, design/pages, TSX + Tailwind mock-ups), when adding design tokens or components, or when handing an approved design to app code (GPUI, React, native). Also when setting up such a design system in a new repo.
 allowed-tools: Read, Grep, Glob, Edit, Write, Bash
 metadata:
-  version: "1.1.0"
+  version: "1.1.1"
   capabilities: "init update workflow guide"
 ---
 
@@ -87,3 +87,5 @@ touches them.
 - `wens-dev-principles` (`ui` domain) owns interaction behaviour — focus, keyboard, popups,
   selection. This skill owns how UI *looks* and how that look is agreed before code.
 - `tui-components` owns terminal UI; this design system targets pixel UIs.
+- `taganize-design` owns the data model behind tree and tag views (path tags, implied ancestors,
+  filters, edits); this skill owns how those views look.

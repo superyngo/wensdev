@@ -394,3 +394,5 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   stdlib reference core `scripts/taganize.py` with `selftest` (brute-force and full-recompute
   checks, both case modes) and `audit` (health report for a JSONL tag export); registered in
   README, CONTEXT and the plugin manifest
+- docs(skills): point ui-design 1.1.1, tui-components 1.4.1 and wens-dev-principles 2.0.3 to
+  taganize-design (T36, plan step 2)
