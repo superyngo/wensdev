@@ -3,6 +3,16 @@
 Canonical vocabulary for this repo. Code identifiers, document headings, and commit messages
 use these terms. Introducing a new term means adding its entry in the same commit.
 
+**Signal-to-noise ratio (SNR)**:
+The share of what an agent reads, loads, or finds in a search that the task at hand actually needs
+(signal) against what it must read past (noise: history, superseded records, duplicates, done rows).
+**SNR is the primary measure for every document, rule, and skill in this repo**: an agent's context
+is finite and every byte of noise displaces signal, so a change that adds text must earn it, and
+history moves out of what is read at start rather than piling up there. Raise SNR by moving, never
+by deleting (`conduct.no-destroy`). Measured, for an adopting repo, by what its `CONTEXT.md`
+reading order costs at a cold start.
+_Avoid_: Token efficiency, brevity (SNR is about relevance, not length)
+
 **Skill**:
 One directory under `skills/`, containing a `SKILL.md` and whatever supporting files it needs.
 The unit of installation and the unit of triggering — an agent loads a whole skill or none of

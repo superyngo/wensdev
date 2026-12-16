@@ -9,6 +9,7 @@ last checked against the tree — not when it was opened.
 
 | ID | Opened | Verified | Pri | Finding | Evidence | Effort | Acceptance |
 |---|---|---|---|---|---|---|---|
+| T34 | 2026-12-16 | 2026-12-16 | P1 | An adopting repo's `CONTEXT.md` reading order costs ~81 KB per cold start on wensdev, ~70% history: Done rows and Unreleased days never leave what is read at start, and no record can be judged without opening it | `skills/repo-guides/references/core/docs.md` `docs.backlog`, `docs.changelog`; `references/templates.md` `context` v3 reading order | M | Plan `docs/plan/2026-12-16-repo-guides-context-budget.md` §Acceptance: wensdev cold-start read ≤ 35 KB, `budget.py` flags nothing |
 
 ## Pending verification
 

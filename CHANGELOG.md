@@ -439,3 +439,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   (`.claude-plugin/marketplace.json`, one `wensdev` plugin); `plugin.json` drops `version` so installs
   follow the commit, and its description drops `repo-docs`; `README.md` install/update table (ADR 0022,
   supersedes 0009's `plugin.json` `0.1.0`; T33).
+
+### 2026-12-16
+
+- docs(plan): repo-guides 5.1.0 context budget plan (T34, Approved); glossary gains Signal-to-noise
+  ratio (SNR) as the primary measure for documents, rules, and skills.
