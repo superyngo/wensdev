@@ -377,3 +377,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - fix(repo-guides): 5.1.1 — §Update leaves a landed `task-record` marker as it landed; `check_structure.py`
   `--guide-repo` and `--artifacts` skip markers quoted in Markdown code, a skill's own files (an
   installed skill), and landed task records; wensdev updated to 5.1.1 (T35)
+- docs(spec): tag-pool design concept (Draft, T36): resources live in one pool, classified only by
+  path tags with implied ancestors; tree, flat, and derived views (filtered tree, pivot, facets,
+  saved query, crosstab, timeline, health); move/copy/delete-source and empty-tag operations;
+  performance model (node IDs, interned segments, bitmaps, subtree caches). A script-level proof of
+  concept on 9,863 bookmarks (script and data kept in scratch, not committed) shows 0 mismatches over
+  1,000 queries and sub-millisecond queries at 10× scale. Open: keyword case folding, identical-member tags
