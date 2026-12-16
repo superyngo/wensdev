@@ -14,6 +14,9 @@ becomes non-compliant.
 - procedures §Task close, §Sweep tmp (step 5), §Archive the changelog; `dev` cadence and `ops`
   changelog line point to the window; `classes.md` Living tracker home adds `BACKLOG-done.md`.
 - `scripts/skeleton.py` writes the v4 reading order.
+- New `scripts/budget.py <repo>` (stdlib, read-only): bytes and ~tokens a cold start reads per
+  reading-order file and in total, with flags for Done rows over 10, `## [Unreleased]` days past the
+  window, and unresolved reading-order links; §Documentation audit runs it.
 
 ### Artifacts
 

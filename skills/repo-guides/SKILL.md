@@ -30,7 +30,7 @@ A repo still on `repo-docs` stays there until it migrates:
 | Capability | Entry | Where |
 |---|---|---|
 | `init` | `/repo-guides init`, or a repo with no `CONTEXT.md` | [procedures §Initialize](references/procedures.md#initialize): survey ([survey.md](references/survey.md)), skeleton, skills ([skills.md](references/skills.md)), backup |
-| `audit` | `/repo-guides audit`: check a repo's documents and version against the guide | [procedures §Documentation audit](references/procedures.md#documentation-audit) |
+| `audit` | `/repo-guides audit`: check a repo's documents and version against the guide | [procedures §Documentation audit](references/procedures.md#documentation-audit), `scripts/budget.py` (cold-start read cost) |
 | `update` | `/repo-guides update`, or the `Guide:` line or a template marker is behind this version | [procedures §Update](references/procedures.md#update) |
 | `workflow` | `/repo-guides archive` | [procedures §Archive the changelog](references/procedures.md#archive-the-changelog) |
 | `guide` | Deciding where a record goes or how to act in a `Guide: repo-guides` repo | §Find the rule |
@@ -77,7 +77,7 @@ the two applies. Where they are silent, or both can be followed, the guide appli
 | Decide whether something needs an ADR | `docs.adr-scope`, `docs.deviation-adr` | the profile's Decision scope |
 | Act: change something, connect somewhere, record a fact | [core/conduct.md](references/core/conduct.md) + the profile's Conduct | — |
 | Finish a task, or stop one unfinished | `conduct.task-commit`, `conduct.record-now`, `conduct.handoff`, `docs.tmp` | procedures §Task close |
-| Keep what an agent reads at start small (signal over history) | `docs.backlog-archive`, `docs.changelog-window` | templates `context` Reading order, procedures §Task close, §Sweep tmp |
+| Keep what an agent reads at start small (signal over history) | `docs.backlog-archive`, `docs.changelog-window` | templates `context` Reading order, procedures §Task close, §Sweep tmp, `scripts/budget.py` |
 | Add a tool, a repo routine, or a service inbox | `docs.tools`, `docs.repo-skills`, `docs.service-inbox` | the profile's Layout |
 | Clean `docs/tmp/` | `docs.tmp`, `conduct.no-destroy` | procedures §Sweep tmp |
 
@@ -102,6 +102,8 @@ One registry: [references/profiles/README.md](references/profiles/README.md) (`d
 - `scripts/check_structure.py` in the skill's repo checks IDs, `Leaves:`, `Tightens:`, the
   Retired table, and profile sections. `--guide-repo <path>` checks a target repo's `Guide:`
   line, markers, `Overrides:`, and pinned IDs.
+- `scripts/budget.py <repo>` (stdlib, read-only) reports what the target repo's reading order
+  costs at a cold start, file by file, and flags what the archive rules would move.
 
 ## Extending
 

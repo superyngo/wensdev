@@ -448,3 +448,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `BACKLOG-done.md`) and `docs.changelog-window` (a repo that cuts no releases keeps 90 days under
   `## [Unreleased]`); `context` template v4 reads only the three latest changelog days and the
   BACKLOG above `## Done`; glossary gains Done archive, Changelog window (T34 task 1)
+- feat(repo-guides): 5.1.0 — `scripts/budget.py` reports a repo's cold-start read cost per
+  reading-order file and flags Done rows over 10, stale `## [Unreleased]` days, unresolved links;
+  §Documentation audit runs it; glossary gains Context budget (T34 task 2)

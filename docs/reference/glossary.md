@@ -9,8 +9,7 @@ The share of what an agent reads, loads, or finds in a search that the task at h
 **SNR is the primary measure for every document, rule, and skill in this repo**: an agent's context
 is finite and every byte of noise displaces signal, so a change that adds text must earn it, and
 history moves out of what is read at start rather than piling up there. Raise SNR by moving, never
-by deleting (`conduct.no-destroy`). Measured, for an adopting repo, by what its `CONTEXT.md`
-reading order costs at a cold start.
+by deleting (`conduct.no-destroy`). Measured, for an adopting repo, by its **Context budget**.
 _Avoid_: Token efficiency, brevity (SNR is about relevance, not length)
 
 **Skill**:
@@ -228,6 +227,12 @@ _Avoid_: Backlog history, closed log
 The 90 days of `### YYYY-MM-DD` a repo that cuts no releases keeps under `## [Unreleased]`; older
 days move verbatim to `docs/reference/changelog/YYYY.md` at the tmp sweep (`docs.changelog-window`).
 _Avoid_: Changelog rotation, truncation
+
+**Context budget** (repo-guides):
+What a cold start in an adopting repo reads: `CONTEXT.md`, the instruction file, and the parts of
+files its reading order names, in bytes and ~tokens (bytes / 4). Reported by
+`skills/repo-guides/scripts/budget.py`; the measure of **Signal-to-noise ratio (SNR)** at start.
+_Avoid_: Token count, context size
 
 **External project** (repo-guides, retired in 5.0.0):
 In 4.x, a `work` project whose files lived outside the **Base**, with progress in `projects/<id>/`.

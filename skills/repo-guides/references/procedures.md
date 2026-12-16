@@ -248,7 +248,9 @@ fixed silently: every path in a project page's `## Files` still exists where thi
 it, and a linked repo's `CONTEXT.md` still has `Guide:`. Land it as
 `docs/audit/YYYY-MM-DD-documentation-audit.md` and schedule the defects. Version: the `Guide:`
 line and template markers against this skill's `metadata.version`; anything behind is a defect
-whose fix is [§Update](#update).
+whose fix is [§Update](#update). Budget: run `uv run --no-python-downloads
+<skill>/scripts/budget.py <repo>` and put its cold-start total in the record; each flag it prints
+is a defect (`docs.backlog-archive`, `docs.changelog-window`, an unresolved reading-order link).
 
 ## Archive the changelog
 
