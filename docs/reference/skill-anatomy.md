@@ -116,7 +116,9 @@ syntax: `<!-- <skill> template <artifact> v<N> -->`, `# <skill> template <artifa
 `<skill> template <artifact> v<N>` marker, across all skills, and reports each one behind the
 skill's current `v<N>` or `@` version (note) or ahead of either, or naming an unknown skill or
 artifact (failure). It cannot see an artifact with no marker at all (v0) — only that a marker
-was never stamped.
+was never stamped. It and `--guide-repo` skip what is not a stamped copy: a marker quoted in a
+Markdown code block or inline code, a file inside the owning skill's own folder (an installed
+skill), and a landed `repo-guides` `task-record` (frozen with the marker it landed with).
 
 ## Update
 

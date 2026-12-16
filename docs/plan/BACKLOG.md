@@ -10,7 +10,6 @@ is the date the row was last checked against the tree — not when it was opened
 
 | ID | Opened | Verified | Pri | Finding | Evidence | Effort | Acceptance |
 |---|---|---|---|---|---|---|---|
-| T35 | 2026-12-16 | 2026-12-16 | P3 | §Update restamps every template marker, but a `task-record` copy is a Working record; once landed it is frozen (`docs.freeze`), so restamping or adding template text there breaks the freeze | `skills/repo-guides/references/procedures.md` §Update steps 4–5 and checklist "every marker carries `@` that version"; `references/templates.md` `task-record`; wensdev `scripts/check_structure.py --guide-repo .` reports "behind" for a marker quoted in the frozen `docs/spec/2026-12-11-repo-guides-work-task-centric.md` | S | §Update names which markers sit in records and skips landed ones; checklist and `--guide-repo` agree |
 
 ## Pending verification
 
@@ -34,6 +33,7 @@ is the date the row was last checked against the tree — not when it was opened
 
 | ID | Finding | Closed by |
 |---|---|---|
+| T35 | §Update restamped every template marker, landed `task-record` copies included (breaks `docs.freeze`); `--guide-repo` and `--artifacts` also read quoted examples, a skill's own files, and landed records as stale copies | repo-guides 5.1.1 (procedures §Update baseline and checklist); `scripts/check_structure.py` `live`, `own_source`, `frozen`; verified 2026-12-16 on a temp work repo (6 cases) and 26 adopting repos, where only wensdev's false notes went away |
 | T34 | An adopting repo's reading order cost ~81 KB per cold start on wensdev, ~70% history | repo-guides 5.1.0: `fcf6450` plan, `1e0f14c` `docs.backlog-archive` + `docs.changelog-window` + `context` v4, `83d5011` `scripts/budget.py`, `069091c` `docs.summary-line`; wensdev updated in `chore(guide): update wensdev to repo-guides 5.1.0` (cold-start read 88.0 K → 33.5 K, `budget.py` flags none) |
 | T33 | Claude Code, omp and Codex had no native install for the repo, and the pinned `plugin.json` `0.1.0` would have frozen any plugin install | ADR 0022: `.claude-plugin/marketplace.json` (one `wensdev` plugin, source `./`), `plugin.json` without `version`, `README.md` install/update table. Checked 2026-12-15: `claude plugin validate .` passes with 10 `wensdev:` skills; installs from GitHub with an isolated config for Claude Code, omp (`--profile`) and Codex (`CODEX_HOME`) |
 | T32 | The skills had no documented install path for agents other than the owner's, and an installer would also ship the retired `repo-docs` | ADR 0021: `README.md` `## Install` documents `npx skills add superyngo/wensdev` with agent ids and directories; `repo-docs` moved to `retired/repo-docs/`. Checked 2026-12-15: `npx skills add . --list` lists 10 skills; a `-g` install into a temp `HOME` lands in each agent directory |
@@ -43,4 +43,3 @@ is the date the row was last checked against the tree — not when it was opened
 | T25 | `repo-docs` still loaded as a live guide after the last repo left it | ADR 0014: retired, files kept read-only for old `repo-docs <n>` citations; `repo-docs` 1.1.0, `slow-down` 1.0.2, `wens-dev-principles` 2.0.2; removal of `skills/repo-docs/` waits for the owner to name it |
 | T27 | `--guide-repo` on wensdev reported template markers quoted as examples (`templates.md`, `skill-anatomy.md`) as behind | `scripts/check_structure.py` `check_guide_repo` skips the skill's `templates.md` and inline-code spans; wensdev 0 notes, all 24 migrated repos plus wenest, macmini-ops, wens-tui-lab still OK |
 | T28 | The dev profile had no `docs/tmp/` sweep cadence for repos that cut no releases | ADR 0013, `repo-guides` 4.1.0 (monthly fallback); house-listings and sshdr `Overrides: docs.tmp`; wenskills monthly |
-| T24 | 24 repos in `~/repos` declared `Profile:` without `Guide: repo-guides` (still on the frozen `repo-docs`) | [`2026-12-10-migrate-repo-docs-repos.md`](2026-12-10-migrate-repo-docs-repos.md) §Result: 23 repo commits `docs: adopt repo-guides 4.0.0` plus wensdev's `AGENTS.md`; new ADRs bento 0011, wenlinks 0003, sshdr 0012; `house-listings` → `dev`; all 24 `--guide-repo` OK |

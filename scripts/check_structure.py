@@ -40,6 +40,27 @@ def prose(text):
     return out
 
 
+def live(path, text):
+    """Text that can hold a real marker: in Markdown, quoted examples (fenced blocks, inline code) are not copies."""
+    if path.suffix != ".md":
+        return text
+    return re.sub(r"`[^`\n]*`", "", "\n".join(prose(text)))
+
+
+RECORDS = {("repo-guides", "task-record")}  # templates whose copies are Working records
+UNLANDED = re.compile(r"^Status:[ \t]*(Draft|Approved|In progress)\b", re.M)
+
+
+def own_source(repo, path, owner):
+    """A file inside skill <owner>'s own folder (e.g. an installed skill) is its source, not a stamped copy."""
+    return any(d.name == owner and (repo / d / "SKILL.md").is_file() for d in path.relative_to(repo).parents)
+
+
+def frozen(owner, art, text):
+    """A record template's copy that has landed keeps the marker it landed with (docs.freeze)."""
+    return (owner, art) in RECORDS and re.search(r"^Status:", text, re.M) and not UNLANDED.search(text)
+
+
 def frontmatter(text):
     if not text.startswith("---\n"):
         return None
@@ -236,11 +257,14 @@ def check_guide_repo(repo, rules, fails, skill):
     tmpl = {a: int(n) for _, a, n in MARKER.findall((skill / "references/templates.md").read_text(encoding="utf-8"))}
     for md in sorted(repo.rglob("*.md")):
         rel = md.relative_to(repo).as_posix()
-        if rel.startswith((".git/", "docs/tmp/")) or md.resolve() == (skill / "references/templates.md").resolve():
+        if rel.startswith((".git/", "docs/tmp/")) or md.resolve() == (skill / "references/templates.md").resolve() \
+                or own_source(repo, md, "repo-guides"):
             continue  # the template source itself is not a copy
-        body = re.sub(r"`[^`\n]*`", "", md.read_text(encoding="utf-8"))  # quoted examples are not markers
+        src = md.read_text(encoding="utf-8")
         for art, n, at in re.findall(r"<!--\s*repo-guides template ([a-z0-9-]+) v(\d+)(?: @(\d+\.\d+\.\d+))?\s*-->",
-                                     body):
+                                     live(md, src)):
+            if frozen("repo-guides", art, src):
+                continue
             if art not in tmpl:
                 fails.append(f"{rel}: unknown repo-guides template {art!r}")
             elif int(n) > tmpl[art]:
@@ -292,7 +316,8 @@ def check_artifacts(repo, catalog, versions, fails):
     """A target repo's own files: every <skill> template <artifact> v<N>[ @x.y.z] marker vs the
     skill's current artifact version and metadata.version. An unknown skill/artifact or a
     version newer than the skill's own is a failure; behind or missing @ is a note — a marker
-    with no @ at all (stamped before the skill tracked it) can't be told from one on v0."""
+    with no @ at all (stamped before the skill tracked it) can't be told from one on v0.
+    Not copies: quoted examples, a skill's own files (an installed skill), landed records."""
     for p in sorted(repo.rglob("*")):
         if not p.is_file():
             continue
@@ -303,7 +328,9 @@ def check_artifacts(repo, catalog, versions, fails):
             text = p.read_text(encoding="utf-8")
         except UnicodeDecodeError:
             continue
-        for owner, art, n, at in ARTIFACT_MARKER.findall(text):
+        for owner, art, n, at in ARTIFACT_MARKER.findall(live(p, text)):
+            if own_source(repo, p, owner) or frozen(owner, art, text):
+                continue
             if owner not in versions:
                 fails.append(f"{rel}: unknown skill {owner!r}")
                 continue

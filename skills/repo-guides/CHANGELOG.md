@@ -1,5 +1,13 @@
 # Changelog — repo-guides
 
+## [5.1.1] - 2026-12-16
+
+PATCH: §Update no longer restamps a landed record (wensdev T35).
+
+- procedures §Update: a marker quoted in a code block or inline code, or in a landed `task-record`
+  copy, is not a marker to update; the landed one keeps the version it landed with (`docs.freeze`).
+  The checklist's "every marker carries `@` that version" excludes landed records.
+
 ## [5.1.0] - 2026-12-16
 
 MINOR: new SHOULD rules and template changes that shrink what an agent reads at a cold start

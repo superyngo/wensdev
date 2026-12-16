@@ -152,7 +152,10 @@ without the owner's yes.
 
 1. **Baseline.** Read `Guide: repo-guides <version>` in `CONTEXT.md` (legacy `v1` = `1.0.0`)
    and every `<!-- repo-guides template <name> v<N> @<version> -->` marker. A file made from a
-   template but without a marker is v0. A marker without `@` takes the `Guide:` version.
+   template but without a marker is v0. A marker without `@` takes the `Guide:` version. Not
+   markers: one quoted in a code block or inline code, and one in a landed `task-record` copy
+   (`Status:` past `Draft`/`Approved`/`In progress`), which keeps the version it landed with
+   (`docs.freeze`); steps 4–5 skip both.
 2. **What changed.** Read the [skill changelog](../CHANGELOG.md) entries newer than the oldest
    baseline. For each MAJOR crossed, apply `migrations/v<M-1>-to-v<M>.md` first.
 3. **Rules.** For every rule added or changed in those entries, check the repo against it. A new
@@ -172,7 +175,8 @@ without the owner's yes.
    split when missing. Commit once with explicit paths, listing skipped hunks in the body; with
    `VCS: none`, the changelog entry lists them, and the task snapshot is the undo.
 
-- [ ] `Guide:` equals this skill's `metadata.version`; every marker carries `@` that version.
+- [ ] `Guide:` equals this skill's `metadata.version`; every marker outside a landed record
+      carries `@` that version.
 - [ ] Every MUST conduct rule of core and the profile is pinned.
 - [ ] Skipped hunks are named in the commit body (with `VCS: none`, in the changelog entry).
 

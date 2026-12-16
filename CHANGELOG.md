@@ -374,3 +374,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - chore(guide): update wensdev to repo-guides 5.1.0 — reading order reads the three latest
   changelog days and the BACKLOG above `## Done`; 23 Done rows → `docs/plan/BACKLOG-done.md`; days
   2026-09-02…09-16 → `docs/reference/changelog/2026.md`; cold-start read 88.0 K → 33.5 K; T34 closed
+- fix(repo-guides): 5.1.1 — §Update leaves a landed `task-record` marker as it landed; `check_structure.py`
+  `--guide-repo` and `--artifacts` skip markers quoted in Markdown code, a skill's own files (an
+  installed skill), and landed task records; wensdev updated to 5.1.1 (T35)
