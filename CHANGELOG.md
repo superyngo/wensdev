@@ -386,3 +386,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - docs(spec): tag-pool concept Approved (T36): D11 keyword matching ignores case by default, with an
   optional case-sensitive switch; D12 the health view reports every identical-member tag group,
   across facet roots too, with exclusion filters for finer control
+- docs(plan): taganize-design skill 1.0.0 plan (Draft, T36): guide + audit, design model and agent
+  layer in references, data-free stdlib reference core (`selftest`, `audit <jsonl>`), pointers from
+  ui-design, tui-components and wens-dev-principles
