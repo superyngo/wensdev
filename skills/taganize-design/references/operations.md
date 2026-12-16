@@ -24,7 +24,8 @@ touch one resource or one node, then refresh the ancestor chain ([performance.md
 
 Dragging a resource from one node to another in the tree is a move: it replaces the tag of the
 node it was dragged from, and keeps every other tag. Copying, which adds a tag, uses a modifier.
-Users meet folders first, and in a file manager a plain drag moves.
+Users meet folders first, and in a file manager a plain drag moves. Zotero chose the other default
+([prior-art](prior-art.md#lessons)).
 
 ### `op.delete-source` (CONSIDER)
 

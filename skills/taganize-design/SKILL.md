@@ -3,7 +3,7 @@ name: taganize-design
 description: Design model for organizers that keep every resource in one pool, classified only by hierarchical path tags (`a/b/c`) — implied ancestors, tree and flat views, keyword filters with exclusion, pivot/facet/health views, move/copy/rename semantics, bitmap and subtree-cache performance, and the interface agents use. Use when designing or reviewing a bookmark, note, file or media organizer that replaces folders with tags, or auditing an existing tag set.
 allowed-tools: Read, Grep, Glob, Bash
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
   capabilities: "guide audit"
 ---
 
@@ -77,7 +77,9 @@ with several checks cites `<rule>/<check>`, such as `view.health/near-duplicate`
 - **Designing:** read [model](references/model.md), then [views](references/views.md),
   [query](references/query.md) and [operations](references/operations.md). Read
   [performance](references/performance.md) when choosing storage and the index, and
-  [agent-layer](references/agent-layer.md) when exposing the pool to agents.
+  [agent-layer](references/agent-layer.md) when exposing the pool to agents. Read
+  [prior-art](references/prior-art.md) for where a tag tree matches folders, where it cannot, and
+  which systems did this before.
 - **Checking a design:** the design lives in the references. `scripts/taganize.py` (standard
   library, Python 3.10 or later; class `Pool`: trie, bitmaps, queries, every operation, `verify`)
   is an executable check of it, not code to ship:

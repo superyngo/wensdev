@@ -19,7 +19,8 @@ Two primary views:
 The tree lists a resource only at the nodes it is tagged at, never again at their ancestors. A
 resource tagged `a/b/c` appears inside `a/b/c`; `a` and `a/b` include it in their counts only. A
 resource that also keeps a redundant `a` tag is listed at `a` too, because it is tagged there;
-dropping such tags on import avoids that (`path.ancestors-implied`).
+dropping such tags on import avoids that (`path.ancestors-implied`). Zotero's experience with
+listing subcollection items in a parent shows why ([prior-art](prior-art.md#lessons)).
 
 ### `view.distinct-counts` (MUST)
 

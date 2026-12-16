@@ -402,3 +402,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   Landed; T36 Done, T28 archived to BACKLOG-done
 - docs: CONTEXT and README describe the taganize-design reference core as a check of the design
   and an audit tool, matching the skill
+
+### 2026-12-17
+
+- docs(taganize-design): 1.0.1 — new research reference `references/prior-art.md` (folder parity,
+  prior systems checked against primary sources, lessons); no rule changes

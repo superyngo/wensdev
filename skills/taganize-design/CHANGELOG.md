@@ -1,5 +1,12 @@
 # Changelog — taganize-design
 
+## [1.0.1] - 2026-12-17
+
+- New research reference `references/prior-art.md`: where a tag tree matches folders and where it
+  cannot, prior systems checked against primary sources (git-annex views, Zotero, Gmail,
+  DEVONthink, Obsidian, Bear, Hydrus, HCL Domino, TMSU, Supertag, Tagsistant, Haiku, macOS Finder,
+  SFS, HAC), and lessons. No rule changes; `SKILL.md`, views and operations point to it.
+
 ## [1.0.0] - 2026-12-16
 
 - First release (T36), from the approved tag-pool concept spec: one pool classified only by path
