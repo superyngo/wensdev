@@ -1,5 +1,5 @@
 # Tag pool: resources classified only by path tags, with tree and flat views
-Status: Draft
+Status: Approved
 Summary: Define a design concept in which resources sit in one pool and are classified only by hierarchical path tags, browsed through derived tree and flat views, and check it with a script-level proof of concept on about 9,900 real bookmarks before it becomes a skill.
 
 ## Goal
@@ -47,6 +47,8 @@ Owner, 2026-12-16.
 | D8 | **Two primary views (tree and flat) plus derived views:** filtered tree, pivot, facets, saved queries, crosstab, timeline, health |
 | D9 | **Performance comes from the representation:** node IDs, interned segments, per-node member sets, subtree caches, and hashing for identity |
 | D10 | **Verification stops at a script-level proof of concept.** Its script, data, and output stay in uncommitted scratch and are never pushed |
+| D11 | **Keyword matching ignores case by default; segments are stored as written.** The health view lists case variants so they can be renamed. Implementations may offer a case-sensitive switch (resolves O1) |
+| D12 | **The health view reports every group of tags with identical members, across facet roots too.** Overlap that is expected gets handled with exclusion filters, as in D3 (resolves O2) |
 
 ## Model
 
@@ -169,13 +171,13 @@ against a full recomputation.
 
 ## Open
 
+Both questions were answered by the owner on 2026-12-16; nothing remains open.
+
 - **O1 Case folding of keywords.** 25 near-duplicate groups (`Foo`/`foo`) come from different
-  sources. Should the flat view fold case, so they become one keyword, as D3 already does for
-  position? Recommendation: fold case in keyword matching and keep the stored segment as written;
-  the health view lists the variants for renaming.
-- **O2 Identical-member tags.** Two facet values can have identical members. Should the health view
-  report them as merge candidates, or leave out pairs from different facet roots, where the
-  overlap is expected?
+  sources. Should the flat view fold case? Answer: yes, with an optional case-sensitive switch (D11).
+- **O2 Identical-member tags.** Two facet values can have identical members. Should pairs from
+  different facet roots be left out? Answer: no; report every group, and use exclusion filters for
+  finer control (D12).
 
 ## Next steps
 
@@ -186,6 +188,6 @@ operating protocol for agents using one. It would gain its own spec entry or pla
 
 ## Acceptance
 
-- The owner approves D1–D10 and answers O1–O2.
+- The owner approves D1–D12 (done 2026-12-16).
 - The proof-of-concept results above came from a run on 2026-12-16. No bookmark title, URL, or
   list name appears in this repo.

@@ -383,3 +383,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   performance model (node IDs, interned segments, bitmaps, subtree caches). A script-level proof of
   concept on 9,863 bookmarks (script and data kept in scratch, not committed) shows 0 mismatches over
   1,000 queries and sub-millisecond queries at 10× scale. Open: keyword case folding, identical-member tags
+- docs(spec): tag-pool concept Approved (T36): D11 keyword matching ignores case by default, with an
+  optional case-sensitive switch; D12 the health view reports every identical-member tag group,
+  across facet roots too, with exclusion filters for finer control

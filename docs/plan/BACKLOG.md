@@ -10,7 +10,7 @@ is the date the row was last checked against the tree — not when it was opened
 
 | ID | Opened | Verified | Pri | Finding | Evidence | Effort | Acceptance |
 |---|---|---|---|---|---|---|---|
-| T36 | 2026-12-16 | 2026-12-16 | P2 | Tag-pool design concept (resources classified only by path tags; tree, flat, and derived views) is drafted and checked by a script-level proof of concept, not yet approved or extracted into a skill | `docs/spec/2026-12-16-tag-pool-concept.md` §Decisions, §Proof of concept, §Open | M | Owner approves D1–D10 and answers O1–O2; spec `Status:` → Approved; the new skill gets its own plan |
+| T36 | 2026-12-16 | 2026-12-16 | P2 | Tag-pool design concept (resources classified only by path tags; tree, flat, and derived views) is approved (D1–D12) and checked by a script-level proof of concept, but not yet extracted into a skill | `docs/spec/2026-12-16-tag-pool-concept.md` §Decisions, §Proof of concept, §Next steps | M | A new skill carrying the design model and the agent operating protocol ships per its own plan; the spec's `Status:` then moves to Shipped |
 
 ## Pending verification
 
