@@ -5,7 +5,7 @@ cross-project software development. Root-level files (`README.md`, `CHANGELOG.md
 everything else lives under `docs/`, inside a skill, or under `retired/` (a retired skill kept
 read-only, never installed; [ADR 0021](docs/adr/0021-public-distribution-via-npx-skills.md)).
 
-Guide: repo-guides 5.0.0
+Guide: repo-guides 5.1.0
 Profile: dev
 
 | Folder | Holds | Canonical? | Lifecycle |
@@ -14,7 +14,7 @@ Profile: dev
 | [`docs/adr/`](docs/adr/README.md) | Repo-level decisions that were expensive to reach and would be expensive to reverse | No — historical | Never edited; superseded by a new ADR |
 | [`docs/spec/`](docs/spec/README.md) | Design records written before implementation | No — historical | Frozen once approved; only `Status:` changes |
 | [`docs/plan/`](docs/plan/README.md) | Task-by-task implementation plans derived from a spec | No — historical | Frozen once shipped; only `Status:` changes |
-| [`docs/plan/BACKLOG.md`](docs/plan/BACKLOG.md) | The one living tracker of open work | No — live state | Never frozen while anything is open |
+| [`docs/plan/BACKLOG.md`](docs/plan/BACKLOG.md) | The one living tracker of open work; Done rows beyond the 10 most recent in [`BACKLOG-done.md`](docs/plan/BACKLOG-done.md) | No — live state | Never frozen while anything is open |
 | [`docs/debug/`](docs/debug/README.md) | Handoff notes from investigations, with repro scripts | No — historical | Frozen once resolved; only `Status:` changes |
 | [`docs/audit/`](docs/audit/README.md) | Point-in-time sweeps for bugs, dead code, inconsistency | No — historical | Frozen once findings are addressed; only `Status:` changes |
 | [`docs/memo/`](docs/memo/README.md) | The human's notes: ideas still forming, loose thinking, background | No — not evidence of behavior | Free-form; edited by people, by agents only on request |
@@ -49,5 +49,5 @@ shape in [`docs/reference/skill-anatomy.md`](docs/reference/skill-anatomy.md)).
 1. [`docs/reference/glossary.md`](docs/reference/glossary.md) — the vocabulary every other file uses.
 2. [`docs/reference/README.md`](docs/reference/README.md) — the repo map.
 3. [`docs/adr/README.md`](docs/adr/README.md) — why the shape is what it is.
-4. `CHANGELOG.md` — what changed recently.
-5. [`docs/plan/BACKLOG.md`](docs/plan/BACKLOG.md) — open work.
+4. `CHANGELOG.md`: the three most recent `### YYYY-MM-DD` days — what changed recently.
+5. [`docs/plan/BACKLOG.md`](docs/plan/BACKLOG.md) above `## Done` — open work.

@@ -4,18 +4,19 @@ Task-by-task implementation plans derived from a spec. Every file here is a hist
 frozen once it lands, dated by when it was written, never rewritten. Current behavior lives in
 [`../reference/`](../reference/README.md).
 
-The living backlog is [BACKLOG.md](BACKLOG.md) — undated, never frozen while work is open.
+The living backlog is [BACKLOG.md](BACKLOG.md) — undated, never frozen while work is open. Its
+Done rows beyond the 10 most recent move to [BACKLOG-done.md](BACKLOG-done.md).
 
 ## In progress
 
 | Date | Document | Status |
 |---|---|---|
-| 2026-12-16 | [2026-12-16-repo-guides-context-budget.md](2026-12-16-repo-guides-context-budget.md) | Approved |
 
 ## Landed
 
 | Date | Document | Status |
 |---|---|---|
+| 2026-12-16 | [2026-12-16-repo-guides-context-budget.md](2026-12-16-repo-guides-context-budget.md) | Shipped (2026-12-16) |
 | 2026-12-11 | [2026-12-11-repo-guides-5.0.0.md](2026-12-11-repo-guides-5.0.0.md) | Shipped (2026-12-11) |
 | 2026-12-10 | [2026-12-10-repo-guides-4.4.0.md](2026-12-10-repo-guides-4.4.0.md) | Shipped (2026-12-10) |
 | 2026-12-10 | [2026-12-10-repo-guides-4.3.0.md](2026-12-10-repo-guides-4.3.0.md) | Shipped (2026-12-10) |

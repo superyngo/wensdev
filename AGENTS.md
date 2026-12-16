@@ -1,4 +1,4 @@
-<!-- repo-guides template instructions v7 @5.0.0 -->
+<!-- repo-guides template instructions v7 @5.1.0 -->
 # AGENTS — wensdev
 
 Start at [CONTEXT.md](CONTEXT.md). Guide: repo-guides 5.0.0, Profile: dev.

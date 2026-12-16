@@ -1,7 +1,7 @@
 # Plan: repo-guides 5.1.0: context budget (T34)
 
-Status: Approved
-Summary: Cut the cold-start read of an adopting repo by moving history out of what it reads, measure it, and summarize each record in one line.
+Status: Shipped (2026-12-16)
+Summary: repo-guides 5.1.0 moves old Done rows and changelog days out of the reading order, adds `budget.py` and the `Summary:` line; wensdev's cold-start read fell from 88.0 K to 33.5 K.
 
 Backlog row: T34. Target: `repo-guides` 5.0.0 → 5.1.0 (MINOR: three new SHOULD rules, one
 clarified rule, template changes, one new script). Owner decisions 2026-12-16: one `BACKLOG-done.md`
@@ -68,3 +68,12 @@ index-vs-`Status:` drift check.
   and does not fail on a repo without `CHANGELOG.md` or a reading order.
 - On wensdev after task 4: cold-start read ≤ 35 KB (from ~81 KB), `budget.py` flags nothing,
   `check_structure.py` and `--guide-repo .` pass.
+
+## Result
+
+`budget.py` on wensdev, 2026-12-16: before the update (after tasks 1–3, CONTEXT still v3-style)
+87,982 bytes read (~22.0k tokens), flags: 3 changelog days past the window, 32 Done rows; after task 4
+33,515 bytes (~8.4k tokens, −62%), no flags. `CHANGELOG.md` read 43.0 K → 3.0 K (days 2026-09-02,
+09-09, 09-16 moved to `docs/reference/changelog/2026.md`); `BACKLOG.md` read 16.8 K → 2.4 K (23 Done
+rows moved to `BACKLOG-done.md`). The glossary (13.7 K) is now the largest read, out of scope here.
+Found on the way: T35 (§Update restamps markers inside frozen records).

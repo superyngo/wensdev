@@ -7,6 +7,7 @@ investigation — lives in `../spec/`, `../plan/`, `../debug/`, or `../audit/`, 
 - **[skill-anatomy.md](skill-anatomy.md)** — the required shape of a skill in this repo.
 - **[instruction-file-loading.md](instruction-file-loading.md)** — which `AGENTS.md`, `CLAUDE.md`,
   and project skills each agent tool loads, as tested per version.
+- **[changelog/](changelog/README.md)** — root `CHANGELOG.md` days older than 90 days, by year.
 
 Machine-checked: `skill-anatomy.md`'s structural rules by
 [`../../scripts/check_structure.py`](../../scripts/check_structure.py)
