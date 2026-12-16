@@ -4,9 +4,10 @@
 # ///
 """taganize-design reference core: one pool of resources classified only by path tags.
 
-Standard library only. Member sets are Python ints used as bitmaps (bit i = resource i); a real
-implementation would use roaring bitmaps. Port the `Pool` class, keep its invariants
-(references/operations.md), and run `selftest` against your port's behavior.
+An executable check of the design in references/, not code to ship: `selftest` shows the rules
+hold together, and its hand-written cases and `Pool.verify` are a yardstick for any
+implementation. Standard library only. Member sets are Python ints used as bitmaps (bit i =
+resource i); a real implementation would use roaring bitmaps.
 
 Commands:
   selftest [--n N] [--seed S]
@@ -17,8 +18,9 @@ Commands:
       Reads one resource per line: {"id": "...", "tags": ["a/b/c", ...], "key": "..."}.
       `key` is optional (a normalized URL or content hash, for duplicate identities). Inside a
       tag, `\\/` is a literal slash in a segment and `\\\\` a literal backslash. Prints the
-      health report with rule IDs (references/audit.md). Tag paths may appear as examples;
-      resource IDs, titles and URLs never do. Exit 0 = report written, 2 = unreadable input.
+      health report with rule IDs (references/audit.md). Examples are tag paths or resource
+      IDs; keys, titles and URLs never appear. Exit 0 = report written, 2 = unreadable file
+      or malformed line.
 
 Run: uv run --no-python-downloads scripts/taganize.py selftest
 """

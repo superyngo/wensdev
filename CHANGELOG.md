@@ -396,3 +396,5 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   README, CONTEXT and the plugin manifest
 - docs(skills): point ui-design 1.1.1, tui-components 1.4.1 and wens-dev-principles 2.0.3 to
   taganize-design (T36, plan step 2)
+- docs(taganize-design): frame the design as the core and `scripts/taganize.py` as an executable
+  check of it, not code to ship; folded into the unreleased 1.0.0 (T36)

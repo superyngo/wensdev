@@ -78,10 +78,12 @@ with several checks cites `<rule>/<check>`, such as `view.health/near-duplicate`
   [query](references/query.md) and [operations](references/operations.md). Read
   [performance](references/performance.md) when choosing storage and the index, and
   [agent-layer](references/agent-layer.md) when exposing the pool to agents.
-- **Building:** `scripts/taganize.py` is a reference core in standard-library Python 3.10 or
-  later (class `Pool`: trie, bitmaps, queries, every operation, `verify`). Port it, then keep its
-  checks green: `uv run --no-python-downloads scripts/taganize.py selftest` checks queries against
-  a brute-force scan and every operation against full recomputation.
+- **Checking a design:** the design lives in the references. `scripts/taganize.py` (standard
+  library, Python 3.10 or later; class `Pool`: trie, bitmaps, queries, every operation, `verify`)
+  is an executable check of it, not code to ship:
+  `uv run --no-python-downloads scripts/taganize.py selftest` shows the rules hold together by
+  checking queries against a brute-force scan and every operation against full recomputation.
+  An implementation in any language can replay its hand-written cases as a yardstick.
 - **Auditing:** follow [audit](references/audit.md), for code or for a JSONL tag export.
 
 Out of scope: storage schema, sync, and the visual design of the views (`ui-design`).

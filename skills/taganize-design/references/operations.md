@@ -70,4 +70,4 @@ After every operation:
 - a deleted resource has no node.
 
 `Pool.verify` in the reference core recomputes all of this from scratch, and the self-test runs it
-after each random operation. A port should keep an equivalent check in its tests.
+after each random operation. An implementation's tests are strongest with an equivalent check.

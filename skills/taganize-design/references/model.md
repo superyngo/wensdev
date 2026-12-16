@@ -84,4 +84,4 @@ Per keyword (the segment after case folding, `query.case-fold`): the nodes carry
 union of their subtree sets. Resources keep the set of node IDs they are tagged at, never path
 strings (`op.node-ids`).
 
-The reference core (`scripts/taganize.py`, class `Pool`) implements exactly this.
+The reference core (`scripts/taganize.py`, class `Pool`) is an executable check of this model.

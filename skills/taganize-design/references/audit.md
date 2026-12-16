@@ -29,8 +29,9 @@ For each rule ID, find the code that decides it and run its probe. Evidence is a
 | List the views on offer | `view.primary`, `view.filtered-tree`, `view.derived`, `view.health` |
 | List the agent-facing calls | `agent.small-calls` |
 
-To check a port of the reference core, replay `check_known` from `scripts/taganize.py` against the
-port, and keep an equivalent of `Pool.verify` running after every operation in its tests.
+To check behavior, replay the hand-written cases in `check_known` from `scripts/taganize.py`
+against the implementation; an equivalent of `Pool.verify` run after every operation in its tests
+is the strongest evidence for the `op.*` rules.
 
 ## Data audit
 

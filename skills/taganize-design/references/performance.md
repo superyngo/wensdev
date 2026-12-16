@@ -52,4 +52,4 @@ of it:
 
 Move, copy, folder move with merge, delete and clean-up all stayed under 1 ms. A compiled language
 with roaring bitmaps only widens the margin. `selftest` prints its own build and query timings on
-synthetic data, for comparing a machine or a port locally, not for reproducing this table.
+synthetic data, for comparing machines or implementations locally, not for reproducing this table.
