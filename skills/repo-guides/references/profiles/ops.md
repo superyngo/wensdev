@@ -23,6 +23,11 @@ A plan goes `In progress` when its first step runs in production and freezes at 
 execution-log entry names time, host, who ran it, the approval, the privilege used, and the
 trail left on the host (marker, backup path). A MOP that will recur becomes a runbook.
 
+`conduct.sync-on-touch` never opens a connection: drift between a system and `reference/` seen
+in an approved session becomes a reference fix or a backlog row. A backup on a remote host
+(`conduct.backup-ledger`) is checked and moved only inside an approved session
+(`ops.remote-gate`).
+
 ## Conduct
 
 | ID | Grade | Rule | Leaves | Tightens |

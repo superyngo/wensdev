@@ -422,3 +422,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - docs(repo-guides): 5.1.3 — close T29 phase 3 (owner): existing Outlook/Office MCP servers and
   document skills replace `outlook-ops` and `office-automation`; `local-resources`' index format
   folded into the work profile's `docs/reference/resources/` row
+- feat(repo-guides): 5.2.0 — core SHOULD `conduct.sync-on-touch` (a task that finds this repo's
+  record of another location stale updates it, or proposes a line for that location's inbox;
+  stays on task, never polls, asks before writing outside the repo) and `conduct.backup-ledger`
+  (pre-change backups beside the original as `<name>.bak-YYYYMMDD`, a `Pre-change backup:` record
+  line, listed at the tmp sweep 30 days after the task's changelog entry); reviewer findings
+  S1–S8, N1–N3 applied; nest, work, ops paragraphs; plan
+  `2026-12-17-repo-guides-sync-on-touch-and-backup-ledger.md`; T38 closed, T29 to BACKLOG-done

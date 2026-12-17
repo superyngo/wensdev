@@ -4,7 +4,7 @@ description: "Per-repo guide = document layout plus the agent conduct paired wit
 argument-hint: "[init|audit|update|archive]"
 allowed-tools: Read, Grep, Glob, Bash, Write, Edit
 metadata:
-  version: "5.1.3"
+  version: "5.2.0"
   capabilities: "init audit update guide workflow"
 ---
 
@@ -75,11 +75,12 @@ the two applies. Where they are silent, or both can be followed, the guide appli
 | Decide where a document, finding, or follow-up goes | `docs.route-finding`, `docs.one-home`, `docs.reference-current`, `docs.note`, `docs.backlog` | procedures §Route a finding |
 | Write a spec, plan, debug, or audit record | `docs.freeze`, `docs.status-line`, `docs.summary-line`, `docs.filename-lifecycle` | templates §Status line |
 | Decide whether something needs an ADR | `docs.adr-scope`, `docs.deviation-adr` | the profile's Decision scope |
+| Notice another repo, store, or system disagrees with this repo's record of it | `conduct.sync-on-touch`, `docs.one-home` | — |
 | Act: change something, connect somewhere, record a fact | [core/conduct.md](references/core/conduct.md) + the profile's Conduct | — |
 | Finish a task, or stop one unfinished | `conduct.task-commit`, `conduct.record-now`, `conduct.handoff`, `docs.tmp` | procedures §Task close |
 | Keep what an agent reads at start small (signal over history) | `docs.backlog-archive`, `docs.changelog-window`, `docs.summary-line` | templates `context` Reading order, procedures §Task close, §Sweep tmp, `scripts/budget.py` |
 | Add a tool, a repo routine, or a service inbox | `docs.tools`, `docs.repo-skills`, `docs.service-inbox` | the profile's Layout |
-| Clean `docs/tmp/` | `docs.tmp`, `conduct.no-destroy` | procedures §Sweep tmp |
+| Clean `docs/tmp/` or old backups | `docs.tmp`, `conduct.no-destroy`, `conduct.backup-ledger` | procedures §Sweep tmp |
 
 ## Profiles
 

@@ -22,7 +22,9 @@ conversation, and content is usually in the owner's language.
 | `docs/reference/glossary.md` | Living canonical | People, vendors, places, terms, each with `_Avoid_:` |
 
 Areas are kebab-case nouns, time-boxed ones with the year. A check touching no area gets an area
-made for it. Systems another repo owns get an index area linking that repo (`docs.one-home`).
+made for it. Systems another repo owns get an index area linking that repo (`docs.one-home`); its
+rows hold stable facts only (what, path, link), never progress, which is read from that repo and
+kept current by `conduct.sync-on-touch`.
 `CONTEXT.md` keeps a path index to stores outside git. Attachments go to the area's `files/`;
 for a secret, only where it is kept is written (`conduct.no-secrets`). Tools live in `scripts/`
 (`docs.tools`), routines in `.agents/skills/` (`docs.repo-skills`).
@@ -53,7 +55,9 @@ in this repo's git log.
 - Session start, before other work: the service inbox (`conduct.service-inbox`); then the weekly
   rewrite if `NOW.md`'s `Week of` is over 7 days old.
 - Weekly rewrite: rewrite `NOW.md`, re-check waiting rows, resolve passed key dates into their
-  areas, check each `incubator/` project against the fledge criteria.
+  areas, check each `incubator/` project against the fledge criteria, and check each index-area
+  row with local reads only, a cadence task rather than a poll under `conduct.sync-on-touch`: the
+  path still exists and the row's link resolves.
 - tmp sweep: at the first weekly rewrite of each month.
 
 ## Decision scope

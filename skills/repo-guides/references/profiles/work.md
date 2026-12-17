@@ -39,6 +39,10 @@ there ([procedures §New project](../procedures.md#new-project)). A **linked rep
 is itself a guide repo) is a `## Files` row; its progress stays in that repo. A project with no work
 folder yet incubates in `projects/<id>/` and graduates when the owner names one
 ([procedures §Graduate](../procedures.md#graduate)); a graduated project does not run repo-guides.
+Under `conduct.sync-on-touch`, a request for a linked repo goes to its `service-inbox/`, the one
+write the base makes in a linked repo, approved per item; for a plain work folder nothing is
+written there and the request goes to the owner in the reply (`work.file-refs`). What is sent
+carries only what `security.md` allows there (`work.data-boundary`).
 
 **Learning loop.** A project closes with a retrospective in `docs/log/`. Each lesson edits the
 playbook step and the domain note (`docs.route-finding`). An owner correction of a draft's style

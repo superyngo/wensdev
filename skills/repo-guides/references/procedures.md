@@ -215,21 +215,31 @@ At the profile's cadence. Report and stop; approval every time.
 
 1. **Inventory** each top-level entry under `docs/tmp/`, `docs/tmp/*-scratch/`, and
    `docs/tmp/snapshots/`: size, last modified, tracked or not; list build-output directories.
+   Add each `Pre-change backup:` line in the records and changelog entries
+   (`conduct.backup-ledger`) whose task's changelog entry is over 30 days old, unless an earlier
+   sweep's changelog entry already settled that path or a local path is gone: a local path
+   checked for existence, a remote one listed as "check in the next approved session"
+   (`ops.remote-gate`).
 2. **Classify**: Promote (cite or re-run later → land it first), Regenerable (build output,
    re-fetchable clones), Backup (never stale by age; ask per item), Stale (30 days untouched and
    unreferenced), Live. A task snapshot is Backup until 30 days after its task's changelog
-   entry, then Stale; stale snapshots are listed as one batch.
+   entry, then Stale; stale snapshots are listed as one batch. A listed pre-change backup stays
+   Backup: age only decides when it is listed; ask per item.
 3. **Report** the table and wait for approval.
 4. **Execute** what was approved: tracked Stale → `docs/tmp/archive/YYYY-MM.tar.gz` plus `git rm`
    in one commit; untracked Stale and Regenerable → OS trash (`conduct.no-destroy`). With
    `VCS: none`, nothing is tracked: Stale goes to the OS trash, the snapshot batch on one
-   approval.
+   approval. Approved pre-change backups: local → OS trash; remote → per `conduct.backup-ledger`.
+   The sweep's changelog entry records each path trashed, kept, or moved on its host.
 5. **Changelog window** (`docs.changelog-window`), in a repo that cuts no releases: list the
    `## [Unreleased]` days older than 90 days in the same report; on approval move them per
    §Archive the changelog.
 
 - [ ] Promote entries landed before their scratch copy moved.
-- [ ] No build output or backup in a tarball; nothing removed with `rm`.
+- [ ] No build output or backup in a tarball; nothing removed with `rm` except a remote backup
+  path the owner named for deletion.
+- [ ] Each listed pre-change backup was trashed on approval, kept with a reason, or left for an
+  approved remote session, and the changelog entry says which.
 - [ ] Where VCS is git, `git check-ignore docs/tmp/<agent>-scratch` succeeds.
 
 ## Lifecycle check

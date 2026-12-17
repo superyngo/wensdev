@@ -1,5 +1,23 @@
 # Changelog — repo-guides
 
+## [5.2.0] - 2026-12-17
+
+MINOR: two core SHOULD rules for records of other locations and for old backups (wensdev T38).
+
+- core/conduct.md: `conduct.sync-on-touch` — a task that reads another location and finds this
+  repo's record of it stale updates the record, or proposes a line for that location's intake;
+  it stays on its task, never polls, and asks before any write outside the repo.
+  `conduct.backup-ledger` — a pre-change backup sits beside the original as
+  `<name>.bak-YYYYMMDD`, is recorded as a `Pre-change backup:` line, and is listed at the tmp sweep
+  once its task's changelog entry is over 30 days old; remote ones are moved, never deleted
+  unless the owner names the path.
+- procedures §Sweep tmp: inventory, classify, execute, and checklist cover `Pre-change backup:` lines;
+  each sweep records what it settled.
+- profiles: nest index rows hold stable facts only and the weekly rewrite checks them locally;
+  work sends requests only to a linked repo's inbox; ops never connects to sync and handles
+  remote backups only inside an approved session.
+- SKILL.md: router rows for both rules.
+
 ## [5.1.3] - 2026-12-17
 
 PATCH: the work profile no longer depends on the dropped `local-resources` skill (wensdev T29).
