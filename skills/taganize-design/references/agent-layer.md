@@ -14,12 +14,13 @@ Expose these calls, each answering in a size an agent can hold:
 | List children of a node | Child segments with distinct counts and descriptions; one level, never the subtree |
 | Query | Resource IDs for a query ([query.md](query.md)), with a total and paging |
 | Facets (when facets are offered, `view.derived`) | The co-occurring tags of a result, with counts |
-| Tag operation | One operation from [operations.md](operations.md) per call: create or describe a tag, move, copy, remove, rename, move folder, merge, and delete source when offered |
+| Tag operation | One operation from [operations.md](operations.md) per call: create or describe a tag, move, copy, remove, rename, move folder, merge, delete tag, and, when offered, Copy (fork), copy folder, delete source and restore |
 | Health | The findings of `view.health`, each with the paths involved |
 
 One operation per call keeps every edit reviewable and lets the caller check the result before the
-next one. Move, copy, remove and rename each have a direct inverse; merge and delete source do not,
-so the interface asks a person to confirm them.
+next one. Move, copy, remove and rename each have a direct inverse, and deleting the clone undoes a
+Copy (fork). Merge, delete tag and delete source do not, so the interface asks a person to confirm
+them; a recoverable delete source still names what it removes. Copy folder only adds tags.
 
 ### `agent.path-strings` (MUST)
 

@@ -30,7 +30,8 @@ in the tree at once, and no place is its "real" one.
 A resource is keyed by a stable ID that survives renames of its tags. Where content allows, a hash
 of it also catches duplicates: a normalized URL for bookmarks (scheme, host case, trailing slash),
 a content hash (BLAKE3 or SHA-256) for files. For content that changes, such as notes, the ID is
-assigned at creation and the hash is only a duplicate check at import time.
+assigned at creation and the hash is only a duplicate check at import time. Only an assigned ID
+allows Copy (fork) (`op.fork`).
 
 ### `path.segments` (MUST)
 

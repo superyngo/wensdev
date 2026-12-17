@@ -3,7 +3,7 @@ name: taganize-design
 description: Design model for organizers that keep every resource in one pool, classified only by hierarchical path tags (`a/b/c`) — implied ancestors, tree and flat views, keyword filters with exclusion, pivot/facet/health views, move/copy/rename semantics, bitmap and subtree-cache performance, and the interface agents use. Use when designing or reviewing a bookmark, note, file or media organizer that replaces folders with tags, or auditing an existing tag set.
 allowed-tools: Read, Grep, Glob, Bash
 metadata:
-  version: "1.0.1"
+  version: "1.1.0"
   capabilities: "guide audit"
 ---
 
@@ -24,8 +24,9 @@ metadata:
   `a/b/c`, and every count is distinct.
 - **Two primary views.** Tree for browsing like folders; flat for keywords, where the same segment
   name is the same keyword anywhere and exclusion (`tools -dev`) separates homonyms.
-- **Edits are local.** Resources point at node IDs. Drag moves, a modifier copies, a rename
-  touches one node, and the last tag removed lands in the untagged inbox.
+- **Edits are local.** Resources point at node IDs. A move replaces one tag, a copy adds one, a
+  rename touches one node, and the last tag removed lands in the untagged inbox. Operation names
+  and gestures are suggestions; the rules fix what an edit does to tags.
 - **Speed comes from the representation:** interned node IDs, member bitmaps, and subtree caches
   refreshed along one ancestor chain.
 - **Agents get small calls.** Escaped path strings, one level or one operation at a time, plus a
@@ -58,10 +59,13 @@ with several checks cites `<rule>/<check>`, such as `view.health/near-duplicate`
 | `query.exclude` | MUST | Homonyms are narrowed by exclusion, `tools -dev` | [query](references/query.md) |
 | `query.path-terms` | CONSIDER | Rooted `a/b`, fragment `*/x/y`, OR `a\|b` | [query](references/query.md) |
 | `query.case-fold` | MUST | Matching ignores case by default; segments stored as written; a case switch is optional | [query](references/query.md) |
-| `op.drag-moves` | MUST | Drag moves one tag; a modifier copies | [operations](references/operations.md) |
-| `op.delete-source` | CONSIDER | Deleting the resource is its own command | [operations](references/operations.md) |
+| `op.move-copy` | MUST | Move replaces the source node's tag and keeps the rest; copy adds a tag | [operations](references/operations.md) |
+| `op.fork` | CONSIDER | Copy (fork) makes a new resource with the destination tag only; only for assigned IDs | [operations](references/operations.md) |
+| `op.delete-tag` | SHOULD | Deleting a tag removes its subtree, never a resource; counts shown first | [operations](references/operations.md) |
+| `op.delete-source` | CONSIDER | Deleting the resource is its own command, recoverable from a trash | [operations](references/operations.md) |
 | `op.node-ids` | MUST | Resources refer to node IDs; a rename touches one node | [operations](references/operations.md) |
 | `op.folder-merge` | MUST | Moving or renaming onto an existing child's exact name merges; cycles refused | [operations](references/operations.md) |
+| `op.folder-copy` | CONSIDER | Copying a folder adds tags at the same relative paths; no resource is duplicated | [operations](references/operations.md) |
 | `op.cleanup-empty` | CONSIDER | Removing empty tags is a command, never a side effect | [operations](references/operations.md) |
 | `op.alias` | CONSIDER | A renamed node keeps its old path as an alias | [operations](references/operations.md) |
 | `perf.interning` | SHOULD | Integer node IDs, interned segments, hashed child lookup | [performance](references/performance.md) |

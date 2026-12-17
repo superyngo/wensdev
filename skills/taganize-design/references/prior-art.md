@@ -26,15 +26,15 @@ out of the pool (`pool.untagged-inbox`).
 | Browse, open, new subfolder | Walk the trie, create a node | `view.primary`, `pool.empty-tags` |
 | Rename or move a folder | Rewrite one node's path; members follow | `op.node-ids`, `op.folder-merge` |
 | Move or rename onto an existing name | Merge, where a file manager would ask about a conflict | `op.folder-merge` |
-| Drag an item to another folder | Replace the tag of the node it was dragged from | `op.drag-moves` |
+| Drag an item to another folder | Replace the tag of the node it was dragged from | `op.move-copy` |
 
 **Gaps that do not close:**
 
 | Gap | Why | How this design handles it |
 |---|---|---|
-| Delete | "Remove from here" and "delete the resource" differ. A user who removes the last tag sees the item again in the inbox | Removing a tag never deletes (`pool.untagged-inbox`); deleting the resource, when offered, is its own command (`op.delete-source`) |
-| Copy | "Also file here" adds a tag to one resource; a duplicate is a second resource. Editing one instance of a tagged resource changes every instance | Copy adds a tag (`op.drag-moves`); duplicating a resource is outside the tag operations |
-| One item, many places | Selection, highlighting and multi-item drags meet the same resource at several nodes, each with its own source node | A drag carries its source node (`op.drag-moves`); the agent layer names paths, not node IDs (`agent.path-strings`) |
+| Delete | "Remove from here" and "delete the resource" differ. A user who removes the last tag sees the item again in the inbox | Removing a tag never deletes (`pool.untagged-inbox`); deleting a tag removes its subtree but no resource (`op.delete-tag`); deleting the resource, when offered, is its own command and goes to a trash (`op.delete-source`) |
+| Copy | "Also file here" adds a tag to one resource; a duplicate is a second resource. Editing one instance of a tagged resource changes every instance. Copying a folder duplicates its files | Copy adds a tag (`op.move-copy`); copying a folder adds tags and duplicates nothing (`op.folder-copy`); a real duplicate is a separate command, offered only where IDs are assigned (`op.fork`) |
+| One item, many places | Selection, highlighting and multi-item drags meet the same resource at several nodes, each with its own source node | A move carries its source node (`op.move-copy`); the agent layer names paths, not node IDs (`agent.path-strings`) |
 | Counts | A parent's count is not the sum of its children's | Distinct counts (`view.distinct-counts`) |
 | Manual order | A folder keeps one order of its items; a resource sits in several nodes | No rule. An implementation that needs it stores a position per resource and node |
 | Name collisions | A folder refuses two items with one name; a tag does not care | Resources have IDs; duplicates are an identity check (`pool.identity`) |
@@ -46,7 +46,7 @@ out of the pool (`pool.untagged-inbox`).
 | System | What matches | What differs | Source |
 |---|---|---|---|
 | git-annex views | Metadata becomes a branch of directories, and one file appears in several. `git mv` between view directories, then commit, rewrites the tags (`tag-=urgent`, `tag+=done`) | Directory levels come from chosen fields or tag sets, not from path tags; edits apply at commit | [metadata driven views](https://git-annex.branchable.com/tips/metadata_driven_views/) |
-| Zotero collections | Hierarchical; one item in many collections ("more like music playlists than folders"). "Unfiled Items" lists items in no collection. Delete in a collection removes from it; Cmd/Ctrl-Delete sends to the trash | A plain drag adds; Cmd (Mac) or Shift (Windows, Linux) moves, the reverse of `op.drag-moves` | [Collections and Tags](https://www.zotero.org/support/collections_and_tags) |
+| Zotero collections | Hierarchical; one item in many collections ("more like music playlists than folders"). "Unfiled Items" lists items in no collection. Delete in a collection removes from it; Cmd/Ctrl-Delete sends to the trash | A plain drag adds; Cmd (Mac) or Shift (Windows, Linux) moves, the reverse of the drag suggested with `op.move-copy` | [Collections and Tags](https://www.zotero.org/support/collections_and_tags) |
 | Gmail labels | "Labels are different from folders". A label can be nested under another, an email can move to another label, and deleting an email removes it from every label | Gmail treats labels as folders for IMAP, and a setting decides what happens when a message is expunged from the last visible folder | [Create and manage labels](https://support.google.com/mail/answer/118708), [IMAP extensions](https://developers.google.com/workspace/gmail/imap/imap-extensions), [ImapSettings](https://developers.google.com/workspace/gmail/api/reference/rest/v1/ImapSettings) |
 | DEVONthink replicants | A replicant is another instance of one item, filed in another group; editing any instance changes all of them | Groups are folders that allow replicants; an item cannot be replicated twice into one group | [Duplicates and replicants](https://www.devontechnologies.com/blog/20230524-duplicates-replicants) |
 
@@ -82,10 +82,10 @@ out of the pool (`pool.untagged-inbox`).
 - **Ancestors follow from the path.** Bear's export drops the parent copy when a note also carries
   a child tag, the same result as `path.ancestors-implied`. Hydrus declares implications between
   flat tags. Path tags need no declaration, because the path already states them.
-- **The drag default is a choice.** Zotero adds on a plain drag; this design moves
-  (`op.drag-moves`), because users meet folders first. Either way, the other action sits on a
+- **The drag default is a choice.** Zotero adds on a plain drag; this design suggests a move
+  (`op.move-copy`), because users meet folders first. Either way, the other action sits on a
   modifier.
 - **Deleting needs a name per meaning.** Gmail's IMAP setting for the last visible folder and
   POSIX link counts both show that "delete" over many names needs a rule for the last name.
   Here the last tag goes to `(untagged)`, and deleting the resource, when offered, is a separate
-  command.
+  command that goes to a trash, as Zotero's does.

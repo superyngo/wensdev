@@ -10,7 +10,7 @@ classification.
 Two primary views:
 
 - **Tree**: the tag trie as folders, with a distinct member count per node. People browse it like a
-  file manager (`op.drag-moves`).
+  file manager (`op.move-copy`).
 - **Flat**: every keyword with its count, plus include and exclude filters over them
   ([query.md](query.md)). `a/b` and `b/a` both contribute the keywords `a` and `b`.
 

@@ -407,3 +407,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - docs(taganize-design): 1.0.1 — new research reference `references/prior-art.md` (folder parity,
   prior systems checked against primary sources, lessons); no rule changes
+- docs(taganize-design): 1.1.0 — operation parity with folders: `op.delete-tag`,
+  `op.folder-copy`, `op.fork` ("Copy (fork)"), recoverable delete source with restore;
+  `op.drag-moves` becomes `op.move-copy` (semantics only), gestures and names become ungraded
+  guidance; reference core and self-test cover the new operations
+- docs(reference): new `skill-notes.md` for standing per-skill content decisions; first entry:
+  taganize-design treats UX, gestures included, as guidance, never a graded rule

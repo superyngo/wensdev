@@ -19,8 +19,12 @@ For each rule ID, find the code that decides it and run its probe. Evidence is a
 | Put `tools` under two roots; query `tools`, then `tools -dev` | `query.keywords`, `query.exclude` |
 | Query `Tools` against a tag spelled `tools`; look for a case switch | `query.case-fold` |
 | Query `a/b` and `*/x/y` | `query.path-terms` |
-| Remove every tag from a resource; then drag it out of `(untagged)`; query `(UNTAGGED)` | `pool.untagged-inbox` |
-| Drag a resource to another node; then drag with the modifier | `op.drag-moves` |
+| Remove every tag from a resource; then move or copy it out of `(untagged)`; query `(UNTAGGED)` | `pool.untagged-inbox` |
+| Move a resource that has two tags to another node; then copy it | `op.move-copy` |
+| Delete a tag with a subtree; read the untagged class and the number of live resources | `op.delete-tag` |
+| Fork a resource with an assigned ID, then one whose ID comes from its URL or hash | `op.fork` |
+| Delete a resource, merge or delete one of its nodes, then restore it | `op.delete-source` |
+| Copy a folder onto a target that has a child of the same name; then copy a folder into its own child | `op.folder-copy` |
 | Rename a node with many members; check that resources were not rewritten one by one | `op.node-ids`, `perf.interning` |
 | Move a folder onto a sibling with the same name; move `x/x` to the top level where `x` exists; move a folder under its own child | `op.folder-merge` |
 | Call an operation with a case variant of a stored path | `agent.path-strings` |

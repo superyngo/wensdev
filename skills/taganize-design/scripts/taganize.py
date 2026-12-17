@@ -154,6 +154,9 @@ class Pool:
         for nd, ix in idx.items():
             self.direct[nd] = bm_from(ix, self.n)
         self.alive = (1 << self.n) - 1
+        self.trash = {}  # deleted resource -> the nodes it had (op.delete-source)
+        self.fwd = {}  # merged node -> the node that absorbed it, so restore can follow merges
+        self.forked_from = {}  # clone -> source resource (op.fork)
         self.rebuild()
 
     # structure -------------------------------------------------------------
@@ -293,12 +296,16 @@ class Pool:
         self.res_nodes[i].discard(nd)
         self._refresh_up(nd)
 
-    def add_tag(self, i, path):
-        """Copy: add a tag, keep the others. Leaves the untagged class if the resource was there."""
+    @staticmethod
+    def _check_path(path):
         if not path or not all(path):
             raise ValueError("empty path or segment")
         if path[:1] == (UNTAGGED,):
             raise ValueError("the untagged class is reserved")
+
+    def add_tag(self, i, path):
+        """Copy: add a tag, keep the others. Leaves the untagged class if the resource was there."""
+        self._check_path(path)
         un = self.find((UNTAGGED,))
         if un is not None and un in self.res_nodes[i]:
             self._unlink(i, un)
@@ -320,8 +327,8 @@ class Pool:
             self._link(i, self._ensure((UNTAGGED,)))
 
     def move(self, i, src, dst):
-        """Move (the default drag): replace one tag with another. Dragging out of the untagged
-        class is a plain copy, since tagging already takes the resource out of it."""
+        """Move: replace the source node's tag with another. Moving out of the untagged class is
+        a plain copy, since tagging already takes the resource out of it."""
         self._carried(i, src)
         if src == dst:
             return
@@ -329,11 +336,87 @@ class Pool:
         if src != (UNTAGGED,):
             self.remove_tag(i, src)
 
+    def fork(self, i, dst):
+        """Copy (fork): a new resource carrying only the destination tag. The caller copies the
+        content and offers this only for assigned IDs (op.fork). Returns the new index."""
+        self._check_path(dst)
+        if not self.alive >> i & 1:
+            raise ValueError("cannot fork a deleted resource")
+        j = self.n
+        self.n += 1
+        self.res_nodes.append(set())
+        self.forked_from[j] = i
+        self.alive |= 1 << j
+        self._link(j, self._ensure(dst))
+        return j
+
     def delete_resource(self, i):
-        """Delete source: the resource leaves the pool."""
+        """Delete source: the resource leaves the pool for the trash, remembering its nodes."""
+        self.trash[i] = set(self.res_nodes[i])
         for nd in list(self.res_nodes[i]):
             self._unlink(i, nd)
         self.alive &= ~(1 << i)
+
+    def restore(self, i):
+        """Restore from the trash: reattach the nodes that still exist, following merges. Nodes
+        deleted since are dropped; a resource left with none goes to the untagged class."""
+        keep = set()
+        for nd in self.trash.pop(i):
+            while nd in self.fwd:
+                nd = self.fwd[nd]
+            if self.parent[nd] != -2 and not self._reserved(nd):
+                keep.add(nd)
+        self.alive |= 1 << i
+        for nd in keep or {self._ensure((UNTAGGED,))}:
+            self._link(i, nd)
+
+    def delete_tag(self, nd):
+        """Delete tag: drop a node and its subtree. Members lose those tags and keep the rest; a
+        member left with none goes to the untagged class. No resource leaves the pool."""
+        if nd <= 0 or self._reserved(nd):
+            raise ValueError("cannot delete the root or the untagged class")
+        members, gone, stack = self.sub[nd], [], [nd]
+        while stack:
+            x = stack.pop()
+            gone.append(x)
+            stack.extend(self.children[x].values())
+        p = self.parent[nd]
+        del self.children[p][self.seg[nd]]
+        for x in gone:
+            for i in bits(self.direct[x]):
+                self.res_nodes[i].discard(x)
+            self.direct[x] = self.sub[x] = 0
+            self.by_key[self.fold(self.seg[x])].discard(x)
+            self.parent[x] = -2
+        self._refresh_up(p)
+        for k in {self.fold(self.seg[x]) for x in gone}:
+            self.kw[k] = self._kw_or(k)
+        for i in bits(members):
+            if not self.res_nodes[i]:
+                self._link(i, self._ensure((UNTAGGED,)))
+
+    def copy_folder(self, nd, new_parent):
+        """Copy folder: every member of the subtree gains the tag at the same relative path under
+        `new_parent`; empty nodes come along (descriptions too, which this core does not model);
+        exact-name collisions merge. Returns the copy."""
+        x = new_parent
+        while x > 0:
+            if x == nd:
+                raise ValueError("cannot copy a node into itself or its subtree")
+            x = self.parent[x]
+        if nd <= 0 or self._reserved(nd) or self.path(new_parent)[:1] == (UNTAGGED,):
+            raise ValueError("cannot copy this node")
+        base, cut = self.path(new_parent), len(self.path(nd)) - 1
+        plan, stack = [], [nd]
+        while stack:  # snapshot first, so the walk never meets nodes the copy creates
+            x = stack.pop()
+            plan.append((self.path(x)[cut:], self.direct[x]))
+            stack.extend(self.children[x].values())
+        for rel, members in plan:
+            tgt = self._ensure(base + rel)
+            for i in bits(members & ~self.direct[tgt]):
+                self._link(i, tgt)
+        return self.find(base + plan[0][0])
 
     def rename(self, nd, new):
         """Rename a node's segment. Members follow because they refer to the node ID. A sibling
@@ -402,6 +485,7 @@ class Pool:
     def _merge_detached(self, a, b):
         self.by_key[self.fold(self.seg[a])].discard(a)
         self.parent[a] = -2
+        self.fwd[a] = b
         for i in bits(self.direct[a]):
             self.res_nodes[i].discard(a)
             self.res_nodes[i].add(b)
@@ -439,6 +523,8 @@ class Pool:
                     direct[nd] |= 1 << i
             else:
                 assert not nodes, f"deleted resource {i} still tagged"
+        for i in self.trash:
+            assert not self.alive >> i & 1, f"resource {i} is live and in the trash"
         live = self.live_nodes()
         sub = {}
         for nd in reversed(live):
@@ -815,6 +901,45 @@ def check_known():
     q.reparent(q.find(("x", "x")), 0)
     q.verify()
     assert set(bits(q.query("x/x"))) == {0, 1} and q.find(("x", "x", "x")) is None, "merge into ancestor"
+    # copy folder, delete tag, Copy (fork), trash and restore
+    r = Pool([[("a", "b"), ("k",)], [("a", "b", "c")], [("a", "x")], [("k", "b", "z")]])
+    ids = lambda q, pool=r: set(bits(pool.query(q)))
+    r._ensure(("a", "b", "e"))  # an empty node travels with the copy
+    cp = r.copy_folder(r.find(("a", "b")), r.find(("k",)))
+    assert cp == r.find(("k", "b")) and ids("k/b") == {0, 1, 3} and ids("k/b/c") == {1}, "copy folder merges"
+    assert ids("a/b") == {0, 1} and r.find(("k", "b", "e")) is not None, "source stays; empty nodes copied"
+    assert r.alive.bit_count() == 4, "copy folder duplicates no resource"
+    for bad in [lambda: r.copy_folder(r.find(("a",)), r.find(("a", "b"))),
+                lambda: r.copy_folder(r.find(("a",)), r.find(("a",))), lambda: r.copy_folder(0, r.find(("k",))),
+                lambda: r.delete_tag(0), lambda: r.fork(0, (UNTAGGED,))]:
+        try:
+            bad()
+            raise AssertionError("bad copy, delete or fork accepted")
+        except ValueError:
+            pass
+    r.verify()
+    r.delete_tag(r.find(("a",)))
+    assert r.find(("a",)) is None and ids(UNTAGGED) == {2}, "delete tag: the last tag gone -> untagged"
+    assert ids("k/b/c") == {1} and r.alive.bit_count() == 4, "delete tag keeps other tags and every resource"
+    j = r.fork(1, ("f",))
+    assert ids("f") == {j} and r.res_nodes[j] == {r.find(("f",))} and ids("k/b/c") == {1}, "fork: destination only"
+    assert r.forked_from[j] == 1, "fork records its source"
+    r.verify()
+    r.delete_resource(3)
+    r.delete_resource(j)
+    assert 3 not in ids("k") and j not in ids("f"), "trash is out of every query"
+    r._ensure(("m", "z"))
+    r.merge(r.find(("k", "b")), r.find(("m",)))  # k/b/z merges into m/z
+    r.delete_tag(r.find(("f",)))
+    r.restore(3)
+    r.restore(j)
+    assert ids("m/z") == {3} and j in ids(UNTAGGED), "restore follows merges, drops deleted nodes"
+    try:
+        r.restore(3)
+        raise AssertionError("restored a resource that is not in the trash")
+    except KeyError:
+        pass
+    r.verify()
     # health, by hand
     h = Pool([[("topic", "dev", "Rust")], [("topic", "dev", "rust")], [("type", "note"), ("source", "web")],
               [("type", "notes"), ("source", "web")], [("topic", "status", "old"), ("status", "draft")],
@@ -853,7 +978,8 @@ def selftest(args):
             qt.append(time.perf_counter() - t0)
             assert got == brute.query(q), f"query mismatch (case_sensitive={cs}): {q}"
             stats["queries"] += 1
-        ops = ["move", "copy", "remove", "rename", "reparent", "merge", "delete", "cleanup"]
+        ops = ["move", "copy", "remove", "rename", "reparent", "merge", "delete", "cleanup",
+               "delete_tag", "copy_folder", "fork", "restore"]
         for step in range(args.ops):
             op = rnd.choice(ops)
             live = [i for i in range(pool.n) if pool.alive >> i & 1]
@@ -878,6 +1004,14 @@ def selftest(args):
                     pool.delete_resource(i)
                 elif op == "cleanup":
                     pool.cleanup_empty()
+                elif op == "delete_tag" and nodes:
+                    pool.delete_tag(rnd.choice(nodes))
+                elif op == "copy_folder" and nodes:
+                    pool.copy_folder(rnd.choice(nodes), rnd.choice([0] + nodes))
+                elif op == "fork":
+                    pool.fork(i, new)
+                elif op == "restore" and pool.trash:
+                    pool.restore(rnd.choice(sorted(pool.trash)))
                 else:
                     continue
             except ValueError:
