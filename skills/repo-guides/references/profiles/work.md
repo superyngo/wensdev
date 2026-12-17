@@ -22,12 +22,13 @@ context that tasks refer to, and its files may sit in several folders the base o
 | `projects/<id>/README.md` | Living canonical | Incubating project only (no work folder yet): its project page, same template, `Status: Incubating` |
 | `projects/<id>/files/` | Outside git | Incubating project only: its working files, until §Graduate |
 | `docs/reference/playbooks/<type>.md` | Living canonical | Per project type: stages, checklist, deliverables, pitfalls, links to domain notes. Seeded: `research-report`, `event-plan`, `product-design` |
-| `docs/reference/resources/` | Living canonical | Indexes written through `local-resources`: file stores, bookmarks, mail folders, file-type routes |
+| `docs/reference/resources/` | Living canonical | Indexes, one file per kind: file stores (folders and purpose, never file listings), bookmarks, mail folders, file-type routes (the app or export that opens each type); written from reads only, browser profiles as ids, internal URLs kept in the repo (`work.data-boundary`) |
 | `docs/reference/security.md` | Living canonical | Company policy summary with links to the source, data classes and labels, approved tools, services, and remotes |
 | `docs/note/<domain>/` | Living canonical | Domain knowledge: `README.md` holds principles, taste, and heuristics; topic notes end in `## Cases` |
 
 Core folders keep their meaning for work on the base itself (a script, an index design).
-`docs/memo/`, `scripts/` (PowerShell first), and `.agents/skills/` are as in core.
+`docs/memo/`, `scripts/` (PowerShell first), and `.agents/skills/` are as in core. Mail and Office
+files are reached through an installed tool listed in `security.md` (`work.approved-software`).
 
 A task record's `Status:` goes `Draft` → `In progress` (the first step runs) →
 `Shipped (YYYY-MM-DD)` or `Abandoned`, frozen after. Its execution log names date, what was done, and where the output went (location and

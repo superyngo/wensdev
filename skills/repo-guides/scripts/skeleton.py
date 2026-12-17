@@ -265,7 +265,7 @@ def work_files(repo, version, created, skipped):
         write_if_absent(repo / f"docs/reference/playbooks/{kind}.md", body, created, skipped)
     write_if_absent(repo / "docs/reference/resources/README.md",
                      "# Resources\n\nIndexes of file stores, bookmarks, mail folders, and file-type routes, "
-                     "written through `local-resources`.\n\n| Index | Covers |\n|---|---|\n", created, skipped)
+                     "one file per kind, written from reads only.\n\n| Index | Covers |\n|---|---|\n", created, skipped)
     write_if_absent(repo / "docs/reference/security.md", template_body("security", version), created, skipped)
 
 

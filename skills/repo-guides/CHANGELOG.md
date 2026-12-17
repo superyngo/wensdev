@@ -1,5 +1,13 @@
 # Changelog — repo-guides
 
+## [5.1.3] - 2026-12-17
+
+PATCH: the work profile no longer depends on the dropped `local-resources` skill (wensdev T29).
+
+- profiles/work.md: the `docs/reference/resources/` row states the index format itself; Mail and
+  Office files go through an installed tool listed in `security.md`.
+- scripts/skeleton.py: the resources README stub no longer names `local-resources`.
+
 ## [5.1.2] - 2026-12-17
 
 PATCH: nest profile says where a project starts, not only when it leaves (wensdev T37).

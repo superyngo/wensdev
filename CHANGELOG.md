@@ -419,3 +419,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - chore(tmp): December sweep — 7 stale untracked scratch entries (incl. 273M `tui-verify`
   build output) to the OS trash; `### 2026-09-17` moved verbatim to
   `docs/reference/changelog/2026.md` (`docs.changelog-window`)
+- docs(repo-guides): 5.1.3 — close T29 phase 3 (owner): existing Outlook/Office MCP servers and
+  document skills replace `outlook-ops` and `office-automation`; `local-resources`' index format
+  folded into the work profile's `docs/reference/resources/` row
