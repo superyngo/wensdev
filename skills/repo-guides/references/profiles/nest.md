@@ -15,10 +15,10 @@ conversation, and content is usually in the owner's language.
 | `service-inbox/` | Capture queue | The one intake (`docs.service-inbox`): messages from services, and the owner's unfiled lines (`scripts/inbox-add owner …`); gitignored except `README.md` where VCS is git |
 | `areas/<area>/README.md` | Living canonical | The area's current state: what, where, who, constraints |
 | `areas/<area>/BACKLOG.md` | Living tracker | Open, Awaiting external, Watching, Done; columns `Due`, `Item`, `Notes` |
-| `areas/<area>/log/YYYY-MM-DD-kebab.md` | Event log | A visit, call, quote, evaluation, or check, written after the fact |
+| `areas/<area>/log/YYYY-MM-DD-kebab.md` | Event log | A visit, call, quote, check, or evaluation of a purchase, vendor, or service, written after the fact; never a project idea (`incubator/`) |
 | `areas/<area>/decisions/NNNN-kebab.md` | Decision | A life choice expensive to reverse |
 | `areas/<area>/files/` | Outside git | Attachments, backed up elsewhere |
-| `incubator/<name>/` | Living canonical | A project not yet its own repo: `README.md` (what, current state, next step), drafts, small prototypes |
+| `incubator/<name>/` | Living canonical | A project not yet its own repo, from its first note (evaluation included): `README.md` (what, current state, next step), drafts, small prototypes |
 | `docs/reference/glossary.md` | Living canonical | People, vendors, places, terms, each with `_Avoid_:` |
 
 Areas are kebab-case nouns, time-boxed ones with the year. A check touching no area gets an area
@@ -26,6 +26,10 @@ made for it. Systems another repo owns get an index area linking that repo (`doc
 `CONTEXT.md` keeps a path index to stores outside git. Attachments go to the area's `files/`;
 for a secret, only where it is kept is written (`conduct.no-secrets`). Tools live in `scripts/`
 (`docs.tools`), routines in `.agents/skills/` (`docs.repo-skills`).
+
+**Incubating.** A new project idea starts in `incubator/<name>/` from its first note — an
+evaluation, a comparison, a sketch — never in an area's `log/`. Work on a project that already
+has its own repo is recorded in that repo; the base keeps only its index-area row.
 
 **Fledging.** `incubator/README.md` holds the criteria for leaving the base (code with
 dependencies, a service, its own decisions, sessions of its own). When one holds, propose it; the

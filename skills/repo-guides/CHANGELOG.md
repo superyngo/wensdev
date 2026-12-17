@@ -1,5 +1,14 @@
 # Changelog — repo-guides
 
+## [5.1.2] - 2026-12-17
+
+PATCH: nest profile says where a project starts, not only when it leaves (wensdev T37).
+
+- profiles/nest.md §Incubating: a new project idea starts in `incubator/<name>/` from its first
+  note, evaluation included, never in an area's `log/`; work on a project that has its own repo is
+  recorded in that repo. Layout: the `log/` row covers evaluations of purchases, vendors, or
+  services only; the `incubator/` row says "from its first note".
+
 ## [5.1.1] - 2026-12-16
 
 PATCH: §Update no longer restamps a landed record (wensdev T35).

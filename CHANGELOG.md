@@ -423,3 +423,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   evidence), publishing-platform-stores 1.1.1 (basis lines replace Verified / Unverified banners)
 - docs(plan): open T37 — repo-guides nest profile lacks an entry rule for `incubator/` (a
   new-project evaluation landed in wenest `areas/dev/log/`); wenest docs follow after the release
+- docs(repo-guides): 5.1.2 — nest profile §Incubating: a new project idea starts in
+  `incubator/<name>/` from its first note, evaluation included; work on a project with its own
+  repo is recorded there; the `areas/<area>/log/` row no longer covers project evaluations (T37)
+- docs(plan): close T37 — wenest re-pinned to repo-guides 5.1.2 and updated (`760ea3b`); T27
+  moved to BACKLOG-done
