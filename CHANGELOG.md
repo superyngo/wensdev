@@ -429,3 +429,4 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   line, listed at the tmp sweep 30 days after the task's changelog entry); reviewer findings
   S1–S8, N1–N3 applied; nest, work, ops paragraphs; plan
   `2026-12-17-repo-guides-sync-on-touch-and-backup-ledger.md`; T38 closed, T29 to BACKLOG-done
+- docs: re-pin this repo's own `Guide:` line to repo-guides 5.2.0 (self-hosting repo, same release)
