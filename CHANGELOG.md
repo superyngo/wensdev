@@ -421,3 +421,5 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - docs(skills): retrofit to the document kinds: taganize-design 1.1.1 (prior-art evidence line),
   tui-components 1.4.2 (adopt-or-self-write rule moves to catalog.md; ecosystem.md becomes
   evidence), publishing-platform-stores 1.1.1 (basis lines replace Verified / Unverified banners)
+- docs(plan): open T37 — repo-guides nest profile lacks an entry rule for `incubator/` (a
+  new-project evaluation landed in wenest `areas/dev/log/`); wenest docs follow after the release

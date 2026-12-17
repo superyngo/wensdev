@@ -10,6 +10,7 @@ is the date the row was last checked against the tree — not when it was opened
 
 | ID | Opened | Verified | Pri | Finding | Evidence | Effort | Acceptance |
 |---|---|---|---|---|---|---|---|
+| T37 | 2026-12-17 | 2026-12-17 | P2 | repo-guides nest profile says when a project leaves `incubator/` but not when it enters; its Layout row lists "evaluation" under `areas/<area>/log/`, so an agent filed a new-project evaluation in the base's dev area instead of `incubator/` | `skills/repo-guides/references/profiles/nest.md` Layout table (`areas/<area>/log/` row, `incubator/<name>/` row) and §Fledging; wenest `incubator/README.md` §When to fledge only; case: wenest `6148fd8` (evaluation in `areas/dev/log/`), later moved to `~/repos/wenmarks` (wenest `caa3498`) | S | nest profile states that a new project idea starts in `incubator/<name>/` from its first note, evaluation included, and that work on an existing repo is recorded in that repo; the `areas/<area>/log/` row no longer reads as covering project evaluations; after the release, wenest re-pins and updates `incubator/README.md`, its `CLAUDE.md` "This repo" bullet, and `areas/dev/README.md` (index and reading notes only) |
 
 ## Pending verification
 
