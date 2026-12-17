@@ -1,7 +1,6 @@
 # winget (Windows Package Manager Community Repository)
 
-**Verified**: this pattern ran in production for `wenget` (superyngo/wenget), first listed
-manually 2025-11-26.
+**Basis:** production (ran for `wenget`, superyngo/wenget; first listed manually 2025-11-26).
 
 ## Mechanism
 

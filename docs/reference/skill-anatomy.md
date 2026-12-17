@@ -52,6 +52,47 @@ The body is a router. It states when the skill applies, then dispatches to refer
 - Every skill that presupposes or hands off to another names it, so no skill is reachable only
   by the agent guessing it exists.
 
+## Document kinds
+
+Every document in or about a skill has one kind. The kind decides where it lives, whether it binds
+the reader, and whether it travels with the skill when installed alone (ADR 0001).
+
+| Kind | Where | Binds | Travels |
+|---|---|---|---|
+| Rule | `SKILL.md` table, detail in `references/` | yes, at its grade where the skill grades | yes |
+| Procedure | `references/`: steps, templates, per-target how-to | yes, as instructions | yes |
+| Evidence | `references/<topic>.md` | no: the facts rules rest on | yes |
+| Pattern decision | `skills/<name>/docs/adr/` | no | yes |
+| Glossary | `skills/<name>/CONTEXT.md` | no | yes |
+| Development record | root `docs/`: spec, plan, audit, [skill-notes.md](skill-notes.md) | no | no |
+| Scratch | `docs/tmp/` | no | no, and never cited |
+
+A link inside `skills/<name>/` resolves inside that folder: a link out of it breaks in a
+standalone install.
+
+### Evidence references
+
+An evidence reference collects facts from outside the skill, such as prior systems, crate
+versions or measurements, so the rules can stay short.
+
+- The first paragraph after the H1 is the evidence line: `**Evidence**, checked YYYY-MM-DD
+  against <basis>.`, then where the rules live and what calls for a re-check. The basis is primary
+  sources, a named production project, or an experiment.
+- Each claim links its primary source. A secondary source is labeled as one. A claim no source
+  confirms is dropped, never kept as "unverified".
+- No grade words (MUST, SHOULD, CONSIDER) outside code: evidence cites rule IDs and never sets a
+  rule. Advice that binds moves to a rule or procedure.
+- The router links it from the step that needs it, so it loads only then.
+- A change to evidence alone is a PATCH (§Version).
+
+A procedure that rests on outside facts may open with a basis line instead: `**Basis:**
+production (<project>, since <version or date>)` or `**Basis:** official documentation; not run in
+production by the authoring project`, then any caveat in the same paragraph.
+
+`scripts/check_structure.py` fails a skill file whose Markdown link resolves outside its skill
+folder, an evidence line without a valid `checked YYYY-MM-DD` date, and a grade word in an
+evidence reference outside code.
+
 ## Capabilities
 
 | Capability | Kind | Means |

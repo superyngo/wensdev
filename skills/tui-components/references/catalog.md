@@ -9,6 +9,19 @@ Web UI vocabulary mapped to terminal equivalents. Source list: HyC Wiki UI termi
 
 Spec status: **Specified** (has a spec under `components/`), **Mapped** (row only).
 
+## Adopt or self-write
+
+1. Built-in ratatui widget covers it → use it (`List`, `Table`, `Tabs`, `Scrollbar`, `Gauge`,
+   `LineGauge`, `Block`, `Clear`, `Paragraph`).
+2. A 0.30-ready crate covers it **and** lets the app own the state the contracts require
+   (contracts C1, C9) → adopt it, wrapped behind your own small API so swapping is local.
+3. Otherwise self-write to the spec. Most overlays are under 150 lines; the spec is the hard
+   part, not the drawing.
+
+Reject a crate that is pinned to an older ratatui, stores app identity by index, or cannot
+report the rects it drew (no way to build the frame hit map, C2). Which crates are 0.30-ready, as
+of the last check: [ecosystem.md](ecosystem.md).
+
 ## Navigation & layout
 
 | Web term | Terminal equivalent | Disposition | Spec / crate | Status |

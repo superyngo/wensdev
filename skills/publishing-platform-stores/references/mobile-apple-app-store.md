@@ -1,8 +1,8 @@
 # Apple App Store / TestFlight
 
-**Unverified in production** — general/official guidance, not battle-tested by the authoring
-project. No single dominant marketplace GitHub Action exists here (unlike Google Play); the
-de facto CI convention is running fastlane directly on `macos-latest`.
+**Basis:** official documentation; not run in production by the authoring project. No single
+dominant marketplace GitHub Action exists here (unlike Google Play); the de facto CI convention is
+running fastlane directly on `macos-latest`.
 
 ## Mechanism
 

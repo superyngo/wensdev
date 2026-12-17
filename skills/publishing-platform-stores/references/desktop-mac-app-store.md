@@ -1,7 +1,7 @@
 # Mac App Store
 
-**Unverified in production** — general/official guidance, not battle-tested by the authoring
-project. Re-verify the upload tool's status before relying on it long-term.
+**Basis:** official documentation; not run in production by the authoring project. Re-verify
+the upload tool's status before relying on it long-term.
 
 ## Mechanism
 

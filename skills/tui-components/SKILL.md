@@ -3,7 +3,7 @@ name: tui-components
 description: Use when building, reviewing, or choosing Rust ratatui TUI components — menu, dropdown, modal/confirm, toggle tree, sidebar, split panes with draggable dividers, floating windows, mobile view (bottom sheet, swipe, tab bar), toast, tabs, key-hint bar — or mapping web UI vocabulary to terminal equivalents. Covers state/render/hit-test contracts, keyboard, mouse and touch behavior, CJK width, theming, and crate-vs-self-write.
 allowed-tools: Read, Grep, Glob
 metadata:
-  version: "1.4.1"
+  version: "1.4.2"
   capabilities: "audit guide"
 ---
 
@@ -73,9 +73,9 @@ project, then the spec of the component you are building.
   CJK width, theme roles, persisting UI state by identity, testing, drag sessions, touch input.
 - **[references/catalog.md](references/catalog.md)** — web UI term →
   terminal equivalent → disposition (direct / adapt / skip) → spec or crate; plus
-  terminal-only components the web list lacks.
-- **[references/ecosystem.md](references/ecosystem.md)** — maintained crates checked against
-  ratatui 0.30, and the adopt-or-self-write rule.
+  terminal-only components the web list lacks, and the adopt-or-self-write rule.
+- **[references/ecosystem.md](references/ecosystem.md)** — evidence: maintained crates checked
+  against ratatui 0.30, and herdr as a reference application.
 
 ## Companion skills
 

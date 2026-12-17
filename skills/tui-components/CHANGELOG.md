@@ -1,5 +1,11 @@
 # Changelog — tui-components
 
+## [1.4.2] - 2026-12-17
+
+- The adopt-or-self-write rule moves from `references/ecosystem.md` to `references/catalog.md`
+  §Adopt or self-write; `ecosystem.md` is now an evidence reference with a dated evidence line.
+  The rule itself is unchanged.
+
 ## [1.4.1] - 2026-12-16
 
 - Pointer: §Companion skills names `taganize-design` for the tag-pool model behind a toggle tree.

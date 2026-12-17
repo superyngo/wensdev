@@ -10,6 +10,7 @@ stays as that audit's record); this copy additionally skips gitignored docs/tmp/
 Standard library only, no build step.
 Usage: uv run --no-python-downloads scripts/check_structure.py [repo_root]
 """
+import datetime
 import re
 import sys
 from pathlib import Path
@@ -27,6 +28,9 @@ ARTIFACT_MARKER = re.compile(
 )
 LINK = re.compile(r"\[[^\]]*\]\(([^)#][^)]*)\)")
 FENCE = re.compile(r"^\s*```")
+EVIDENCE = re.compile(r"\A(?:---\n.*?\n---\n+)?#[^\n]*\n+\*\*Evidence\b", re.S)  # loose: a typo fails, never skips
+EVIDENCE_LINE = re.compile(r"\A#[^\n]*\n+\*\*Evidence\*\*, checked (\d{4}-\d{2}-\d{2}) against ")
+GRADE_WORD = re.compile(r"\b(MUST|SHOULD|CONSIDER)\b")
 
 
 def prose(text):
@@ -38,6 +42,29 @@ def prose(text):
             continue
         out.append("" if inside else line)
     return out
+
+
+def check_evidence(md, root, fails):
+    """skill-anatomy §Document kinds: an evidence reference has a dated evidence line and no grade word."""
+    text = md.read_text(encoding="utf-8")
+    if not EVIDENCE.match(text):
+        return
+    rel = md.relative_to(root)
+    m = EVIDENCE_LINE.match(text)
+    try:
+        ok = bool(m) and bool(datetime.date.fromisoformat(m.group(1)))
+    except ValueError:
+        ok = False
+    if not ok:
+        fails.append(f"{rel}: evidence line is not '**Evidence**, checked YYYY-MM-DD against …'")
+    inside = False
+    for i, line in enumerate(text.splitlines(), 1):
+        if FENCE.match(line):
+            inside = not inside
+        elif not inside:
+            w = GRADE_WORD.search(re.sub(r"`[^`\n]*`", "", line))
+            if w:
+                fails.append(f"{rel}:{i}: grade word {w.group(1)} in an evidence reference")
 
 
 def live(path, text):
@@ -385,6 +412,18 @@ def main(root, guide_repo=None, artifacts_repo=None):
                 continue
             if not (md.parent / target.split("#")[0]).exists():
                 fails.append(f"{md.relative_to(root)}: dead link -> {target}")
+
+    # a skill travels alone (ADR 0001): its links stay inside its folder; evidence is dated, ungraded
+    for s in skills:
+        base = s.resolve()
+        for md in s.rglob("*.md"):
+            for target in LINK.findall("\n".join(prose(md.read_text(encoding="utf-8")))):
+                if "://" in target or target.startswith("mailto:"):
+                    continue
+                dest = (md.parent / target.split("#")[0]).resolve()
+                if dest != base and base not in dest.parents:
+                    fails.append(f"{md.relative_to(root)}: link leaves the skill -> {target}")
+            check_evidence(md, root, fails)
 
     # no references to skills that no longer exist
     names = {s.name for s in skills}

@@ -1,5 +1,11 @@
 # Changelog — publishing-platform-stores
 
+## [1.1.1] - 2026-12-17
+
+- Each store reference opens with a basis line (`**Basis:** production (...)` or `**Basis:**
+  official documentation; ...`) in place of the Verified / Unverified banners. Same meaning; caveats
+  kept. No artifact change.
+
 ## [1.1.0] - 2026-12-09
 
 - Adds `audit` (§Audit: a read-only checklist of the gate and per-store workflows) and `update`

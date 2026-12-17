@@ -1,5 +1,9 @@
 # Changelog — taganize-design
 
+## [1.1.1] - 2026-12-17
+
+- `references/prior-art.md` opens with the standard evidence line (skill-anatomy §Document kinds). No rule changes.
+
 ## [1.1.0] - 2026-12-17
 
 - Operation parity with folders. New rules: `op.delete-tag` (SHOULD: removes a subtree, never a

@@ -1,6 +1,6 @@
 # Microsoft Store (MSIX)
 
-**Verified**: this pattern is running in production (confy, live since v0.18.0).
+**Basis:** production (confy, live since v0.18.0).
 
 ## Mechanism
 

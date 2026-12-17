@@ -1,6 +1,6 @@
 # VS Marketplace + Open VSX
 
-**Verified**: this pattern is running in production (confy, live since M1.5).
+**Basis:** production (confy, live since M1.5).
 
 ## Mechanism
 

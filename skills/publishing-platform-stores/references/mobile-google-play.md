@@ -1,7 +1,6 @@
 # Google Play
 
-**Unverified in production** — general/official guidance, not battle-tested by the authoring
-project.
+**Basis:** official documentation; not run in production by the authoring project.
 
 ## Mechanism
 

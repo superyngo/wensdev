@@ -413,3 +413,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   guidance; reference core and self-test cover the new operations
 - docs(reference): new `skill-notes.md` for standing per-skill content decisions; first entry:
   taganize-design treats UX, gestures included, as guidance, never a graded rule
+- docs(reference): skill-anatomy gains §Document kinds (rule, procedure, evidence, pattern
+  decision, glossary, development record, scratch), the evidence-reference format and the basis
+  line; glossary adds Evidence reference and Basis line
+- chore(check): `check_structure.py` fails a skill link that leaves its skill folder, an evidence
+  line without a valid date, and a grade word in an evidence reference
+- docs(skills): retrofit to the document kinds: taganize-design 1.1.1 (prior-art evidence line),
+  tui-components 1.4.2 (adopt-or-self-write rule moves to catalog.md; ecosystem.md becomes
+  evidence), publishing-platform-stores 1.1.1 (basis lines replace Verified / Unverified banners)

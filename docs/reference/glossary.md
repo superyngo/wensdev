@@ -42,6 +42,18 @@ task actually needs it. Not to be confused with `docs/reference/`, which is this
 source of truth about itself.
 _Avoid_: Doc, guide, appendix
 
+**Evidence reference**:
+A **Reference** that holds facts from outside the skill (prior systems, crate versions,
+measurements), never rules. It opens with an evidence line, `**Evidence**, checked YYYY-MM-DD
+against <basis>.`, links a primary source per claim, and uses no **Grade** word
+([skill-anatomy](skill-anatomy.md#evidence-references)).
+_Avoid_: Research notes, background, appendix
+
+**Basis line**:
+The opening `**Basis:**` paragraph of a procedure reference: whether a production project runs it
+(named, with a date or version) or it rests on official documentation only.
+_Avoid_: Verified banner, unverified banner
+
 **Domain**:
 A namespace of principles inside `wens-dev-principles` — currently `ui`, `cli`, `debug`, `perf`,
 `agents`. (The former `docs` domain is now the `repo-docs` skill; see

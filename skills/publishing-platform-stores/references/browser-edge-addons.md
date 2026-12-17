@@ -1,8 +1,8 @@
 # Microsoft Edge Add-ons
 
-**Unverified in production** — general/official guidance, not battle-tested by the authoring
-project. Official docs on the v1 legacy-flow sunset date are internally inconsistent — verify
-current status before depending on it.
+**Basis:** official documentation; not run in production by the authoring project. Official
+docs on the v1 legacy-flow sunset date are internally inconsistent — verify current status before
+depending on it.
 
 ## Mechanism
 

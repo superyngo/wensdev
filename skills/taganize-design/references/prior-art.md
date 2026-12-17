@@ -1,7 +1,8 @@
 # Prior art and folder parity
 
-Research notes, not rules: the rules live in [SKILL.md](../SKILL.md) §Rules. Sources checked on
-2026-12-17. Products change, so re-check a source before relying on a detail.
+**Evidence**, checked 2026-12-17 against primary sources (product documentation, specifications,
+project sites). Notes, not rules: the rules live in [SKILL.md](../SKILL.md) §Rules. Products
+change, so re-check a source before relying on a detail.
 
 ## Folder parity
 
