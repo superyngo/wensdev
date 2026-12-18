@@ -330,6 +330,46 @@ class Pool:
                 b &= self.term(t[1:] if t.startswith("+") else t)
         return b
 
+    def keyword_tiers(self):
+        """view.keyword-tiers: each keyword's shallowest segment position (1 = first segment) over
+        every tag in the trie, empty tags included."""
+        return {k: min(len(self.path(nd)) for nd in nds) for k, nds in self.by_key.items() if nds}
+
+    def keyword_levels(self, q):
+        """view.keyword-related: keyword -> (level, count in the result of q). Levels: include and
+        exclude (plain keyword terms of q), related (on one path with an include keyword, for a
+        resource in the result), normal (in the result), dim (count 0)."""
+        inc, exc = set(), set()
+        for tok in tokens(q):
+            neg, body = tok.startswith("-"), tok[1:] if tok[:1] in "-+" else tok
+            for a in split_esc(body, "|"):
+                if a != UNTAGGED and not a.startswith("*" + SEP) and len(split_esc(a, SEP)) == 1:
+                    (exc if neg else inc).add(self.fold(unescape(a)))
+        res, rel = self.query(q), set()
+        for s in inc:
+            for nd in self.by_key.get(s, ()):
+                if not self.sub[nd] & res:
+                    continue
+                a = self.parent[nd]
+                while a > 0:  # ancestors share every path through nd
+                    rel.add(self.fold(self.seg[a]))
+                    a = self.parent[a]
+                stack = [nd]
+                while stack:  # descendants share a path when a result resource sits at or below
+                    d = stack.pop()
+                    if self.sub[d] & res:
+                        rel.add(self.fold(self.seg[d]))
+                        stack.extend(self.children[d].values())
+        out = {}
+        for k, nds in self.by_key.items():
+            if not nds:
+                continue
+            n = (self.kw[k] & res).bit_count()
+            lvl = ("include" if k in inc else "exclude" if k in exc else "dim" if not n
+                   else "related" if k in rel else "normal")
+            out[k] = (lvl, n)
+        return out
+
     # operations ------------------------------------------------------------
     def _link(self, i, nd):
         self.direct[nd] |= 1 << i
@@ -857,6 +897,8 @@ class Brute:
                 real = [p for p in paths if p != (UNTAGGED,)]  # the reserved class is no keyword
                 prefixes = {p[:k] for p in real for k in range(1, len(p) + 1)}
                 self.rows.append((i, paths, prefixes, {s for p in real for s in p}))
+        self.tags = [tuple(map(self.fold, pool.path(nd))) for nd in pool.live_nodes()[1:]
+                     if not pool._reserved(nd)]  # every tag in the trie, empty ones included
 
     def compile(self, t):
         alts = split_esc(t, "|")
@@ -882,6 +924,29 @@ class Brute:
             if (kind == "rooted" and v in prefixes) or (kind == "kw" and v in kws):
                 return True
         return False
+
+    def tiers(self):
+        out = {}
+        for p in self.tags:
+            out[p[-1]] = min(out.get(p[-1], len(p)), len(p))
+        return out
+
+    def levels(self, q):
+        keys = self.tiers()
+        inc, exc = set(), set()
+        for tok in tokens(q):
+            for kind, v in self.compile(tok[1:] if tok[:1] in "-+" else tok):
+                if kind == "kw":
+                    (exc if tok.startswith("-") else inc).add(v)
+        hit, cnt, rel = self.query(q), Counter(), set()
+        for r in self.rows:
+            if hit >> r[0] & 1:
+                cnt.update(r[3])
+                for p in r[1]:
+                    if p != (UNTAGGED,) and inc & set(p):
+                        rel.update(p)
+        return {k: ("include" if k in inc else "exclude" if k in exc else "dim" if not cnt[k]
+                    else "related" if k in rel else "normal", cnt[k]) for k in keys}
 
     def query(self, q):
         terms = [(t.startswith("-"), self.compile(t[1:] if t[:1] in "-+" else t)) for t in tokens(q)]
@@ -1093,6 +1158,34 @@ def check_known():
         assert st["invalid_tags"] == 5 and "e-commerce" not in ex["path.valid"], "audit: path.valid"
         assert ("a", "b") in res[0] and ("pad", "x") in res[1] and ("Caf\u00e9",) in res[1], "import normalizes"
         assert repr("a\nb") in ex["path.valid"], "a control character is shown escaped"
+    # keyword tiers and related levels, by hand
+    kt = Pool([[("lang", "python"), ("project", "web")], [("lang", "rust"), ("a", "b", "python")],
+               [("status", "draft")], []])
+    assert kt.keyword_tiers() == {"lang": 1, "project": 1, "a": 1, "status": 1, "python": 2, "rust": 2,
+                                  "web": 2, "b": 2, "draft": 2}, "tiers: shallowest position, listed once"
+    lv = kt.keyword_levels("python")
+    assert lv["python"] == ("include", 2) and lv["lang"] == ("related", 2) and lv["b"] == ("related", 1)
+    assert lv["web"] == ("normal", 1) and lv["rust"] == ("normal", 1), "related: shares a path in the result"
+    assert lv["status"] == ("dim", 0), "dim: count 0 in the result"
+    lv = kt.keyword_levels("python -web")
+    assert lv["web"] == ("exclude", 0) and lv["a"] == ("related", 1) and lv["lang"] == ("normal", 1), \
+        "excludes do not make relations"
+    lv = kt.keyword_levels("web, draft|rust")
+    assert all(lv[k] == ("include", 0) for k in ("web", "draft", "rust")), "OR alternatives are selected too"
+    assert all(l == "dim" for k, (l, _) in lv.items() if k not in ("web", "draft", "rust")), \
+        "an empty result dims every other keyword"
+    lv = kt.keyword_levels("lang/python|status")
+    assert lv["lang"] == ("normal", 1) and lv["python"] == ("normal", 1) and lv["rust"] == ("dim", 0), \
+        "a compound term selects no keyword"
+    assert lv["status"] == ("include", 1) and lv["draft"] == ("related", 1), "its plain alternative does"
+    lv = kt.keyword_levels("web|draft")
+    assert lv["web"][0] == lv["draft"][0] == "include" and lv["project"] == ("related", 1), "any include relates"
+    assert lv["status"] == ("related", 1) and lv["lang"] == ("normal", 1), "a separate path is not related"
+    kt.add_tag(3, ("misc",))
+    kt.remove_tag(3, ("misc",))  # misc stays as an empty tag (pool.empty-tags)
+    kt.rename(kt.find(("status",)), "state")
+    assert kt.keyword_tiers()["misc"] == 1 and kt.keyword_levels("")["misc"] == ("dim", 0), "empty tag listed"
+    assert "status" not in kt.keyword_levels("") and "status" not in kt.keyword_tiers(), "renamed away"
     # health, by hand
     h = Pool([[("topic", "dev", "Rust")], [("topic", "dev", "rust")], [("type", "note"), ("source", "web")],
               [("type", "notes"), ("source", "web")], [("topic", "status", "old"), ("status", "draft")],
@@ -1130,7 +1223,9 @@ def selftest(args):
             got = pool.query(q)
             qt.append(time.perf_counter() - t0)
             assert got == brute.query(q), f"query mismatch (case_sensitive={cs}): {q}"
+            assert pool.keyword_levels(q) == brute.levels(q), f"levels mismatch: {q}"
             stats["queries"] += 1
+        assert pool.keyword_tiers() == brute.tiers(), "tiers mismatch"
         ops = ["move", "link", "remove", "rename", "reparent", "merge", "delete", "cleanup",
                "delete_tag", "link_folder", "copy", "restore", "move_listed", "remove_listed"]
         for step in range(args.ops):
@@ -1181,7 +1276,9 @@ def selftest(args):
                 brute = Brute(pool)
                 for q in gen_queries(pool, rnd, 20):
                     assert pool.query(q) == brute.query(q), f"query mismatch after {op}: {q}"
+                    assert pool.keyword_levels(q) == brute.levels(q), f"levels after {op}: {q}"
                     stats["queries"] += 1
+                assert pool.keyword_tiers() == brute.tiers(), f"tiers mismatch after {op}"
         stats[f"build_ms_{'cs' if cs else 'ci'}"] = round(build * 1000, 1)
         stats[f"query_median_ms_{'cs' if cs else 'ci'}"] = round(statistics.median(qt) * 1000, 4)
     print(f"selftest: PASS (hand-written checks; {args.n} synthetic resources, both case modes)")

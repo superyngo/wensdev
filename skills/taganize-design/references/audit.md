@@ -16,6 +16,8 @@ For each rule ID, find the code that decides it and run its probe. Evidence is a
 | Open `a` and `a/b` in the tree: is the resource listed there, or only at `a/b/c`? | `view.leaf-placement` |
 | If a subtree switch exists: tag one resource `a/b/c` and `a/b/d`, list `a` with it on, then remove the resource there | `view.subtree-mode` |
 | Tag one resource `a/b/c` and `a/b/d`; read the count on `a/b` | `view.distinct-counts` |
+| If the keyword list has sections: put `tools` as a second and a third segment, then filter by something unrelated | `view.keyword-tiers` |
+| If related keywords light up: tag one resource `lang/python` and `project/web`, include `python` | `view.keyword-related` |
 | Import a segment containing `/`; read it back in the tree and in a query | `path.escape`, `agent.path-strings` |
 | Put `tools` under two roots; query `tools`, then `tools -dev` | `query.keywords`, `query.exclude` |
 | Query `Tools` against a tag spelled `tools`; look for a case switch | `query.case-fold` |

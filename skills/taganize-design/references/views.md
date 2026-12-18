@@ -14,8 +14,11 @@ Two primary views:
 - **Keyword view** (flat): every keyword with its count, plus include and exclude filters over them
   ([query.md](query.md)). `a/b` and `b/a` both contribute the keywords `a` and `b`. The list shows
   keywords only, never compound tags; the search box takes keywords and compound tags alike.
-  The list and the search box share one query: clicking a keyword adds it as an include, a
-  modifier-click adds it as an exclude, and the box shows the same terms as text.
+  The list and the search box share one query: picking a keyword in the list adds it as an
+  include or an exclude, picking one already in the query removes it, and the box shows the same
+  terms as text (gestures: [operations.md](operations.md#gestures-and-names-guidance)).
+  Ordering the list by depth (`view.keyword-tiers`) and highlighting related keywords while a
+  filter is on (`view.keyword-related`) are optional.
 
 ### `view.leaf-placement` (MUST)
 
@@ -45,6 +48,34 @@ instead of its direct members. When offered:
 This is how Zotero resolved the same question once it listed subcollection items in a parent
 ([prior-art](prior-art.md#lessons)): without one rule for what an edit there touches, users could
 not predict it.
+
+### `view.keyword-tiers` (CONSIDER)
+
+The keyword list may be split into sections by the shallowest segment position each keyword holds
+in the tag trie: first segments (the facet roots, `path.facet-roots`) first, then second
+segments, and so on. A keyword found at several positions is listed once, in its shallowest
+section; `tools` in `dev/tools` and `a/b/tools` sits with the second segments. Sections come from
+every tag in the trie, empty tags included (`pool.empty-tags`), so a keyword keeps its place while
+filters change; only the counts follow the current result. A section is told apart by more than
+color (guidance: [operations.md](operations.md#gestures-and-names-guidance)).
+
+### `view.keyword-related` (CONSIDER)
+
+While a filter is on, the list may show how each keyword relates to the result, in four levels:
+
+| Level | Keyword |
+|---|---|
+| Selected | In the query, as include or as exclude, each with its own mark |
+| Related | Shares a tag path with any included keyword, on a resource in the result |
+| Normal | Occurs in the result, on other paths only |
+| Dimmed | Count 0 in the result: including it empties the result |
+
+A dimmed keyword stays clickable, since excluding it can still matter, and every keyword keeps its
+count, so the levels read without brightness. Related needs an included keyword; with excludes or
+compound terms only, keywords are normal or dimmed. Excluded keywords relate nothing, and a compound term
+selects no keyword (its plain `|` alternatives do). With `lang/python` and `project/web` on one
+resource, including `python` makes `lang` related and leaves `web` normal: it still narrows the
+result, but on another path.
 
 ### `view.distinct-counts` (MUST)
 

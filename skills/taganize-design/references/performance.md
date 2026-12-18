@@ -15,7 +15,11 @@ segment. Paths are built only for display and exchange.
 Each node holds its direct and subtree member sets as bitmaps over resource indexes (roaring
 bitmaps in production; the reference core uses Python big integers). Each keyword holds the union
 of its nodes' subtree sets. Include is AND, exclude is AND NOT, OR is OR, and a count is a
-popcount. A view or query then never scans resources.
+popcount. A view or query then never scans resources. Keyword sections need only each keyword's
+shallowest segment position, recomputed after an edit for every keyword in the renamed, moved,
+linked or merged subtree; related keywords come from the
+included keywords' nodes intersected with the result (their ancestors and the descendants that
+still hold a result member).
 
 ### `perf.ancestor-refresh` (SHOULD)
 

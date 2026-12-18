@@ -3,7 +3,7 @@ name: taganize-design
 description: Design model for organizers that keep every resource in one pool, classified only by hierarchical path tags (`a/b/c`) — implied ancestors, compound tags, tree (direct or subtree) and keyword views, filters with exclusion, pivot/facet/health views, name checks, move/link/copy/rename semantics, bitmap and subtree-cache performance, and the interface agents use. Use when designing or reviewing a bookmark, note, file or media organizer that replaces folders with tags, or auditing an existing tag set.
 allowed-tools: Read, Grep, Glob, Bash
 metadata:
-  version: "2.0.0"
+  version: "2.1.0"
   capabilities: "guide audit"
 ---
 
@@ -27,7 +27,8 @@ metadata:
   only at `a/b/c`, and every count is distinct.
 - **Two primary views.** Tree for browsing like folders, optionally listing whole subtrees; keyword
   view for filtering, where the same segment name is the same keyword anywhere and exclusion
-  (`tools -dev`) separates homonyms.
+  (`tools -dev`) separates homonyms. Clicks build the query; the list may sit in depth sections and
+  light up keywords related to the filter.
 - **Edits are local, in two families.** Resource edits work like files: a move replaces one tag, a
   Link adds one, a Copy makes a new resource, and the last tag removed lands in the untagged inbox.
   Tag edits work like folders: a rename touches one node. Operation names and gestures are
@@ -58,6 +59,8 @@ with several checks cites `<rule>/<check>`, such as `view.health/near-duplicate`
 | `view.primary` | MUST | Tree and keyword (flat) views, both computed from the trie; the keyword list holds no compound tag | [views](references/views.md) |
 | `view.leaf-placement` | MUST | By default the tree lists a resource only where it is tagged, never at ancestors | [views](references/views.md) |
 | `view.subtree-mode` | CONSIDER | A visible switch lists every subtree member once, indirect ones marked; edits there act on every tag inside the subtree, count shown first | [views](references/views.md) |
+| `view.keyword-tiers` | CONSIDER | The keyword list in sections by shallowest segment position, roots first, stable while filtering | [views](references/views.md) |
+| `view.keyword-related` | CONSIDER | While filtering: selected, related (shares a path with an include), normal, dimmed (count 0) | [views](references/views.md) |
 | `view.distinct-counts` | MUST | A count is the subtree set's size, never a sum of children | [views](references/views.md) |
 | `view.filtered-tree` | SHOULD | A filter result shown as a pruned, recounted tree | [views](references/views.md) |
 | `view.derived` | CONSIDER | Pivot, facets, saved query, crosstab, timeline | [views](references/views.md) |

@@ -148,6 +148,10 @@ rules, and an audit does not grade them. What it grades is what each operation d
   "Paste as Link" adds a tag; a plain Paste makes new resources (Copy), only for resources that
   can be copied (`op.fork`). A resource cut from a keyword-view result list has no source node and
   nothing to replace; offer Paste as Link there.
+- **Keyword list:** a click includes a keyword, Alt/Option-click excludes it, and a click on a
+  keyword already in the query removes it; on touch, a long press offers include or exclude.
+  Depth sections (`view.keyword-tiers`) get headings, with color at most as an extra cue, and
+  their colors differ from the include and exclude marks.
 - **Subtree mode:** an indirect entry looks different from a direct one, and an edit that touches
   more than one of its tags says how many first (`view.subtree-mode`).
 

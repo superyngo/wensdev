@@ -1,5 +1,15 @@
 # Changelog — taganize-design
 
+## [2.1.0] - 2026-12-19
+
+- Keyword view: picking a selected keyword removes it; suggested gestures (click includes,
+  Alt/Option-click excludes, long press on touch) in operations.md guidance. New
+  `view.keyword-tiers` (CONSIDER): the keyword list in sections by shallowest segment position,
+  roots first, empty tags included, stable while filtering. New `view.keyword-related` (CONSIDER):
+  while filtering, keywords show as selected, related (sharing a path with any include in the
+  result), normal or dimmed (count 0). `scripts/taganize.py` adds `Pool.keyword_tiers` and
+  `Pool.keyword_levels`, checked against a linear scan in the self-test. 38 rule IDs.
+
 ## [2.0.0] - 2026-12-18
 
 - Tags first: a compound tag (`a/b/c`) states its keywords and one tree position and is itself

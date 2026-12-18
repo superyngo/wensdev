@@ -451,3 +451,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### 2026-12-19
 
 - feat(tagname-design): 1.1.0 — new `vocab.roots` (CONSIDER): flat vocabulary plus an optional root map (root names and their members, many to many, two levels) as a hint for the organizer; `tagname.py audit --roots` checks it
+- feat(taganize-design): 2.1.0 — keyword view: picking a selected keyword removes it; suggested gestures (click include, Alt/Option-click exclude,
+  click again removes, long press on touch); new `view.keyword-tiers` (CONSIDER, list in sections
+  by shallowest depth, roots first) and `view.keyword-related` (CONSIDER, selected / related /
+  normal / dimmed while filtering); reference core `keyword_tiers`, `keyword_levels` with
+  self-test against a linear scan
