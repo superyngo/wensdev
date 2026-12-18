@@ -44,6 +44,7 @@ shape in [`docs/reference/skill-anatomy.md`](docs/reference/skill-anatomy.md)).
 | `git-workflow` | Repo init / Gist / commit-push-tag-release |
 | `slow-down` | Early-stage ideation at the user's pace: lead / offer / space moves, parking lot, hand-off recap |
 | `taganize-design` | Design model for one pool classified only by path tags: compound tags, implied ancestors, tree (direct or subtree) and keyword views, exclusion filters, name checks, local edits (move, Link, Copy), bitmap index, agent calls; a stdlib reference core checks the design (`selftest`) and audits a tag export (`audit`) |
+| `tagname-design` | Design model for naming tags: one name per concept with aliases, no dimension or relation in a name, atomic names, English names with owner-language labels, dimensions as parallel tagging prompts, a vocabulary with lifecycle and owner approval; a stdlib script audits a tag list or vocabulary (`audit`) |
 
 ## Reading order
 
