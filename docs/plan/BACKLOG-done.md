@@ -5,6 +5,7 @@ recent (repo-guides `docs.backlog-archive`). Living tracker; no reading order li
 
 | ID | Finding | Closed by |
 |---|---|---|
+| T30 | The first Windows run of the `work` profile hit `python3`/fixed-minor failures in the skeleton command, OneDrive KFM ambiguity in `work.base-local`, sandbox-denied survey items, leftover placeholders, and PS 5.1 encoding defaults | repo-guides 4.5.0; audit `docs/audit/2026-12-11-repo-guides-work-windows-field-report.md` |
 | T29 | No profile fits general project work on a company machine, and repo-guides assumes git, a known toolset, and no installed skills | repo-guides 4.2.0 (VCS-optional core, survey, skill install), 4.3.0 (`work` profile), 4.4.0 (`work` MUSTs hold against user-level instructions, ADR 0019); plans `docs/plan/2026-12-10-repo-guides-4.{2,3,4}.0.md`. Acceptance narrowed by the owner 2026-12-10: spec §Phase 3 skills parked (Watching) |
 | T25 | `repo-docs` still loaded as a live guide after the last repo left it | ADR 0014: retired, files kept read-only for old `repo-docs <n>` citations; `repo-docs` 1.1.0, `slow-down` 1.0.2, `wens-dev-principles` 2.0.2; removal of `skills/repo-docs/` waits for the owner to name it |
 | T27 | `--guide-repo` on wensdev reported template markers quoted as examples (`templates.md`, `skill-anatomy.md`) as behind | `scripts/check_structure.py` `check_guide_repo` skips the skill's `templates.md` and inline-code spans; wensdev 0 notes, all 24 migrated repos plus wenest, macmini-ops, wens-tui-lab still OK |

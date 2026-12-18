@@ -10,7 +10,6 @@ is the date the row was last checked against the tree — not when it was opened
 
 | ID | Opened | Verified | Pri | Finding | Evidence | Effort | Acceptance |
 |---|---|---|---|---|---|---|---|
-| T39 | 2026-12-18 | 2026-12-18 | P2 | No skill covers how to name tags (one name per concept, no dimension or relation in a name, dimensions as parallel tagging prompts); owner approved a new `tagname-design` skill, spec first | [spec](../spec/2026-12-18-tagname-concept.md) D1–D14 | M | Spec Approved; `tagname-design` 1.0.0 passes `scripts/check_structure.py`, its audit script runs on a wenlinks tag export; spec and plan Shipped |
 
 ## Pending verification
 
@@ -33,6 +32,7 @@ is the date the row was last checked against the tree — not when it was opened
 
 | ID | Finding | Closed by |
 |---|---|---|
+| T39 | No skill covered how to name tags (one name per concept, no dimension or relation in a name, dimensions as parallel tagging prompts) | `tagname-design` 1.0.0 per plan [2026-12-18-tagname-design-skill.md](2026-12-18-tagname-design-skill.md): `34c67bb` skill (18 rule IDs, references, `scripts/tagname.py` `audit` + `selftest`), `59175ad` registration; verified 2026-12-18: `selftest` 25/25, `check_structure.py` OK, `audit` on the wenlinks tag and folder names reproduces the spec's evidence; spec and plan Shipped |
 | T38 | repo-guides had no rule for a record of another location going stale (seen: wenest `areas/dev` tagy row "docs-only so far" after tagy-core M20) and no location, record, or cleanup for pre-change backups | repo-guides 5.2.0: `conduct.sync-on-touch`, `conduct.backup-ledger`; plan [2026-12-17-repo-guides-sync-on-touch-and-backup-ledger.md](2026-12-17-repo-guides-sync-on-touch-and-backup-ledger.md) |
 | T29 phase 3 | Skills `local-resources`, `office-automation`, `outlook-ops` (spec `docs/spec/2026-12-10-repo-guides-work-profile-and-skills.md` §Phase 3) were waiting to be built | Dropped by owner 2026-12-17: existing classic-Outlook and Office COM MCP servers and Anthropic's docx/xlsx/pptx skills cover the last two (install per `work.approved-software`); `local-resources`' index format folded into the work profile, `repo-guides` 5.1.3 |
 | T37 | repo-guides nest profile said when a project leaves `incubator/` but not when it enters; its `log/` row listed "evaluation", so a new-project evaluation landed in wenest `areas/dev/log/` | `repo-guides` 5.1.2: `profiles/nest.md` §Incubating and Layout rows; wenest `760ea3b` (re-pin, incubator README "When to start here", AGENTS.md rule, `areas/dev/README.md` index only) |
@@ -42,4 +42,3 @@ is the date the row was last checked against the tree — not when it was opened
 | T33 | Claude Code, omp and Codex had no native install for the repo, and the pinned `plugin.json` `0.1.0` would have frozen any plugin install | ADR 0022: `.claude-plugin/marketplace.json` (one `wensdev` plugin, source `./`), `plugin.json` without `version`, `README.md` install/update table. Checked 2026-12-15: `claude plugin validate .` passes with 10 `wensdev:` skills; installs from GitHub with an isolated config for Claude Code, omp (`--profile`) and Codex (`CODEX_HOME`) |
 | T32 | The skills had no documented install path for agents other than the owner's, and an installer would also ship the retired `repo-docs` | ADR 0021: `README.md` `## Install` documents `npx skills add superyngo/wensdev` with agent ids and directories; `repo-docs` moved to `retired/repo-docs/`. Checked 2026-12-15: `npx skills add . --list` lists 10 skills; a `-g` install into a temp `HOME` lands in each agent directory |
 | T31 | The `work` profile centered on `projects/<id>/` with one `Location:` and pointer files in work folders, while real work files sit in many places | repo-guides 5.0.0; ADR 0020; plan `2026-12-11-repo-guides-5.0.0.md` |
-| T30 | The first Windows run of the `work` profile hit `python3`/fixed-minor failures in the skeleton command, OneDrive KFM ambiguity in `work.base-local`, sandbox-denied survey items, leftover placeholders, and PS 5.1 encoding defaults | repo-guides 4.5.0; audit `docs/audit/2026-12-11-repo-guides-work-windows-field-report.md` |

@@ -1,6 +1,6 @@
 # Tag names: one vocabulary, dimensions as parallel prompts
-Status: Approved (2026-12-18)
-Summary: How to name tags (one name per concept, self-explaining, atomic, no dimension or relation in the name) and how dimensions guide tagging without entering a tag; D1–D14 approved by the owner on 2026-12-18; the `tagname-design` skill is built from them.
+Status: Shipped (2026-12-18)
+Summary: The tag-name concept (D1–D14), checked against the wenlinks tag and folder names, shipped as the `tagname-design` 1.0.0 skill.
 
 ## Goal
 

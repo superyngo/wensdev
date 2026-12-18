@@ -7,13 +7,13 @@ written, never rewritten. Current behavior lives in [`../reference/`](../referen
 
 | Date | Document | Status |
 |---|---|---|
-| 2026-12-18 | [Tag names: one vocabulary, dimensions as parallel prompts](2026-12-18-tagname-concept.md) | Approved |
 | 2026-12-10 | [repo-guides: VCS-optional core, init survey, work profile, capability skills](2026-12-10-repo-guides-work-profile-and-skills.md) | Approved |
 
 ## Landed
 
 | Date | Document | Status |
 |---|---|---|
+| 2026-12-18 | [Tag names: one vocabulary, dimensions as parallel prompts](2026-12-18-tagname-concept.md) | Shipped (2026-12-18) |
 | 2026-12-16 | [Tag pool: resources classified only by path tags, with tree and flat views](2026-12-16-tag-pool-concept.md) | Shipped (2026-12-16) |
 | 2026-12-11 | [repo-guides 5.0.0: task-centric work profile](2026-12-11-repo-guides-work-task-centric.md) | Shipped (2026-12-11) |
 | 2026-12-09 | [repo-guides skill](2026-12-09-repo-guides-skill.md) | Shipped (2026-12-09) |

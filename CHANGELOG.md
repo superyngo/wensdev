@@ -446,3 +446,4 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - docs(spec,plan): tag-name concept Approved by the owner (D1–D14; D3 qualify only the rarer sense, D8 English name and Chinese label always both, D14 agents propose and the owner approves); plan for `tagname-design` 1.0.0 proposed (T39)
 - feat(tagname-design): 1.0.0 — new skill for naming tags (`guide audit`, T39): 18 rule IDs from the tag-name concept D1–D14; references naming, format, dimensions, vocabulary, audit, prior-art; `scripts/tagname.py` `audit` (tag list, optional vocabulary) and `selftest`
 - docs: register `tagname-design` in README, CONTEXT and the plugin description
+- docs(plan): close T39 — tag-name spec and `tagname-design` plan Shipped; T39 to Done (oldest Done row archived)

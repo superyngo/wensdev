@@ -1,9 +1,9 @@
 # Plan: tagname-design skill 1.0.0 (T39)
 
-Status: Proposed
-Summary: Build `tagname-design` 1.0.0 (`guide audit`) from the approved tag-name concept: 18 rule
-IDs from D1–D14, five references plus an evidence reference, and a stdlib audit script checked on
-the wenlinks tag and folder names.
+Status: Shipped (2026-12-18)
+Summary: `tagname-design` 1.0.0 shipped with `guide` and `audit`: 18 rule IDs, six references
+including an evidence reference, and a stdlib audit script whose run on the wenlinks tag and folder
+names reproduces the spec's evidence; registered in README, CONTEXT and the plugin description.
 
 Backlog row: T39. Source: [tag-name concept spec](../spec/2026-12-18-tagname-concept.md),
 Approved with D1–D14. Owner decisions 2026-12-18:

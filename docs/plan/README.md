@@ -11,12 +11,12 @@ Done rows beyond the 10 most recent move to [BACKLOG-done.md](BACKLOG-done.md).
 
 | Date | Document | Status |
 |---|---|---|
-| 2026-12-18 | [2026-12-18-tagname-design-skill.md](2026-12-18-tagname-design-skill.md) | Proposed |
 
 ## Landed
 
 | Date | Document | Status |
 |---|---|---|
+| 2026-12-18 | [2026-12-18-tagname-design-skill.md](2026-12-18-tagname-design-skill.md) | Shipped (2026-12-18) |
 | 2026-12-17 | [2026-12-17-repo-guides-sync-on-touch-and-backup-ledger.md](2026-12-17-repo-guides-sync-on-touch-and-backup-ledger.md) | Shipped (2026-12-17) |
 | 2026-12-16 | [2026-12-16-taganize-design-skill.md](2026-12-16-taganize-design-skill.md) | Shipped (2026-12-16) |
 | 2026-12-16 | [2026-12-16-repo-guides-context-budget.md](2026-12-16-repo-guides-context-budget.md) | Shipped (2026-12-16) |
