@@ -7,13 +7,14 @@ findings by rule ID; fixing them is a separate, approved change.
 ## Run the script
 
 ```sh
-uv run --no-python-downloads scripts/tagname.py audit <tags-file> [--vocab vocab.jsonl] [--json]
+uv run --no-python-downloads scripts/tagname.py audit <tags-file> [--vocab vocab.jsonl [--roots roots.jsonl]] [--json]
 ```
 
 - `<tags-file>`: one tag per line, or JSONL with one resource per line, `{"id": …, "tags": [...]}`.
   A tag containing `/` is read as a path: each segment is checked as a name, and the path is used
   for the homonym check.
 - `--vocab`: the vocabulary JSONL; adds the vocabulary checks.
+- `--roots`: the root map ([vocabulary.md](vocabulary.md) `vocab.roots`); needs `--vocab`.
 - Output: counts and tag names per finding, never resource IDs or titles. Exit 0 always (it
   reports; it does not gate). `selftest` exits 0 when every built-in case passes.
 
@@ -33,6 +34,10 @@ uv run --no-python-downloads scripts/tagname.py audit <tags-file> [--vocab vocab
 | Missing label | `form.label` | Active entry without `label` |
 | Deprecated without successor | `vocab.lifecycle` | `deprecated` entry with no active `successor` |
 | Unknown tag | `vocab.approval` | A tag in use that is neither a name nor an alias |
+| Root map name not active | `vocab.roots` | With `--roots`: a root or member that is not an `active` name |
+| Member is also a root | `vocab.roots` | With `--roots`: a member that has its own root line (more than two levels) |
+| Root map duplicates | `vocab.roots` | With `--roots`: a root on two lines, or a member twice under one root |
+| Root without members | `vocab.roots` | With `--roots`: a root line with an empty `members` |
 
 Suspects need judgment: report them as candidates, not violations.
 
@@ -44,7 +49,9 @@ The script cannot see meaning. After it, check a sample of names against:
 - `name.proper-noun`: official spellings folded correctly;
 - `name.version`, `name.state`: versions and states used as the owner intends;
 - `dim.card`, `dim.checklist`: every dimension has a full card, and the coverage of each dimension
-  over a sample of resources.
+  over a sample of resources;
+- `vocab.roots`: each root is the most abstract name of its group, and members sit under every
+  root they belong to.
 
 ## Report format
 

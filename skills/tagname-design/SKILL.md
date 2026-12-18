@@ -3,7 +3,7 @@ name: tagname-design
 description: "Design model for naming tags: one name per concept with aliases, self-explaining names for homonyms, atomic names, format and labels, and dimensions as parallel tagging prompts that never enter a tag name. Use when coining, renaming, merging or reviewing tag names, building a tagging checklist or vocabulary, or auditing a tag list for synonyms, variants and collisions."
 allowed-tools: Read, Grep, Glob, Bash
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
   capabilities: "guide audit"
 ---
 
@@ -33,6 +33,8 @@ metadata:
   owner approves.
 
 How tags are arranged into trees, views and queries is the organizer's business, not this skill's.
+The vocabulary stays flat; an optional root map beside it tells the organizer which names gather
+under the most abstract ones (`vocab.roots`).
 
 ## Rules
 
@@ -59,6 +61,7 @@ CONSIDER (optional; when used, do it this way). Audit reports cite these IDs.
 | `vocab.entry` | SHOULD | A vocabulary entry holds name, aliases, label, description, dimensions, status, date | [vocabulary](references/vocabulary.md) |
 | `vocab.lifecycle` | SHOULD | Names are proposed, active or deprecated; a deprecated name becomes an alias of its successor | [vocabulary](references/vocabulary.md) |
 | `vocab.approval` | SHOULD | Agents propose names and dimensions; only the owner approves them | [vocabulary](references/vocabulary.md) |
+| `vocab.roots` | CONSIDER | A root map beside the flat vocabulary lists root names and their members: active names, many to many, two levels, a hint for the organizer | [vocabulary](references/vocabulary.md) |
 
 ## How to use
 
@@ -70,7 +73,7 @@ CONSIDER (optional; when used, do it this way). Audit reports cite these IDs.
 - **Designing a vocabulary or dimensions:** read all references; [prior-art](references/prior-art.md)
   holds the evidence behind the rules.
 - **Auditing:** follow [audit](references/audit.md). The script is standard library only:
-  `uv run --no-python-downloads scripts/tagname.py audit <tags-file> [--vocab vocab.jsonl]`;
+  `uv run --no-python-downloads scripts/tagname.py audit <tags-file> [--vocab vocab.jsonl [--roots roots.jsonl]]`;
   `selftest` checks the script itself.
 
 Out of scope: tag hierarchy, views, queries and storage; any particular owner's vocabulary.
@@ -78,4 +81,4 @@ Out of scope: tag hierarchy, views, queries and storage; any particular owner's 
 ## Related skills
 
 - `taganize-design` (suggestion): an organizer that arranges tags into trees and views. The two
-  skills are independent and can be used together.
+  skills are independent and can be used together; a root map (`vocab.roots`) can seed its paths.

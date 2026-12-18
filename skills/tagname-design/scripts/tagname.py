@@ -7,9 +7,10 @@
 Standard library only. Reports findings by rule ID with counts and tag names, never resource IDs.
 
 Commands:
-  audit <tags-file> [--vocab vocab.jsonl] [--json]
+  audit <tags-file> [--vocab vocab.jsonl [--roots roots.jsonl]] [--json]
       <tags-file>: one tag per line, or JSONL {"id": ..., "tags": [...]}. A tag with `/` is a path
       (`\\/` escapes a slash inside a segment); each segment is checked as a name.
+      --roots: the root map, JSONL {"root": name, "members": [names]}; needs --vocab.
   selftest
       Run the built-in cases; exit 0 when all pass.
 """
@@ -99,7 +100,22 @@ def read_vocab(lines: list[str]) -> tuple[dict, dict]:
     return names, dims
 
 
-def audit(tags: list[str], vocab: tuple[dict, dict] | None = None) -> dict:
+def read_roots(lines: list[str]) -> list[tuple[str, list[str]]]:
+    roots = []
+    for no, line in enumerate(lines, 1):
+        line = line.strip()
+        if not line:
+            continue
+        try:
+            rec = json.loads(line)
+            roots.append((rec["root"], list(rec.get("members", []))))
+        except (json.JSONDecodeError, TypeError, KeyError) as e:
+            raise SystemExit(f"root map line {no}: needs a JSON object with `root` and `members` ({e})")
+    return roots
+
+
+def audit(tags: list[str], vocab: tuple[dict, dict] | None = None,
+          roots: list[tuple[str, list[str]]] | None = None) -> dict:
     """Return {rule_id: {finding: [examples...]}} plus counts."""
     f: dict[str, dict[str, set]] = defaultdict(lambda: defaultdict(set))
     names: set[str] = set()
@@ -181,6 +197,24 @@ def audit(tags: list[str], vocab: tuple[dict, dict] | None = None) -> dict:
             else:
                 f["vocab.approval"]["tag not in vocabulary"].add(n)
 
+    if vocab and roots is not None:
+        seen: set[str] = set()
+        root_names = {r for r, _ in roots}
+        for r, members in roots:
+            if r in seen:
+                f["vocab.roots"]["root listed twice"].add(r)
+            seen.add(r)
+            if not members:
+                f["vocab.roots"]["root without members"].add(r)
+            for m in {m for m in members if members.count(m) > 1}:
+                f["vocab.roots"]["member listed twice under one root"].add(f"{r}: {m}")
+            for n in [r, *members]:
+                if vnames.get(n, {}).get("status") != "active":
+                    f["vocab.roots"]["not an active name"].add(n)
+            for m in members:
+                if m in root_names:
+                    f["vocab.roots"]["member is also a root"].add(f"{r}: {m}")
+
     return {
         "tags": len(set(tags)),
         "names": len(names),
@@ -196,7 +230,7 @@ def render(rep: dict, src: str) -> str:
         for finding, ex in d.items():
             out.append(f"{rule} {finding}: {len(ex)}")
             out.append("  " + "; ".join(ex[:MAX_EXAMPLES]) + (" …" if len(ex) > MAX_EXAMPLES else ""))
-    out.append("Hand review: name.no-relation, name.proper-noun, name.version, name.state, dim.card, dim.checklist")
+    out.append("Hand review: name.no-relation, name.proper-noun, name.version, name.state, dim.card, dim.checklist, vocab.roots")
     return "\n".join(out)
 
 
@@ -213,7 +247,11 @@ def selftest() -> int:
         "Windows", "windows", "Win", "apps", "app", "news", "new", "area:garden/tools", "kitchen/Tools",
         "00_temp", "7-zip", "Copy of notes", "archive 2019-01-01", "notes & teams", "recipes travel",
         "c++", "kind/book", "mac", "unknown-one", "draft-one", "HTML\\/CSS", "kubernetes",
-    ], vocab)
+    ], vocab, read_roots([
+        json.dumps({"root": "macos", "members": ["windows", "windows", "draft-one"]}),
+        json.dumps({"root": "windows", "members": []}),
+        json.dumps({"root": "macos", "members": ["ios"]}),
+    ]))
     F = defaultdict(lambda: defaultdict(list), {k: defaultdict(list, v) for k, v in rep["findings"].items()})
     oc = F["name.one-concept"]
     cases = [
@@ -242,6 +280,12 @@ def selftest() -> int:
         ("missing label", "ios" in F["form.label"]["missing label"]),
         ("bad successor", "old" in F["vocab.lifecycle"]["deprecated without active successor"]),
         ("unknown", "unknown-one" in F["vocab.approval"]["tag not in vocabulary"]),
+        ("root twice", "macos" in F["vocab.roots"]["root listed twice"]),
+        ("root empty", "windows" in F["vocab.roots"]["root without members"]),
+        ("member twice", "macos: windows" in F["vocab.roots"]["member listed twice under one root"]),
+        ("member is root", "macos: windows" in F["vocab.roots"]["member is also a root"]),
+        ("root member not active", "draft-one" in F["vocab.roots"]["not an active name"]),
+        ("active root member ok", "ios" not in F["vocab.roots"]["not an active name"]),
     ]
     bad = [n for n, ok in cases if not ok]
     print(f"selftest: {len(cases) - len(bad)}/{len(cases)} passed" + (f"; failed: {', '.join(bad)}" if bad else ""))
@@ -265,7 +309,15 @@ def main(argv: list[str]) -> int:
                 return 2
             with open(argv[argv.index("--vocab") + 1], encoding="utf-8") as fh:
                 vocab = read_vocab(fh.readlines())
-        rep = audit(tags, vocab)
+        roots = None
+        if "--roots" in argv:
+            i = argv.index("--roots") + 1
+            if i >= len(argv) or vocab is None:
+                print("--roots needs a file and --vocab", file=sys.stderr)
+                return 2
+            with open(argv[i], encoding="utf-8") as fh:
+                roots = read_roots(fh.readlines())
+        rep = audit(tags, vocab, roots)
         print(json.dumps(rep, ensure_ascii=False, indent=1) if "--json" in argv else render(rep, src))
         return 0
     print(__doc__)

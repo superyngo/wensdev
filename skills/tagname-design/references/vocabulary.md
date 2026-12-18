@@ -58,6 +58,29 @@ check that it:
 - would apply to a fair share of resources of the kinds it names;
 - is a question the owner would filter by.
 
+## `vocab.roots` (CONSIDER)
+
+The vocabulary itself is flat: no entry points to a broader or narrower name. When an organizer
+needs to know which names gather under a broad one, the owner may keep a **root map** beside the
+vocabulary, in a separate JSONL file:
+
+```json
+{"root": "programming", "members": ["database", "devops", "python", "web-development"]}
+{"root": "cloud", "members": ["aws", "devops", "google-cloud"]}
+```
+
+- A **root** is the most abstract name of a group, and an ordinary active name: it is attached to
+  resources like any other. The root list is the set of `root` values; entries carry no root flag.
+- Every root and member is an `active` name in the vocabulary.
+- One line per root; a member appears once per root.
+- Many to many: a member may sit under several roots (`devops` above).
+- Two levels only: a member is never itself a root. Deeper structure is the organizer's.
+- Not every name needs a root. Roots usually answer the `subject` dimension, but any name may be one.
+- The map is a hint for the organizer, never part of a name. An organizer with path tags
+  (`taganize-design`) can seed `root/member` paths from it; a store without tag hierarchy may
+  attach the root next to the member.
+- Changes follow `vocab.approval`: agents propose, the owner approves.
+
 ## `vocab.approval` (SHOULD)
 
 Agents propose; the owner approves. An agent that needs a name not in the vocabulary:
