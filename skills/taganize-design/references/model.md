@@ -1,6 +1,6 @@
 # Model
 
-The data model every other reference builds on: one pool, path tags, a tag trie.
+The data model every other reference builds on: one pool, tags that are paths, a tag trie.
 
 ## Terms
 
@@ -8,10 +8,11 @@ The data model every other reference builds on: one pool, path tags, a tag trie.
 |---|---|
 | **Resource** | One item in the pool (a bookmark, a note, a file), with a stable identity |
 | **Pool** | The flat set of all resources. Classification lives only in tags |
-| **Path tag** | A tag made of segments joined by `/`: `a`, `a/d`, `a/b/c`, `b/a/d` |
-| **Segment** | One name between delimiters, stored as written |
+| **Tag** | What a resource carries: one or more segments joined by `/`: `a`, `a/d`, `a/b/c`. Also called a path tag |
+| **Compound tag** | A tag of two or more segments, `a/b/c`. It states its keywords and one place in the tree, and is itself one tag |
+| **Segment** | One name between delimiters, stored as written after normalization (`path.valid`) |
 | **Node** | One position in the tag trie (the path `a/b` is one node), addressed internally by an ID |
-| **Keyword** | A segment as the flat view uses it, wherever it sits in a path |
+| **Keyword** | A segment as the keyword view lists and filters it, wherever it sits in a path. An interface may simply call keywords tags |
 | **Facet root** | Any first segment of a path, best used as a dimension: `topic/`, `type/`, `status/`, `source/` |
 | **Untagged class** | The single reserved class holding every resource with no tag; the inbox |
 | **Direct members** | Resources tagged exactly at a node |
@@ -31,19 +32,48 @@ A resource is keyed by a stable ID that survives renames of its tags. Where cont
 of it also catches duplicates: a normalized URL for bookmarks (scheme, host case, trailing slash),
 a content hash (BLAKE3 or SHA-256) for files. For content that changes, such as notes, the ID is
 assigned at creation and the hash is only a duplicate check at import time. Only an assigned ID
-allows Copy (fork) (`op.fork`).
+allows Copy, a new resource (`op.fork`).
 
 ### `path.segments` (MUST)
 
-A tag is a sequence of segments joined by `/`. A resource carries any number of path tags. Two tags
+A tag is a sequence of segments joined by `/`. A resource carries any number of tags. Two tags
 that share segments share nodes: `a/b` and `a/c` both sit under node `a`.
+
+A compound tag carries two kinds of information: its keywords and its place in the tree. The
+keywords do not imply the place. A resource tagged `x/b` and `a/y` answers the query `a b` but is
+not at `a/b`; `a/b` and `b/a` have the same keywords and sit at different places. A compound tag is
+still one tag: people add, remove and rewrite it on a resource like any other, and the views
+regroup afterwards.
 
 ### `path.escape` (MUST)
 
 Real names contain the delimiter (a folder named `I/O`). The exchange format escapes it: `\/` is a
 literal slash inside a segment and `\\` a literal backslash. Import applies the escape, and every
-display, query and agent call uses the same escaped form. A collection imported without it silently
-grows false hierarchy.
+display, query and agent call uses the same escaped form. A path placed in a query takes the query
+escapes on top (`\|`, `\,`, a leading `\*`, [query.md](query.md)); otherwise a name such as
+`Smith, J` splits into two terms. A collection imported without the escape silently grows false
+hierarchy.
+
+### `path.valid` (MUST)
+
+Every tag a person or agent enters is normalized, then checked segment by segment. Normalization:
+Unicode NFC (macOS file names often arrive decomposed, and two spellings of `café` would be two
+tags), and whitespace trimmed at both ends of each segment; spaces inside a segment stay. A tag is
+refused, naming the segment at fault, when it has:
+
+| Check | Refused | Why |
+|---|---|---|
+| Empty segment | `a//b`, `/a`, `a/`, an empty tag | No name to show or match |
+| Control character or line break | `a<TAB>b`, a newline inside | Breaks display and exchange |
+| Segment starting with `-` or `+` | `-x`, `a/+1` | Query operators (`query.exclude`) |
+| Segment that is exactly `*` | `a/*` | The fragment wildcard (`query.path-terms`) |
+| The reserved untagged name as first segment | `(untagged)/x` | `pool.untagged-inbox` |
+
+`-` and `+` inside a name stay legal (`e-commerce`, `C++`), as do commas and other punctuation;
+the query grammar escapes what it needs ([query.md](query.md)). A rename checks the new segment the
+same way. Import applies the same normalization and drops empty segments, but never silently: it
+reports every tag it changed or that breaks a check, and a person fixes them by rename.
+`scripts/taganize.py audit` lists them under `path.valid`.
 
 ### `path.ancestors-implied` (MUST)
 
@@ -63,8 +93,8 @@ a facet-root keyword should not reappear as a later segment (`topic/x/status`), 
 
 One reserved node, written `(untagged)`, holds exactly the resources that carry no other tag.
 Removing a resource's last tag drops it there, never out of the pool; adding any tag takes it out.
-The untagged class is the inbox to triage. Its name is reserved: no user tag may start with it, and
-it is not a keyword, so only the exact query term `(untagged)` reaches it.
+The untagged class is the inbox to triage. Its name is reserved: no user tag may start with it
+(`path.valid`), and it is not a keyword, so only the exact query term `(untagged)` reaches it.
 
 ### `pool.empty-tags` (MUST)
 

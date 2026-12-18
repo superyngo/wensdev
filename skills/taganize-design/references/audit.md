@@ -14,17 +14,19 @@ For each rule ID, find the code that decides it and run its probe. Evidence is a
 |---|---|
 | Tag a resource `a/b/c` only; filter `a`, then `a/b` | `path.ancestors-implied` |
 | Open `a` and `a/b` in the tree: is the resource listed there, or only at `a/b/c`? | `view.leaf-placement` |
+| If a subtree switch exists: tag one resource `a/b/c` and `a/b/d`, list `a` with it on, then remove the resource there | `view.subtree-mode` |
 | Tag one resource `a/b/c` and `a/b/d`; read the count on `a/b` | `view.distinct-counts` |
 | Import a segment containing `/`; read it back in the tree and in a query | `path.escape`, `agent.path-strings` |
 | Put `tools` under two roots; query `tools`, then `tools -dev` | `query.keywords`, `query.exclude` |
 | Query `Tools` against a tag spelled `tools`; look for a case switch | `query.case-fold` |
-| Query `a/b` and `*/x/y` | `query.path-terms` |
-| Remove every tag from a resource; then move or copy it out of `(untagged)`; query `(UNTAGGED)` | `pool.untagged-inbox` |
-| Move a resource that has two tags to another node; then copy it | `op.move-copy` |
+| Query `a/b` and `*/x/y`; query `a, b` against `a b` | `query.path-terms` |
+| Enter `a//b`, `-x`, `a/*`, ` café ` (decomposed) and `e-commerce`; import a tag with an empty segment | `path.valid` |
+| Remove every tag from a resource; then move or link it out of `(untagged)`; query `(UNTAGGED)` | `pool.untagged-inbox` |
+| Move a resource that has two tags to another node; then link it | `op.move-copy` |
 | Delete a tag with a subtree; read the untagged class and the number of live resources | `op.delete-tag` |
-| Fork a resource with an assigned ID, then one whose ID comes from its URL or hash | `op.fork` |
+| Copy a resource with an assigned ID, then one whose ID comes from its URL or hash | `op.fork` |
 | Delete a resource, merge or delete one of its nodes, then restore it | `op.delete-source` |
-| Copy a folder onto a target that has a child of the same name; then copy a folder into its own child | `op.folder-copy` |
+| Link a folder onto a target that has a child of the same name; then link a folder into its own child | `op.folder-copy` |
 | Rename a node with many members; check that resources were not rewritten one by one | `op.node-ids`, `perf.interning` |
 | Move a folder onto a sibling with the same name; move `x/x` to the top level where `x` exists; move a folder under its own child | `op.folder-merge` |
 | Call an operation with a case variant of a stored path | `agent.path-strings` |
@@ -71,7 +73,8 @@ is the strongest evidence for the `op.*` rules.
    |---|---|---|---|
    | `path.ancestors-implied` | Redundant tags | Resource IDs | Drop them on import; nothing is lost |
    | `path.escape` | Escaped segment occurrences | Tag paths | Check the paths read as intended (below) |
-   | `pool.identity` | Duplicate IDs + shared keys | `id … on lines …`, or IDs sharing a key | Copy tags onto the one kept, then delete source (`op.delete-source`) |
+   | `path.valid` | Tags | Tags as written in the file | Normalized and empty segments dropped on import; rename what still breaks a check (leading `-` or `+`, `*`, control characters) |
+   | `pool.identity` | Duplicate IDs + shared keys | `id … on lines …`, or IDs sharing a key | Add its tags to the one kept, then delete source (`op.delete-source`) |
    | `pool.untagged-inbox` | Resources | Resource IDs | Triage |
    | `pool.untagged-inbox/reserved-name` | Tags | Resource IDs | Rename: the name is reserved, so these tags were dropped |
    | `path.facet-roots` | Nodes | Tag paths | Move the misplaced node (the root is a valid target), or rename it |

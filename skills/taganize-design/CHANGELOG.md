@@ -1,5 +1,27 @@
 # Changelog — taganize-design
 
+## [2.0.0] - 2026-12-18
+
+- Tags first: a compound tag (`a/b/c`) states its keywords and one tree position and is itself
+  one tag, edited freely; the keywords do not imply the position. "Flat view" is now the keyword
+  view: the list holds keywords only, the search box takes keywords and compound tags, and both
+  share one query.
+- New `path.valid` (MUST): NFC, trimmed segments; refused are empty segments (`a//b`), control
+  characters, a leading `-` or `+`, a `*` segment and the reserved untagged name; import reports
+  every tag it changed instead of dropping empty segments silently.
+- Breaking: `view.leaf-placement` is now the default mode, and new `view.subtree-mode`
+  (CONSIDER) lists every subtree member once, indirect members marked; a move or removal there
+  acts on every tag inside the subtree, with the count shown first.
+- Queries: a comma separates terms like a space; `\,` is a literal comma.
+- Renamed operations (rule IDs unchanged): Copy (add a tag) is now Link ("Link here", Shift-drag,
+  Paste as Link), Copy (fork) is now Copy (a new resource), copy folder is now Link folder.
+  Operations split into resource edits (files) and tag edits (folders); the keyword view offers
+  adding and removing tags only. 36 rule IDs.
+- `scripts/taganize.py`: `clean_path`, `parse_tag`, `listed`, `tags_within`, `move_listed`,
+  `remove_listed`; `fork` is now `copy`, `copy_folder` is now `link_folder`; the audit gains a
+  `path.valid` finding; the self-test covers all of it. Upgrade steps:
+  `references/migrations/v1-to-v2.md`.
+
 ## [1.1.1] - 2026-12-17
 
 - `references/prior-art.md` opens with the standard evidence line (skill-anatomy §Document kinds). No rule changes.

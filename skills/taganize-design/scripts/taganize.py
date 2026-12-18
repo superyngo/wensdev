@@ -27,10 +27,13 @@ Run: uv run --no-python-downloads scripts/taganize.py selftest
 
 import argparse
 import json
+import os
 import random
 import statistics
 import sys
+import tempfile
 import time
+import unicodedata
 from collections import Counter, defaultdict
 
 UNTAGGED = "(untagged)"  # reserved node: holds exactly the resources with no other tag
@@ -72,21 +75,63 @@ def parse_path(s):
     return tuple(unescape(p) for p in split_esc(s, SEP) if p)
 
 
+def normalize_segment(s):
+    """path.valid normalizations: Unicode NFC, whitespace trimmed at both edges."""
+    return unicodedata.normalize("NFC", s).strip()
+
+
+def segment_problem(s):
+    """What makes a normalized segment invalid (path.valid), or None."""
+    if not s:
+        return "empty segment"
+    if any(unicodedata.category(c) in ("Cc", "Zl", "Zp") for c in s):
+        return "control character or line break"
+    if s[0] in "-+":
+        return f"starts with {s[0]!r}, a query operator"
+    if s == "*":
+        return "is the fragment wildcard '*'"
+    return None
+
+
+def clean_path(path):
+    """Entry check (path.valid): normalize every segment, refuse with the position named."""
+    out = []
+    for k, s in enumerate(path, 1):
+        s = normalize_segment(s)
+        why = segment_problem(s)
+        if why:
+            raise ValueError(f"segment {k}: {why}")
+        out.append(s)
+    if not out:
+        raise ValueError("empty tag")
+    if out[0] == UNTAGGED:
+        raise ValueError("the untagged class is reserved")
+    return tuple(out)
+
+
+def parse_tag(s):
+    """A tag typed by a person or agent: unlike parse_path, an empty segment (`a//b`) is
+    refused, not dropped."""
+    return clean_path(tuple(unescape(p) for p in split_esc(s, SEP)))
+
+
 def format_path(path):
     """Inverse of parse_path: the exchange format for people and agents."""
     return SEP.join(s.replace("\\", "\\\\").replace(SEP, "\\" + SEP) for s in path)
 
 
 def format_term(path):
-    """A path as one query term: also escapes `|` and a leading `-`, `+`, `*`, `(`; quotes spaces."""
-    t = SEP.join(s.replace("\\", "\\\\").replace(SEP, "\\" + SEP).replace("|", "\\|") for s in path)
+    """A path as one query term: also escapes `|`, `,` and a leading `-`, `+`, `*`, `(`; quotes spaces."""
+    t = SEP.join(s.replace("\\", "\\\\").replace(SEP, "\\" + SEP).replace("|", "\\|").replace(",", "\\,")
+                 for s in path)
     if t[:1] in "-+*(":
         t = "\\" + t
     return f'"{t}"' if any(c.isspace() for c in t) else t
 
 
 def tokens(q):
-    """Whitespace-separated terms; double quotes group a term containing spaces."""
+    """Terms separated by whitespace or unescaped commas; double quotes group a term containing
+    spaces."""
     out, cur, quoted, seen, i = [], [], False, False, 0
     while i < len(q):
         ch = q[i]
@@ -96,7 +141,7 @@ def tokens(q):
             continue
         if ch == '"':
             quoted, seen = not quoted, True
-        elif ch.isspace() and not quoted:
+        elif (ch.isspace() or ch == ",") and not quoted:
             if cur or seen:
                 out.append("".join(cur))
             cur, seen = [], False
@@ -156,7 +201,7 @@ class Pool:
         self.alive = (1 << self.n) - 1
         self.trash = {}  # deleted resource -> the nodes it had (op.delete-source)
         self.fwd = {}  # merged node -> the node that absorbed it, so restore can follow merges
-        self.forked_from = {}  # clone -> source resource (op.fork)
+        self.copied_from = {}  # Copy (new resource) -> source resource (op.fork)
         self.rebuild()
 
     # structure -------------------------------------------------------------
@@ -296,16 +341,10 @@ class Pool:
         self.res_nodes[i].discard(nd)
         self._refresh_up(nd)
 
-    @staticmethod
-    def _check_path(path):
-        if not path or not all(path):
-            raise ValueError("empty path or segment")
-        if path[:1] == (UNTAGGED,):
-            raise ValueError("the untagged class is reserved")
-
     def add_tag(self, i, path):
-        """Copy: add a tag, keep the others. Leaves the untagged class if the resource was there."""
-        self._check_path(path)
+        """Link: add a tag, keep the others. Leaves the untagged class if the resource was there.
+        The tag is normalized and checked first (path.valid)."""
+        path = clean_path(path)
         un = self.find((UNTAGGED,))
         if un is not None and un in self.res_nodes[i]:
             self._unlink(i, un)
@@ -328,27 +367,76 @@ class Pool:
 
     def move(self, i, src, dst):
         """Move: replace the source node's tag with another. Moving out of the untagged class is
-        a plain copy, since tagging already takes the resource out of it."""
+        a plain Link, since tagging already takes the resource out of it."""
         self._carried(i, src)
+        dst = clean_path(dst)
         if src == dst:
             return
         self.add_tag(i, dst)
         if src != (UNTAGGED,):
             self.remove_tag(i, src)
 
-    def fork(self, i, dst):
-        """Copy (fork): a new resource carrying only the destination tag. The caller copies the
-        content and offers this only for assigned IDs (op.fork). Returns the new index."""
-        self._check_path(dst)
+    def copy(self, i, dst):
+        """Copy: a new resource carrying only the destination tag. The caller copies the content
+        and offers this only for assigned IDs (op.fork). Returns the new index."""
+        dst = clean_path(dst)
         if not self.alive >> i & 1:
-            raise ValueError("cannot fork a deleted resource")
+            raise ValueError("cannot copy a deleted resource")
         j = self.n
         self.n += 1
         self.res_nodes.append(set())
-        self.forked_from[j] = i
+        self.copied_from[j] = i
         self.alive |= 1 << j
         self._link(j, self._ensure(dst))
         return j
+
+    # subtree mode (view.subtree-mode) ---------------------------------------
+    def listed(self, nd, subtree=False):
+        """Who the tree lists at a node: direct members by default (view.leaf-placement), or
+        every subtree member, once each, in subtree mode."""
+        return self.sub[nd] if subtree else self.direct[nd]
+
+    def tags_within(self, i, nd):
+        """The resource's nodes inside nd's subtree: what a subtree-mode edit at nd acts on, and
+        the count its preview shows."""
+        out = []
+        for x in self.res_nodes[i]:
+            y = x
+            while y > 0 and y != nd:
+                y = self.parent[y]
+            if y == nd:
+                out.append(x)
+        return out
+
+    def move_listed(self, i, nd, dst):
+        """Subtree-mode move at nd: every tag the resource has inside nd's subtree is replaced by
+        dst; its other tags stay. Returns how many tags were removed (dst itself is kept)."""
+        if nd <= 0:
+            raise ValueError("the root lists no resource to move")
+        src = self.tags_within(i, nd)
+        if not src:
+            raise KeyError(format_path(self.path(nd)))
+        self.add_tag(i, dst)  # leaves the untagged class too
+        tgt, gone = self.find(clean_path(dst)), 0
+        for x in src:
+            if x != tgt and x in self.res_nodes[i]:
+                self._unlink(i, x)
+                gone += 1
+        return gone
+
+    def remove_listed(self, i, nd):
+        """Subtree-mode remove at nd: drop every tag the resource has inside nd's subtree; the
+        last tag removed sends it to the untagged class. Returns how many tags were removed."""
+        if nd <= 0 or self._reserved(nd):
+            raise ValueError("cannot remove from the root or the untagged class")
+        src = self.tags_within(i, nd)
+        if not src:
+            raise KeyError(format_path(self.path(nd)))
+        for x in src:
+            self._unlink(i, x)
+        if not self.res_nodes[i]:
+            self._link(i, self._ensure((UNTAGGED,)))
+        return len(src)
 
     def delete_resource(self, i):
         """Delete source: the resource leaves the pool for the trash, remembering its nodes."""
@@ -395,20 +483,20 @@ class Pool:
             if not self.res_nodes[i]:
                 self._link(i, self._ensure((UNTAGGED,)))
 
-    def copy_folder(self, nd, new_parent):
-        """Copy folder: every member of the subtree gains the tag at the same relative path under
+    def link_folder(self, nd, new_parent):
+        """Link folder: every member of the subtree gains the tag at the same relative path under
         `new_parent`; empty nodes come along (descriptions too, which this core does not model);
-        exact-name collisions merge. Returns the copy."""
+        exact-name collisions merge. Returns the node at the target."""
         x = new_parent
         while x > 0:
             if x == nd:
-                raise ValueError("cannot copy a node into itself or its subtree")
+                raise ValueError("cannot link a node into itself or its subtree")
             x = self.parent[x]
         if nd <= 0 or self._reserved(nd) or self.path(new_parent)[:1] == (UNTAGGED,):
-            raise ValueError("cannot copy this node")
+            raise ValueError("cannot link this node")
         base, cut = self.path(new_parent), len(self.path(nd)) - 1
         plan, stack = [], [nd]
-        while stack:  # snapshot first, so the walk never meets nodes the copy creates
+        while stack:  # snapshot first, so the walk never meets nodes the link creates
             x = stack.pop()
             plan.append((self.path(x)[cut:], self.direct[x]))
             stack.extend(self.children[x].values())
@@ -420,8 +508,9 @@ class Pool:
 
     def rename(self, nd, new):
         """Rename a node's segment. Members follow because they refer to the node ID. A sibling
-        already named `new` (exactly) absorbs it."""
-        if nd <= 0 or self.seg[nd] == UNTAGGED or new == UNTAGGED or not new:
+        already named `new` (exactly) absorbs it. The new name is checked first (path.valid)."""
+        new = normalize_segment(new)
+        if nd <= 0 or self.seg[nd] == UNTAGGED or new == UNTAGGED or segment_problem(new):
             raise ValueError("cannot rename this node")
         p = self.parent[nd]
         if new in self.children[p]:
@@ -654,7 +743,14 @@ def load_jsonl(path):
             if not isinstance(tags, list) or not all(isinstance(t, str) for t in tags):
                 raise ValueError(f"line {ln}: tags must be a list of strings")
             rid = str(obj.get("id", f"line {ln}"))
-            ps = [parse_path(t) for t in tags]
+            ps = []
+            for t in tags:  # path.valid: import normalizes, drops empty segments, reports each change
+                raw = tuple(unescape(x) for x in split_esc(t, SEP))
+                p = tuple(s for s in map(normalize_segment, raw) if s)
+                if p != raw or any(segment_problem(s) for s in p):
+                    st["invalid_tags"] += 1
+                    ex["path.valid"].append(t if t.isprintable() else repr(t))
+                ps.append(p)
             st["tags_in"] += len(tags)
             for p in ps:
                 for s in p:
@@ -680,6 +776,7 @@ def load_jsonl(path):
     ex["pool.identity"] = [f"id {r} on lines {', '.join(map(str, ids[r]))}" for r in dup_ids]
     ex["pool.identity"] += [" = ".join(v) for v in dup_keys]
     ex["path.escape"] = list(dict.fromkeys(ex["path.escape"]))
+    ex["path.valid"] = list(dict.fromkeys(ex["path.valid"]))
     st["keys_given"] = sum(map(len, keys.values()))
     return res, st, ex
 
@@ -687,6 +784,7 @@ def load_jsonl(path):
 RULE_TEXT = {
     "path.ancestors-implied": "explicit ancestor tags that a deeper tag on the same resource already implies",
     "path.escape": "segments containing the delimiter (must be escaped on import)",
+    "path.valid": "tags changed on import (empty segment, edge space, non-NFC) or breaking a name check",
     "pool.identity": "duplicate resource IDs plus identity keys shared by more than one resource",
     "pool.untagged-inbox": "resources in the untagged class (the inbox)",
     "pool.untagged-inbox/reserved-name": "tags using the reserved untagged name (dropped on import)",
@@ -715,6 +813,7 @@ def audit(args):
     counts = {
         "path.ancestors-implied": (st["redundant_ancestor_tags"], ex["path.ancestors-implied"][:n]),
         "path.escape": (st["escaped_segments"], ex["path.escape"][:n]),
+        "path.valid": (st["invalid_tags"], ex["path.valid"][:n]),
         "pool.identity": (st["duplicate_keys"] + st["duplicate_ids"], ex["pool.identity"][:n]),
         "pool.untagged-inbox": (numbers["untagged"], ex["pool.untagged-inbox"][:n]),
         "pool.untagged-inbox/reserved-name": (st["reserved_name_tags"],
@@ -794,7 +893,8 @@ class Brute:
 
 
 VOCAB = ["dev", "web", "tools", "Tools", "ai", "sys", "I/O", "notes", "read later", "python",
-         "rust", "media", "a|b", "*", "-x", "Dev", "back\\slash"]
+         "rust", "media", "a|b", "a,b", "e-commerce", "C++", "*x", "(x)", "Dev", "back\\slash",
+         "-x", "*"]  # the last two are invalid on entry (path.valid) but may arrive by import
 ROOTS = ["topic", "type", "status", "source"]
 
 
@@ -832,7 +932,8 @@ def gen_queries(pool, rnd, k):
     for _ in range(k):
         inc = [one() for _ in range(rnd.randint(1, 3))]
         exc = ["-" + one() for _ in range(rnd.randint(0, 2))]
-        out.append(" ".join(inc + exc) if rnd.random() > 0.05 else UNTAGGED)
+        sep = ", " if rnd.random() < 0.2 else " "
+        out.append(sep.join(inc + exc) if rnd.random() > 0.05 else UNTAGGED)
     return out
 
 
@@ -859,7 +960,7 @@ def check_known():
     p.move(1, ("a", "d"), ("a", "b", "f"))
     assert ids("a/b") == {0, 1, 6} and 1 not in ids("a/d"), "move replaces one tag"
     p.add_tag(1, ("z",))
-    assert 1 in ids("z") and 1 in ids("a/b/f"), "copy adds a tag"
+    assert 1 in ids("z") and 1 in ids("a/b/f"), "Link adds a tag"
     p.remove_tag(1, ("z",))
     p.remove_tag(1, ("a", "b", "f"))
     assert ids(UNTAGGED) == {1, 3}, "last tag removed -> untagged class"
@@ -901,29 +1002,29 @@ def check_known():
     q.reparent(q.find(("x", "x")), 0)
     q.verify()
     assert set(bits(q.query("x/x"))) == {0, 1} and q.find(("x", "x", "x")) is None, "merge into ancestor"
-    # copy folder, delete tag, Copy (fork), trash and restore
+    # Link folder, delete tag, Copy (new resource), trash and restore
     r = Pool([[("a", "b"), ("k",)], [("a", "b", "c")], [("a", "x")], [("k", "b", "z")]])
     ids = lambda q, pool=r: set(bits(pool.query(q)))
-    r._ensure(("a", "b", "e"))  # an empty node travels with the copy
-    cp = r.copy_folder(r.find(("a", "b")), r.find(("k",)))
-    assert cp == r.find(("k", "b")) and ids("k/b") == {0, 1, 3} and ids("k/b/c") == {1}, "copy folder merges"
-    assert ids("a/b") == {0, 1} and r.find(("k", "b", "e")) is not None, "source stays; empty nodes copied"
-    assert r.alive.bit_count() == 4, "copy folder duplicates no resource"
-    for bad in [lambda: r.copy_folder(r.find(("a",)), r.find(("a", "b"))),
-                lambda: r.copy_folder(r.find(("a",)), r.find(("a",))), lambda: r.copy_folder(0, r.find(("k",))),
-                lambda: r.delete_tag(0), lambda: r.fork(0, (UNTAGGED,))]:
+    r._ensure(("a", "b", "e"))  # an empty node travels with the link
+    cp = r.link_folder(r.find(("a", "b")), r.find(("k",)))
+    assert cp == r.find(("k", "b")) and ids("k/b") == {0, 1, 3} and ids("k/b/c") == {1}, "Link folder merges"
+    assert ids("a/b") == {0, 1} and r.find(("k", "b", "e")) is not None, "source stays; empty nodes linked"
+    assert r.alive.bit_count() == 4, "Link folder duplicates no resource"
+    for bad in [lambda: r.link_folder(r.find(("a",)), r.find(("a", "b"))),
+                lambda: r.link_folder(r.find(("a",)), r.find(("a",))), lambda: r.link_folder(0, r.find(("k",))),
+                lambda: r.delete_tag(0), lambda: r.copy(0, (UNTAGGED,))]:
         try:
             bad()
-            raise AssertionError("bad copy, delete or fork accepted")
+            raise AssertionError("bad link, delete or copy accepted")
         except ValueError:
             pass
     r.verify()
     r.delete_tag(r.find(("a",)))
     assert r.find(("a",)) is None and ids(UNTAGGED) == {2}, "delete tag: the last tag gone -> untagged"
     assert ids("k/b/c") == {1} and r.alive.bit_count() == 4, "delete tag keeps other tags and every resource"
-    j = r.fork(1, ("f",))
-    assert ids("f") == {j} and r.res_nodes[j] == {r.find(("f",))} and ids("k/b/c") == {1}, "fork: destination only"
-    assert r.forked_from[j] == 1, "fork records its source"
+    j = r.copy(1, ("f",))
+    assert ids("f") == {j} and r.res_nodes[j] == {r.find(("f",))} and ids("k/b/c") == {1}, "Copy: destination only"
+    assert r.copied_from[j] == 1, "Copy records its source"
     r.verify()
     r.delete_resource(3)
     r.delete_resource(j)
@@ -940,6 +1041,58 @@ def check_known():
     except KeyError:
         pass
     r.verify()
+    # subtree mode: listing once, edits act on every tag inside the viewed subtree
+    s = Pool([[("a", "b", "c"), ("a", "b", "d"), ("k",)], [("a", "x")], [("a",)], [("k",)]])
+    ids = lambda q, pool=s: set(bits(pool.query(q)))
+    a = s.find(("a",))
+    assert set(bits(s.listed(a))) == {2} and set(bits(s.listed(a, subtree=True))) == {0, 1, 2}, "subtree mode"
+    assert len(s.tags_within(0, a)) == 2, "preview counts both tags under a"
+    assert s.move_listed(0, a, ("z",)) == 2 and ids("z") == {0} and 0 not in ids("a") and 0 in ids("k"), \
+        "subtree move replaces every tag inside the subtree, keeps the rest"
+    assert s.move_listed(1, a, ("a", "x")) == 0 and ids("a/x") == {1}, "subtree move onto its own tag keeps it"
+    assert s.remove_listed(2, a) == 1 and ids(UNTAGGED) == {2}, "subtree remove: last tag -> untagged"
+    for bad in [lambda: s.remove_listed(3, a), lambda: s.move_listed(0, 0, ("q",)),
+                lambda: s.remove_listed(2, s.find((UNTAGGED,)))]:
+        try:
+            bad()
+            raise AssertionError("bad subtree edit accepted")
+        except (ValueError, KeyError):
+            pass
+    s.verify()
+    # path.valid: normalization, refusals, legal punctuation, comma-separated queries
+    assert parse_tag(" a / Cafe\u0301 ") == ("a", "Caf\u00e9"), "NFC and trimmed edges"
+    for bad in ["a//b", "/a", "a/", "-x", "a/+1", "a/*", "a/b\nc", "(untagged)/x", ""]:
+        try:
+            parse_tag(bad)
+            raise AssertionError(f"invalid tag accepted: {bad!r}")
+        except ValueError:
+            pass
+    v = Pool([[("e-commerce",), ("C++",)], [("a,b",)], [("a",), ("b",)]])
+    ids = lambda q, pool=v: set(bits(pool.query(q)))
+    v.add_tag(2, ("c\u0301",))
+    assert v.find(("\u0107",)) is not None, "add_tag stores the NFC form"
+    for bad in [lambda: v.add_tag(0, ("-x",)), lambda: v.add_tag(0, ("*",)), lambda: v.rename(v.find(("a",)), "+a"),
+                lambda: v.copy(0, ("x", "")), lambda: v.move(0, ("C++",), ("a\tb\n",))]:
+        try:
+            bad()
+            raise AssertionError("invalid name accepted")
+        except ValueError:
+            pass
+    assert ids("e-commerce") == {0} and ids("C++") == {0}, "- and + inside a name stay legal"
+    assert ids("a\\,b") == {1} and ids(format_term(("a,b",))) == {1}, "escaped comma is part of the name"
+    assert ids("a, b") == ids("a b") == {2} and ids("a,-b") == set(), "comma separates terms"
+    v.rename(v.find(("b",)), " B2 ")
+    assert v.find(("B2",)) is not None, "rename stores the normalized name"
+    v.verify()
+    with tempfile.TemporaryDirectory() as d:  # import reports path.valid, never silently
+        f = os.path.join(d, "x.jsonl")
+        with open(f, "w", encoding="utf-8") as fh:
+            for tags in (["a//b", "ok/x"], [" pad /x", "-neg", "Cafe\u0301", "a\nb"], ["e-commerce"]):
+                fh.write(json.dumps({"tags": tags}) + "\n")
+        res, st, ex = load_jsonl(f)
+        assert st["invalid_tags"] == 5 and "e-commerce" not in ex["path.valid"], "audit: path.valid"
+        assert ("a", "b") in res[0] and ("pad", "x") in res[1] and ("Caf\u00e9",) in res[1], "import normalizes"
+        assert repr("a\nb") in ex["path.valid"], "a control character is shown escaped"
     # health, by hand
     h = Pool([[("topic", "dev", "Rust")], [("topic", "dev", "rust")], [("type", "note"), ("source", "web")],
               [("type", "notes"), ("source", "web")], [("topic", "status", "old"), ("status", "draft")],
@@ -978,8 +1131,8 @@ def selftest(args):
             qt.append(time.perf_counter() - t0)
             assert got == brute.query(q), f"query mismatch (case_sensitive={cs}): {q}"
             stats["queries"] += 1
-        ops = ["move", "copy", "remove", "rename", "reparent", "merge", "delete", "cleanup",
-               "delete_tag", "copy_folder", "fork", "restore"]
+        ops = ["move", "link", "remove", "rename", "reparent", "merge", "delete", "cleanup",
+               "delete_tag", "link_folder", "copy", "restore", "move_listed", "remove_listed"]
         for step in range(args.ops):
             op = rnd.choice(ops)
             live = [i for i in range(pool.n) if pool.alive >> i & 1]
@@ -987,10 +1140,11 @@ def selftest(args):
             i = rnd.choice(live)
             tagged = [pool.path(nd) for nd in pool.res_nodes[i] if pool.seg[nd] != UNTAGGED]
             new = (rnd.choice(ROOTS), rnd.choice(VOCAB))
+            listed_at = [nd for nd in nodes if pool.sub[nd] >> i & 1]
             try:
                 if op == "move" and tagged:
                     pool.move(i, rnd.choice(tagged), new)
-                elif op == "copy":
+                elif op == "link":
                     pool.add_tag(i, new)
                 elif op == "remove" and tagged:
                     pool.remove_tag(i, rnd.choice(tagged))
@@ -1006,10 +1160,14 @@ def selftest(args):
                     pool.cleanup_empty()
                 elif op == "delete_tag" and nodes:
                     pool.delete_tag(rnd.choice(nodes))
-                elif op == "copy_folder" and nodes:
-                    pool.copy_folder(rnd.choice(nodes), rnd.choice([0] + nodes))
-                elif op == "fork":
-                    pool.fork(i, new)
+                elif op == "link_folder" and nodes:
+                    pool.link_folder(rnd.choice(nodes), rnd.choice([0] + nodes))
+                elif op == "copy":
+                    pool.copy(i, new)
+                elif op == "move_listed" and listed_at:
+                    pool.move_listed(i, rnd.choice(listed_at), new)
+                elif op == "remove_listed" and listed_at:
+                    pool.remove_listed(i, rnd.choice(listed_at))
                 elif op == "restore" and pool.trash:
                     pool.restore(rnd.choice(sorted(pool.trash)))
                 else:

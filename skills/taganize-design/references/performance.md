@@ -50,6 +50,6 @@ of it:
 | Bitmap memory (direct + subtree) | ~1.7 MB | ~19 MB |
 | Rename of a node with ~2,000 members below | ~0.003 ms | — |
 
-Move, copy, folder move with merge, delete and clean-up all stayed under 1 ms. A compiled language
+Move, Link, folder move with merge, delete and clean-up all stayed under 1 ms. A compiled language
 with roaring bitmaps only widens the margin. `selftest` prints its own build and query timings on
 synthetic data, for comparing machines or implementations locally, not for reproducing this table.

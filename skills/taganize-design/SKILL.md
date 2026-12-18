@@ -1,9 +1,9 @@
 ---
 name: taganize-design
-description: Design model for organizers that keep every resource in one pool, classified only by hierarchical path tags (`a/b/c`) — implied ancestors, tree and flat views, keyword filters with exclusion, pivot/facet/health views, move/copy/rename semantics, bitmap and subtree-cache performance, and the interface agents use. Use when designing or reviewing a bookmark, note, file or media organizer that replaces folders with tags, or auditing an existing tag set.
+description: Design model for organizers that keep every resource in one pool, classified only by hierarchical path tags (`a/b/c`) — implied ancestors, compound tags, tree (direct or subtree) and keyword views, filters with exclusion, pivot/facet/health views, name checks, move/link/copy/rename semantics, bitmap and subtree-cache performance, and the interface agents use. Use when designing or reviewing a bookmark, note, file or media organizer that replaces folders with tags, or auditing an existing tag set.
 allowed-tools: Read, Grep, Glob, Bash
 metadata:
-  version: "1.1.1"
+  version: "2.0.0"
   capabilities: "guide audit"
 ---
 
@@ -18,15 +18,20 @@ metadata:
 
 ## Doctrine
 
-- **One pool.** A resource has no location. It carries path tags, and every folder is a view
+- **One pool.** A resource has no location. It carries tags, and every folder is a view
   computed from them, so a resource sits at many places at once.
-- **Ancestors are implied.** `a/b/c` answers `a` and `a/b`. The tree lists the resource only at
-  `a/b/c`, and every count is distinct.
-- **Two primary views.** Tree for browsing like folders; flat for keywords, where the same segment
-  name is the same keyword anywhere and exclusion (`tools -dev`) separates homonyms.
-- **Edits are local.** Resources point at node IDs. A move replaces one tag, a copy adds one, a
-  rename touches one node, and the last tag removed lands in the untagged inbox. Operation names
-  and gestures are suggestions; the rules fix what an edit does to tags.
+- **A compound tag is one tag.** `a/b/c` states the keywords `a`, `b`, `c` and one place in the
+  tree, and is itself a tag that people add, remove and rewrite freely; the views regroup after.
+  Every tag entered is normalized and checked (`a//b`, `-x` are refused).
+- **Ancestors are implied.** `a/b/c` answers `a` and `a/b`. By default the tree lists the resource
+  only at `a/b/c`, and every count is distinct.
+- **Two primary views.** Tree for browsing like folders, optionally listing whole subtrees; keyword
+  view for filtering, where the same segment name is the same keyword anywhere and exclusion
+  (`tools -dev`) separates homonyms.
+- **Edits are local, in two families.** Resource edits work like files: a move replaces one tag, a
+  Link adds one, a Copy makes a new resource, and the last tag removed lands in the untagged inbox.
+  Tag edits work like folders: a rename touches one node. Operation names and gestures are
+  suggestions; the rules fix what an edit does to tags.
 - **Speed comes from the representation:** interned node IDs, member bitmaps, and subtree caches
   refreshed along one ancestor chain.
 - **Agents get small calls.** Escaped path strings, one level or one operation at a time, plus a
@@ -45,12 +50,14 @@ with several checks cites `<rule>/<check>`, such as `view.health/near-duplicate`
 | `pool.identity` | SHOULD | Stable IDs; a normalized URL or content hash catches duplicates | [model](references/model.md) |
 | `path.segments` | MUST | A tag is segments joined by `/`; any number of tags per resource | [model](references/model.md) |
 | `path.escape` | MUST | `\/` and `\\` escape the delimiter, on import and in every exchange | [model](references/model.md) |
+| `path.valid` | MUST | Tags are NFC with trimmed segments; no empty segment, control character, leading `-` or `+`, `*` segment, or reserved untagged name; import reports what it changed | [model](references/model.md) |
 | `path.ancestors-implied` | MUST | `a/b/c` matches `a` and `a/b`; explicit prefix tags are redundant | [model](references/model.md) |
 | `path.facet-roots` | SHOULD | A first-segment keyword does not reappear as a later segment | [model](references/model.md) |
 | `pool.untagged-inbox` | MUST | One reserved `(untagged)` class; the last tag removed lands there | [model](references/model.md) |
 | `pool.empty-tags` | MUST | A tag may exist with no member, e.g. with only a description | [model](references/model.md) |
-| `view.primary` | MUST | Tree and flat views, both computed from the trie | [views](references/views.md) |
-| `view.leaf-placement` | MUST | The tree lists a resource only where it is tagged, never at ancestors | [views](references/views.md) |
+| `view.primary` | MUST | Tree and keyword (flat) views, both computed from the trie; the keyword list holds no compound tag | [views](references/views.md) |
+| `view.leaf-placement` | MUST | By default the tree lists a resource only where it is tagged, never at ancestors | [views](references/views.md) |
+| `view.subtree-mode` | CONSIDER | A visible switch lists every subtree member once, indirect ones marked; edits there act on every tag inside the subtree, count shown first | [views](references/views.md) |
 | `view.distinct-counts` | MUST | A count is the subtree set's size, never a sum of children | [views](references/views.md) |
 | `view.filtered-tree` | SHOULD | A filter result shown as a pruned, recounted tree | [views](references/views.md) |
 | `view.derived` | CONSIDER | Pivot, facets, saved query, crosstab, timeline | [views](references/views.md) |
@@ -59,13 +66,13 @@ with several checks cites `<rule>/<check>`, such as `view.health/near-duplicate`
 | `query.exclude` | MUST | Homonyms are narrowed by exclusion, `tools -dev` | [query](references/query.md) |
 | `query.path-terms` | CONSIDER | Rooted `a/b`, fragment `*/x/y`, OR `a\|b` | [query](references/query.md) |
 | `query.case-fold` | MUST | Matching ignores case by default; segments stored as written; a case switch is optional | [query](references/query.md) |
-| `op.move-copy` | MUST | Move replaces the source node's tag and keeps the rest; copy adds a tag | [operations](references/operations.md) |
-| `op.fork` | CONSIDER | Copy (fork) makes a new resource with the destination tag only; only for assigned IDs | [operations](references/operations.md) |
+| `op.move-copy` | MUST | Move replaces the source node's tag and keeps the rest; Link adds a tag | [operations](references/operations.md) |
+| `op.fork` | CONSIDER | Copy makes a new resource with the destination tag only; only for assigned IDs | [operations](references/operations.md) |
 | `op.delete-tag` | SHOULD | Deleting a tag removes its subtree, never a resource; counts shown first | [operations](references/operations.md) |
 | `op.delete-source` | CONSIDER | Deleting the resource is its own command, recoverable from a trash | [operations](references/operations.md) |
 | `op.node-ids` | MUST | Resources refer to node IDs; a rename touches one node | [operations](references/operations.md) |
 | `op.folder-merge` | MUST | Moving or renaming onto an existing child's exact name merges; cycles refused | [operations](references/operations.md) |
-| `op.folder-copy` | CONSIDER | Copying a folder adds tags at the same relative paths; no resource is duplicated | [operations](references/operations.md) |
+| `op.folder-copy` | CONSIDER | Link folder adds tags at the same relative paths; no resource is duplicated | [operations](references/operations.md) |
 | `op.cleanup-empty` | CONSIDER | Removing empty tags is a command, never a side effect | [operations](references/operations.md) |
 | `op.alias` | CONSIDER | A renamed node keeps its old path as an alias | [operations](references/operations.md) |
 | `perf.interning` | SHOULD | Integer node IDs, interned segments, hashed child lookup | [performance](references/performance.md) |
@@ -91,11 +98,12 @@ with several checks cites `<rule>/<check>`, such as `view.health/near-duplicate`
   checking queries against a brute-force scan and every operation against full recomputation.
   An implementation in any language can replay its hand-written cases as a yardstick.
 - **Auditing:** follow [audit](references/audit.md), for code or for a JSONL tag export.
+- **Upgrading from 1.x:** follow [migrations/v1-to-v2.md](references/migrations/v1-to-v2.md).
 
 Out of scope: storage schema, sync, and the visual design of the views (`ui-design`).
 
 ## Related skills
 
-- `ui-design`: the visual design of tree, flat and facet views.
+- `ui-design`: the visual design of tree, keyword and facet views.
 - `tui-components`: the toggle tree and list components for a terminal host.
 - `wens-dev-principles`: keyboard, list and drag behavior for the UI that hosts these views.

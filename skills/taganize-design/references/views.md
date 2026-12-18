@@ -11,16 +11,40 @@ Two primary views:
 
 - **Tree**: the tag trie as folders, with a distinct member count per node. People browse it like a
   file manager (`op.move-copy`).
-- **Flat**: every keyword with its count, plus include and exclude filters over them
-  ([query.md](query.md)). `a/b` and `b/a` both contribute the keywords `a` and `b`.
+- **Keyword view** (flat): every keyword with its count, plus include and exclude filters over them
+  ([query.md](query.md)). `a/b` and `b/a` both contribute the keywords `a` and `b`. The list shows
+  keywords only, never compound tags; the search box takes keywords and compound tags alike.
+  The list and the search box share one query: clicking a keyword adds it as an include, a
+  modifier-click adds it as an exclude, and the box shows the same terms as text.
 
 ### `view.leaf-placement` (MUST)
 
-The tree lists a resource only at the nodes it is tagged at, never again at their ancestors. A
-resource tagged `a/b/c` appears inside `a/b/c`; `a` and `a/b` include it in their counts only. A
-resource that also keeps a redundant `a` tag is listed at `a` too, because it is tagged there;
-dropping such tags on import avoids that (`path.ancestors-implied`). Zotero's experience with
-listing subcollection items in a parent shows why ([prior-art](prior-art.md#lessons)).
+By default the tree lists a resource only at the nodes it is tagged at, never again at their
+ancestors. A resource tagged `a/b/c` appears inside `a/b/c`; `a` and `a/b` include it in their
+counts only. A resource that also keeps a redundant `a` tag is listed at `a` too, because it is
+tagged there; dropping such tags on import avoids that (`path.ancestors-implied`). In this mode an
+entry listed at a node carries that node's tag, so removing or moving it there is unambiguous.
+Listing every subtree member is an optional second mode with its own edit rule
+(`view.subtree-mode`).
+
+### `view.subtree-mode` (CONSIDER)
+
+An implementation may offer a switch on the tree that lists, at a node, every member of its subtree
+instead of its direct members. When offered:
+
+- The switch state is visible, and the default stays direct members (`view.leaf-placement`).
+- Each resource is listed once, however many tags it has below the node: the list is the node's
+  subtree set, the same set its count measures (`view.distinct-counts`).
+- Members not tagged at the node itself look different (dimmed, or marked with their path relative
+  to the node), so a person sees which entries are direct.
+- Edits act on every tag the resource has inside the viewed subtree: a move replaces all of them
+  with the destination, a removal drops all of them, and the resource's other tags stay
+  (`op.move-copy`, `pool.untagged-inbox`). When that is more than one tag, the edit shows the count
+  first. A Link adds a tag and needs no source.
+
+This is how Zotero resolved the same question once it listed subcollection items in a parent
+([prior-art](prior-art.md#lessons)): without one rule for what an edit there touches, users could
+not predict it.
 
 ### `view.distinct-counts` (MUST)
 
@@ -32,13 +56,13 @@ everywhere, not only at the edges.
 ### `view.filtered-tree` (SHOULD)
 
 The tree limited to a filter's result: intersect each node's subtree set with the result, prune
-nodes with no hit, and show the recomputed counts. This is how a flat filter reads as folders.
+nodes with no hit, and show the recomputed counts. This is how a keyword filter reads as folders.
 
 ### `view.derived` (CONSIDER)
 
 | View | What it shows | Built from |
 |---|---|---|
-| Pivot | Every path containing keyword `k`, re-rooted at `k`: its merged descendants, plus the contexts `k` sits in. A folder copied to three places reads as one | Nodes carrying `k` |
+| Pivot | Every path containing keyword `k`, re-rooted at `k`: its merged descendants, plus the contexts `k` sits in. A folder linked to three places reads as one | Nodes carrying `k` |
 | Facets | For the current result, the co-occurring tags and their counts, for step-by-step narrowing | Node sets ∩ result |
 | Saved query | A named filter shown as a virtual folder | A query |
 | Crosstab | Two facet roots as rows and columns (topic × status) | Node sets pairwise |

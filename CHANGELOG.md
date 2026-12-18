@@ -430,3 +430,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   S1–S8, N1–N3 applied; nest, work, ops paragraphs; plan
   `2026-12-17-repo-guides-sync-on-touch-and-backup-ledger.md`; T38 closed, T29 to BACKLOG-done
 - docs: re-pin this repo's own `Guide:` line to repo-guides 5.2.0 (self-hosting repo, same release)
+
+### 2026-12-18
+
+- feat(taganize-design)!: 2.0.0 — tags first: a compound tag (`a/b/c`) states its keywords and one
+  tree position and is itself one tag; "flat view" becomes the keyword view (keywords only in the
+  list, keywords and compound tags in the search box, comma or space separators); new `path.valid`
+  (MUST: NFC, trimmed segments, no empty segment, control character, leading `-`/`+` or `*`
+  segment; import reports changes); `view.leaf-placement` becomes the default and new
+  `view.subtree-mode` (CONSIDER) lists subtree members with marked indirect entries and edits
+  every tag inside the subtree; operations split into resource and tag edits and renamed to file
+  meaning (Link adds a tag, Copy makes a new resource, Link folder; rule IDs unchanged);
+  `scripts/taganize.py` and its self-test follow; migration `references/migrations/v1-to-v2.md`

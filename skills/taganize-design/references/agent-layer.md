@@ -14,13 +14,13 @@ Expose these calls, each answering in a size an agent can hold:
 | List children of a node | Child segments with distinct counts and descriptions; one level, never the subtree |
 | Query | Resource IDs for a query ([query.md](query.md)), with a total and paging |
 | Facets (when facets are offered, `view.derived`) | The co-occurring tags of a result, with counts |
-| Tag operation | One operation from [operations.md](operations.md) per call: create or describe a tag, move, copy, remove, rename, move folder, merge, delete tag, and, when offered, Copy (fork), copy folder, delete source and restore |
+| Tag operation | One operation from [operations.md](operations.md) per call: create or describe a tag, move, Link, remove, rename, move folder, merge, delete tag, and, when offered, Copy, Link folder, delete source and restore. Every tag sent passes `path.valid`; a refusal names the segment at fault |
 | Health | The findings of `view.health`, each with the paths involved |
 
 One operation per call keeps every edit reviewable and lets the caller check the result before the
-next one. Move, copy, remove and rename each have a direct inverse, and deleting the clone undoes a
-Copy (fork). Merge, delete tag and delete source do not, so the interface asks a person to confirm
-them; a recoverable delete source still names what it removes. Copy folder only adds tags.
+next one. Move, Link, remove and rename each have a direct inverse, and deleting the clone undoes a
+Copy. Merge, delete tag and delete source do not, so the interface asks a person to confirm them; a
+recoverable delete source still names what it removes. Link folder only adds tags.
 
 ### `agent.path-strings` (MUST)
 
@@ -28,7 +28,8 @@ Agents send and receive escaped path strings (`path.escape`), never node IDs. ID
 change meaning across stores; a path is readable in a log and portable between tools. Read and
 query calls fold case like queries (`query.case-fold`). Operations resolve the stored spelling
 exactly; when the exact path does not exist, the call refuses and lists the case variants that do.
-Results always carry the stored spelling.
+Results always carry the stored spelling. A path string reused as a query term takes the query
+escapes too (`path.escape`); the reference core's `format_term` applies them.
 
 ### `agent.descriptions` (SHOULD)
 
@@ -41,7 +42,7 @@ choices first, instead of inventing a near-duplicate that the health view would 
 
 1. List the facet roots, then the children of the relevant ones, with their descriptions.
 2. Query `(untagged)` for the inbox.
-3. For each resource: one copy call per chosen tag. The resource leaves the untagged class on the
+3. For each resource: one Link call per chosen tag. The resource leaves the untagged class on the
    first.
 4. Read the health view and propose renames or merges as single operations for a person to
    approve.

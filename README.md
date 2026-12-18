@@ -65,7 +65,7 @@ capabilities — `init`, `audit`, `debug`, `workflow`, `guide`, and `update` (br
 - `publishing-platform-stores` (init, audit, update) — wire store submission (Microsoft Store, App Store, VS Marketplace, etc.) into a release pipeline.
 - `git-workflow` (init, workflow) — initialize a GitHub repo or Gist; commit, push, tag, and cut a release.
 - `slow-down` (guide) — early-stage ideation at the user's thinking pace, so they clarify the idea and decide in conversation.
-- `taganize-design` (guide, audit) — design model for organizers that classify one pool of resources only by path tags (tree and flat views, filters, edits, index, agent interface), with a stdlib reference core that checks the design and audits a tag export.
+- `taganize-design` (guide, audit) — design model for organizers that classify one pool of resources only by path tags (compound tags, tree and keyword views, filters, name checks, edits, index, agent interface), with a stdlib reference core that checks the design and audits a tag export.
 
 `retired/repo-docs/` is the retired predecessor of `repo-guides` (ADR 0014). It is not installed;
 its files stay read-only to resolve old `repo-docs <n>` citations

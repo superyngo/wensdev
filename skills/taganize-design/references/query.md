@@ -1,12 +1,15 @@
 # Query
 
-The filter language of the flat view, also the one agents call ([agent-layer.md](agent-layer.md)).
+The filter language of the keyword view's search box, also the one agents call
+([agent-layer.md](agent-layer.md)).
 
 ## Grammar
 
-Space-separated terms are ANDed. A term in double quotes may contain spaces. Inside a term, the
-escapes of `path.escape` apply, plus `\|` for a literal `|` and a backslash before a leading `-`,
-`+`, `*` or `(` that belongs to the name.
+Terms separated by spaces or commas are ANDed: `a b` and `a, b` are the same query. A term in
+double quotes may contain spaces and commas. Inside a term, the escapes of `path.escape` apply,
+plus `\|` for a literal `|`, `\,` for a literal comma, and a backslash before a leading `-`, `+`,
+`*` or `(` that belongs to the name. Entered names never start with `-` or `+` (`path.valid`); the
+escape remains for imported names not yet renamed.
 
 | Term | Matches |
 |---|---|
@@ -18,9 +21,9 @@ escapes of `path.escape` apply, plus `\|` for a literal `|` and a backslash befo
 | `+t` | Explicit include, same as `t` |
 | `(untagged)` | The untagged class (exact term only; it is not a keyword) |
 
-A term without `/` is always a keyword. `a/` is the rooted form of a single top-level segment: it
-matches what is tagged `a` or below, not every `a` anywhere. A rooted term with no segment (`/`)
-matches nothing.
+A term without `/` is always a keyword; a term with `/` is a compound tag, rooted unless it starts
+with `*/`. `a/` is the rooted form of a single top-level segment: it matches what is tagged `a` or
+below, not every `a` anywhere. A rooted term with no segment (`/`) matches nothing.
 
 Example: `tools -dev` is every resource under any `tools` node except those that also carry
 `dev` anywhere.
@@ -29,9 +32,9 @@ Example: `tools -dev` is every resource under any `tools` node except those that
 
 ### `query.keywords` (MUST)
 
-The flat view splits every path into keywords. The same segment name is the same keyword wherever
+The keyword view splits every path into keywords. The same segment name is the same keyword wherever
 it sits: `dev/tools` and `software/tools` both answer `tools`. Keywords are never qualified by
-position in the flat view; that is what rooted and fragment terms are for.
+position in the keyword view; that is what rooted and fragment terms are for.
 
 ### `query.exclude` (MUST)
 

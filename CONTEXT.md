@@ -43,7 +43,7 @@ shape in [`docs/reference/skill-anatomy.md`](docs/reference/skill-anatomy.md)).
 | `publishing-platform-stores` | Store submission workflows hanging off that release |
 | `git-workflow` | Repo init / Gist / commit-push-tag-release |
 | `slow-down` | Early-stage ideation at the user's pace: lead / offer / space moves, parking lot, hand-off recap |
-| `taganize-design` | Design model for one pool classified only by path tags: implied ancestors, tree/flat views, exclusion filters, local edits, bitmap index, agent calls; a stdlib reference core checks the design (`selftest`) and audits a tag export (`audit`) |
+| `taganize-design` | Design model for one pool classified only by path tags: compound tags, implied ancestors, tree (direct or subtree) and keyword views, exclusion filters, name checks, local edits (move, Link, Copy), bitmap index, agent calls; a stdlib reference core checks the design (`selftest`) and audits a tag export (`audit`) |
 
 ## Reading order
 

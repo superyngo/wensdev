@@ -34,7 +34,7 @@ out of the pool (`pool.untagged-inbox`).
 | Gap | Why | How this design handles it |
 |---|---|---|
 | Delete | "Remove from here" and "delete the resource" differ. A user who removes the last tag sees the item again in the inbox | Removing a tag never deletes (`pool.untagged-inbox`); deleting a tag removes its subtree but no resource (`op.delete-tag`); deleting the resource, when offered, is its own command and goes to a trash (`op.delete-source`) |
-| Copy | "Also file here" adds a tag to one resource; a duplicate is a second resource. Editing one instance of a tagged resource changes every instance. Copying a folder duplicates its files | Copy adds a tag (`op.move-copy`); copying a folder adds tags and duplicates nothing (`op.folder-copy`); a real duplicate is a separate command, offered only where IDs are assigned (`op.fork`) |
+| Copy | "Also file here" adds a tag to one resource; a duplicate is a second resource. Editing one instance of a tagged resource changes every instance. Copying a folder duplicates its files | Link adds a tag (`op.move-copy`); Link folder adds tags and duplicates nothing (`op.folder-copy`); Copy makes a real duplicate, offered only where IDs are assigned (`op.fork`) |
 | One item, many places | Selection, highlighting and multi-item drags meet the same resource at several nodes, each with its own source node | A move carries its source node (`op.move-copy`); the agent layer names paths, not node IDs (`agent.path-strings`) |
 | Counts | A parent's count is not the sum of its children's | Distinct counts (`view.distinct-counts`) |
 | Manual order | A folder keeps one order of its items; a resource sits in several nodes | No rule. An implementation that needs it stores a position per resource and node |
@@ -65,7 +65,7 @@ out of the pool (`pool.untagged-inbox`).
 | System | What matches | What differs | Source |
 |---|---|---|---|
 | TMSU | Tags files and mounts a virtual file system that gives other programs a tag view | Paths are queries over flat tags | [tmsu.org](https://www.tmsu.org/) |
-| Supertag | Tag-based file system; files "filtered by folders" | `/A/B/C` is the intersection of A, B and C, in any order: the flat view with include filters, not a hierarchy | [Supertag](https://amoffat.github.io/supertag/) |
+| Supertag | Tag-based file system; files "filtered by folders" | `/A/B/C` is the intersection of A, B and C, in any order: the keyword view with include filters, not a hierarchy | [Supertag](https://amoffat.github.io/supertag/) |
 | Tagsistant | Directories under `tags/` are tags; copying a file into `store/<tag>/@` tags it | Paths are tag lists closed by `@` | [tagsistant.net](http://www.tagsistant.net/) |
 | Haiku queries | A saved query reruns on open, its results are live, and it can be drilled into like a folder | Queries over indexed file attributes, not tags | [Queries](https://www.haiku-os.org/docs/userguide/en/queries.html) |
 | macOS Finder | A file or folder takes several tags; a Smart Folder lists files matching saved criteria | Tags are flat | [Tags](https://support.apple.com/guide/mac-help/tag-files-and-folders-mchlp15236/mac), [Smart Folders](https://support.apple.com/guide/mac-help/create-or-change-smart-folders-mchlp2804/mac) |
@@ -74,12 +74,13 @@ out of the pool (`pool.untagged-inbox`).
 
 ## Lessons
 
-- **List members only where they are tagged.** Zotero can show subcollection items in a parent.
-  With that on, "remove from collection" now removes from the collection and all its
+- **Listing subtree members needs its own edit rule.** Zotero can show subcollection items in a
+  parent. With that on, "remove from collection" now removes from the collection and all its
   subcollections. A forum reply gives the reason: with the earlier behavior, users could not
   predict where an item would be removed from
-  ([forum thread](https://forums.zotero.org/discussion/101537/)). `view.leaf-placement` avoids the
-  question: an item listed at a node carries that node's tag, so removing it there is unambiguous.
+  ([forum thread](https://forums.zotero.org/discussion/101537/)). `view.leaf-placement` keeps the
+  default free of the question: an item listed at a node carries that node's tag. The optional
+  `view.subtree-mode` takes Zotero's answer: an edit there acts on every tag inside the subtree.
 - **Ancestors follow from the path.** Bear's export drops the parent copy when a note also carries
   a child tag, the same result as `path.ancestors-implied`. Hydrus declares implications between
   flat tags. Path tags need no declaration, because the path already states them.
