@@ -1,6 +1,6 @@
 # Tag names: one vocabulary, dimensions as parallel prompts
-Status: Proposed
-Summary: How to name tags (one name per concept, self-explaining, atomic, no dimension or relation in the name) and how dimensions guide tagging without entering a tag; D1–D14 await the owner before the `tagname-design` skill is built.
+Status: Approved (2026-12-18)
+Summary: How to name tags (one name per concept, self-explaining, atomic, no dimension or relation in the name) and how dimensions guide tagging without entering a tag; D1–D14 approved by the owner on 2026-12-18; the `tagname-design` skill is built from them.
 
 ## Goal
 
@@ -52,24 +52,24 @@ distinct List segments, mostly Firefox and wenswiki folder names). Aggregates on
 
 ## Decisions
 
-Proposed 2026-12-18; each awaits the owner. "Proposed grade" is the rule grade the skill would use.
+Owner, 2026-12-18: all fourteen approved as proposed, with the open choices settled as written in the last column. "Grade" is the rule grade the skill uses.
 
-| # | Proposal | Proposed grade | Open choice |
+| # | Decision | Grade | Owner's choice |
 |---|---|---|---|
 | D1 | **One concept, one name.** Other spellings are aliases that resolve to the name, never second tags | MUST | — |
 | D2 | **No dimension in a name.** `windows`, not `os:windows` or `os/windows`; a namespace prefix is a finding | MUST | — |
-| D3 | **A name explains itself.** A homonym gets a qualified name for the rarer or newer sense (`go-lang`, `apple-fruit`), decided when the second sense first appears; a bare name stays the common sense | SHOULD | Qualify both senses, or only the rarer |
+| D3 | **A name explains itself.** A homonym gets a qualified name for the rarer or newer sense (`go-lang`, `apple-fruit`), decided when the second sense first appears; a bare name stays the common sense | SHOULD | Only the rarer or newer sense is qualified |
 | D4 | **Atomic by default.** Meaning comes from combining tags (`windows` + `server`); a multi-concept name only when the combination is a thing with its own identity (`windows-server` as a product) | SHOULD | — |
 | D5 | **No relation in a name.** `windows` means "has to do with Windows"; about, runs on, installed on come from other tags on the same resource. Known limit: a tag set cannot pair facts (installed on A, wanted for B) | MUST | — |
 | D6 | **Proper nouns keep their official spelling in the name's form** (brand, product, place), folded by D7 (`macos`, `proxmox-ve`) | SHOULD | — |
-| D7 | **Form:** lowercase, words joined by `-`, ASCII letters and digits | SHOULD | Allow CJK names (see D8) |
-| D8 | **Language:** English names; a display label in another language is optional vocabulary data, not a second tag. Concepts with no good English (`契稅`) | SHOULD | English + label (proposed), or CJK names allowed, or both always |
+| D7 | **Form:** lowercase, words joined by `-`, ASCII letters and digits | SHOULD | ASCII names; the CJK label lives beside them (D8) |
+| D8 | **Language:** English names, each with a display label in the owner's language (vocabulary data, never a second tag). A concept with no good English gets a descriptive English name and keeps the original in its label (`deed-tax` / `契稅`) | SHOULD | Both always: every name has an English name and a Chinese display label |
 | D9 | **Number and abbreviations:** singular nouns (`app`, not `apps`); the full word is the name and the short one an alias (`kubernetes` ← `k8s`), unless the short form is the common name (`ai`, `dns`) | SHOULD | — |
 | D10 | **State tags** (personal and time-bound: `installed`, `wishlist`, `archived`, `to-read`) are ordinary tags, written as adjectives or participles, and listed under a state dimension | SHOULD | — |
 | D11 | **No ordering or provenance noise in names:** no `00_` prefixes, `Copy of`, dates, or folder roles; sort order belongs to the organizer | MUST | — |
 | D12 | **Versions:** a version is its own tag only when it is a distinct thing to the owner (`windows-xp`); otherwise the base name | CONSIDER | — |
 | D13 | **Dimensions are parallel prompts.** Each has a card: the question, applicable resource kinds (digital, physical), example tags. A tag may answer several; a resource need not answer every dimension. Dimensions feed a tagging checklist (people and LLM taggers) and a coverage check | MUST | — |
-| D14 | **Vocabulary lifecycle:** a name is proposed, active, or deprecated; a deprecated name stays as an alias of its successor. A new dimension is added when tags cluster around a question none answers yet: it asks one question, its tags are comparable, it covers enough resources, and the owner would filter by it | SHOULD | Who may coin a name (owner only, or agents propose) |
+| D14 | **Vocabulary lifecycle:** a name is proposed, active, or deprecated; a deprecated name stays as an alias of its successor. A new dimension is added when tags cluster around a question none answers yet: it asks one question, its tags are comparable, it covers enough resources, and the owner would filter by it | SHOULD | Agents may propose a name or dimension; only the owner approves it |
 
 ## Skill shape (from the approved plan of 2026-12-18)
 
@@ -83,5 +83,5 @@ flagging variants, dimension prefixes, alias collisions and homonym suspects. Re
 
 ## Next steps
 
-1. Owner decides D1–D14 (and the open choices); this spec becomes Approved.
+1. ~~Owner decides D1–D14~~ — approved 2026-12-18.
 2. Plan and skill 1.0.0 (phase 2), then wrap-up (phase 3).

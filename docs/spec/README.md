@@ -7,7 +7,7 @@ written, never rewritten. Current behavior lives in [`../reference/`](../referen
 
 | Date | Document | Status |
 |---|---|---|
-| 2026-12-18 | [Tag names: one vocabulary, dimensions as parallel prompts](2026-12-18-tagname-concept.md) | Proposed |
+| 2026-12-18 | [Tag names: one vocabulary, dimensions as parallel prompts](2026-12-18-tagname-concept.md) | Approved |
 | 2026-12-10 | [repo-guides: VCS-optional core, init survey, work profile, capability skills](2026-12-10-repo-guides-work-profile-and-skills.md) | Approved |
 
 ## Landed

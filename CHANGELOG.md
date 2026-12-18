@@ -443,3 +443,4 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   meaning (Link adds a tag, Copy makes a new resource, Link folder; rule IDs unchanged);
   `scripts/taganize.py` and its self-test follow; migration `references/migrations/v1-to-v2.md`
 - docs(spec): tag-name concept for a new `tagname-design` skill (T39) — one name per concept, no dimension or relation in a name, dimensions as parallel tagging prompts; evidence from the wenlinks snapshot; D1–D14 proposed, awaiting the owner
+- docs(spec,plan): tag-name concept Approved by the owner (D1–D14; D3 qualify only the rarer sense, D8 English name and Chinese label always both, D14 agents propose and the owner approves); plan for `tagname-design` 1.0.0 proposed (T39)

@@ -11,6 +11,7 @@ Done rows beyond the 10 most recent move to [BACKLOG-done.md](BACKLOG-done.md).
 
 | Date | Document | Status |
 |---|---|---|
+| 2026-12-18 | [2026-12-18-tagname-design-skill.md](2026-12-18-tagname-design-skill.md) | Proposed |
 
 ## Landed
 
