@@ -10,6 +10,7 @@ is the date the row was last checked against the tree — not when it was opened
 
 | ID | Opened | Verified | Pri | Finding | Evidence | Effort | Acceptance |
 |---|---|---|---|---|---|---|---|
+| T39 | 2026-12-18 | 2026-12-18 | P2 | No skill covers how to name tags (one name per concept, no dimension or relation in a name, dimensions as parallel tagging prompts); owner approved a new `tagname-design` skill, spec first | [spec](../spec/2026-12-18-tagname-concept.md) D1–D14 | M | Spec Approved; `tagname-design` 1.0.0 passes `scripts/check_structure.py`, its audit script runs on a wenlinks tag export; spec and plan Shipped |
 
 ## Pending verification
 
