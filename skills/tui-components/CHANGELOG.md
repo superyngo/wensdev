@@ -1,5 +1,11 @@
 # Changelog — tui-components
 
+## [1.5.0] - 2026-12-21
+
+- split-panes.md §Collapse, reset, persistence: a side pane hides with a key, a double-click on its
+  divider resets the default ratio, the main pane keeps a minimum, the layout persists; three new
+  acceptance items (`wens-dev-principles ui.panes-adjustable`).
+
 ## [1.4.2] - 2026-12-17
 
 - The adopt-or-self-write rule moves from `references/ecosystem.md` to `references/catalog.md`

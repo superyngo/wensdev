@@ -134,6 +134,18 @@ a fixed number of columns (a sidebar), store that side as `Fixed(cols)` instead 
 Divider context menu: **Reset to 50/50**, **Flip orientation**, **Swap sides**. Pane context
 menu: **Split right / down**, **Close pane…** (disabled when it is the last pane), **Layout…**.
 
+## Collapse, reset, persistence
+
+Applies `wens-dev-principles ui.panes-adjustable` to side panes (tree, detail):
+
+- A key toggles each side pane (for example `Ctrl-B`); a collapsed pane keeps its ratio, so
+  showing it again restores the width. The status line or a one-cell stub says it is hidden.
+- A double-click on a divider resets its ratio: the side pane's default width, otherwise the
+  divider menu's **Reset to 50/50**. Detect it by identity and time, since a redraw happens between the clicks.
+- The main pane has its own minimum (wider than `MIN_PANE`, for example 20 columns); a drag or a
+  narrow terminal shrinks or collapses the side panes first.
+- Ratios and collapsed flags persist per device (the app's state file), keyed by pane id.
+
 ## Preset layouts (layout dialog)
 
 A modal list of presets with a live preview, as in VS Code's "Editor Layout" and omarchy's tiling
@@ -178,6 +190,9 @@ presets:
       open re-targets to the divider menu.
 - [ ] Applying Grid to 3 panes keeps ids 1–3 and adds 4. Applying Single keeps the focused pane.
 - [ ] Every preset's panes and dividers sum to the area exactly.
+- [ ] The toggle key hides the side pane and shows it again at the same width.
+- [ ] A double-click on a divider restores the default ratio.
+- [ ] After a restart, ratios and collapsed panes are as they were left.
 - [ ] 0×0, 1×1 and 24×6 render without panic.
 
 Lab ([wens-tui-lab](https://github.com/superyngo/wens-tui-lab)): `src/tile.rs` (`Node`, `split_rect`, `layout`, `ratio_at_pointer`, `Preset`),

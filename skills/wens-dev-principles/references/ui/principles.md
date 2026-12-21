@@ -28,6 +28,8 @@ that fits the stack. Heavy detail lives in the sibling references linked per pri
 | `ui.reorder-index` | MUST | Downward moves need index correction |
 | `ui.about-panel` | SHOULD | Header/version/About checklist (Help+About panel merge: CONSIDER) |
 | `ui.resize-aware` | SHOULD | Layout is resize-aware |
+| `ui.panes-adjustable` | SHOULD | Side panes resize, collapse, reset and persist |
+| `ui.truncate-not-push` | SHOULD | Long text truncates; it never pushes the layout |
 | `ui.degrade` | SHOULD | Degrade gracefully |
 | `ui.quiet-logging` | MUST | Logging never pollutes the UI |
 | `ui.i18n-upfront` | SHOULD | Plan i18n upfront |
@@ -141,6 +143,19 @@ that fits the stack. Heavy detail lives in the sibling references linked per pri
 - **`ui.resize-aware`** **[SHOULD]** Layout is resize-aware. Recompute layout/viewport on every resize; never hardcode
     dimensions. Popups obey the responsive size caps (reference in 15).
 
+- **`ui.panes-adjustable`** **[SHOULD]** Where a layout has side panes (tree, detail, inspector),
+    each one resizes and collapses. A key and a visible control hide or show it; dragging its
+    border resizes it within bounds, and a double-click on the border resets the default width.
+    The main content keeps a minimum width, whatever the panes do. The layout persists per device.
+    Fixed pane widths fail both ways: long paths need a wider tree, focused reading a narrower one.
+    Terminal implementation: `tui-components` split-panes §Collapse, reset, persistence.
+
+- **`ui.truncate-not-push`** **[SHOULD]** Long text truncates; it never pushes the layout. Text the
+    user controls (names, paths, chips, crumbs, dialog fields) ends in … inside its box and shows
+    the full text on hover or focus; it never scrolls a panel sideways or wraps a header. In a row,
+    the primary text (title) keeps a minimum width, and secondary items (tags, badges, URLs) are
+    capped and truncate first. CSS mechanics: [pointer-ui-gotchas](pointer-ui-gotchas.md) item 19.
+
 - **`ui.degrade`** **[SHOULD]** Degrade gracefully. Honor `NO_COLOR`; ASCII fallback for narrow/limited terminals;
     consistent color semantics (red danger, green success, yellow warning).
 
@@ -187,3 +202,7 @@ that fits the stack. Heavy detail lives in the sibling references linked per pri
   transition with a flag; `ui.toggle-close`'s reference item 18).
 - Reusing a truncating cell's `overflow:hidden` + `min-width:0` for the live control swapped into
   it, then blaming the control for the clipped edge (violates `ui.resize-aware`; `ui.toggle-close`'s reference item 19).
+- Fixed-width side panes with no collapse, so a deep tree clips and reading has no room
+  (violates `ui.panes-adjustable`).
+- A tag column with no cap beside a title that may shrink to zero, so many tags hide the title;
+  a long chip running past a dialog edge (violates `ui.truncate-not-push`).

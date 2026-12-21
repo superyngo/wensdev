@@ -1,5 +1,15 @@
 # Changelog — wens-dev-principles
 
+## [2.1.0] - 2026-12-21
+
+- New UI principles `ui.panes-adjustable` (SHOULD: side panes resize, collapse, reset and persist;
+  the main content keeps a minimum width) and `ui.truncate-not-push` (SHOULD: long text truncates
+  with a full-text tooltip; a row's title keeps a floor, secondary items cap first). 25 UI principles.
+- list-selection-model.md: a click on empty list space clears the selection; the cursor stays.
+- pointer-ui-gotchas.md §Trees: double-click toggles a tree row (item 20); indentation grows at
+  every depth (item 21).
+- Field evidence: one tag-organizer implementation.
+
 ## [2.0.3] - 2026-12-16
 
 - Pointer: §Overview names `taganize-design` for the data model of tag-based organizers.

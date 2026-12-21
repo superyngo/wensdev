@@ -464,3 +464,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   operation, anonymized field evidence) and four rules: `op.node-link` (SHOULD), `view.child-rows`,
   `op.undo`, `op.mixed-selection` (CONSIDER); new terms; reference core `do`, `undo`, `batch`,
   `node_view` with self-test (T40)
+- feat(wens-dev-principles): 2.1.0 — `ui.panes-adjustable` and `ui.truncate-not-push` (SHOULD),
+  empty-space click clears the selection, tree double-click and indentation items; tui-components
+  1.5.0 split-panes collapse, reset and persistence (T41)

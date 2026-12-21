@@ -5,6 +5,7 @@ recent (repo-guides `docs.backlog-archive`). Living tracker; no reading order li
 
 | ID | Finding | Closed by |
 |---|---|---|
+| T32 | The skills had no documented install path for agents other than the owner's, and an installer would also ship the retired `repo-docs` | ADR 0021: `README.md` `## Install` documents `npx skills add superyngo/wensdev` with agent ids and directories; `repo-docs` moved to `retired/repo-docs/`. Checked 2026-12-15: `npx skills add . --list` lists 10 skills; a `-g` install into a temp `HOME` lands in each agent directory |
 | T31 | The `work` profile centered on `projects/<id>/` with one `Location:` and pointer files in work folders, while real work files sit in many places | repo-guides 5.0.0; ADR 0020; plan `2026-12-11-repo-guides-5.0.0.md` |
 | T30 | The first Windows run of the `work` profile hit `python3`/fixed-minor failures in the skeleton command, OneDrive KFM ambiguity in `work.base-local`, sandbox-denied survey items, leftover placeholders, and PS 5.1 encoding defaults | repo-guides 4.5.0; audit `docs/audit/2026-12-11-repo-guides-work-windows-field-report.md` |
 | T29 | No profile fits general project work on a company machine, and repo-guides assumes git, a known toolset, and no installed skills | repo-guides 4.2.0 (VCS-optional core, survey, skill install), 4.3.0 (`work` profile), 4.4.0 (`work` MUSTs hold against user-level instructions, ADR 0019); plans `docs/plan/2026-12-10-repo-guides-4.{2,3,4}.0.md`. Acceptance narrowed by the owner 2026-12-10: spec §Phase 3 skills parked (Watching) |

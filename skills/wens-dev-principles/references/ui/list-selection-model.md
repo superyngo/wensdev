@@ -93,7 +93,10 @@ shift_range.clear()
 select_anchor = None
 ```
 
-Trigger: Esc (when there is an effective selection), or after executing a bulk action.
+Trigger: Esc (when there is an effective selection), or after executing a bulk action. With a
+pointer, a click on empty list space (below the last row, or between groups) also clears, as in
+Finder. The cursor stays where it was, so a detail panel that follows the cursor keeps its item
+instead of going blank.
 
 ### 5. Select-all-in-group (e.g. Ctrl+A)
 

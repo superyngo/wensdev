@@ -106,3 +106,11 @@ components sharing one element. Both hazards below were shipped bugs in exactly 
     cell squeezes the row. The control never shrank; its parent clipped it. Give the editing
     state its own class rather than one rule for both states: `.val.editing{ overflow:visible;
     min-width:max-content; }` — `max-content`, not a px floor, so it tracks a longer option.
+
+## Trees
+
+20. **Double-click a tree row to expand or collapse it**, as in Finder's outline view; the
+    disclosure arrow and the keys keep working. Detect the double-click by identity (item 6).
+21. **Indentation grows at every depth.** A step that stops after a few levels makes level 5 look
+    like level 4. When width runs out, scroll horizontally or narrow the step for all levels;
+    never flatten the deep ones.
