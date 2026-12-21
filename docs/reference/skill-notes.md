@@ -13,3 +13,9 @@ skill's own `docs/adr/`.
   UX advice goes in an ungraded section (`references/operations.md` §Gestures and names), and an
   audit does not check it. Owner decision of 2026-12-17; 1.1.0 applied it by replacing
   `op.drag-moves`, a MUST about the drag gesture, with `op.move-copy`, which fixes semantics only.
+- **Four interface findings became rules (2.2.0).** Owner decision of 2026-12-21, on the field
+  lessons of one bookmark manager: `op.node-link`, `op.undo` and `op.mixed-selection` fix what an
+  edit does to the pool, so they fit the rule above. `view.child-rows` is the one exception: it
+  fixes what the node view lists, not how it looks. Everything else from those lessons stays
+  ungraded in `references/interface.md`. The evidence is cited anonymized, since the skill is
+  public (ADR 0021); generic layout lessons go to `wens-dev-principles` (BACKLOG T41).

@@ -15,10 +15,11 @@ Edits come in two families, and an interface keeps them apart:
 The match is with the mental model only. Nothing here mirrors a disk; a resource still has no
 location (`pool.one-pool`).
 
-In the tree both families take file-manager gestures ([§Gestures and
-names](#gestures-and-names-guidance)). The keyword view offers resource edits only, as adding or
+In the tree both families take file-manager gestures ([interface](interface.md#gestures-and-names)). The keyword view offers resource edits only, as adding or
 removing a tag (a keyword or a compound tag) on the selected resources; it has no source node, so
-it has no move. Every tag entered is checked first (`path.valid`).
+it has no move. Every tag entered is checked first (`path.valid`). A selection may mix nodes and
+resources (`op.mixed-selection`), and every edit can be undone when the interface offers undo
+(`op.undo`).
 
 ## Resource edits
 
@@ -56,8 +57,7 @@ Move and Link are two distinct operations. A move takes a resource from one node
 replaces the tag of the node it came from and keeps every other tag, so a move always carries its
 source node. A Link adds a tag and removes none. Moving out of the untagged class is a Link, since
 the first tag takes the resource out (`pool.untagged-inbox`). The rule fixes what each operation
-does to tags; which gesture or command triggers it is guidance ([§Gestures and
-names](#gestures-and-names-guidance)).
+does to tags; which gesture or command triggers it is guidance ([interface](interface.md#gestures-and-names)).
 
 ### `op.fork` (CONSIDER)
 
@@ -118,6 +118,52 @@ a node into itself or its own subtree is refused, as is linking the root or the 
 linking into the untagged class. Linked onto its own parent, a node meets itself and nothing
 changes. Deleting the link (`op.delete-tag`) undoes it only when nothing merged.
 
+### `op.node-link` (SHOULD)
+
+A link gesture or command applied to a node (a modifier-drag, Paste as tag, "Link to…") means
+Link folder (`op.folder-copy`): the subtree gains a second place with its shape. When Link folder
+is not offered, the gesture is refused on nodes. It never falls back to adding the target's tag to
+the members: that loses the child nodes, empty nodes and descriptions, and gives every member one
+flat tag nobody asked for. Adding a tag to the members stays available as an explicit resource
+edit on a selection of them.
+
+### `op.undo` (CONSIDER)
+
+An implementation may offer undo. When offered:
+
+- Every tag edit can be undone: those with a direct inverse (move, adding or removing a tag,
+  rename, move folder without a merge) and the others too, from a snapshot taken before the edit
+  of what it touches: the tag sets of the resources involved, and the nodes with their
+  descriptions. Merge, delete tag and Link folder are undone this way.
+- One gesture is one step, however many objects it acts on: a drag of ten resources, a
+  mixed-selection batch (`op.mixed-selection`), a Link folder.
+- A step whose resources or nodes changed since, outside the undo history (another window, a
+  sync, an agent), is refused with the reason, never applied over the newer change.
+- Delete source is undone by restoring from the trash (`op.delete-source`). Whatever the undo
+  does not cover is listed, and those edits confirm first with counts, as without undo
+  (`op.delete-tag`, [agent-layer](agent-layer.md)).
+
+`Pool.do` and `Pool.undo` in the reference core snapshot the whole pool; an implementation
+snapshots only what the edit touches.
+
+### `op.mixed-selection` (CONSIDER)
+
+An implementation may let one selection hold both node rows and resources. When offered, each
+item takes its own meaning of the operation:
+
+| Operation | On a node | On a resource |
+|---|---|---|
+| Move to a node | Move folder (`op.folder-merge`) | Move from the viewed node (`op.move-copy`, `view.subtree-mode`) |
+| Link or add tag | Link folder (`op.node-link`) | Add the target's tag |
+| Remove | Delete tag (`op.delete-tag`) | Remove the tag of the viewed node |
+
+The batch runs as one edit and one undo step (`op.undo`). Every item is resolved against the state
+before the batch. A resource tag that lies inside a selected node's subtree is left to the node's
+operation, and a resource with nothing else to act on is skipped and named in the result, so no
+tag is acted on twice. If any item is refused (a cycle, a node selected inside another selected
+node, a reserved node, a resource the view does not list), the whole batch is refused, naming the
+item; nothing changes. Copy (`op.fork`) is not a mixed operation: a node has no Copy.
+
 ### `op.cleanup-empty` (CONSIDER)
 
 An implementation may offer removing every node with no member anywhere below it. It removes
@@ -131,29 +177,8 @@ notes that name the old path still resolve.
 
 ## Gestures and names (guidance)
 
-The operation names in this file and the gestures below are a starting point for an interface, not
-rules, and an audit does not grade them. What it grades is what each operation does to tags.
-
-- **Names:** the file-manager words keep their file meaning. "Copy" makes a new resource, as
-  copying a file makes a second file. "Link" puts the same resource in one more place, as a hard
-  link does; the menu entry reads "Link here", the folder form "Link folder". Avoid "Copy Link":
-  in a bookmark manager, and in a browser, it means copying the URL to the clipboard.
-- **Drag:** a plain drag moves; a Shift-drag links, with a link badge on the cursor while dragging.
-  Users meet folders first, and in a file manager a plain drag moves. Zotero chose the other
-  default ([prior-art](prior-art.md#lessons)). On Windows and GNOME, Shift-drag forces a move; the
-  surprise is harmless here, because a plain drag already moves and a Link is cheap to undo.
-- **Copy:** a menu entry, command or agent call, never a drag. It is not offered for every resource
-  (`op.fork`), and a gesture that worked only for some would surprise.
-- **Cut, Copy, Paste:** Cut remembers the source node, so Paste after Cut is a move. After Copy,
-  "Paste as Link" adds a tag; a plain Paste makes new resources (Copy), only for resources that
-  can be copied (`op.fork`). A resource cut from a keyword-view result list has no source node and
-  nothing to replace; offer Paste as Link there.
-- **Keyword list:** a click includes a keyword, Alt/Option-click excludes it, and a click on a
-  keyword already in the query removes it; on touch, a long press offers include or exclude.
-  Depth sections (`view.keyword-tiers`) get headings, with color at most as an extra cue, and
-  their colors differ from the include and exclude marks.
-- **Subtree mode:** an indirect entry looks different from a direct one, and an edit that touches
-  more than one of its tags says how many first (`view.subtree-mode`).
+Moved to [interface.md](interface.md#gestures-and-names), with the node view, drop targets,
+menus, undo and the word for each operation. None of it is graded.
 
 ## Invariants
 
@@ -163,10 +188,13 @@ After every operation:
 - no resource sits on a node that is no longer in the trie;
 - every node's subtree set equals its direct set ∪ its children's subtree sets;
 - every keyword set equals the union of the subtree sets of the nodes carrying it;
-- a deleted resource has no node.
+- a deleted resource has no node;
+- an undo leaves the pool exactly as it was before the step (`op.undo`), and a refused edit or
+  batch leaves it exactly as it was before the edit.
 
 `Pool.verify` in the reference core recomputes all of this from scratch, and the self-test runs it
 after each random operation. An implementation's tests are strongest with an equivalent check.
-Two operations add a check of their own, covered by the hand-written cases: deleting a tag leaves
+Undo and mixed selections are checked the same way: the random edits run as undo steps, some of
+them batches, with undos interleaved. Two operations add a check of their own, covered by the hand-written cases: deleting a tag leaves
 the set of live resources unchanged, and a Copy starts on exactly one node, its destination.
 Every tag a resource gains passes `path.valid` first.

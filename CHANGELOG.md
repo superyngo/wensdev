@@ -456,3 +456,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   by shallowest depth, roots first) and `view.keyword-related` (CONSIDER, selected / related /
   normal / dimmed while filtering); reference core `keyword_tiers`, `keyword_levels` with
   self-test against a linear scan
+
+### 2026-12-21
+
+- feat(taganize-design): 2.2.0 — interface guidance (`references/interface.md`, ungraded: node
+  view, crumbs and drop targets, create here, menus, Delete vs Remove, undo, one word per
+  operation, anonymized field evidence) and four rules: `op.node-link` (SHOULD), `view.child-rows`,
+  `op.undo`, `op.mixed-selection` (CONSIDER); new terms; reference core `do`, `undo`, `batch`,
+  `node_view` with self-test (T40)

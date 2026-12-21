@@ -26,6 +26,7 @@ Run: uv run --no-python-downloads scripts/taganize.py selftest
 """
 
 import argparse
+import copy
 import json
 import os
 import random
@@ -202,6 +203,7 @@ class Pool:
         self.trash = {}  # deleted resource -> the nodes it had (op.delete-source)
         self.fwd = {}  # merged node -> the node that absorbed it, so restore can follow merges
         self.copied_from = {}  # Copy (new resource) -> source resource (op.fork)
+        self.steps = []  # undo steps (op.undo): (state before, state after)
         self.rebuild()
 
     # structure -------------------------------------------------------------
@@ -369,6 +371,102 @@ class Pool:
                    else "related" if k in rel else "normal")
             out[k] = (lvl, n)
         return out
+
+    # undo (op.undo) and selections (op.mixed-selection) ----------------------
+    STATE = ("n", "parent", "seg", "children", "direct", "sub", "by_key", "kw", "res_nodes", "alive",
+             "trash", "fwd", "copied_from")
+
+    def _state(self):
+        return copy.deepcopy({k: getattr(self, k) for k in self.STATE})
+
+    def _load(self, st):
+        for k, v in copy.deepcopy(st).items():
+            setattr(self, k, v)
+
+    def do(self, fn, *args):
+        """One gesture = one undo step. A refusal leaves no half edit: the state before is put
+        back and the error re-raised. The core snapshots the whole pool; an implementation
+        snapshots what the operation touches (resource tag sets, nodes, descriptions)."""
+        before = self._state()
+        try:
+            out = fn(*args)
+        except Exception:
+            self._load(before)
+            raise
+        self.steps.append((before, self._state()))
+        return out
+
+    def undo(self):
+        """Undo the newest step. Refused when the pool changed since that step outside the undo
+        history (another client, an agent): undoing would overwrite the newer change. The core
+        compares the whole pool; an implementation may compare only what the step touched."""
+        if not self.steps:
+            raise ValueError("nothing to undo")
+        before, after = self.steps[-1]
+        if self._state() != after:
+            raise ValueError("the pool changed since this step; undo refused")
+        self.steps.pop()
+        self._load(before)
+
+    def node_view(self, nd, subtree=False):
+        """What the tree lists inside a node (view.child-rows): child node rows first, by name,
+        then members. Child rows are not members and are not counted as members."""
+        rows = sorted((c for c in self.children[nd].values() if not self._reserved(c)),
+                      key=lambda c: (self.fold(self.seg[c]), self.seg[c]))
+        return rows, sorted(bits(self.listed(nd, subtree)))
+
+    def batch(self, op, nodes, resources, at, dst=None, subtree=False):
+        """A mixed selection made in the node view of `at` (op.mixed-selection): nodes take the
+        node meaning of `op`, resources the resource meaning, as one undo step.
+
+        op: "move" (node: move folder; resource: move from `at`), "link" (node: Link folder,
+        op.node-link; resource: add the tag of `dst`), "remove" (node: delete tag; resource:
+        remove its tag at `at`). In subtree mode a resource acts on every tag inside `at`.
+        Every selected item is resolved against the state before the batch. A resource tag
+        inside a selected node's subtree is left to the node operation and reported in
+        `skipped`. A node selected inside another selected node, or any other refusal, refuses
+        the whole batch."""
+        if op not in ("move", "link", "remove") or (op != "remove") == (dst is None):
+            raise ValueError("bad batch")
+        if any(a != b and self._inside(a, b) for a in nodes for b in nodes):
+            raise ValueError("a selected node is inside another selected node")
+
+        def run():
+            under = lambda x: any(self._inside(x, n) for n in nodes)
+            plan, skipped = [], []
+            for i in resources:
+                src = self.tags_within(i, at) if subtree else [at] * (at in self.res_nodes[i])
+                if not src:
+                    raise KeyError(f"resource {i} is not listed at {format_path(self.path(at))}")
+                keep = [x for x in src if not under(x)]
+                (plan.append((i, keep)) if keep else skipped.append(i))
+            for i, src in plan:
+                if op == "link":
+                    self.add_tag(i, self.path(dst))
+                    continue
+                if op == "move":
+                    self.add_tag(i, self.path(dst))
+                for x in src:
+                    if x != dst and x in self.res_nodes[i]:
+                        self._unlink(i, x)
+                if not self.res_nodes[i]:
+                    self._link(i, self._ensure((UNTAGGED,)))
+            for n in nodes:
+                if op == "move":
+                    self.reparent(n, dst)
+                elif op == "link":
+                    self.link_folder(n, dst)
+                else:
+                    self.delete_tag(n)
+            return skipped
+
+        return self.do(run)
+
+    def _inside(self, x, nd):
+        """True when node x is nd or below it."""
+        while x > 0 and x != nd:
+            x = self.parent[x]
+        return x == nd
 
     # operations ------------------------------------------------------------
     def _link(self, i, nd):
@@ -1199,6 +1297,48 @@ def check_known():
                                                    "topic/status/old", "a/b/c/d", "z"}, "health: single-member"
     assert f["view.health/over-deep"] == ["a/b/c/d"] and f["pool.empty-tags"] == [], "health: depth, empty"
     assert num["untagged"] == 0 and num["facet_roots"] == 6, "health: numbers"
+    # node view, mixed selection, undo (view.child-rows, op.mixed-selection, op.node-link, op.undo)
+    u = Pool([[("a",)], [("a", "b")], [("a", "b", "c")], [("k",)], [("a",), ("a", "c")]])
+    ids = lambda q, pool=u: set(bits(pool.query(q)))
+    a, ab, ac, k = u.find(("a",)), u.find(("a", "b")), u.find(("a", "c")), u.find(("k",))
+    assert u.node_view(a) == ([ab, ac], [0, 4]), "child rows first, then direct members"
+    assert u.node_view(a, subtree=True)[1] == [0, 1, 2, 4], "subtree mode lists every member once"
+    start = u._state()
+    assert u.batch("move", [ab], [0], a, k) == [] and ids("k/b/c") == {2} and ids("k") == {0, 2, 1, 3}, \
+        "batch move: the node moves as a folder, the resource moves from the node view"
+    assert 0 not in ids("a") and ids("a") == {4}, "the moved resource left a, the rest stayed"
+    u.undo()
+    assert u._state() == start and ids("a/b/c") == {2}, "one undo step restores the whole batch"
+    assert u.batch("link", [ab], [4], a, k) == [] and ids("k/b") == {1, 2} and ids("a/b") == {1, 2}, \
+        "a link on a node is Link folder: the subtree's shape under the target, source kept"
+    assert u.res_nodes[1] == {ab, u.find(("k", "b"))} and k not in u.res_nodes[1], \
+        "node link never flattens into giving members the target tag"
+    assert 4 in ids("k") and 4 in ids("a"), "the resource in the batch gained the target tag"
+    u.undo()
+    assert u.batch("remove", [ac], [0, 4], a, subtree=True) == [] and ids(UNTAGGED) == {0, 4}, \
+        "subtree remove: a tag under a selected node is left to the node; nothing else remains"
+    u.undo()
+    assert u.batch("remove", [ab], [2], a, subtree=True) == [2] and ids(UNTAGGED) == {1, 2}, \
+        "a resource whose every tag sits under a selected node is skipped and reported"
+    u.undo()
+    assert u._state() == start, "undo restores the exact state"
+    for bad in [lambda: u.batch("move", [a, ab], [], 0, k), lambda: u.batch("move", [ab], [3], a, k),
+                lambda: u.batch("move", [ab], [0], a, ab)]:
+        try:
+            bad()
+            raise AssertionError("bad batch accepted")
+        except (ValueError, KeyError):
+            pass
+    assert u._state() == start and u.steps == [], "a refused batch leaves no half edit and no step"
+    u.do(u.add_tag, 3, ("z",))
+    u.add_tag(3, ("y",))  # a change outside the undo history (another client)
+    try:
+        u.undo()
+        raise AssertionError("undo overwrote a newer change")
+    except ValueError:
+        pass
+    assert 3 in ids("y") and 3 in ids("z"), "a refused undo changes nothing"
+    u.verify()
 
 
 
@@ -1227,7 +1367,7 @@ def selftest(args):
             stats["queries"] += 1
         assert pool.keyword_tiers() == brute.tiers(), "tiers mismatch"
         ops = ["move", "link", "remove", "rename", "reparent", "merge", "delete", "cleanup",
-               "delete_tag", "link_folder", "copy", "restore", "move_listed", "remove_listed"]
+               "delete_tag", "link_folder", "copy", "restore", "move_listed", "remove_listed", "batch", "undo"]
         for step in range(args.ops):
             op = rnd.choice(ops)
             live = [i for i in range(pool.n) if pool.alive >> i & 1]
@@ -1236,7 +1376,7 @@ def selftest(args):
             tagged = [pool.path(nd) for nd in pool.res_nodes[i] if pool.seg[nd] != UNTAGGED]
             new = (rnd.choice(ROOTS), rnd.choice(VOCAB))
             listed_at = [nd for nd in nodes if pool.sub[nd] >> i & 1]
-            try:
+            def act():
                 if op == "move" and tagged:
                     pool.move(i, rnd.choice(tagged), new)
                 elif op == "link":
@@ -1265,10 +1405,36 @@ def selftest(args):
                     pool.remove_listed(i, rnd.choice(listed_at))
                 elif op == "restore" and pool.trash:
                     pool.restore(rnd.choice(sorted(pool.trash)))
+                elif op == "batch" and nodes:
+                    at = rnd.choice(nodes)
+                    kids = list(pool.children[at].values())
+                    sel = rnd.sample(kids, min(len(kids), 2))
+                    res = sorted(bits(pool.listed(at, sub := rnd.random() < 0.5)))[:3]
+                    kind = rnd.choice(["move", "link", "remove"])
+                    pool.batch(kind, sel, res, at, None if kind == "remove" else rnd.choice(nodes), sub)
+                    return "step"
                 else:
-                    continue
-            except ValueError:
+                    return None
+                return "op"
+
+            if op == "undo" and pool.steps:
+                pool.undo()
+                pool.verify()
+                brute = Brute(pool)
+                for q in gen_queries(pool, rnd, 5):
+                    assert pool.query(q) == brute.query(q), f"query mismatch after undo: {q}"
+                stats["undo"] += 1
+                continue
+            before = pool._state()
+            try:
+                kind = pool.do(act)
+            except (ValueError, KeyError):
+                assert pool._state() == before, f"refused {op} left a half edit"
                 stats["refused"] += 1  # cycles and reserved nodes are refused by design
+                continue
+            if kind != "op":
+                pool.steps.pop()  # no edit, or the batch already recorded its own step
+            if kind is None:
                 continue
             pool.verify()
             stats[op] += 1

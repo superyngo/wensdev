@@ -16,7 +16,7 @@ Two primary views:
   keywords only, never compound tags; the search box takes keywords and compound tags alike.
   The list and the search box share one query: picking a keyword in the list adds it as an
   include or an exclude, picking one already in the query removes it, and the box shows the same
-  terms as text (gestures: [operations.md](operations.md#gestures-and-names-guidance)).
+  terms as text (gestures: [interface](interface.md#gestures-and-names)).
   Ordering the list by depth (`view.keyword-tiers`) and highlighting related keywords while a
   filter is on (`view.keyword-related`) are optional.
 
@@ -29,6 +29,16 @@ tagged there; dropping such tags on import avoids that (`path.ancestors-implied`
 entry listed at a node carries that node's tag, so removing or moving it there is unambiguous.
 Listing every subtree member is an optional second mode with its own edit rule
 (`view.subtree-mode`).
+
+### `view.child-rows` (CONSIDER)
+
+An implementation may list child nodes inside a node's list, as a folder lists its subfolders.
+When it does, the node view in direct mode lists the child node rows first, then the members. A
+child row opens the child; it is not a member, takes no member count, and its edits are tag edits
+(`op.mixed-selection` when selected with resources). Without child rows, the tree beside the list
+is the only way down, and the list reads as a folder with its subfolders missing. `Pool.node_view`
+returns both parts. It is the one interface rule graded here because it fixes what the view lists,
+not how it looks ([interface](interface.md)).
 
 ### `view.subtree-mode` (CONSIDER)
 
@@ -57,7 +67,7 @@ segments, and so on. A keyword found at several positions is listed once, in its
 section; `tools` in `dev/tools` and `a/b/tools` sits with the second segments. Sections come from
 every tag in the trie, empty tags included (`pool.empty-tags`), so a keyword keeps its place while
 filters change; only the counts follow the current result. A section is told apart by more than
-color (guidance: [operations.md](operations.md#gestures-and-names-guidance)).
+color (guidance: [interface](interface.md#gestures-and-names)).
 
 ### `view.keyword-related` (CONSIDER)
 

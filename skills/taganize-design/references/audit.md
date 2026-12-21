@@ -29,6 +29,10 @@ For each rule ID, find the code that decides it and run its probe. Evidence is a
 | Copy a resource with an assigned ID, then one whose ID comes from its URL or hash | `op.fork` |
 | Delete a resource, merge or delete one of its nodes, then restore it | `op.delete-source` |
 | Link a folder onto a target that has a child of the same name; then link a folder into its own child | `op.folder-copy` |
+| Link a node with child nodes, an empty node and a description onto another node (drag with the modifier, paste, menu); if Link folder is not offered, try the same gesture | `op.node-link` |
+| Open a node with children in direct mode: are child rows listed before members, and left out of the member count? | `view.child-rows` |
+| If undo exists: merge two nodes and undo; delete a tag and undo; drag several resources and undo once; change a resource elsewhere, then undo an earlier edit to it | `op.undo` |
+| If a selection can hold nodes and resources: move, link and remove one of each; in subtree mode, select a node and a resource tagged inside it; include a node cycle | `op.mixed-selection` |
 | Rename a node with many members; check that resources were not rewritten one by one | `op.node-ids`, `perf.interning` |
 | Move a folder onto a sibling with the same name; move `x/x` to the top level where `x` exists; move a folder under its own child | `op.folder-merge` |
 | Call an operation with a case variant of a stored path | `agent.path-strings` |
@@ -39,7 +43,8 @@ For each rule ID, find the code that decides it and run its probe. Evidence is a
 
 To check behavior, replay the hand-written cases in `check_known` from `scripts/taganize.py`
 against the implementation; an equivalent of `Pool.verify` run after every operation in its tests
-is the strongest evidence for the `op.*` rules.
+is the strongest evidence for the `op.*` rules. A data audit cannot see `op.node-link`,
+`view.child-rows`, `op.undo` or `op.mixed-selection`; they are settled by the probes above only.
 
 ## Data audit
 

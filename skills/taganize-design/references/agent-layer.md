@@ -19,8 +19,10 @@ Expose these calls, each answering in a size an agent can hold:
 
 One operation per call keeps every edit reviewable and lets the caller check the result before the
 next one. Move, Link, remove and rename each have a direct inverse, and deleting the clone undoes a
-Copy. Merge, delete tag and delete source do not, so the interface asks a person to confirm them; a
-recoverable delete source still names what it removes. Link folder only adds tags.
+Copy. Merge, delete tag and delete source do not, so the interface asks a person to confirm them,
+unless it offers undo for them (`op.undo`: a snapshot, refused over a newer change); a recoverable
+delete source still names what it removes. Link folder only adds tags. An undo call, when offered,
+undoes one step and reports a refusal with its reason.
 
 ### `agent.path-strings` (MUST)
 

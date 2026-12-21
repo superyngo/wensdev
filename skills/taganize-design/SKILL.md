@@ -1,9 +1,9 @@
 ---
 name: taganize-design
-description: Design model for organizers that keep every resource in one pool, classified only by hierarchical path tags (`a/b/c`) — implied ancestors, compound tags, tree (direct or subtree) and keyword views, filters with exclusion, pivot/facet/health views, name checks, move/link/copy/rename semantics, bitmap and subtree-cache performance, and the interface agents use. Use when designing or reviewing a bookmark, note, file or media organizer that replaces folders with tags, or auditing an existing tag set.
+description: Design model for organizers that keep every resource in one pool, classified only by hierarchical path tags (`a/b/c`) — implied ancestors, compound tags, tree (direct or subtree) and keyword views, filters with exclusion, pivot/facet/health views, name checks, move/link/copy/rename semantics, mixed selections, undo, folder-like interface guidance, bitmap and subtree-cache performance, and agent calls. Use when designing or reviewing a bookmark, note, file or media organizer that replaces folders with tags, or auditing an existing tag set.
 allowed-tools: Read, Grep, Glob, Bash
 metadata:
-  version: "2.1.0"
+  version: "2.2.0"
   capabilities: "guide audit"
 ---
 
@@ -33,6 +33,10 @@ metadata:
   Link adds one, a Copy makes a new resource, and the last tag removed lands in the untagged inbox.
   Tag edits work like folders: a rename touches one node. Operation names and gestures are
   suggestions; the rules fix what an edit does to tags.
+- **The tree feels like folders, the keyword view like a query.** Where a folder habit fits, the
+  tree keeps it (child rows, clickable crumbs, drops, create where you are); where the model
+  differs, a different word says so (Add tag, Remove, Delete, Take out). With undo, one gesture
+  is one step; a selection may mix nodes and resources.
 - **Speed comes from the representation:** interned node IDs, member bitmaps, and subtree caches
   refreshed along one ancestor chain.
 - **Agents get small calls.** Escaped path strings, one level or one operation at a time, plus a
@@ -58,6 +62,7 @@ with several checks cites `<rule>/<check>`, such as `view.health/near-duplicate`
 | `pool.empty-tags` | MUST | A tag may exist with no member, e.g. with only a description | [model](references/model.md) |
 | `view.primary` | MUST | Tree and keyword (flat) views, both computed from the trie; the keyword list holds no compound tag | [views](references/views.md) |
 | `view.leaf-placement` | MUST | By default the tree lists a resource only where it is tagged, never at ancestors | [views](references/views.md) |
+| `view.child-rows` | CONSIDER | A node view lists child node rows first, then members; rows are not members | [views](references/views.md) |
 | `view.subtree-mode` | CONSIDER | A visible switch lists every subtree member once, indirect ones marked; edits there act on every tag inside the subtree, count shown first | [views](references/views.md) |
 | `view.keyword-tiers` | CONSIDER | The keyword list in sections by shallowest segment position, roots first, stable while filtering | [views](references/views.md) |
 | `view.keyword-related` | CONSIDER | While filtering: selected, related (shares a path with an include), normal, dimmed (count 0) | [views](references/views.md) |
@@ -76,6 +81,9 @@ with several checks cites `<rule>/<check>`, such as `view.health/near-duplicate`
 | `op.node-ids` | MUST | Resources refer to node IDs; a rename touches one node | [operations](references/operations.md) |
 | `op.folder-merge` | MUST | Moving or renaming onto an existing child's exact name merges; cycles refused | [operations](references/operations.md) |
 | `op.folder-copy` | CONSIDER | Link folder adds tags at the same relative paths; no resource is duplicated | [operations](references/operations.md) |
+| `op.node-link` | SHOULD | A link gesture on a node is Link folder, or refused; never the target tag on every member | [operations](references/operations.md) |
+| `op.undo` | CONSIDER | Every tag edit undoable, by snapshot where no inverse; one gesture one step; refused over a newer change | [operations](references/operations.md) |
+| `op.mixed-selection` | CONSIDER | Nodes and resources in one selection, each with its own meaning, one batch and one step | [operations](references/operations.md) |
 | `op.cleanup-empty` | CONSIDER | Removing empty tags is a command, never a side effect | [operations](references/operations.md) |
 | `op.alias` | CONSIDER | A renamed node keeps its old path as an alias | [operations](references/operations.md) |
 | `perf.interning` | SHOULD | Integer node IDs, interned segments, hashed child lookup | [performance](references/performance.md) |
@@ -91,11 +99,13 @@ with several checks cites `<rule>/<check>`, such as `view.health/near-duplicate`
 - **Designing:** read [model](references/model.md), then [views](references/views.md),
   [query](references/query.md) and [operations](references/operations.md). Read
   [performance](references/performance.md) when choosing storage and the index, and
-  [agent-layer](references/agent-layer.md) when exposing the pool to agents. Read
+  [agent-layer](references/agent-layer.md) when exposing the pool to agents, and
+  [interface](references/interface.md) (ungraded) when building the screens. Read
   [prior-art](references/prior-art.md) for where a tag tree matches folders, where it cannot, and
   which systems did this before.
 - **Checking a design:** the design lives in the references. `scripts/taganize.py` (standard
-  library, Python 3.10 or later; class `Pool`: trie, bitmaps, queries, every operation, `verify`)
+  library, Python 3.10 or later; class `Pool`: trie, bitmaps, queries, every operation, mixed
+  batches, undo, `verify`)
   is an executable check of it, not code to ship:
   `uv run --no-python-downloads scripts/taganize.py selftest` shows the rules hold together by
   checking queries against a brute-force scan and every operation against full recomputation.
@@ -103,7 +113,8 @@ with several checks cites `<rule>/<check>`, such as `view.health/near-duplicate`
 - **Auditing:** follow [audit](references/audit.md), for code or for a JSONL tag export.
 - **Upgrading from 1.x:** follow [migrations/v1-to-v2.md](references/migrations/v1-to-v2.md).
 
-Out of scope: storage schema, sync, and the visual design of the views (`ui-design`).
+Out of scope: storage schema, sync, the visual design of the views (`ui-design`), and generic
+layout such as panes and truncation (`wens-dev-principles`).
 
 ## Related skills
 

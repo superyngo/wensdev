@@ -40,6 +40,18 @@ out of the pool (`pool.untagged-inbox`).
 | Manual order | A folder keeps one order of its items; a resource sits in several nodes | No rule. An implementation that needs it stores a position per resource and node |
 | Name collisions | A folder refuses two items with one name; a tag does not care | Resources have IDs; duplicates are an identity check (`pool.identity`) |
 
+## File-manager conventions
+
+The interface guidance ([interface](interface.md)) borrows these from macOS Finder, checked
+2026-12-21 against [Mac keyboard shortcuts](https://support.apple.com/en-us/102650) and
+[Get file, folder, and disk information](https://support.apple.com/guide/mac-help/get-file-folder-and-disk-information-on-mac-mchlp1774/mac):
+
+| Convention | Finder | Here |
+|---|---|---|
+| Deleting an item has its own key | Command-Delete moves the selected item to the Trash | Delete source on Cmd/Ctrl-Delete, to the trash; the plain key removes a tag |
+| New folder where you are | Shift-Command-N creates a new folder in the Finder | Create defaults to the current node |
+| The path is a row of clickable folders | View > Show Path Bar (Option-Command-P); clicking a folder in the path bar shows its contents | The ancestor trail as clickable crumbs, also drop targets |
+
 ## Prior art
 
 ### Tag views edited like folders
@@ -87,6 +99,9 @@ out of the pool (`pool.untagged-inbox`).
 - **The drag default is a choice.** Zotero adds on a plain drag; this design suggests a move
   (`op.move-copy`), because users meet folders first. Either way, the other action sits on a
   modifier.
+- **A folder gesture on a node acts on the whole folder.** In one bookmark manager built on this
+  model (2026-12, [interface](interface.md#field-evidence)), a link gesture on a node that tagged
+  the members instead lost the subtree's shape; `op.node-link` now refuses that fallback.
 - **Deleting needs a name per meaning.** Gmail's IMAP setting for the last visible folder and
   POSIX link counts both show that "delete" over many names needs a rule for the last name.
   Here the last tag goes to `(untagged)`, and deleting the resource, when offered, is a separate

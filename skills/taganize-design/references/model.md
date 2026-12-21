@@ -12,11 +12,21 @@ The data model every other reference builds on: one pool, tags that are paths, a
 | **Compound tag** | A tag of two or more segments, `a/b/c`. It states its keywords and one place in the tree, and is itself one tag |
 | **Segment** | One name between delimiters, stored as written after normalization (`path.valid`) |
 | **Node** | One position in the tag trie (the path `a/b` is one node), addressed internally by an ID |
-| **Keyword** | A segment as the keyword view lists and filters it, wherever it sits in a path. An interface may simply call keywords tags |
+| **Keyword** | A segment as the keyword view lists and filters it, wherever it sits in a path. An interface names it with one word of its own ([interface](interface.md#words)) |
 | **Facet root** | Any first segment of a path, best used as a dimension: `topic/`, `type/`, `status/`, `source/` |
 | **Untagged class** | The single reserved class holding every resource with no tag; the inbox |
 | **Direct members** | Resources tagged exactly at a node |
 | **Subtree members** | Direct members of a node and of every node below it |
+| **Child node** | A node directly below another; its folder counterpart is a subfolder |
+| **Current node** | The node whose list the tree view shows; the default parent of Create |
+| **Node view** | The list shown for the current node: child node rows, then members (`view.child-rows`) |
+| **Node row** | A child node as one line in the node view. It opens the child and is not a member |
+| **Ancestor trail** | The current node's ancestors from the root, shown as clickable crumbs |
+| **Mixed selection** | A selection holding node rows and resources together (`op.mixed-selection`) |
+| **Undo step** | What one gesture changed, undone as one (`op.undo`) |
+
+Interface words for these concepts (Add tag, Remove, Delete, Take out, Browse) are guidance:
+[interface.md](interface.md#words).
 
 ## Rules
 

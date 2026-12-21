@@ -1,5 +1,25 @@
 # Changelog — taganize-design
 
+## [2.2.0] - 2026-12-21
+
+- Interface guidance in a new ungraded `references/interface.md`: the three layers (semantic core;
+  tree as folders, keyword view as a query; machine surfaces), where folder parity breaks on
+  purpose, the node view, crumbs and drop targets, create where you are, one menu per object,
+  Delete vs Remove keys, undo and confirmation, one word per operation (resources: Add tag; nodes:
+  Link folder; Remove / Delete / Take out / Browse), and field evidence from one implementation.
+  operations.md §Gestures and names moved there; its suggested words change from "Link here" and
+  "Paste as Link" to "Add tag here" and "Paste as tag".
+- New rules: `op.node-link` (SHOULD: a link gesture on a node is Link folder, or refused; never
+  the target tag on every member), `view.child-rows` (CONSIDER: child node rows first, not
+  members), `op.undo` (CONSIDER: every tag edit undoable, snapshot where no inverse, one gesture
+  one step, refused over a newer change), `op.mixed-selection` (CONSIDER: nodes and resources in
+  one selection, each with its own meaning, one batch and one step). 42 rule IDs.
+- model.md Terms: child node, current node, node view, node row, ancestor trail, mixed selection,
+  undo step. agent-layer.md: confirm, or undo by snapshot. prior-art.md: Finder conventions.
+- `scripts/taganize.py`: `Pool.do`, `Pool.undo`, `Pool.batch`, `Pool.node_view`; the self-test
+  runs every random edit as an undo step, with batches and undos interleaved, and checks that a
+  refused edit leaves no half edit.
+
 ## [2.1.0] - 2026-12-19
 
 - Keyword view: picking a selected keyword removes it; suggested gestures (click includes,
