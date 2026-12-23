@@ -477,3 +477,5 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - feat(wens-dev-principles): 2.3.0 — `cli.error-shows-valid` and `ui.error-shows-valid` (MUST): an error the user caused says what is valid and what to do next (T44)
 - feat(wens-dev-principles): 2.4.0 — typed text, unasked dialogs, key targets, regression and flaky tests, shipping the tested build, writes that waited: 11 new principles and `references/ui/typed-text.md` (T45)
 - feat(taganize-design): 2.3.0 — `view.saved-query`, `op.node-rows-only`, and `references/hosted-backends.md` for services that store only tag strings (T46)
+- feat(create-release-workflow): 1.2.0 — the publish job fetches the tag again before reading its notes (`references/release-notes.md`, artifact `release` v2), so the Release page no longer shows the commit message (T47)
+- feat(git-workflow): 1.1.0 — tags keep `#` headings, and an auto-release ends with a check of the published page (T47)

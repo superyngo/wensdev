@@ -4,7 +4,7 @@ description: Use when generating a GitHub Actions release workflow (.github/work
 allowed-tools: Read, Write, Edit, Bash, Grep, Glob, AskUserQuestion
 argument-hint: "[init|audit|update]"
 metadata:
-  version: "1.1.1"
+  version: "1.2.0"
   capabilities: "init audit update debug"
 ---
 
@@ -137,7 +137,9 @@ a same-OS CI workflow as a sufficient gate for a build step that also runs cross
 ## Release Metadata
 
 - **Trigger:** push tags matching `v*.*.*`
-- **Body:** annotated tag message as preamble + `generate_release_notes: true`
+- **Body:** annotated tag message as preamble + `generate_release_notes: true`. The publish job
+  MUST fetch the tag again before reading the message, or the page can show the commit message;
+  emit the step in [references/release-notes.md](references/release-notes.md)
 - `draft: false`, `prerelease: false`
 - Windows legs present → the release body carries a **VirusTotal** section (see below)
 
@@ -186,9 +188,17 @@ partial release ever gets published. This makes failures cheap to fix forward:
   of cutting `vX.Y.(Z+1)` for a build-only fix:
   ```bash
   git tag -d vX.Y.Z && git push origin :refs/tags/vX.Y.Z
-  git tag -a vX.Y.Z -m "..." && git push origin main && git push origin vX.Y.Z
+  git tag -a vX.Y.Z --cleanup=whitespace -F <notes-file>
+  git push origin main && git push origin vX.Y.Z
   ```
+  Save the old tag's message to `<notes-file>` before deleting the tag
+  (`git tag -l --format='%(contents)' vX.Y.Z`). Without `--cleanup=whitespace`, git drops
+  every line that starts with `#`, headings included.
   Never move a tag that a `gh release view` confirms already has published assets.
+- **Green run, wrong text on the Release page:** the publish job read the commit message
+  instead of the tag's ([references/release-notes.md](references/release-notes.md)). Correct the
+  page with `gh release edit vX.Y.Z --notes-file <notes-file>` (it replaces the whole body, so keep
+  the text the workflow added) and fix the workflow for the next release; the tag does not move.
 - **Don't move the tag for a downstream-only fix.** If the Release build/publish itself
   succeeded and only a *store* publish step failed on something unrelated to the built
   binaries (e.g. a version file the store publisher checks but the Rust build never touches),
@@ -204,7 +214,7 @@ Emit the complete YAML file. No truncation, no placeholders left unresolved — 
 The first line is the artifact marker, stamped with this skill's `metadata.version`:
 
 ```yaml
-# create-release-workflow template release v1 @<version>
+# create-release-workflow template release v2 @<version>
 ```
 
 ## Audit
@@ -224,6 +234,8 @@ target is `.github/workflows/release.yml`, or whichever workflow the `v*.*.*` ta
 - [ ] Windows legs present: a repo-root `.gitattributes` with `* text=auto eol=lf`, and the
       VirusTotal step guarded by `env.VT_API_KEY != ''`, with `environment:` when the key is an
       environment secret and the links spliced into `body:` (§VirusTotal Scan).
+- [ ] The publish job fetches the tag again before it reads the tag's message, or its
+      `actions/checkout` is v6.0.2 or later (§Release Metadata).
 - [ ] Artifacts are named per §Release Artifacts, and `SHA256SUMS` is emitted.
 - [ ] `dtolnay/rust-toolchain@stable` and `softprops/action-gh-release@v3`.
 
@@ -241,5 +253,5 @@ file.
    re-ask what it already shows.
 4. Show each change as a hunk the owner accepts or skips. The owner's own jobs, steps, and env
    survive.
-5. Stamp line 1 `# create-release-workflow template release v1 @<version>`. Commit once with
+5. Stamp line 1 `# create-release-workflow template release v2 @<version>`. Commit once with
    explicit paths, naming skipped hunks in the body.

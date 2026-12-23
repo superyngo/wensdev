@@ -4,7 +4,7 @@ description: Use when initializing a GitHub repository or Gist for the current d
 argument-hint: "[init|gist|release] [version]"
 allowed-tools: Read, Write, Edit, Bash, Grep, Glob, AskUserQuestion, mcp__github__create_pull_request, mcp__github__list_tags, mcp__github__get_latest_release
 metadata:
-  version: "1.0.1"
+  version: "1.1.0"
   capabilities: "init workflow"
 ---
 
@@ -246,26 +246,39 @@ Show last version + change summary + suggested version, then ask:
    - from feat: / refactor:,chore: / fix: / docs: commits
    ```
 4. **README.md** — update the version badge or references if present.
-5. **Commit and tag**:
+5. **Commit and tag** — write the notes to a file outside the repo first (`Release vX.Y.Z`, a
+   blank line, then the version's CHANGELOG entries); steps 7 and 8 use the same file:
    ```bash
    git add -A
    git commit -m "chore: release vX.Y.Z"
-   git tag -a vX.Y.Z -m "Release vX.Y.Z
-
-   <release notes>"
+   git tag -a vX.Y.Z --cleanup=whitespace -F <notes-file>
    ```
+   Without `--cleanup=whitespace`, git drops every line that starts with `#`, so headings such
+   as `### Added` vanish from the tag.
 6. **Push**: `git push origin $BRANCH && git push origin --tags`
 7. **Auto-release detection**: `[ -f .github/workflows/release.yml ] && echo auto || echo manual`
    - **auto** — GitHub Actions creates the Release; give the Actions link
-     `https://github.com/<owner>/<repo>/actions` and skip step 8. If the run fails, see
-     `create-release-workflow` §Diagnosing a Failed Release Run before retagging.
+     `https://github.com/<owner>/<repo>/actions` and skip step 8. Wait for the run, then read
+     the published page, because a green run does not show that the page is right:
+     ```bash
+     gh run list --branch vX.Y.Z --limit 5   # id of the release run
+     gh run watch <run-id> --exit-status
+     gh release view vX.Y.Z --json body,assets --jq '.body, .assets[].name'
+     ```
+     The body must contain the notes from `<notes-file>` (text the workflow adds is fine), and
+     every expected file must be listed. Wrong text → `gh release edit vX.Y.Z --notes-file
+     <notes-file>`, which replaces the whole body, so first add to the file any text the workflow
+     added; the tag does not move. If the run fails, see `create-release-workflow`
+     §Diagnosing a Failed Release Run before retagging. If the user does not want to wait, report
+     the page as not checked.
    - **manual** — continue.
 8. **Create the Release manually.** Priority: GitHub MCP → `gh` CLI → link.
    ```bash
-   gh release create vX.Y.Z --title "Release vX.Y.Z" --notes "<notes>"
+   gh release create vX.Y.Z --title "Release vX.Y.Z" --notes-file <notes-file>
    ```
    Fallback: `https://github.com/<owner>/<repo>/releases/new?tag=vX.Y.Z`
-9. **Report** updated files, tag, push status, and the Release / Actions link.
+9. **Report** updated files, tag, push status, the Release / Actions link, and whether the
+   published page was checked and matched.
 10. **Offer the scratch sweep** when the repo has `docs/tmp/`: `repo-guides`, procedures §Sweep tmp. It
     reports a classification and waits for approval; it removes nothing unasked.
 

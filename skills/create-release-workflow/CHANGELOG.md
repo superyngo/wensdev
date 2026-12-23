@@ -1,5 +1,19 @@
 # Changelog — create-release-workflow
 
+## [1.2.0] - 2026-12-23
+
+- Release notes: the publish job fetches the tag again before reading its message. With
+  `actions/checkout` before v6.0.2 the Release page showed the commit message, and the run was green
+  (`references/release-notes.md`, §Release Metadata, one §Audit item).
+- §Diagnosing: how to correct a Release page with the wrong text; the retag example keeps the old
+  notes and their `#` headings.
+
+### Artifacts
+
+- `release` v2: the publish job's "Read release notes from the tag" step, placed after checkout, with
+  `body:` starting from its output. It replaces any step that reads the tag's message without
+  fetching the tag again.
+
 ## [1.1.1] - 2026-12-09
 
 - The VirusTotal and Version Consistency Gate snippets move to `references/` (`virustotal-scan.md`,
