@@ -3,7 +3,7 @@ name: taganize-design
 description: Design model for organizers that keep every resource in one pool, classified only by hierarchical path tags (`a/b/c`) — implied ancestors, compound tags, tree (direct or subtree) and keyword views, filters with exclusion, pivot/facet/health views, name checks, move/link/copy/rename semantics, mixed selections, undo, folder-like interface guidance, bitmap and subtree-cache performance, and agent calls. Use when designing or reviewing a bookmark, note, file or media organizer that replaces folders with tags, or auditing an existing tag set.
 allowed-tools: Read, Grep, Glob, Bash
 metadata:
-  version: "2.2.0"
+  version: "2.3.0"
   capabilities: "guide audit"
 ---
 
@@ -69,6 +69,7 @@ with several checks cites `<rule>/<check>`, such as `view.health/near-duplicate`
 | `view.distinct-counts` | MUST | A count is the subtree set's size, never a sum of children | [views](references/views.md) |
 | `view.filtered-tree` | SHOULD | A filter result shown as a pruned, recounted tree | [views](references/views.md) |
 | `view.derived` | CONSIDER | Pivot, facets, saved query, crosstab, timeline | [views](references/views.md) |
+| `view.saved-query` | CONSIDER | A named query stores its text; live count over the whole pool; a term that names nothing is marked | [views](references/views.md) |
 | `view.health` | SHOULD | Inbox, single-member, near-duplicate, identical-member, over-deep, facet reuse, duplicates, empty | [views](references/views.md) |
 | `query.keywords` | MUST | Paths split into keywords; the same name is the same keyword anywhere | [query](references/query.md) |
 | `query.exclude` | MUST | Homonyms are narrowed by exclusion, `tools -dev` | [query](references/query.md) |
@@ -82,9 +83,10 @@ with several checks cites `<rule>/<check>`, such as `view.health/near-duplicate`
 | `op.folder-merge` | MUST | Moving or renaming onto an existing child's exact name merges; cycles refused | [operations](references/operations.md) |
 | `op.folder-copy` | CONSIDER | Link folder adds tags at the same relative paths; no resource is duplicated | [operations](references/operations.md) |
 | `op.node-link` | SHOULD | A link gesture on a node is Link folder, or refused; never the target tag on every member | [operations](references/operations.md) |
+| `op.node-rows-only` | SHOULD | Tag edits only on rows that stand for one node; never on pivot rows, keywords or saved queries | [operations](references/operations.md) |
 | `op.undo` | CONSIDER | Every tag edit undoable, by snapshot where no inverse; one gesture one step; refused over a newer change | [operations](references/operations.md) |
 | `op.mixed-selection` | CONSIDER | Nodes and resources in one selection, each with its own meaning, one batch and one step | [operations](references/operations.md) |
-| `op.cleanup-empty` | CONSIDER | Removing empty tags is a command, never a side effect | [operations](references/operations.md) |
+| `op.cleanup-empty` | CONSIDER | Removing empty tags is a command, never a side effect; it ignores the filter | [operations](references/operations.md) |
 | `op.alias` | CONSIDER | A renamed node keeps its old path as an alias | [operations](references/operations.md) |
 | `perf.interning` | SHOULD | Integer node IDs, interned segments, hashed child lookup | [performance](references/performance.md) |
 | `perf.member-bitmaps` | SHOULD | Direct and subtree bitmaps per node, unions per keyword; queries are set algebra | [performance](references/performance.md) |
@@ -101,6 +103,8 @@ with several checks cites `<rule>/<check>`, such as `view.health/near-duplicate`
   [performance](references/performance.md) when choosing storage and the index, and
   [agent-layer](references/agent-layer.md) when exposing the pool to agents, and
   [interface](references/interface.md) (ungraded) when building the screens. Read
+  [hosted-backends](references/hosted-backends.md) (ungraded) when the service behind the client
+  stores only tag strings on resources. Read
   [prior-art](references/prior-art.md) for where a tag tree matches folders, where it cannot, and
   which systems did this before.
 - **Checking a design:** the design lives in the references. `scripts/taganize.py` (standard
@@ -113,11 +117,12 @@ with several checks cites `<rule>/<check>`, such as `view.health/near-duplicate`
 - **Auditing:** follow [audit](references/audit.md), for code or for a JSONL tag export.
 - **Upgrading from 1.x:** follow [migrations/v1-to-v2.md](references/migrations/v1-to-v2.md).
 
-Out of scope: storage schema, sync, the visual design of the views (`ui-design`), and generic
+Out of scope: storage schema, sync (`wens-dev-principles`), the visual design of the views (`ui-design`), and generic
 layout such as panes and truncation (`wens-dev-principles`).
 
 ## Related skills
 
 - `ui-design`: the visual design of tree, keyword and facet views.
 - `tui-components`: the toggle tree and list components for a terminal host.
-- `wens-dev-principles`: keyboard, list and drag behavior for the UI that hosts these views.
+- `wens-dev-principles`: keyboard, list and drag behavior for the UI that hosts these views;
+  its `sync` domain for a client that keeps a local copy of remote data.

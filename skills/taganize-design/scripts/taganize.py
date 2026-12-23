@@ -1340,6 +1340,19 @@ def check_known():
     assert 3 in ids("y") and 3 in ids("z"), "a refused undo changes nothing"
     u.verify()
 
+    # stale saved query, clean-up under a filter (view.saved-query, op.cleanup-empty)
+    v = Pool([[("sw", "tools")], [("dev", "tools")]])
+    ids = lambda q, pool=v: set(bits(pool.query(q)))
+    assert ids("tools -dev") == {0} and v.term("dev")
+    v.rename(v.find(("dev",)), "code")
+    assert ids("tools -dev") == {0, 1} and not v.term("dev"), \
+        "a stale exclude matches more, not less: only the term that names nothing shows it"
+    v._ensure(("plan", "later"))
+    shown = v.query("sw")
+    assert v.cleanup_empty() == 2 and v.find(("code", "tools")) and not v.sub[v.find(("code",))] & shown, \
+        "clean-up drops the empty branch and keeps a node the filter hides"
+    v.verify()
+
 
 
 def selftest(args):

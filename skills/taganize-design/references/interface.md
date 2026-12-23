@@ -1,10 +1,10 @@
 # Interface
 
 How an interface presents the model to people. **Guidance, not rules**: an audit does not grade
-this file. Four exceptions are graded rules because they fix what an edit does to the pool or
-what a view lists, and they live with their family: `op.node-link`, `op.undo`,
-`op.mixed-selection` ([operations.md](operations.md)) and `view.child-rows`
-([views.md](views.md)).
+this file. Six exceptions are graded rules because they fix what an edit does to the pool or
+what a view lists, and they live with their family: `op.node-link`, `op.node-rows-only`,
+`op.undo`, `op.mixed-selection` ([operations.md](operations.md)), `view.child-rows` and
+`view.saved-query` ([views.md](views.md)).
 
 ## Three layers
 
@@ -44,6 +44,22 @@ What the tree lists inside a node:
   Counts use the concept word ("12 bookmarks in this tag"), not the row word.
 - A tag chip on a resource navigates in the terms of the current view: in the tree it opens
   that node; in the keyword view it adds the keyword or compound tag to the query.
+- One sort choice (newest, oldest, title) covers every list of resources: node view, subtree mode
+  and query results. It is kept per device. Child rows stay first, by name.
+- Names and titles sort with the locale's collation, not by code point.
+- A new sort order keeps the cursor and the selection on the same objects, not on the same row
+  numbers.
+- Think twice about "last updated": in many stores a tag edit counts as an update, so tidying tags
+  would reorder the list being tidied. For a manual order there is no rule
+  ([prior-art](prior-art.md#folder-parity)).
+
+## Saved queries and pivot rows
+
+- List saved queries where both primary views reach them; they belong to neither.
+- A pivot row or a saved query offers only what it can do (`op.node-rows-only`): open it, and for a
+  saved query rename, update or delete it. The tag entries are absent and the tag keys do nothing.
+- An empty pivot or saved query says what is empty: "No bookmarks match this query", not "This tag
+  is empty".
 
 ## Places and drops
 
@@ -77,6 +93,8 @@ What the tree lists inside a node:
 - What cannot be undone is listed in the interface's help, and those edits confirm first, with
   counts (`op.delete-tag`).
 - With undo in place, everyday edits (move, add tag, remove, rename) need no confirmation.
+- Clean-up (`op.cleanup-empty`) acts on tags nobody is looking at, so it says how many tags go and
+  how many of them have a description, even when undo covers it. It is one step.
 
 ## Words
 
@@ -132,7 +150,7 @@ tags.
 
 ## Field evidence
 
-The guidance above, and the four graded rules it points to, come from building one bookmark
+The guidance above, and the six graded rules it points to, come from building one bookmark
 manager on this model (2026-12): one implementation and one owner, so treat it as a strong first
 data point, not a survey. What it showed:
 
@@ -146,5 +164,7 @@ data point, not a survey. What it showed:
 - Until undo existed, Link folder had to be confirmed every time. Snapshot undo then covered
   merge and delete tag too, one gesture per step, refused over a newer change; only deleting
   resources stayed outside it.
+- Of the optional features, the owner took clean-up, the pivot and saved queries. Copy, aliases and
+  the crosstab were turned down; facets and the timeline got no view of their own.
 - Generic layout lessons (resizable panes, truncation, clearing a selection) belong to the host
   UI, not to this model; see `wens-dev-principles`.

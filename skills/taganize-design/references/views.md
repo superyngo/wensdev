@@ -105,9 +105,29 @@ nodes with no hit, and show the recomputed counts. This is how a keyword filter 
 |---|---|---|
 | Pivot | Every path containing keyword `k`, re-rooted at `k`: its merged descendants, plus the contexts `k` sits in. A folder linked to three places reads as one | Nodes carrying `k` |
 | Facets | For the current result, the co-occurring tags and their counts, for step-by-step narrowing | Node sets ∩ result |
-| Saved query | A named filter shown as a virtual folder | A query |
+| Saved query | A named filter with its live count (`view.saved-query`) | A query |
 | Crosstab | Two facet roots as rows and columns (topic × status) | Node sets pairwise |
 | Timeline | The result ordered by added or last-used date | Resource fields |
+
+A pivot row and a saved query are not nodes, so neither takes a tag edit (`op.node-rows-only`). The
+contexts a pivot lists are nodes: each one links to its place in the tree.
+
+### `view.saved-query` (CONSIDER)
+
+An implementation may let people name a query and keep it. When offered:
+
+- It stores the query as text, with the case switch when there is one (`query.case-fold`), never
+  the resources it matched. Opening it runs the query on the pool as it is now.
+- Its count is live and covers the whole pool, whatever filter or node is on screen.
+- A rename, move or merge does not rewrite it. A keyword can sit at many nodes, so an edit to one
+  node cannot tell whether the query meant that one. A kept old path may still answer a rooted
+  term (`op.alias`).
+- A query with a term that names no keyword or node is marked, and the mark names the term; with
+  OR, each alternative is checked. The count alone does not show it. Renaming `dev` takes a stale
+  include to 0, but `tools -dev` then matches **more**, and a homonym keeps a stale include above
+  0. An empty tag still names something, so it is not marked.
+- Saving under a name in use asks before it replaces. When undo is offered (`op.undo`), saving,
+  renaming, updating and deleting a saved query are steps like any other; none changes a tag.
 
 ### `view.health` (SHOULD)
 

@@ -1,5 +1,21 @@
 # Changelog — taganize-design
 
+## [2.3.0] - 2026-12-23
+
+- New rules: `view.saved-query` (CONSIDER: stores the query text, live count over the whole pool,
+  not rewritten by a rename, a term that names nothing is marked) and `op.node-rows-only` (SHOULD:
+  tag edits only on rows that stand for one node, never on pivot rows, keywords or saved queries).
+  44 rule IDs.
+- New ungraded `references/hosted-backends.md`, for a service that stores only tag strings: how an
+  edit becomes calls that do not catch each other's output, and where empty tags, descriptions and
+  saved queries live.
+- Clarified, no grade changed: `op.cleanup-empty` ignores the filter; `op.node-ids` is about the
+  client's own model; `op.alias` answers paths, not keywords.
+- interface.md: one sort choice for resource lists, saved queries and pivot rows, what a clean-up
+  says first, which optional features the field evidence covers. model.md Terms: saved query, pivot
+  row. audit.md: probes for the new rules and for string-tag backends.
+- `scripts/taganize.py`: the self-test covers a stale exclude and a clean-up under a filter.
+
 ## [2.2.0] - 2026-12-21
 
 - Interface guidance in a new ungraded `references/interface.md`: the three layers (semantic core;

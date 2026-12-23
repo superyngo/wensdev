@@ -23,6 +23,8 @@ The data model every other reference builds on: one pool, tags that are paths, a
 | **Node row** | A child node as one line in the node view. It opens the child and is not a member |
 | **Ancestor trail** | The current node's ancestors from the root, shown as clickable crumbs |
 | **Mixed selection** | A selection holding node rows and resources together (`op.mixed-selection`) |
+| **Saved query** | A query kept under a name; it stores the text, not the matches (`view.saved-query`) |
+| **Pivot row** | A row of the pivot view: every node carrying one keyword, merged. Not a node (`op.node-rows-only`) |
 | **Undo step** | What one gesture changed, undone as one (`op.undo`) |
 
 Interface words for these concepts (Add tag, Remove, Delete, Take out, Browse) are guidance:
@@ -110,7 +112,8 @@ The untagged class is the inbox to triage. Its name is reserved: no user tag may
 
 A node may exist with no member, for example a planned category carrying only a description
 (`agent.descriptions`). Empty nodes stay until someone removes them; clean-up is optional
-(`op.cleanup-empty`).
+(`op.cleanup-empty`). A backend that stores tags only on resources has nowhere to keep them; see
+[hosted-backends](hosted-backends.md#a-home-for-what-tags-cannot-hold).
 
 ## The trie
 

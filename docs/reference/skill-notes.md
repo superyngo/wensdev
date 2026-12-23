@@ -19,3 +19,7 @@ skill's own `docs/adr/`.
   fixes what the node view lists, not how it looks. Everything else from those lessons stays
   ungraded in `references/interface.md`. The evidence is cited anonymized, since the skill is
   public (ADR 0021); generic layout lessons go to `wens-dev-principles` (BACKLOG T41).
+- **Two more findings became rules (2.3.0).** Owner approval of 2026-12-23: `op.node-rows-only`
+  fixes which rows a tag edit may act on, `view.saved-query` what is stored and what its count
+  measures. Sorting, clean-up wording and string-tag backends stay ungraded: a call plan is judged
+  by the `op.*` rule of the edit it carries out, so it needs no rule of its own.

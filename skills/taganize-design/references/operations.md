@@ -44,7 +44,7 @@ resources (`op.mixed-selection`), and every edit can be undone when the interfac
 | Link folder | Give every member of a subtree the tag at the same relative path under another node; the source stays | `op.folder-copy` |
 | Merge | Fold one node into another: members, then children, recursively merging names. Refused into itself, into its own descendant, and for the root or the untagged class | `op.folder-merge` |
 | Delete tag | Remove a node and its subtree. Members lose those tags, never their place in the pool | `op.delete-tag` |
-| Clean up empty tags | Remove nodes whose subtree set is empty | `op.cleanup-empty` |
+| Clean up empty tags | Remove nodes whose subtree set is empty, whatever filter is on | `op.cleanup-empty` |
 
 Rule IDs keep their 1.x names (`op.move-copy`, `op.fork`, `op.folder-copy`) so that earlier audit
 reports still resolve; the operations they govern are now called Link, Copy and Link folder.
@@ -96,7 +96,9 @@ in the trash counts as empty.
 
 Resources refer to node IDs, never to path strings. Renaming a node changes one segment, and every
 resource below follows without being touched, so a rename costs the same for 2 members or 2,000.
-Paths are computed for display and exchange only (`agent.path-strings`).
+Paths are computed for display and exchange only (`agent.path-strings`). A backend that can only
+store tag strings does not lift this: the client's own model keeps node IDs, and the strings are an
+exchange form whose edits need a plan ([hosted-backends](hosted-backends.md)).
 
 ### `op.folder-merge` (MUST)
 
@@ -126,6 +128,19 @@ is not offered, the gesture is refused on nodes. It never falls back to adding t
 the members: that loses the child nodes, empty nodes and descriptions, and gives every member one
 flat tag nobody asked for. Adding a tag to the members stays available as an explicit resource
 edit on a selection of them.
+
+### `op.node-rows-only` (SHOULD)
+
+A tag edit acts on rows that each stand for exactly one node. A pivot row merges every place a
+keyword occurs, a keyword row stands for the same places, and a saved query stands for none
+(`view.derived`, `view.saved-query`), so rename, move, link, merge and delete tag are not offered
+there, and no node is dropped there. A resource dropped on a pivot row or a saved query is refused
+too: there is no one tag to add. (On a keyword row it may add that keyword as a tag, a resource
+edit.) This holds for every way in: menu, key, drag and agent call.
+Such an edit never falls back to a node shown elsewhere, such as the current node or the one in the
+detail panel: the person pointed at another row, and a tag they were not looking at would change.
+To edit, open one of the nodes the row links to. Editing a saved query itself (its name, its text)
+is not a tag edit.
 
 ### `op.undo` (CONSIDER)
 
@@ -166,14 +181,16 @@ item; nothing changes. Copy (`op.fork`) is not a mixed operation: a node has no 
 
 ### `op.cleanup-empty` (CONSIDER)
 
-An implementation may offer removing every node with no member anywhere below it. It removes
+An implementation may offer removing every node with no member anywhere below it. Members are
+counted in the whole pool: a filter that hides them does not make a node empty. It removes
 children before parents, so a branch that becomes empty goes in one pass. Empty nodes are legal
 (`pool.empty-tags`), so this is a command someone runs, never a side effect of another edit.
 
 ### `op.alias` (CONSIDER)
 
 A renamed or merged node may keep its old path as an alias, so saved queries, links and agent
-notes that name the old path still resolve.
+notes that name the old path still resolve. An alias answers a path, not a keyword: a saved query
+with the bare old name still goes stale and is marked (`view.saved-query`).
 
 ## Gestures and names (guidance)
 

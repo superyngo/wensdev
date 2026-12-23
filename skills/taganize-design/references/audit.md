@@ -33,10 +33,13 @@ For each rule ID, find the code that decides it and run its probe. Evidence is a
 | Open a node with children in direct mode: are child rows listed before members, and left out of the member count? | `view.child-rows` |
 | If undo exists: merge two nodes and undo; delete a tag and undo; drag several resources and undo once; change a resource elsewhere, then undo an earlier edit to it | `op.undo` |
 | If a selection can hold nodes and resources: move, link and remove one of each; in subtree mode, select a node and a resource tagged inside it; include a node cycle | `op.mixed-selection` |
+| If queries can be saved: save `tools -dev`, rename `dev`, and look for a mark on the saved query; change the filter on screen and read its count; save again under the same name | `view.saved-query` |
+| On a pivot row, a keyword and a saved query: open the menu, press the rename and delete-tag keys, drop a node on it, and a resource on the pivot row and the saved query. Does a tag change, here or at the current node? | `op.node-rows-only` |
 | Rename a node with many members; check that resources were not rewritten one by one | `op.node-ids`, `perf.interning` |
 | Move a folder onto a sibling with the same name; move `x/x` to the top level where `x` exists; move a folder under its own child | `op.folder-merge` |
+| On a backend that stores tag strings: tag three resources `x/a`, `x/a/b`, `x/a/a/b`, move `x/a` onto `x`, and read the strings back from the backend; undo | `op.folder-merge`, `op.node-ids`, `op.undo` |
 | Call an operation with a case variant of a stored path | `agent.path-strings` |
-| Create an empty tag with a description; run any clean-up | `pool.empty-tags`, `op.cleanup-empty`, `agent.descriptions` |
+| Create an empty tag with a description; run any clean-up, also with a filter on that hides the members of another tag | `pool.empty-tags`, `op.cleanup-empty`, `agent.descriptions` |
 | Read how sets and counts are computed: bitmap algebra, or a scan? | `perf.member-bitmaps`, `perf.ancestor-refresh` |
 | List the views on offer | `view.primary`, `view.filtered-tree`, `view.derived`, `view.health` |
 | List the agent-facing calls | `agent.small-calls` |
@@ -44,7 +47,8 @@ For each rule ID, find the code that decides it and run its probe. Evidence is a
 To check behavior, replay the hand-written cases in `check_known` from `scripts/taganize.py`
 against the implementation; an equivalent of `Pool.verify` run after every operation in its tests
 is the strongest evidence for the `op.*` rules. A data audit cannot see `op.node-link`,
-`view.child-rows`, `op.undo` or `op.mixed-selection`; they are settled by the probes above only.
+`op.node-rows-only`, `op.undo`, `op.mixed-selection`, `view.child-rows` or `view.saved-query`; they
+are settled by the probes above only.
 
 ## Data audit
 
