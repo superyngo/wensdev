@@ -2,7 +2,7 @@
 
 Entry point for all documentation in `wensdev`, a bundled set of Claude/agent skills for
 cross-project software development. Root-level files (`README.md`, `CHANGELOG.md`, `LICENSE`) stay here;
-everything else lives under `docs/`, inside a skill, or under `retired/` (a retired skill kept
+everything else lives under `docs/`, inside a skill, in `service-inbox/`, or under `retired/` (a retired skill kept
 read-only, never installed; [ADR 0021](docs/adr/0021-public-distribution-via-npx-skills.md)).
 
 Guide: repo-guides 5.2.0
@@ -18,6 +18,7 @@ Profile: dev
 | [`docs/debug/`](docs/debug/README.md) | Handoff notes from investigations, with repro scripts | No — historical | Frozen once resolved; only `Status:` changes |
 | [`docs/audit/`](docs/audit/README.md) | Point-in-time sweeps for bugs, dead code, inconsistency | No — historical | Frozen once findings are addressed; only `Status:` changes |
 | [`docs/memo/`](docs/memo/README.md) | The human's notes: ideas still forming, loose thinking, background | No — not evidence of behavior | Free-form; edited by people, by agents only on request |
+| [`service-inbox/`](service-inbox/README.md) | Pointers to other projects' experience that may change a skill, waiting for triage | No | Capture queue; gitignored except `README.md`; triaged at session start |
 | `docs/tmp/` | Scratch; `<agent>-scratch/` is gitignored | No | wensdev cuts no releases, so swept monthly (first session of the month): promoted, archived to `tmp/archive/YYYY-MM.tar.gz`, or trashed |
 
 ## The skills themselves

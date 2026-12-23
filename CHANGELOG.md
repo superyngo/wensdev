@@ -467,3 +467,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - feat(wens-dev-principles): 2.1.0 — `ui.panes-adjustable` and `ui.truncate-not-push` (SHOULD),
   empty-space click clears the selection, tree double-click and indentation items; tui-components
   1.5.0 split-panes collapse, reset and persistence (T41)
+
+### 2026-12-23
+
+- docs: `service-inbox/` — intake for other projects' experience: one pointer line per message, the lessons stay in their source project; gitignored except its README, since this repo is public and a source may be private

@@ -3,3 +3,7 @@ docs/tmp/*-scratch/
 
 # Python bytecode
 __pycache__/
+
+# Service inbox: pointers to possibly private projects
+service-inbox/*
+!service-inbox/README.md
