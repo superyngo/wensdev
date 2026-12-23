@@ -85,7 +85,8 @@ that fits the stack. Heavy detail lives in the sibling references linked per pri
    state (restore by identity, not index) — never silently reset.
 
 - **`ui.keep-work`** **[MUST]** Failure never destroys work-in-progress. Failed paste keeps the clipboard; cancelled add
-   rolls back; mutations are atomic. The user can always retry without redoing setup.
+   rolls back; mutations are atomic. The user can always retry without redoing setup. What happens to
+   a remote write that failed is the `sync` domain ([principles](../sync/principles.md)).
 
 ## C. Keyboard & input contracts
 

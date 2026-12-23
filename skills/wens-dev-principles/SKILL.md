@@ -1,9 +1,9 @@
 ---
 name: wens-dev-principles
-description: Use when building or reviewing any user-facing UI (TUI, web, touch, app shell) — keyboard navigation, lists, text input, focus/selection, popups, inline editing, reorderable lists, cross-platform sharing, i18n, PWA. Also CLI conventions, debugging discipline (evidence, real-artifact verification, parity), performance work, and multi-agent execution in worktrees. Applies even when the user never says "principles".
+description: Use when building or reviewing any user-facing UI (TUI, web, touch, app shell) — keyboard navigation, lists, text input, focus/selection, popups, inline editing, reorderable lists, cross-platform sharing, i18n, PWA. Also clients that sync a local copy of remote data, CLI conventions, debugging discipline (evidence, real-artifact verification, parity), performance work, and multi-agent execution in worktrees. Applies even when the user never says "principles".
 allowed-tools: Read, Grep, Glob
 metadata:
-  version: "2.1.1"
+  version: "2.2.0"
   capabilities: "audit guide"
 ---
 
@@ -64,6 +64,7 @@ follow ADR 0009 (`metadata.version`, [CHANGELOG.md](CHANGELOG.md)).
 | Debug (diagnosing and fixing defects) | [references/debug/principles.md](references/debug/principles.md) | 13 principles (8 MUST / 4 SHOULD / 1 CONSIDER) + Common Mistakes: evidence, re-measuring a filed cause, instrument choice, shared-layer fixes, cross-engine verification, observed vs assumed ordering, record-don't-bundle, evidence-only-where-it-ran |
 | Perf (performance work) | [references/perf/principles.md](references/perf/principles.md) | 13 principles (5 MUST / 7 SHOULD / 1 CONSIDER) + Common Mistakes: phase profiling, choosing the axis, context vs algorithm, unmeasured fallback branches, reporting regressions |
 | Agents (multi-agent execution) | [references/agents/principles.md](references/agents/principles.md) | 4 principles (2 MUST / 2 SHOULD) + Common Mistakes: absolute paths across checkouts, verifying a subagent's writes, auditing the other worktree |
+| Sync (a local copy of remote data) | [references/sync/principles.md](references/sync/principles.md) | 9 principles (7 MUST / 2 SHOULD) + Common Mistakes: what to send, retries, deletions and older copies, first load, deadlines, periodic work |
 
 ## UI Deep References
 
@@ -121,7 +122,7 @@ Read-only: check code, a change, or a repo against the domains that apply, and c
 
 1. Pick the domains from what is under review: a user-facing surface → `ui`; a command-line
    program → `cli`; a fix → `debug`; a performance change → `perf`; multi-agent work →
-   `agents`.
+   `agents`; a client that caches or edits remote data → `sync`.
 2. Walk each domain's principle list, `MUST` first, then `SHOULD`, plus its Common Mistakes.
    Open a deep reference when a principle's contract is in play.
 3. Report one row per finding: `wens-dev-principles <domain>.<slug>`, grade, file and symbol,

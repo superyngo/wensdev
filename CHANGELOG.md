@@ -473,3 +473,4 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - docs: `service-inbox/` — intake for other projects' experience: one pointer line per message, the lessons stay in their source project; gitignored except its README, since this repo is public and a source may be private
 - fix(wens-dev-principles): 2.1.1 — an explicit clear also removes the row highlight where a detail panel follows the cursor (exception in `ui.focus-visible`); a data refresh keeps the selection by stable key (T42)
 - docs(plan): draft plan for `wens-dev-principles` 2.2.0, a `sync` domain (T43)
+- feat(wens-dev-principles): 2.2.0 — a `sync` domain, nine principles for clients that keep a local copy of remote data (T43)

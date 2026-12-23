@@ -55,7 +55,7 @@ Each skill carries a semver `metadata.version`, its own `CHANGELOG.md`, and decl
 capabilities — `init`, `audit`, `debug`, `workflow`, `guide`, and `update` (bring a repo set up by
 `init` to the current version); see [ADR 0009](docs/adr/0009-skills-carry-a-version-and-capabilities.md).
 
-- `wens-dev-principles` (audit, guide) — cross-project UI, CLI, debugging, performance, and multi-agent principles.
+- `wens-dev-principles` (audit, guide) — cross-project UI, CLI, debugging, performance, multi-agent, and sync principles.
 - `repo-guides` (init, audit, update, guide) — per-repo guide: document layout plus the agent conduct paired with it, by profile (dev, ops, nest, work), with stable rule IDs; successor to `repo-docs`.
 - `rust-crossplatform-app` (audit, guide) — blueprint for one Rust codebase shipping to CLI/TUI/web/desktop/mobile/extension.
 - `tui-components` (audit, guide) — ratatui component specs (menu, modal, toggle tree, sidebar navigation, split panes, floating windows, mobile view) and a web-UI-to-terminal vocabulary map.

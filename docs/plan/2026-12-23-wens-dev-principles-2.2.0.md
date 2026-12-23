@@ -1,6 +1,6 @@
 # Plan: wens-dev-principles 2.2.0 — a `sync` domain (T43)
 
-Status: Draft (awaiting owner approval)
+Status: Shipped (2026-12-23)
 Summary: A new `sync` domain with nine principles for clients that keep a local copy of remote
 data, taken from one local-first client's draft with five changes.
 
@@ -46,7 +46,20 @@ any code or fake server to test against.
   finding with file and symbol. This shows whether the wording can be checked. Findings are reported, not
   fixed.
 
-## Open decisions
+## Decisions
 
-1. The five changes above, as recommended or as drafted.
-2. `sync.complete-before-write`: narrowed as above (recommended), or the draft's block on all edits.
+Owner, 2026-12-23: all five changes as recommended, `sync.complete-before-write` narrowed.
+
+## Outcome
+
+The read-only audit of the source client, done by reading its core and running three tests in a
+scratch copy of it against its fake server, with listings made to lag:
+
+| Principle | Result |
+|---|---|
+| `sync.retry-rechecks` | Finding: the batch's recheck trusts a listing. With a lagging one, a create whose answer was lost was sent again (two copies), and a delete was sent twice, which removed the record for good instead of leaving it in the trash |
+| `sync.never-older` | Finding: the full listing does not apply the equal-time exception that the delta applies, so an old copy undid a bulk edit. The set of records it protects is also lost on reload (read, not run) |
+| `sync.shared-record` | Finding, documentation only: read and write are adjacent, but the remaining gap is not written down |
+| The other six | Hold |
+
+That the real backend's listings lag is not measured. The findings are reported to the owner, not fixed.

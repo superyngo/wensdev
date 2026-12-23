@@ -11,12 +11,12 @@ Done rows beyond the 10 most recent move to [BACKLOG-done.md](BACKLOG-done.md).
 
 | Date | Document | Status |
 |---|---|---|
-| 2026-12-23 | [2026-12-23-wens-dev-principles-2.2.0.md](2026-12-23-wens-dev-principles-2.2.0.md) | Draft |
 
 ## Landed
 
 | Date | Document | Status |
 |---|---|---|
+| 2026-12-23 | [2026-12-23-wens-dev-principles-2.2.0.md](2026-12-23-wens-dev-principles-2.2.0.md) | Shipped (2026-12-23) |
 | 2026-12-21 | [2026-12-21-wens-dev-principles-2.1.0.md](2026-12-21-wens-dev-principles-2.1.0.md) | Shipped (2026-12-21) |
 | 2026-12-21 | [2026-12-21-taganize-design-2.2.0.md](2026-12-21-taganize-design-2.2.0.md) | Shipped (2026-12-21) |
 | 2026-12-18 | [2026-12-18-tagname-design-skill.md](2026-12-18-tagname-design-skill.md) | Shipped (2026-12-18) |

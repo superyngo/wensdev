@@ -1,5 +1,14 @@
 # Changelog — wens-dev-principles
 
+## [2.2.0] - 2026-12-23
+
+- New domain `sync`, for clients that keep a local copy of remote data: `sync.changed-fields`,
+  `sync.retry-rechecks`, `sync.shared-record`, `sync.absence-is-not-deletion`, `sync.never-older`,
+  `sync.complete-before-write`, `sync.deadline` (MUST), `sync.skip-gone`, `sync.due-while-open`
+  (SHOULD).
+- `ui.keep-work`: pointer to `sync` for a remote write that failed. Rule unchanged.
+- §Audit step 1 and the description name the new domain.
+
 ## [2.1.1] - 2026-12-23
 
 - list-selection-model.md §4: corrects 2.1.0. Where a detail panel follows the cursor, Esc or a
