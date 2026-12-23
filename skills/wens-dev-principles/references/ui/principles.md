@@ -66,7 +66,10 @@ that fits the stack. Heavy detail lives in the sibling references linked per pri
    paste mode, error, filter, prompt — may make the cursor visually disappear or blend in: the
    user must locate the current focus in one glance at all times. Report errors in a status
    line/toast, not by dimming or recoloring rows (row-dim "validity" cues were tried and
-   removed — they read as lost focus).
+   removed — they read as lost focus). One exception: after the user explicitly clears a list
+   whose detail panel follows the cursor, "no row" is a valid state, as long as one arrow key
+   brings the cursor back and row keys do nothing meanwhile
+   ([list-selection-model.md](list-selection-model.md) §4).
 
 - **`ui.two-set-selection`** **[SHOULD]** Selection uses a committed + preview two-set model for toggle-select plus range-select.
    Shift-drag writes only the preview overlay; it merges on commit. **Full state model:**

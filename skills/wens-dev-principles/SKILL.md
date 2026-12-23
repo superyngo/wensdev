@@ -3,7 +3,7 @@ name: wens-dev-principles
 description: Use when building or reviewing any user-facing UI (TUI, web, touch, app shell) — keyboard navigation, lists, text input, focus/selection, popups, inline editing, reorderable lists, cross-platform sharing, i18n, PWA. Also CLI conventions, debugging discipline (evidence, real-artifact verification, parity), performance work, and multi-agent execution in worktrees. Applies even when the user never says "principles".
 allowed-tools: Read, Grep, Glob
 metadata:
-  version: "2.1.0"
+  version: "2.1.1"
   capabilities: "audit guide"
 ---
 

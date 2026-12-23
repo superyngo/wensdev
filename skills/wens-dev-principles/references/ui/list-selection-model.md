@@ -95,8 +95,19 @@ select_anchor = None
 
 Trigger: Esc (when there is an effective selection), or after executing a bulk action. With a
 pointer, a click on empty list space (below the last row, or between groups) also clears, as in
-Finder. The cursor stays where it was, so a detail panel that follows the cursor keeps its item
-instead of going blank.
+Finder.
+
+**An explicit clear must look cleared.** Where a detail panel follows the cursor, a cursor row
+that stays highlighted reads as a selection that cannot be cleared. There, Esc or a click on
+empty space also:
+
+- removes the row highlight and empties the detail panel, even when only the cursor row was
+  highlighted;
+- remembers the position: the next ↑ or ↓ brings the highlight back on that row;
+- makes keys that act on a row do nothing until a row is highlighted again.
+
+This is the exception `ui.focus-visible` allows. In other lists, and after a bulk action, the
+cursor stays where it was.
 
 ### 5. Select-all-in-group (e.g. Ctrl+A)
 
@@ -174,7 +185,7 @@ if has_effective_selection():
 
 - **Non-selectable rows** (headers, dividers): skip them when building `shift_range`. They should not appear in `selected` or `shift_range`.
 - **Filtered/search mode**: the anchor and range operate on *visible* row indices, not absolute data indices. After exiting search, commit or discard the drag.
-- **Data refresh** (rescan, reload): clear both `selected` and `shift_range` — item indices may have changed, and stale keys could point to wrong items.
+- **Data refresh** (rescan, reload, background sync): with stable keys, keep the selection and drop only the keys that left the data, from both `selected` and `shift_range`; move `select_anchor` to its item's new index, or commit the drag if that item is gone. Clear everything only when a different list is shown or the keys are not stable (an index as key could point to the wrong item).
 - **Overlap**: an item can be in both `selected` and `shift_range` (manually toggled, then Shift-dragged over). This is fine — `commit` is idempotent (`insert` on a set is a no-op for duplicates). The union queries handle it correctly.
 
 ## Common mistakes
@@ -194,5 +205,6 @@ if has_effective_selection():
 3. **Shift+↓×3 then ↑ (no Shift)**: commit merges 4 items into `selected`. `shift_range` is empty.
 4. **Shift+↓×3 then Shift+↑×2**: preview shrinks to 2 items. Previously-selected manual items remain untouched.
 5. **Manual select A, then Shift-drag over A**: A appears in both sets. After commit, A is still in `selected` (idempotent).
-6. **Esc**: both sets cleared.
-7. **Data refresh**: both sets cleared, anchor reset.
+6. **Esc**: both sets cleared. With a detail panel that follows the cursor: no row highlighted, panel empty, row keys do nothing; ↓ brings the highlight back on the remembered row.
+7. **Data refresh, same list**: select A and B, reload with B gone and the rest reordered → A still selected, B dropped. During a Shift-drag, the anchor follows its item.
+8. **Another list shown, or unstable keys**: both sets cleared, anchor reset.

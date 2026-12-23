@@ -1,5 +1,15 @@
 # Changelog — wens-dev-principles
 
+## [2.1.1] - 2026-12-23
+
+- list-selection-model.md §4: corrects 2.1.0. Where a detail panel follows the cursor, Esc or a
+  click on empty space also removes the row highlight and empties the panel; ↑/↓ brings it back.
+  In use, the highlight that stayed read as a selection that could not be cleared.
+- `ui.focus-visible`: names that state as its one exception. Grade and ID unchanged.
+- list-selection-model.md §Edge cases: a data refresh keeps the selection by stable key and drops
+  only what left the data (was: clears both sets), in line with `ui.confirm-destructive`.
+- Field evidence: one tag-organizer implementation, checked by its owner in daily use.
+
 ## [2.1.0] - 2026-12-21
 
 - New UI principles `ui.panes-adjustable` (SHOULD: side panes resize, collapse, reset and persist;
