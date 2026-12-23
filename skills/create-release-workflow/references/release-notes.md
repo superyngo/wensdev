@@ -3,12 +3,13 @@
 The publish job puts the annotated tag's message at the top of the release `body:`. Reading it
 straight after checkout can give the wrong text without any error.
 
-- **Why:** on a tag push, `actions/checkout` before v6.0.2 (every v4 and v5 included) fetches
-  `+<commit sha>:refs/tags/<tag>`. The local tag then points at the commit, and `%(contents)` prints
-  the commit message. The output is not empty, so a fallback for an empty message never runs, and
-  `fetch-depth: 0` does not help.
+- **Why:** on a tag push, `actions/checkout` before v6.0.2 (every v4 and v5 included) with no `ref:`
+  input fetches `+<commit sha>:refs/tags/<tag>`. The local tag then points at the commit, and
+  `%(contents)` prints the commit message. The output is not empty, so a fallback for an
+  empty message never runs, and `fetch-depth: 0` does not help.
 - **Fix:** fetch the tag again before reading it. This works with any checkout version. v6.0.2 and
-  later keep the tag themselves; the step stays harmless there.
+  later keep the tag themselves, and so does an older version whose step sets `ref:` to the tag (such
+  as `ref: ${{ github.ref }}`) with `fetch-depth: 0`; the step stays harmless there.
 - **Lightweight tag:** it has no notes. The step warns and writes `Release <tag>`, never the commit
   message.
 - **Credentials:** in a private repo the fetch uses the token checkout stores, so don't set

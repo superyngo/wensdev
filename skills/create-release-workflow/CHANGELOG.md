@@ -1,5 +1,11 @@
 # Changelog — create-release-workflow
 
+## [1.2.1] - 2026-12-23
+
+- Release notes: `actions/checkout` before v6.0.2 overwrites the tag only when its step has no `ref:`
+  input. `references/release-notes.md` says so, and §Audit passes a checkout that sets `ref:` to the
+  tag. No artifact change.
+
 ## [1.2.0] - 2026-12-23
 
 - Release notes: the publish job fetches the tag again before reading its message. With

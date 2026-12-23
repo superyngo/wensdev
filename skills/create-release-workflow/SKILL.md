@@ -4,7 +4,7 @@ description: Use when generating a GitHub Actions release workflow (.github/work
 allowed-tools: Read, Write, Edit, Bash, Grep, Glob, AskUserQuestion
 argument-hint: "[init|audit|update]"
 metadata:
-  version: "1.2.0"
+  version: "1.2.1"
   capabilities: "init audit update debug"
 ---
 
@@ -235,7 +235,8 @@ target is `.github/workflows/release.yml`, or whichever workflow the `v*.*.*` ta
       VirusTotal step guarded by `env.VT_API_KEY != ''`, with `environment:` when the key is an
       environment secret and the links spliced into `body:` (§VirusTotal Scan).
 - [ ] The publish job fetches the tag again before it reads the tag's message, or its
-      `actions/checkout` is v6.0.2 or later (§Release Metadata).
+      `actions/checkout` is v6.0.2 or later, or that checkout sets `ref:` to the tag with
+      `fetch-depth: 0` (references/release-notes.md).
 - [ ] Artifacts are named per §Release Artifacts, and `SHA256SUMS` is emitted.
 - [ ] `dtolnay/rust-toolchain@stable` and `softprops/action-gh-release@v3`.
 
