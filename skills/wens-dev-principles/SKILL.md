@@ -1,9 +1,9 @@
 ---
 name: wens-dev-principles
-description: Use when building or reviewing any user-facing UI (TUI, web, touch, app shell) — keyboard navigation, lists, text input, focus/selection, popups, inline editing, reorderable lists, cross-platform sharing, i18n, PWA. Also clients that sync a local copy of remote data, CLI conventions, debugging discipline (evidence, real-artifact verification, parity), performance work, and multi-agent execution in worktrees. Applies even when the user never says "principles".
+description: Use when building or reviewing any user-facing UI (TUI, web, touch, app shell) — keyboard navigation, lists, text input, focus/selection, popups, inline editing, reorderable lists, cross-platform sharing, i18n, PWA. Also clients that sync a local copy of remote data, CLI conventions, error messages for user mistakes, debugging discipline (evidence, real-artifact verification, parity), performance work, and multi-agent execution in worktrees. Applies even when the user never says "principles".
 allowed-tools: Read, Grep, Glob
 metadata:
-  version: "2.2.0"
+  version: "2.3.0"
   capabilities: "audit guide"
 ---
 
@@ -59,8 +59,8 @@ follow ADR 0009 (`metadata.version`, [CHANGELOG.md](CHANGELOG.md)).
 
 | Domain | Principle list | Scope |
 |---|---|---|
-| UI (all surfaces) | [references/ui/principles.md](references/ui/principles.md) | 25 principles (9 MUST / 15 SHOULD / 1 SHOULD-with-inline-CONSIDER) + Common Mistakes: architecture, focus/selection, keyboard & input, popups, reorderable lists, chrome/layout, web PWA |
-| CLI (command-line programs) | [references/cli/principles.md](references/cli/principles.md) | 5 principles (2 MUST / 3 SHOULD) + Common Mistakes: argument degradation, XDG file placement, ambient-config leakage, next-step prompt vs hint, dependency checks |
+| UI (all surfaces) | [references/ui/principles.md](references/ui/principles.md) | 26 principles (10 MUST / 15 SHOULD / 1 SHOULD-with-inline-CONSIDER) + Common Mistakes: architecture, focus/selection, error messages, keyboard & input, popups, reorderable lists, chrome/layout, web PWA |
+| CLI (command-line programs) | [references/cli/principles.md](references/cli/principles.md) | 6 principles (3 MUST / 3 SHOULD) + Common Mistakes: argument degradation, error messages that show what is valid, XDG file placement, ambient-config leakage, next-step prompt vs hint, dependency checks |
 | Debug (diagnosing and fixing defects) | [references/debug/principles.md](references/debug/principles.md) | 13 principles (8 MUST / 4 SHOULD / 1 CONSIDER) + Common Mistakes: evidence, re-measuring a filed cause, instrument choice, shared-layer fixes, cross-engine verification, observed vs assumed ordering, record-don't-bundle, evidence-only-where-it-ran |
 | Perf (performance work) | [references/perf/principles.md](references/perf/principles.md) | 13 principles (5 MUST / 7 SHOULD / 1 CONSIDER) + Common Mistakes: phase profiling, choosing the axis, context vs algorithm, unmeasured fallback branches, reporting regressions |
 | Agents (multi-agent execution) | [references/agents/principles.md](references/agents/principles.md) | 4 principles (2 MUST / 2 SHOULD) + Common Mistakes: absolute paths across checkouts, verifying a subagent's writes, auditing the other worktree |

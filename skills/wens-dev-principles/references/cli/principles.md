@@ -10,6 +10,7 @@ shell, on any platform.
 | ID | Grade | Principle |
 |---|---|---|
 | `cli.args-degrade` | SHOULD | Missing required arguments degrade to interactive selection or full help, never a bare error |
+| `cli.error-shows-valid` | MUST | An error caused by the user's input says what is valid: the options, the parameters, the next command |
 | `cli.xdg-paths` | MUST | User-level application files follow the XDG Base Directory Specification, with per-platform defaults |
 | `cli.ambient-override` | SHOULD | Ambient config that changes output has a session-only override flag, pinned in tests |
 | `cli.next-step` | SHOULD | A suggested next step is a confirm prompt when it is the tool's own command, a printed command hint when it is external |
@@ -34,6 +35,28 @@ shell, on any platform.
    text and a non-zero exit so scripts fail loudly instead of blocking on a prompt no one can
    answer. And it never invents a default: an interactive menu is a way to *ask*, not a way to
    guess.
+
+- **`cli.error-shows-valid`** **[MUST]** When the user's input or action is refused, the same message says how to do
+  it right. "Invalid value" alone leaves them guessing or searching the docs. The message holds:
+
+  - **What was refused**: the input as given, and which argument, option or setting it was for.
+  - **What is valid**, by the kind of mistake:
+    - One of a known set (subcommand, option, enum value, profile, resource name) → list the
+      choices. If there are too many to read, give the closest matches, the total, and the command
+      that lists them all.
+    - A format or a range → state the rule and one example that works.
+    - A missing parameter or a conflicting combination → name the parameters needed, or which ones
+      cannot go together, with the usage line.
+    - Not allowed in the current state → name the state and what has to happen first.
+  - **What to run next**, as a complete command, when there is one (`cli.next-step`).
+
+  Build the choices from the definition the parser or validator itself uses, never from a second
+  list typed into the message, which goes stale. When the program cannot know what is valid, say
+  where to look it up; do not invent choices. Suggest a correction, never run it unasked. Leave out
+  secrets and names the user has no right to see. An interactive menu of the choices
+  (`cli.args-degrade`) also meets this. The message goes to stderr with a non-zero exit;
+  a machine-readable mode carries the choices as a field. Test each refusal by asserting that its
+  message holds the valid choices, not only that it failed.
 
 ## B. File placement
 
@@ -110,6 +133,10 @@ shell, on any platform.
 
 - Exiting with `error: missing argument <TARGET>` when `<TARGET>` is one of four known values
   the program could have offered as a menu (violates `cli.args-degrade`).
+- `error: invalid value 'jsn'` with no list of the accepted formats, or `unknown profile 'wrok'`
+  without the profiles that exist (violates `cli.error-shows-valid`).
+- A list of choices typed into the error text, missing the option added last month (violates
+  `cli.error-shows-valid`).
 - Blocking on an interactive prompt inside CI because the TTY check was never written
   (violates `cli.args-degrade`).
 - Hardcoding `~/.config/<app>` on every platform, or dropping `~/.<app>rc` into `$HOME`

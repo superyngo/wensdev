@@ -1,5 +1,12 @@
 # Changelog — wens-dev-principles
 
+## [2.3.0] - 2026-12-23
+
+- New `cli.error-shows-valid` and `ui.error-shows-valid` (MUST): a refused input or action says in
+  the same message what is valid (choices, format, parameters, required state) and what to do next.
+  The choices come from the definition the validator uses. 6 CLI and 26 UI principles.
+- The description names error messages.
+
 ## [2.2.0] - 2026-12-23
 
 - New domain `sync`, for clients that keep a local copy of remote data: `sync.changed-fields`,

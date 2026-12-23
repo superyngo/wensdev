@@ -18,6 +18,7 @@ that fits the stack. Heavy detail lives in the sibling references linked per pri
 | `ui.sticky-cursor` | MUST | Sticky-cursor viewport scrolling |
 | `ui.confirm-destructive` | MUST | Confirm destructive actions; preserve state across redraws |
 | `ui.keep-work` | MUST | Failure never destroys work-in-progress |
+| `ui.error-shows-valid` | MUST | A refused input or action says what is valid |
 | `ui.text-editing` | MUST | Text inputs honor full editing contract |
 | `ui.overflow-scrolls` | SHOULD | Everything overflow-able scrolls, with keys |
 | `ui.space-cycles` | SHOULD | Space cycles single-choice inputs |
@@ -87,6 +88,17 @@ that fits the stack. Heavy detail lives in the sibling references linked per pri
 - **`ui.keep-work`** **[MUST]** Failure never destroys work-in-progress. Failed paste keeps the clipboard; cancelled add
    rolls back; mutations are atomic. The user can always retry without redoing setup. What happens to
    a remote write that failed is the `sync` domain ([principles](../sync/principles.md)).
+
+- **`ui.error-shows-valid`** **[MUST]** A refused input or action never shows only that it failed. The same message
+   says what was refused, what is valid (the choices, the format with an example, the missing
+   value, or the condition that must hold first), and offers the next step as a control where there
+   is one. What to say for each kind of mistake, and where the choices come from, is
+   `cli.error-shows-valid` ([principles](../cli/principles.md)). On a UI also:
+   - Put it at the field or control it is about, and keep what was typed (`ui.keep-work`).
+   - Show the rule or the choices before the mistake where there is room: a hint under the field,
+     a picker instead of free text for a known set.
+   - A disabled control says why it is disabled and what enables it, without hover on touch.
+   - Do not let it expire before it can be read when the user must act on it.
 
 ## C. Keyboard & input contracts
 
@@ -194,6 +206,8 @@ that fits the stack. Heavy detail lives in the sibling references linked per pri
 - A dropdown trigger that reopens instead of closing on the second click (violates `ui.toggle-close`).
 - Testing list moves only upward and shipping the downward off-by-one — twice (violates `ui.reorder-index`).
 - `print` debugging inside an active TUI screen (violates `ui.quiet-logging`).
+- "Invalid input" or "Operation failed" as the whole message, when the app knows the accepted values
+  or the missing condition (violates `ui.error-shows-valid`).
 - Hardcoded English strings needing later extraction (violates `ui.i18n-upfront`).
 - About panel missing license/privacy policy, or forking the privacy/project URL per host
   (violates `ui.about-panel`).
