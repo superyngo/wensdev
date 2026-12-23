@@ -103,7 +103,8 @@ report template, and cost-model traps are in
     per-node query back). An unfalsified ceiling is decoration — it passes on a quadratic
     implementation at the size the test happens to use. Prefer a ceiling that also states the
     shape it is defending: after the fix, the rename column *equalled* the same-key column, so
-    the quadratic term is gone rather than merely smaller.
+    the quadratic term is gone rather than merely smaller. A ceiling that guards a fixed defect is a
+    regression test, so `debug.test-seen-failing` applies to it.
 
 ## Common Mistakes
 

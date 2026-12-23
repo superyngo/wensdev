@@ -1,5 +1,19 @@
 # Changelog — wens-dev-principles
 
+## [2.4.0] - 2026-12-23
+
+- UI: `ui.typed-text-survives` with the new deep reference `ui/typed-text.md`, `ui.keys-follow-focus`,
+  `ui.unasked-dialog`, `ui.dialog-owns-subject` (MUST), `ui.start-failure` (SHOULD),
+  `ui.controls-stay-put` (CONSIDER). 32 principles.
+- pointer-ui-gotchas.md: no redraw between press and release (item 22); a redrawn drag source never
+  says that the drag ended (item 23).
+- Debug: `debug.test-seen-failing` (MUST), `debug.enumerate-siblings`, `debug.flaky-is-a-finding`,
+  `debug.ship-tested-build` (SHOULD). 17 principles.
+- Sync: `sync.recheck-after-wait` (MUST). 10 principles.
+- `ui.global-keys` names the dialog exception; `ui.keep-work` and `perf.ceiling-fails` gain a pointer.
+  No existing ID or grade changed. SKILL.md counts fourteen bug classes, as the case library has.
+- Field evidence: one local-first web client, checked read-only against the new principles.
+
 ## [2.3.0] - 2026-12-23
 
 - New `cli.error-shows-valid` and `ui.error-shows-valid` (MUST): a refused input or action says in

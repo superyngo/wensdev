@@ -14,10 +14,12 @@ that fits the stack. Heavy detail lives in the sibling references linked per pri
 | `ui.native-surfaces` | SHOULD | Prefer native surfaces over custom chrome |
 | `ui.shared-operations` | SHOULD | Shared interface for identical operations |
 | `ui.focus-visible` | MUST | Focus cursor always visible, unique, unbroken |
+| `ui.keys-follow-focus` | MUST | A key acts on the control that visibly has the focus |
 | `ui.two-set-selection` | SHOULD | Committed + preview two-set selection model |
 | `ui.sticky-cursor` | MUST | Sticky-cursor viewport scrolling |
 | `ui.confirm-destructive` | MUST | Confirm destructive actions; preserve state across redraws |
 | `ui.keep-work` | MUST | Failure never destroys work-in-progress |
+| `ui.typed-text-survives` | MUST | Typed text is discarded only by the user |
 | `ui.error-shows-valid` | MUST | A refused input or action says what is valid |
 | `ui.text-editing` | MUST | Text inputs honor full editing contract |
 | `ui.overflow-scrolls` | SHOULD | Everything overflow-able scrolls, with keys |
@@ -25,16 +27,20 @@ that fits the stack. Heavy detail lives in the sibling references linked per pri
 | `ui.del-clears` | SHOULD | Del clears clearable inputs |
 | `ui.global-keys` | SHOULD | Global keys consistent, with key-hint footer |
 | `ui.toggle-close` | SHOULD | Click-opened surfaces toggle closed on second trigger click |
+| `ui.unasked-dialog` | MUST | A dialog nobody asked for is never answered by accident |
+| `ui.dialog-owns-subject` | MUST | A dialog holds the work it asks about |
 | `ui.pure-render` | MUST | Render is a pure function of state |
 | `ui.reorder-index` | MUST | Downward moves need index correction |
 | `ui.about-panel` | SHOULD | Header/version/About checklist (Help+About panel merge: CONSIDER) |
 | `ui.resize-aware` | SHOULD | Layout is resize-aware |
 | `ui.panes-adjustable` | SHOULD | Side panes resize, collapse, reset and persist |
 | `ui.truncate-not-push` | SHOULD | Long text truncates; it never pushes the layout |
+| `ui.controls-stay-put` | CONSIDER | A control does not move when its neighbour has nothing to do |
 | `ui.degrade` | SHOULD | Degrade gracefully |
 | `ui.quiet-logging` | MUST | Logging never pollutes the UI |
 | `ui.i18n-upfront` | SHOULD | Plan i18n upfront |
 | `ui.pwa-baseline` | SHOULD | PWA is a baseline, not an afterthought |
+| `ui.start-failure` | SHOULD | A failed start says so, even when the app's code never ran |
 
 ## A. Architecture
 
@@ -72,6 +78,13 @@ that fits the stack. Heavy detail lives in the sibling references linked per pri
    brings the cursor back and row keys do nothing meanwhile
    ([list-selection-model.md](list-selection-model.md) §4).
 
+- **`ui.keys-follow-focus`** **[MUST]** A key acts on what visibly has the focus. Look at the focused control first and
+   only then at the pane or list that was last active. Otherwise Del or Enter reaches an item the
+   user is not looking at: a list key acts on a row while another control has the focus, or Enter on
+   a button reached by Tab opens the row under the cursor. A button clicked with the mouse is not
+   where the user is looking, so the list keys go on belonging to the list. On the web, remember whether
+   Tab or the pointer moved the focus: `:focus-visible` turns on at the next key and cannot tell.
+
 - **`ui.two-set-selection`** **[SHOULD]** Selection uses a committed + preview two-set model for toggle-select plus range-select.
    Shift-drag writes only the preview overlay; it merges on commit. **Full state model:**
    [references/ui/list-selection-model.md](list-selection-model.md).
@@ -87,7 +100,14 @@ that fits the stack. Heavy detail lives in the sibling references linked per pri
 
 - **`ui.keep-work`** **[MUST]** Failure never destroys work-in-progress. Failed paste keeps the clipboard; cancelled add
    rolls back; mutations are atomic. The user can always retry without redoing setup. What happens to
-   a remote write that failed is the `sync` domain ([principles](../sync/principles.md)).
+   a remote write that failed is the `sync` domain ([principles](../sync/principles.md)). Text lost
+   without any failure is `ui.typed-text-survives`.
+
+- **`ui.typed-text-survives`** **[MUST]** Unsaved typed text is discarded only by the user, by an explicit cancel or by
+   answering a question. A form closes when the operation is accepted, not before it runs. One guard
+   sits where every move passes, not one per gesture. A draft belongs to one record and is saved to
+   that record. Text waiting for a debounce counts as typed. **Full contract + tests:**
+   [references/ui/typed-text.md](typed-text.md).
 
 - **`ui.error-shows-valid`** **[MUST]** A refused input or action never shows only that it failed. The same message
    says what was refused, what is valid (the choices, the format with an example, the missing
@@ -124,7 +144,7 @@ that fits the stack. Heavy detail lives in the sibling references linked per pri
 
 - **`ui.global-keys`** **[SHOULD]** Global keys are consistent, with a key-hint footer. Esc = cancel/back (peeling ONE
     layer at a time), Enter = confirm, same keys everywhere; surface currently-available keys
-    persistently.
+    persistently. Exception: a dialog the user did not open (`ui.unasked-dialog`).
 
 ## D. Popups, menus, re-renders (pointer UIs)
 
@@ -134,6 +154,19 @@ that fits the stack. Heavy detail lives in the sibling references linked per pri
     scroll restore, `stopPropagation` on panel inputs, attribute escaping, manual dblclick,
     wheel-nudge — **is specified in:**
     [references/ui/pointer-ui-gotchas.md](pointer-ui-gotchas.md).
+
+- **`ui.unasked-dialog`** **[MUST]** A dialog opened by something other than the user's own action (a failure in the
+    background, a finished job) can arrive in the middle of typing. A key meant for something else
+    must never answer it, with yes or with no: Enter on a focused primary button confirms, Space on a
+    focused cancel button drops the work. One way that works: the dialog box itself takes the focus,
+    no button does, and Tab reaches the buttons. Esc may close it only when closing loses nothing.
+    After an answer, the focus does not carry over into the next dialog. Where a toast or a status
+    line is enough, open no dialog.
+
+- **`ui.dialog-owns-subject`** **[MUST]** Each question holds the work it asks about, by value or ID, never through one
+    shared "current problem" slot. With a shared slot, a second failure replaces the first, both
+    dialogs act on the second, and the first is lost. A condition that is checked again and again has
+    at most one open question.
 
 - **`ui.pure-render`** **[MUST]** Render is a pure function of state. A wrong highlight means a wrong snapshot — fix the
     state layer, never patch the renderer to compensate.
@@ -172,6 +205,10 @@ that fits the stack. Heavy detail lives in the sibling references linked per pri
     the primary text (title) keeps a minimum width, and secondary items (tags, badges, URLs) are
     capped and truncate first. CSS mechanics: [pointer-ui-gotchas](pointer-ui-gotchas.md) item 19.
 
+- **`ui.controls-stay-put`** **[CONSIDER]** A control keeps its place when a neighbour has nothing to act on, such as a sort
+    button beside a switch on an empty list. Show the neighbour disabled, with its reason
+    (`ui.error-shows-valid`), rather than removing it; hide it only when it stands alone.
+
 - **`ui.degrade`** **[SHOULD]** Degrade gracefully. Honor `NO_COLOR`; ASCII fallback for narrow/limited terminals;
     consistent color semantics (red danger, green success, yellow warning).
 
@@ -189,6 +226,11 @@ that fits the stack. Heavy detail lives in the sibling references linked per pri
     color so the installed app sheds browser chrome. Retrofitting a service worker into a
     stateful server-rendered app post-launch is a rewrite — plan it upfront like i18n
     (`ui.i18n-upfront`).
+
+- **`ui.start-failure`** **[SHOULD]** A start that fails shows a message and a reload control instead of a blank page. An error
+    handler inside the app cannot report that the app never loaded, so both live in the HTML page
+    itself and the app removes them once it runs. Test each cause: a missing script, a wasm error, a
+    refused database.
 
 ## Common Mistakes
 
@@ -224,3 +266,12 @@ that fits the stack. Heavy detail lives in the sibling references linked per pri
   (violates `ui.panes-adjustable`).
 - A tag column with no cap beside a title that may shrink to zero, so many tags hide the title;
   a long chip running past a dialog edge (violates `ui.truncate-not-push`).
+- Closing a form and then running its operation, or guarding unsaved text in each click handler
+  (violates `ui.typed-text-survives`).
+- Saving a field to "the current row" after a refresh has moved it (violates `ui.typed-text-survives`).
+- Del or Enter sent to the last active list while a button or another pane has the focus
+  (violates `ui.keys-follow-focus`).
+- Focusing "Later" as the safe default in a background dialog, so a typed space drops the work
+  (violates `ui.unasked-dialog`).
+- One `stopped_batch` variable behind every "try again?" dialog (violates `ui.dialog-owns-subject`).
+- A global error handler in the bundle as the only report of a failed start (violates `ui.start-failure`).

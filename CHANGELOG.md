@@ -475,3 +475,4 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - docs(plan): draft plan for `wens-dev-principles` 2.2.0, a `sync` domain (T43)
 - feat(wens-dev-principles): 2.2.0 — a `sync` domain, nine principles for clients that keep a local copy of remote data (T43)
 - feat(wens-dev-principles): 2.3.0 — `cli.error-shows-valid` and `ui.error-shows-valid` (MUST): an error the user caused says what is valid and what to do next (T44)
+- feat(wens-dev-principles): 2.4.0 — typed text, unasked dialogs, key targets, regression and flaky tests, shipping the tested build, writes that waited: 11 new principles and `references/ui/typed-text.md` (T45)

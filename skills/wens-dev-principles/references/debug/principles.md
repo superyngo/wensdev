@@ -12,15 +12,19 @@ a shipped bug. The concrete cases are in [case-library.md](case-library.md).
 | `debug.remeasure-cause` | MUST | Re-measure the filed cause before implementing the filed fix |
 | `debug.moving-instrument` | MUST | Choose an instrument that can move, and say what it can resolve |
 | `debug.isolate-mechanism` | SHOULD | Isolate the mechanism, not the call site |
+| `debug.enumerate-siblings` | SHOULD | Fix every path with the same cause, not only the reported one |
 | `debug.shared-layer-fix` | MUST | Fix a divergence in the shared layer, and pin it with a parity test |
 | `debug.record-not-bundle` | MUST | A defect found while fixing another is recorded, not bundled |
 | `debug.extract-not-copy` | SHOULD | A bug caused by duplication is fixed by extraction, never by a second copy |
 | `debug.freeze-table` | SHOULD | Freeze the measured table as a test, including the negative rows |
+| `debug.test-seen-failing` | MUST | A regression test has been seen failing without the fix |
+| `debug.flaky-is-a-finding` | SHOULD | A test that fails now and then is traced, not given more time |
 | `debug.no-silent-partial` | MUST | Silent partial success is a worse bug than the failure it hides |
 | `debug.diagnostic-channel` | CONSIDER | Give the app an in-session diagnostic channel, and verify it records |
 | `debug.observe-ordering` | SHOULD | Never build a guard on assumed platform ordering — observe the sequence |
 | `debug.every-engine` | MUST | A platform-behavior bug is verified on every engine you ship to |
 | `debug.tests-where-run` | MUST | Tests are verified where they run — unfiltered, on every CI platform, before a tag |
+| `debug.ship-tested-build` | SHOULD | Ship the build that was tested, and ask the service what it serves |
 
 ## A. Evidence
 
@@ -54,6 +58,12 @@ a shipped bug. The concrete cases are in [case-library.md](case-library.md).
 
 ## B. Shape of the fix
 
+- **`debug.enumerate-siblings`** **[SHOULD]** Before planning a fix, list every path to the same wrong outcome and check each one.
+   The report names the path someone met: "two forms lose the text" were five, and one way to a
+   blank start page was three. Paths with the same cause are one fix. A path with a different cause
+   is another defect and is recorded (`debug.record-not-bundle`). A wider diagnosis does not widen the
+   approved work: report the new scope before fixing it.
+
 - **`debug.shared-layer-fix`** **[MUST]** When N hosts, backends, or platforms disagree about one behavior, fix it once in
    the layer they share (the core guard, not each host's; the shared rule, not each backend's),
    and pin it with a **parity test that iterates every implementation in one loop**. Per-format
@@ -78,6 +88,20 @@ a shipped bug. The concrete cases are in [case-library.md](case-library.md).
    fix from over-reaching (the guard that keeps a *trailing* comment's space out of a span, the
    spellings that must stay untouched). A fix pinned only by its own happy row will be widened
    by the next person.
+
+- **`debug.test-seen-failing`** **[MUST]** A regression test for a fixed defect counts only after it has been seen failing
+   without the fix, for the reason that was reported. Run it against the build from before the fix. If
+   that build cannot run it, take the fix out of the current tree, watch the test fail and put the fix
+   back. A test that passes both ways guards nothing. To check a whole suite, remove handlers one at a
+   time; each removal has to turn a test red.
+
+- **`debug.flaky-is-a-finding`** **[SHOULD]** A test that fails now and then is an open finding until its cause is known.
+   Reproduce it under load, trace the failing run, and then wait for the condition the assertion
+   depends on, never for a fixed time. A longer timeout hides the cause, which can be in the product: a
+   test that failed in 3 of 264 runs showed that the app ignored a sync asked for during another one.
+   A fixed wait also breaks without any defect: 250 ms was enough until the app rightly made two more
+   requests. A test that nothing happens has no condition to wait for: let a later event prove that the
+   chance has passed, or keep the fixed time and know that it can miss a late failure.
 
 - **`debug.no-silent-partial`** **[MUST]** An operation that silently accepts input and applies part of it is a data-loss bug
    of higher severity than an outright rejection, and is fixed at the point of acceptance:
@@ -135,6 +159,12 @@ a shipped bug. The concrete cases are in [case-library.md](case-library.md).
   an event-order assumption nobody logged (violates `debug.observe-ordering`).
 - Declaring a rendering/input bug fixed after a thorough sweep on the one engine that never had
   it (violates `debug.every-engine`).
+- Fixing the one form in the report while four others lose text the same way (violates
+  `debug.enumerate-siblings`).
+- Writing the regression test after the fix and only ever seeing it pass (violates `debug.test-seen-failing`).
+- Raising a timeout until the red run goes away (violates `debug.flaky-is-a-finding`).
+- Building again for the deploy after the tests ran, or calling a deploy done when the copy finished
+  (violates `debug.ship-tested-build`).
 
 ## D. Evidence across machines
 
@@ -149,3 +179,11 @@ a shipped bug. The concrete cases are in [case-library.md](case-library.md).
     fallback behavior they hide. Verified on a real case: four re-tagged releases in a row
     failed Windows-only — unresolved module path, `Component`/`&str` type mismatch, Windows
     path semantics, and an e2e symlink assertion — each invisible to the filtered local run.
+
+- **`debug.ship-tested-build`** **[SHOULD]** What is deployed is the same build the checks ran on, not a second build of the same
+    source. The deploy stops on uncommitted or untracked files (`git describe --dirty` does not see
+    untracked ones), runs the checks, stops if the tree changed meanwhile, ships that build, and is done
+    only when the running service answers with its version. The tested build also carries what
+    production adds around it: with the security policy (CSP) in the page under test and every violation
+    failing the test, the policy cannot fall behind the code; one test that injects a script, a handler
+    and a request shows that the policy blocks them.

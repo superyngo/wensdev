@@ -11,6 +11,7 @@ and the data is wrong. How a dialog or a form behaves when a write fails belongs
 |---|---|---|
 | `sync.changed-fields` | MUST | Send only what the user changed |
 | `sync.retry-rechecks` | MUST | A retry checks the current state first; it never just resends |
+| `sync.recheck-after-wait` | MUST | A write that had to wait checks again before it goes out |
 | `sync.shared-record` | MUST | A record holding many entries is read, merged and written, never overwritten |
 | `sync.absence-is-not-deletion` | MUST | A record missing from a listing is asked for before it is dropped |
 | `sync.never-older` | MUST | An older copy never replaces a newer one |
@@ -38,6 +39,15 @@ and the data is wrong. How a dialog or a form behaves when a write fails belongs
   - Where neither exists and the check cannot settle it, ask the user instead of resending.
   - Until the check is done, say that it is *not certain* whether it was written, never that nothing
     was.
+
+- **`sync.recheck-after-wait`** **[MUST]** A check is good only for a write that goes out right after it. When the write
+  has to wait (a rate limit, a lost connection, a computer that slept, the client's own queue or
+  limiter), another device can change the record meanwhile, and the write goes out on an old answer:
+  it drops the other change, or deletes for good what was just moved to the trash. After any wait,
+  read again and then write. Ordinary pacing between two requests need not count: set a limit of a
+  second or two, count everything longer as a wait, and write the limit down. Look for the wait in every layer between the check and the network; a
+  limiter outside the sync code is easy to miss. The one round trip that remains is
+  `sync.shared-record`'s gap: close it with a conditional write where the server has one.
 
 - **`sync.shared-record`** **[MUST]** When one remote record holds many entries (settings, a catalog, an index), a
   write reads the current record, changes only its own entries and writes the result. Keys this
@@ -94,6 +104,8 @@ and the data is wrong. How a dialog or a form behaves when a write fails belongs
 - Looking for the lost create in a search index that has not caught up, then sending it again
   (violates `sync.retry-rechecks`).
 - "Nothing was written" shown after a network error that hid a success (violates `sync.retry-rechecks`).
+- Checking that a record is not in the trash, waiting a minute for the rate limit, then deleting it
+  (violates `sync.recheck-after-wait`).
 - Offering to rebuild a lost catalog at every sync, and creating one per answer (violates `sync.shared-record`).
 - Removing every cached ID the last full listing did not contain (violates `sync.absence-is-not-deletion`).
 - Upserting whatever a listing returns (violates `sync.never-older`).
@@ -106,6 +118,7 @@ and the data is wrong. How a dialog or a form behaves when a write fails belongs
 ## Evidence limits
 
 One client with one owner and one backend. Most failures were reproduced against a fake server, not on a
-real account. Two points come from review and were not seen in use: the lagging check in
-`sync.retry-rechecks`, reproduced only with listings made to lag, and the gap between read and write in
-`sync.shared-record`.
+real account. Three points come from review and were not seen in use: the lagging check in
+`sync.retry-rechecks` and the waiting write in `sync.recheck-after-wait`, both reproduced only against the
+fake server, and the gap between read and write in `sync.shared-record`. The lag itself was measured on
+the real service, whose search was minutes behind.

@@ -114,3 +114,14 @@ components sharing one element. Both hazards below were shipped bugs in exactly 
 21. **Indentation grows at every depth.** A step that stops after a few levels makes level 5 look
     like level 4. When width runs out, scroll horizontally or narrow the step for all levels;
     never flatten the deep ones.
+
+## Presses and drags across a redraw
+
+22. **No redraw between press and release.** Pressing outside a text field blurs it; if the blur
+    redraws the list, the pressed row is replaced and the browser sends no `click`: the first click
+    after every search does nothing. Work caused by the blur, and timers that come due during a
+    press, wait for the release. Item 6 is the same loss for `dblclick`.
+23. **A drag source that is redrawn never says that the drag ended.** Its `dragend` no longer reaches
+    `document`, so a cancelled drag stays armed and the next one moves the wrong thing. Listen on the
+    source node as well, and start every `dragstart` by clearing the last drag, whatever is being
+    dragged. (The listener on the source node was shipped without a test of its own.)

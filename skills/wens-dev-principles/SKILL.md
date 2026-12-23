@@ -3,7 +3,7 @@ name: wens-dev-principles
 description: Use when building or reviewing any user-facing UI (TUI, web, touch, app shell) — keyboard navigation, lists, text input, focus/selection, popups, inline editing, reorderable lists, cross-platform sharing, i18n, PWA. Also clients that sync a local copy of remote data, CLI conventions, error messages for user mistakes, debugging discipline (evidence, real-artifact verification, parity), performance work, and multi-agent execution in worktrees. Applies even when the user never says "principles".
 allowed-tools: Read, Grep, Glob
 metadata:
-  version: "2.3.0"
+  version: "2.4.0"
   capabilities: "audit guide"
 ---
 
@@ -59,12 +59,12 @@ follow ADR 0009 (`metadata.version`, [CHANGELOG.md](CHANGELOG.md)).
 
 | Domain | Principle list | Scope |
 |---|---|---|
-| UI (all surfaces) | [references/ui/principles.md](references/ui/principles.md) | 26 principles (10 MUST / 15 SHOULD / 1 SHOULD-with-inline-CONSIDER) + Common Mistakes: architecture, focus/selection, error messages, keyboard & input, popups, reorderable lists, chrome/layout, web PWA |
+| UI (all surfaces) | [references/ui/principles.md](references/ui/principles.md) | 32 principles (14 MUST / 16 SHOULD / 1 SHOULD-with-inline-CONSIDER / 1 CONSIDER) + Common Mistakes: architecture, focus/selection, typed text, error messages, unasked dialogs, keyboard & input, popups, reorderable lists, chrome/layout, web PWA |
 | CLI (command-line programs) | [references/cli/principles.md](references/cli/principles.md) | 6 principles (3 MUST / 3 SHOULD) + Common Mistakes: argument degradation, error messages that show what is valid, XDG file placement, ambient-config leakage, next-step prompt vs hint, dependency checks |
-| Debug (diagnosing and fixing defects) | [references/debug/principles.md](references/debug/principles.md) | 13 principles (8 MUST / 4 SHOULD / 1 CONSIDER) + Common Mistakes: evidence, re-measuring a filed cause, instrument choice, shared-layer fixes, cross-engine verification, observed vs assumed ordering, record-don't-bundle, evidence-only-where-it-ran |
+| Debug (diagnosing and fixing defects) | [references/debug/principles.md](references/debug/principles.md) | 17 principles (9 MUST / 7 SHOULD / 1 CONSIDER) + Common Mistakes: evidence, re-measuring a filed cause, instrument choice, shared-layer fixes, cross-engine verification, observed vs assumed ordering, record-don't-bundle, sibling paths, regression tests seen failing, flaky tests, evidence-only-where-it-ran, shipping the tested build |
 | Perf (performance work) | [references/perf/principles.md](references/perf/principles.md) | 13 principles (5 MUST / 7 SHOULD / 1 CONSIDER) + Common Mistakes: phase profiling, choosing the axis, context vs algorithm, unmeasured fallback branches, reporting regressions |
 | Agents (multi-agent execution) | [references/agents/principles.md](references/agents/principles.md) | 4 principles (2 MUST / 2 SHOULD) + Common Mistakes: absolute paths across checkouts, verifying a subagent's writes, auditing the other worktree |
-| Sync (a local copy of remote data) | [references/sync/principles.md](references/sync/principles.md) | 9 principles (7 MUST / 2 SHOULD) + Common Mistakes: what to send, retries, deletions and older copies, first load, deadlines, periodic work |
+| Sync (a local copy of remote data) | [references/sync/principles.md](references/sync/principles.md) | 10 principles (8 MUST / 2 SHOULD) + Common Mistakes: what to send, retries, writes that waited, deletions and older copies, first load, deadlines, periodic work |
 
 ## UI Deep References
 
@@ -74,6 +74,7 @@ follow ADR 0009 (`metadata.version`, [CHANGELOG.md](CHANGELOG.md)).
 | Selection state model (committed + preview two-set) | [references/ui/list-selection-model.md](references/ui/list-selection-model.md) | `ui.two-set-selection` |
 | Sticky-cursor viewport scrolling; preserving scroll across view swaps | [references/ui/scrollable-list-viewport.md](references/ui/scrollable-list-viewport.md) | `ui.sticky-cursor`, `ui.confirm-destructive` |
 | Text field contract: move + select + edit + clipboard | [references/ui/text-editing-contract.md](references/ui/text-editing-contract.md) | `ui.text-editing` |
+| Typed text that is not saved yet: forms, guards, drafts, debounce | [references/ui/typed-text.md](references/ui/typed-text.md) | `ui.typed-text-survives` |
 | Popup / re-render / event contract for pointer UIs | [references/ui/pointer-ui-gotchas.md](references/ui/pointer-ui-gotchas.md) | `ui.toggle-close`, `ui.resize-aware`, `ui.truncate-not-push` |
 | Downward-move index correction | [references/ui/reorder-index-offsets.md](references/ui/reorder-index-offsets.md) | `ui.reorder-index` |
 
@@ -81,7 +82,7 @@ follow ADR 0009 (`metadata.version`, [CHANGELOG.md](CHANGELOG.md)).
 
 | Topic | Reference | Principles |
 |---|---|---|
-| Thirteen shipped bug classes with symptom, mechanism, and the rule that generalizes | [references/debug/case-library.md](references/debug/case-library.md) | all |
+| Fourteen shipped bug classes with symptom, mechanism, and the rule that generalizes | [references/debug/case-library.md](references/debug/case-library.md) | all |
 
 ## Perf Deep References
 
