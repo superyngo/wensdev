@@ -278,7 +278,7 @@ if __name__ == "__main__":
     args = ap.parse_args()
     if args.profile == "nest":
         print("nest is not laid out by this script: its areas/, NOW.md, and incubator/ shape comes "
-              "from ~/wenest, the one nest repo, which already exists. See references/profiles/nest.md.")
+              "from the owner's existing nest repo. See references/profiles/nest.md.")
         sys.exit(1)
     repo = args.repo.resolve()
     vcs = args.vcs

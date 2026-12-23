@@ -1,5 +1,14 @@
 # Changelog — repo-guides
 
+## [5.3.1] - 2026-12-23
+
+PATCH: prompt-audit leftovers (wensdev T49).
+
+- references/skills.md: the `wens-dev-principles` pin moves to `644e5af` (2.4.1); a repo that installed
+  the older pin keeps it until it updates that skill.
+- SKILL.md: the `Guide:` example carries `<version>`, not a fixed number.
+- scripts/skeleton.py: the `nest` message names no personal path.
+
 ## [5.3.0] - 2026-12-23
 
 MINOR: two rules relaxed in place and one pin reworded; no compliant repo becomes non-compliant.

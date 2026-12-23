@@ -4,7 +4,7 @@ description: "Per-repo guide = document layout plus the agent conduct paired wit
 argument-hint: "[init|audit|update|archive]"
 allowed-tools: Read, Grep, Glob, Bash, Write, Edit
 metadata:
-  version: "5.3.0"
+  version: "5.3.1"
   capabilities: "init audit update guide workflow"
 ---
 
@@ -18,7 +18,7 @@ A repo opts in with two lines in root `CONTEXT.md`. The `Guide:` line carries th
 version (`metadata.version` above) as of the repo's last `init` or `update`:
 
 ```
-Guide: repo-guides 3.0.0
+Guide: repo-guides <version>
 Profile: ops
 ```
 

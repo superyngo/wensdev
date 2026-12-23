@@ -12,7 +12,7 @@ skill is recorded per `docs.skill-source`.
 
 | Name | Profiles | Source (repo, path, pinned ref) | License | Requires | Why |
 |---|---|---|---|---|---|
-| `wens-dev-principles` | dev | superyngo/wensdev, `skills/wens-dev-principles`, `992422972151d39c2fc24c2d998bc97f9aed2f3b` | MIT (repo root `LICENSE`, copied beside it) | — | UI, CLI, debugging, performance, and multi-agent conventions (`dev.engineering`) |
+| `wens-dev-principles` | dev | superyngo/wensdev, `skills/wens-dev-principles`, `644e5af0f8626a76cd7fa70d412d0a090cbb22cb` | MIT (repo root `LICENSE`, copied beside it) | — | UI, CLI, debugging, performance, multi-agent, and sync conventions (`dev.engineering`) |
 
 Rows for the `work` profile:
 
