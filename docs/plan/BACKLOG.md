@@ -10,6 +10,7 @@ is the date the row was last checked against the tree — not when it was opened
 
 | ID | Opened | Verified | Pri | Finding | Evidence | Effort | Acceptance |
 |---|---|---|---|---|---|---|---|
+| T43 | 2026-12-23 | 2026-12-23 | P2 | `wens-dev-principles` has no domain for a client that keeps a local copy of remote data (retries, older copies, deletions, first load) | `skills/wens-dev-principles/SKILL.md` §Domains; plan [2026-12-23-wens-dev-principles-2.2.0.md](2026-12-23-wens-dev-principles-2.2.0.md), awaiting approval | M | 2.2.0 ships the `sync` domain and the plan's checks pass |
 
 ## Pending verification
 
