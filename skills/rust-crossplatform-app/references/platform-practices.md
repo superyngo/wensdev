@@ -19,8 +19,9 @@ live in the `wens-dev-principles` skill — apply both.
   offsets). If a field influences behavior, it belongs in core.
 - Panic-safe terminal teardown; disable raw mode if setup fails midway.
 - Route modal-prompt keys *before* the general keymap; lock input during prompts.
-- Never test by driving a pty or long-lived background process — verify core logic headlessly
-  and hand the human a manual checklist for the real terminal.
+- Verify core logic headlessly, then drive the built binary in a short pty test that ends by itself
+  (`tui-components`, `references/contracts.md`). Never test through a long-lived background process.
+  Hand the human a checklist for what only a real terminal shows.
 
 ## Web (wasm)
 
@@ -58,8 +59,8 @@ live in the `wens-dev-principles` skill — apply both.
   need them. Plain-key hints go in the label only.
 - Capabilities: `core:default` bundles are curated subsets — expect to add explicit lines
   (e.g. `core:webview:allow-set-webview-zoom`); custom plugins need their permission listed.
-- Hide the in-app toolbar header on desktop; use the native title bar + menus (see
-  wens-dev-principles §3 (native surfaces)).
+- Hide the in-app toolbar header on desktop; use the native title bar + menus
+  (`wens-dev-principles ui.native-surfaces`).
 - Platform-specific config via `tauri.<platform>.conf.json` auto-merge — e.g. Windows override
   empties `beforeBuildCommand` (bash/git don't run under its build shell); Android carries the
   `fileAssociations` so macOS Finder doesn't register handlers you don't implement.

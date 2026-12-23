@@ -1,5 +1,9 @@
 # Changelog — tui-components
 
+## [1.5.1] - 2026-12-23
+
+- §Companion skills: principles are cited by ID, not by number. No artifact change.
+
 ## [1.5.0] - 2026-12-21
 
 - split-panes.md §Collapse, reset, persistence: a side pane hides with a key, a double-click on its

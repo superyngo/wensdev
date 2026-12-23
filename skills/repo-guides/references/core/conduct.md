@@ -12,7 +12,7 @@ when they contradict one, SKILL.md §Layers says which wins.
 |---|---|---|---|
 | `conduct.record-now` | MUST | A finding, decision, or follow-up is written to its file in the same turn and the path is stated; nothing is "remembered for later" | Living tracker, Working record, Scratch |
 | `conduct.align-done` | MUST | Before proposing execution, state facts, scope, assumptions, unknowns, what done looks like, and how it will be checked, and confirm the user understands them; a request that changes nothing (a question, research, a consult) skips the confirmation | Working record |
-| `conduct.approve-change` | MUST | A change (files, config, systems) waits for explicit approval, unless it is inside the repo, undone by git, and of a kind the instruction file authorizes (`docs.authorization-list`), never a deletion, a secret, a push, or a remote connection; answers to questions are input, not approval; an approved plan covers the steps it lists, and a step outside it, or one that changed, needs its own approval | Working record |
+| `conduct.approve-change` | MUST | A change (files, config, systems) waits for explicit approval, with two exceptions: a record inside the repo that `conduct.record-now`, or a rule that tightens it, requires; and a change inside the repo, undone by git, of a kind the instruction file authorizes (`docs.authorization-list`). Neither exception covers a deletion, a secret, a push, or a remote connection. Answers to questions are input, not approval; an approved plan covers the steps it lists, and a step outside it, or one that changed, needs its own approval | Working record |
 | `conduct.scratch-not-evidence` | MUST | A committed document never cites gitignored scratch; promote the evidence first. With `VCS: none`, a repo document outside `docs/tmp/` never cites `docs/tmp/` | none |
 | `conduct.no-destroy` | MUST | No permanent deletion of files, records, or data; move to the OS trash or archive. The one exception is a deletion the owner's instruction names explicitly, never inferred from context, a prior session, or a summary | Scratch |
 | `conduct.verify-real` | MUST | "Done" or "fixed" is claimed only after checking the real result (the built artifact or running app, the system's own state or log, the filed record), never from a command's exit or green unit tests alone | Working record |
@@ -34,7 +34,8 @@ when they contradict one, SKILL.md §Layers says which wins.
 - `align-done`: most wasted work is executing a misunderstanding correctly, and a result with no
   stated "done" cannot be verified; a pure question has nothing to execute.
 - `approve-change`: the human owns the consequences; a reply to a question is not consent; what
-  git undoes in one command the owner may authorize in advance.
+  git undoes in one command the owner may authorize in advance; a finding held back for approval is
+  lost with the session.
 - `scratch-not-evidence`: scratch is swept; a living document would point at nothing.
 - `no-destroy`: a recoverable mistake is a nuisance, an unrecoverable one is an incident.
 - `verify-real`: an exit code or a passing test describes the check, not the result.

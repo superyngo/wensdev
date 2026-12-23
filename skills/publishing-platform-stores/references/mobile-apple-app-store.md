@@ -40,13 +40,14 @@ for full App Store submission — a separate, heavier step than TestFlight.
 ## Workflow
 
 ```yaml
-# publishing-platform-stores template publish-app-store v1 @<version>
+# publishing-platform-stores template publish-app-store v2 @<version>
 jobs:
   publish:
     runs-on: macos-latest
     steps:
       - uses: actions/checkout@v5
-        with: { ref: ${{ inputs.tag }} }
+        with:
+          ref: ${{ inputs.ref || inputs.tag }}
 
       - uses: webfactory/ssh-agent@v0.9
         with: { ssh-private-key: ${{ secrets.MATCH_GIT_SSH_KEY }} }

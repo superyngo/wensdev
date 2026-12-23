@@ -9,8 +9,9 @@ to store submission after a tag is already cut and a full matrix already built).
 
 - **Skip on dry runs.** Guard with `if: github.ref_type == 'tag'` — `workflow_dispatch` dry
   runs execute on a branch, not a release tag, and have no tag-derived version to check
-  against. A skipped `needs:` dependency still counts as success for downstream jobs, so this
-  doesn't block dry-run builds.
+  against. GitHub skips every job that needs a skipped job, so each build job also carries
+  `if: ${{ !failure() && !cancelled() }}`: it runs when the gate was skipped, and stays blocked
+  when the gate failed.
 - **Every build/desktop job depends on it.** Add `needs: verify-versions` to each one (the
   publish job's existing `needs: [<every build job>]` then chains through automatically).
 - **List every version-bearing file, not just `Cargo.toml`.** A workspace's crates typically
@@ -54,5 +55,6 @@ jobs:
 
   build:
     needs: verify-versions
+    if: ${{ !failure() && !cancelled() }}   # still build when a dry run skips the gate
     # ...
 ```

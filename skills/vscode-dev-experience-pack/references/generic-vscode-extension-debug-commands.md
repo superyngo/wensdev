@@ -1,93 +1,17 @@
 # Generic VS Code Extension Debug Commands
 
-This page keeps only reusable commands for extension debugging workflows.
-No repo-specific paths, filenames, or product-specific assumptions.
+The order that keeps a stale artifact from being debugged as a code fault. The `npm run` names are
+placeholders: take the real ones from the project's `package.json`.
 
-## 1) Basic Environment Check
+1. `npm ci`: dependencies from the lockfile, not from a drifted `node_modules`.
+2. Type check: `npm run check`, or `npx tsc --noEmit`.
+3. `npm run build`: refreshes the bundle and the staged assets the tests load.
+4. Extension-host integration tests: `npm run integration-test`, or the project's
+   `@vscode/test-electron` runner. Assert on `vscode.executeDocumentSymbolProvider`,
+   `vscode.languages.getDiagnostics(uri)` and `vscode.executeHoverProvider`.
+5. `npx @vscode/vsce package --allow-missing-repository`, only after the tests pass. Then check the
+   packaged VSIX, not only the dev host.
 
-```bash
-# Node / npm versions
-node -v
-npm -v
+If CI and local results differ, compare `node -v`, `npm -v` and `npx tsc -v` first.
 
-# TypeScript availability in project
-npx tsc -v
-```
-
-Use this first when CI/local mismatch is suspected.
-
-## 2) Install and Static Check
-
-```bash
-# install deps from lockfile
-npm ci
-
-# type check only
-npm run check
-# or
-npx tsc --noEmit
-```
-
-Goal:
-- detect compile/type breakages before runtime debugging.
-
-## 3) Build Extension Bundle
-
-```bash
-npm run build
-```
-
-Goal:
-- ensure extension entry and staged assets are updated before tests.
-
-## 4) Package VSIX for Real-World Validation
-
-```bash
-npx @vscode/vsce package --allow-missing-repository
-```
-
-Goal:
-- verify packaged artifact behavior, not only dev-host behavior.
-
-## 5) Run Extension-Host Integration Tests
-
-```bash
-npm run integration-test
-```
-
-Typical assertions to include in integration tests:
-- `vscode.executeDocumentSymbolProvider` returns expected symbols.
-- `vscode.languages.getDiagnostics(uri)` contains expected diagnostics.
-- `vscode.executeHoverProvider` returns expected hover text.
-
-## 6) Manual Extension-Host Launch (No UI Clicking Required)
-
-```bash
-# Example pattern (project-specific script may differ)
-node ./test-integration/runTest.mjs
-```
-
-Goal:
-- deterministic API-level checks instead of manual view interactions.
-
-## 7) Optional: Capture Build/Test Output for Sharing
-
-PowerShell pattern:
-
-```powershell
-npm run build 2>&1 | Tee-Object build.log
-npm run integration-test 2>&1 | Tee-Object integration-test.log
-```
-
-Goal:
-- preserve evidence for issue reports and team handoff.
-
-## 8) Recommended Debug Order
-
-1. `npm ci`
-2. `npm run check`
-3. `npm run build`
-4. `npm run integration-test`
-5. `vsce package` (only after tests pass)
-
-This order prevents debugging stale artifacts.
+To keep the output as evidence in PowerShell: `npm run build 2>&1 | Tee-Object build.log`.

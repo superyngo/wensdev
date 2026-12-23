@@ -215,7 +215,7 @@ none
 ## Agent instruction file (`AGENTS.md`)
 
 ```markdown
-<!-- repo-guides template instructions v7 -->
+<!-- repo-guides template instructions v8 -->
 # AGENTS
 
 Start at [CONTEXT.md](CONTEXT.md). Guide: repo-guides <version>, Profile: ops.
@@ -228,7 +228,7 @@ User-level instructions win a contradiction with this file, except for `conduct.
 
 - `conduct.record-now` — write findings, decisions, follow-ups to their file in the same turn.
 - `conduct.align-done` — state facts, unknowns, what done looks like and how it is checked; confirm understanding before execution (pure questions exempt).
-- `conduct.approve-change` — every change waits for explicit approval, except kinds listed under `## Authorized without asking`; an approved plan covers only its listed steps.
+- `conduct.approve-change` — every change waits for explicit approval, except records `conduct.record-now` requires and kinds listed under `## Authorized without asking`; an approved plan covers only its listed steps.
 - `conduct.scratch-not-evidence` — committed docs never cite gitignored scratch (with `VCS: none`, no doc outside `docs/tmp/` cites `docs/tmp/`).
 - `conduct.no-destroy` — no permanent deletion unless the owner names it; trash or archive.
 - `conduct.verify-real` — claim done only after checking the real result, not an exit code.

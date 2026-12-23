@@ -1,5 +1,21 @@
 # Changelog — repo-guides
 
+## [5.3.0] - 2026-12-23
+
+MINOR: two rules relaxed in place and one pin reworded; no compliant repo becomes non-compliant.
+
+- core/conduct.md: `conduct.approve-change` no longer covers the records `conduct.record-now`, or a rule
+  that tightens it, requires inside the repo. The two MUST rules could not both be followed in a repo
+  without an authorization list. Deletions, secrets, pushes and remote connections still wait.
+- core/docs.md: `docs.authorization-list` names that exemption.
+- profiles/dev.md: `dev.diff-review` — the author reviews every diff; a separate reviewer agent is for
+  large or high-risk ones.
+- SKILL.md and references/skills.md: `repo-docs` is called retired; the `work` profile exists.
+
+### Artifacts
+
+- `instructions` v7 → v8: the `conduct.approve-change` line names the records exemption.
+
 ## [5.2.0] - 2026-12-17
 
 MINOR: two core SHOULD rules for records of other locations and for old backups (wensdev T38).

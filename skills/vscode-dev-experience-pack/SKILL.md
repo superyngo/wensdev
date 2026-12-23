@@ -1,9 +1,9 @@
 ---
 name: vscode-dev-experience-pack
-description: Use when doing VS Code extension development tasks, especially debugging runtime issues, setting up reproducible extension-host tests, collecting evidence programmatically, or preparing VSIX validation workflows. Triggers on requests like "VS Code extension debug", "symbols/hover/diagnostics failed", "automate VS Code data collection", or "stabilize VSIX build/test flow".
+description: Use when doing VS Code extension development tasks, especially debugging runtime issues, setting up reproducible extension-host tests, collecting evidence programmatically, or preparing VSIX validation workflows. Covers failures in native providers (symbols, hover, diagnostics), webviews, and packaging.
 allowed-tools: Bash, Read, Write
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
   capabilities: "debug"
 ---
 
@@ -24,10 +24,8 @@ Use this file to route the task to the right reference doc.
 - Need structured incident writeups with evidence.
 
 ## Dispatch Rules
-1. Start with reproducibility and evidence, not assumptions.
-2. Prefer API-level checks over manual UI clicking.
-3. Keep build -> stage -> package chain explicit.
-4. Do not claim success without fresh verification output.
+1. Prefer API-level checks over manual UI clicking.
+2. Keep build -> stage -> package chain explicit.
 
 ## Reference Map
 

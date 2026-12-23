@@ -4,7 +4,7 @@ description: Use when generating a GitHub Actions release workflow (.github/work
 allowed-tools: Read, Write, Edit, Bash, Grep, Glob, AskUserQuestion
 argument-hint: "[init|audit|update]"
 metadata:
-  version: "1.2.1"
+  version: "1.3.0"
   capabilities: "init audit update debug"
 ---
 
@@ -34,12 +34,13 @@ Generates a complete `.github/workflows/release.yml` for cross-platform Rust bin
 
 ## Required Inputs
 
-Ask the user before generating:
+Read items 1-3 from `Cargo.toml` and item 5 from `.cargo/config.toml` where they show them. Ask
+the user for the target platforms, and for whatever the files leave open:
 
 1. **Binary name** — `<BINARY_NAME>` (Windows uses `<BINARY_NAME>.exe`)
 2. **Cargo workspace?** — yes/no
 3. **Build features** — e.g. `--features tls`, or none
-4. **Target platforms** (let user check from the list below)
+4. **Target platforms** (the user picks from the list below)
 5. **Custom RUSTFLAGS per target** — e.g. armv7 needs `-C linker=arm-linux-gnueabihf-gcc`
 
 ### Target Platform Menu
@@ -209,12 +210,12 @@ partial release ever gets published. This makes failures cheap to fix forward:
 
 ## Output
 
-Emit the complete YAML file. No truncation, no placeholders left unresolved — substitute every `<...>` with the user's answers.
+Write the workflow to `.github/workflows/release.yml` with every `<...>` replaced by its real value.
 
 The first line is the artifact marker, stamped with this skill's `metadata.version`:
 
 ```yaml
-# create-release-workflow template release v2 @<version>
+# create-release-workflow template release v3 @<version>
 ```
 
 ## Audit
@@ -254,5 +255,5 @@ file.
    re-ask what it already shows.
 4. Show each change as a hunk the owner accepts or skips. The owner's own jobs, steps, and env
    survive.
-5. Stamp line 1 `# create-release-workflow template release v2 @<version>`. Commit once with
+5. Stamp line 1 `# create-release-workflow template release v3 @<version>`. Commit once with
    explicit paths, naming skipped hunks in the body.

@@ -9,7 +9,7 @@ the wrong working tree during one 13-task plan execution.
 | ID | Grade | Principle |
 |---|---|---|
 | `agents.absolute-paths` | MUST | Absolute paths in file tools whenever two checkouts of the repo exist |
-| `agents.verify-write` | MUST | Every write is verified by re-reading the path it was supposed to land on |
+| `agents.verify-write` | MUST | With two checkouts, a task checks which tree its writes landed in before it reports done |
 | `agents.audit-other-checkout` | SHOULD | The controller audits the *other* checkout, not only the one being worked in |
 | `agents.state-isolation` | SHOULD | A dispatch states the isolation mechanism, not just the destination |
 
@@ -25,10 +25,11 @@ the wrong working tree during one 13-task plan execution.
    lands in the wrong tree. Measured rate in one session: at least 5 of ~14 dispatches leaked,
    each one from a bare relative path.
 
-- **`agents.verify-write`** **[MUST]** Treat a write as unconfirmed until it is read back. After each edit, re-read the
-   same absolute path, or `git status`/`git diff` the checkout that was supposed to change.
-   This turns a cross-checkout leak into an immediate, local correction instead of a merge-time
-   archaeology exercise. It is the same rule as "reproduce on the real artifact"
+- **`agents.verify-write`** **[MUST]** When more than one checkout exists, run `git status` in the
+   checkout that was supposed to change before the task reports done, and see every edited file
+   there. One check covers all of the task's edits; a tool result that names the absolute path it
+   wrote already shows it for that edit. This turns a cross-checkout leak into a local correction
+   instead of a merge-time archaeology exercise. It is the same rule as "reproduce on the real artifact"
    (`debug.real-repro`, [debug/principles.md](../debug/principles.md)) applied to file writes: the tool reporting success is
    evidence about the call, not about the tree.
 
@@ -39,7 +40,7 @@ the wrong working tree during one 13-task plan execution.
 
 - **`agents.state-isolation`** **[SHOULD]** A dispatch that says "work exclusively in `<path>`" has not communicated
    anything actionable; it names a destination while the failure is a resolution rule. State the
-   mechanism instead: absolute paths for every file-tool call, verify each write, never mix a
+   mechanism instead: absolute paths for every file-tool call, `git status` in the target checkout before reporting done, never mix a
    `cwd`-relative shell command with an absolute-path edit in the same task. Isolation
    instructions are only as strong as the tool semantics they account for.
 
@@ -48,7 +49,7 @@ the wrong working tree during one 13-task plan execution.
 - Assuming a subagent is isolated because its `bash` calls set `cwd` to the worktree (violates `agents.absolute-paths`).
 - Passing `web/foo.ts` rather than `/abs/worktree/web/foo.ts` to an edit tool "just this once"
   (violates `agents.absolute-paths`).
-- Ending a task on the tool's success report, with no read-back or `git diff` (violates `agents.verify-write`).
+- Ending a task in a two-checkout workspace with no look at which tree changed (violates `agents.verify-write`).
 - Auditing only the branch being built, so a stale partial duplicate sits in `main`'s working
   tree for the rest of the session (violates `agents.audit-other-checkout`).
 - Writing throwaway probe content into a source file and relying on memory to revert it, in a

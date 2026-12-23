@@ -3,7 +3,7 @@ name: tui-components
 description: Use when building, reviewing, or choosing Rust ratatui TUI components — menu, dropdown, modal/confirm, toggle tree, sidebar, split panes with draggable dividers, floating windows, mobile view (bottom sheet, swipe, tab bar), toast, tabs, key-hint bar — or mapping web UI vocabulary to terminal equivalents. Covers state/render/hit-test contracts, keyboard, mouse and touch behavior, CJK width, theming, and crate-vs-self-write.
 allowed-tools: Read, Grep, Glob
 metadata:
-  version: "1.5.0"
+  version: "1.5.1"
   capabilities: "audit guide"
 ---
 
@@ -80,7 +80,7 @@ project, then the spec of the component you are building.
 ## Companion skills
 
 - `wens-dev-principles` (`ui` domain) owns the surface-independent rules these specs cite by
-  number: focus visibility (`ui.focus-visible`), sticky-cursor scrolling (`ui.sticky-cursor`, deep reference
+  ID: focus visibility (`ui.focus-visible`), sticky-cursor scrolling (`ui.sticky-cursor`, deep reference
   `scrollable-list-viewport.md`), confirm + preserve state (`ui.confirm-destructive`), text-field contract
   (`ui.text-editing`), Esc peels one layer (`ui.global-keys`), second-click toggle (`ui.toggle-close`), pure render (`ui.pure-render`),
   resize-aware (`ui.resize-aware`), `NO_COLOR` (`ui.degrade`). This skill does not restate them.

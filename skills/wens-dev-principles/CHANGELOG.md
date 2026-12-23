@@ -1,5 +1,11 @@
 # Changelog — wens-dev-principles
 
+## [2.4.1] - 2026-12-23
+
+- `agents.verify-write` relaxed: one `git status` per task where two checkouts exist, not a re-read after
+  every edit. ID kept.
+- The last citations by number use IDs; `repo-docs` is called retired. No artifact change.
+
 ## [2.4.0] - 2026-12-23
 
 - UI: `ui.typed-text-survives` with the new deep reference `ui/typed-text.md`, `ui.keys-follow-focus`,

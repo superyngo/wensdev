@@ -3,7 +3,7 @@ name: wens-dev-principles
 description: Use when building or reviewing any user-facing UI (TUI, web, touch, app shell) — keyboard navigation, lists, text input, focus/selection, popups, inline editing, reorderable lists, cross-platform sharing, i18n, PWA. Also clients that sync a local copy of remote data, CLI conventions, error messages for user mistakes, debugging discipline (evidence, real-artifact verification, parity), performance work, and multi-agent execution in worktrees. Applies even when the user never says "principles".
 allowed-tools: Read, Grep, Glob
 metadata:
-  version: "2.4.0"
+  version: "2.4.1"
   capabilities: "audit guide"
 ---
 
@@ -95,7 +95,8 @@ follow ADR 0009 (`metadata.version`, [CHANGELOG.md](CHANGELOG.md)).
 Principles are cited **by domain and ID** — ADRs, specs, and code comments carry
 `wens-dev-principles <domain>.<slug>` (e.g. `` `wens-dev-principles ui.focus-visible` ``,
 `` `wens-dev-principles debug.moving-instrument` ``). `wens-dev-principles docs <n>` still means
-`repo-docs <n>`: that domain moved to its own frozen skill, numbers unchanged.
+`repo-docs <n>`, numbers unchanged; that skill is retired, and `repo-guides`
+`references/migrations/from-repo-docs.md` maps each number to a rule ID.
 
 - **IDs are never renumbered, reused, or given a new meaning.** A principle whose rule tightens
   (stricter wording, a higher grade) gets a new ID and the old one moves to the Retired table

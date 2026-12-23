@@ -5,7 +5,8 @@ Never report a design that has not been built and looked at.
 ## Steps
 
 1. `deno task build` in `design/` (runs `check` first). Fix every error; do not bypass.
-2. Run the token audit from [tokens-and-css.md](tokens-and-css.md). It must print nothing.
+2. Run the token audit from [tokens-and-css.md](tokens-and-css.md). It must print
+   nothing except lines carrying `// token-exempt: <reason>`.
 3. Screenshot each changed page:
 
    ```sh

@@ -4,7 +4,7 @@ description: Use when adding a GitHub Actions workflow that publishes desktop, m
 allowed-tools: Read, Write, Edit, Bash, Grep, Glob, AskUserQuestion
 argument-hint: "[init|audit|update]"
 metadata:
-  version: "1.1.1"
+  version: "1.2.0"
   capabilities: "init audit update"
 ---
 
@@ -70,8 +70,8 @@ Why this shape, not one big workflow:
   `run-id: <the release run>`), so what ships to a store is byte-identical to what's on the
   GitHub Release — never rebuilt from source a second time.
 - **Decouple checkout `ref` from the release `tag` for source-building publishers.** Stores
-  that build from source at publish time (VS Marketplace/Open VSX, Obsidian, browser
-  extensions) rather than re-uploading a prebuilt artifact should take `ref` as an input
+  that build from source at publish time (VS Marketplace/Open VSX, Mac App Store, Apple App
+  Store) rather than re-uploading a prebuilt artifact should take `ref` as an input
   separate from `tag`, defaulting to `tag` when omitted: `ref: ${{ inputs.ref || inputs.tag }}`.
   `tag` is only what the publish is *recorded against* and what the manifest/`package.json`
   version is validated against; `ref` is what actually gets checked out and built. Hardcoding
@@ -114,7 +114,7 @@ one. Load the reference file only for the store you're integrating.
 **Extending to a new store ("other"):** add `references/<category>-<store>.md` following the
 same shape (mechanism → CI approach → required secrets → workflow snippet → gotchas → official
 docs) and one row to the table above. The workflow snippet's first line is its marker,
-`# publishing-platform-stores template publish-<store> v1 @<version>`. The skill body itself
+`# publishing-platform-stores template publish-<store> v<N> @<version>`, starting at v1. The skill body itself
 never grows for a store — only the table and the reference set.
 
 ## Checklist: Wiring a New Store

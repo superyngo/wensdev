@@ -4,15 +4,16 @@
 
 ## Mechanism
 
-Chrome Web Store API. Google's official docs (as of mid-2026) document **v2**
-(`/v2/publishers/{publisherId}/items/{itemId}:upload|publish`) as current; the legacy v1.1
-REST surface is deprecated, end-of-support Oct 15, 2026 — write new integrations against v2.
+Chrome Web Store API **v2** (`/v2/publishers/{publisherId}/items/{itemId}:upload|publish`). The
+v1.1 REST surface reached end of support on 2026-10-15; its OAuth credentials and refresh tokens
+keep working with v2.
 
 ## GitHub Action
 
 `mnao305/chrome-extension-upload` (actively maintained, wraps `fregante/chrome-webstore-upload`).
-Inputs: `file-path`, `extension-id`, `client-id`, `client-secret`, `refresh-token`, optional
-`glob`, `publish` (bool, default true), `publish-target`.
+v7 and later use API v2 and require `publisher-id`. Inputs: `file-path`, `extension-id`,
+`publisher-id`, `client-id`, `client-secret`, `refresh-token`, optional `glob`, `publish` (bool,
+default true).
 
 ## One-time setup
 
@@ -37,6 +38,7 @@ tokens on a new integration.
 | Secret | Source |
 |---|---|
 | `CHROME_EXTENSION_ID` | Developer Dashboard, item URL |
+| `CHROME_PUBLISHER_ID` | Developer Dashboard → Publisher → Settings |
 | `CHROME_CLIENT_ID` | GCP OAuth client |
 | `CHROME_CLIENT_SECRET` | GCP OAuth client |
 | `CHROME_REFRESH_TOKEN` | OAuth Playground, `chromewebstore` scope |
@@ -44,7 +46,7 @@ tokens on a new integration.
 ## Workflow
 
 ```yaml
-# publishing-platform-stores template publish-chrome v1 @<version>
+# publishing-platform-stores template publish-chrome v2 @<version>
 jobs:
   publish:
     runs-on: ubuntu-latest
@@ -52,10 +54,11 @@ jobs:
       - uses: actions/download-artifact@v5
         with: { name: <EXTENSION_ZIP>, path: build, run-id: ${{ inputs.run_id }} }
 
-      - uses: mnao305/chrome-extension-upload@v6.0.0
+      - uses: mnao305/chrome-extension-upload@v7.0.0
         with:
           file-path: build/extension.zip
           extension-id: ${{ secrets.CHROME_EXTENSION_ID }}
+          publisher-id: ${{ secrets.CHROME_PUBLISHER_ID }}
           client-id: ${{ secrets.CHROME_CLIENT_ID }}
           client-secret: ${{ secrets.CHROME_CLIENT_SECRET }}
           refresh-token: ${{ secrets.CHROME_REFRESH_TOKEN }}

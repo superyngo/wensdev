@@ -4,7 +4,7 @@ description: "Per-repo guide = document layout plus the agent conduct paired wit
 argument-hint: "[init|audit|update|archive]"
 allowed-tools: Read, Grep, Glob, Bash, Write, Edit
 metadata:
-  version: "5.2.0"
+  version: "5.3.0"
   capabilities: "init audit update guide workflow"
 ---
 
@@ -22,7 +22,7 @@ Guide: repo-guides 3.0.0
 Profile: ops
 ```
 
-A repo still on `repo-docs` stays there until it migrates:
+`repo-docs`, the predecessor, is retired; a repo that still follows it migrates first:
 [references/migrations/from-repo-docs.md](references/migrations/from-repo-docs.md).
 
 ## Capabilities
@@ -116,7 +116,7 @@ One registry: [references/profiles/README.md](references/profiles/README.md) (`d
 
 ## Related skills
 
-- `repo-docs`: the predecessor, frozen. Its principle numbers map to IDs in the migration file.
+- `repo-docs`: the predecessor, retired. Its principle numbers map to IDs in the migration file.
 - `wens-dev-principles`: UI, CLI, debug, perf, and multi-agent practice that `dev.engineering` links.
 - `git-workflow`: root skeleton files (`README.md`, `CHANGELOG.md`, `LICENSE`) at repo init.
 

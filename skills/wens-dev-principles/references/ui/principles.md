@@ -190,7 +190,7 @@ that fits the stack. Heavy detail lives in the sibling references linked per pri
     [references/ui/single-source-and-cross-platform.md](single-source-and-cross-platform.md) §4.
 
 - **`ui.resize-aware`** **[SHOULD]** Layout is resize-aware. Recompute layout/viewport on every resize; never hardcode
-    dimensions. Popups obey the responsive size caps (reference in 15).
+    dimensions. Popups obey the responsive size caps (`ui.toggle-close`'s reference, item 2).
 
 - **`ui.panes-adjustable`** **[SHOULD]** Where a layout has side panes (tree, detail, inspector),
     each one resizes and collapses. A key and a visible control hide or show it; dragging its

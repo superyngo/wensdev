@@ -44,13 +44,14 @@ Store.
 Runs on **`macos-latest`** only (signing and upload tools are Apple-platform-only).
 
 ```yaml
-# publishing-platform-stores template publish-mac-app-store v1 @<version>
+# publishing-platform-stores template publish-mac-app-store v2 @<version>
 jobs:
   publish:
     runs-on: macos-latest
     steps:
       - uses: actions/checkout@v5
-        with: { ref: ${{ inputs.tag }} }
+        with:
+          ref: ${{ inputs.ref || inputs.tag }}
 
       - uses: apple-actions/import-codesign-certs@v7
         with:

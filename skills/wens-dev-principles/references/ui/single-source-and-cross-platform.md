@@ -70,7 +70,7 @@ control should exist only on platforms with no native home for it.
 **Host-ownership corollary:** things the platform owns (file I/O, dirty state, undo stack,
 save/revert in an editor host) should be *ceded* to the platform, not duplicated. Fighting the
 host's model (e.g. keeping your own dirty flag inside an editor that already tracks one) creates
-two sources of truth — see rule 1.
+two sources of truth — see `ui.single-source`.
 
 ## 4. About panel — content checklist + optional Help/About shared panel
 
@@ -81,7 +81,7 @@ disclosure). The required and conditional entries:
 | Entry | Single source | Required |
 |---|---|---|
 | **App name + short description** | Core app metadata; one phrase naming the app and what it does | ✓ |
-| **Version** | Build-stamped from the package manifest (rule 1); identical string to the header | ✓ |
+| **Version** | Build-stamped from the package manifest (`ui.single-source`); identical string to the header | ✓ |
 | **Author / maintainer** | The manifest's author/maintainer field | ✓ |
 | **Project URL** | One constant in the info catalog; every "open project" / "report issue" link shares it | ✓ |
 | **Privacy policy URL** | Same catalog; the only place the URL lives | ✓ |
@@ -105,9 +105,9 @@ Help and About are both infrequent, short-lived, read-once info surfaces owned b
 path. When that holds, they compose naturally into **one switchable panel** (tabs, segmented
 control, or in-TUI a tabbed section) rather than two disconnected windows/popups:
 
-- One surface to open, one to close, one Esc peel (rule 14) — no per-surface keybindings to
+- One surface to open, one to close, one Esc peel (`ui.global-keys`) — no per-surface keybindings to
   relearn.
-- One place to apply the "everything that overflows, scrolls" contract (rule 11).
+- One place to apply the "everything that overflows, scrolls" contract (`ui.overflow-scrolls`).
 - One shared host wrapper (`<dialog>`, bottom sheet, native about window) — see §2.
 
 This is a *recommendation*, not a rule. Split them when the weights diverge: if Help is large

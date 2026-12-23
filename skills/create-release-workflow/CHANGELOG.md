@@ -1,5 +1,17 @@
 # Changelog — create-release-workflow
 
+## [1.3.0] - 2026-12-23
+
+- Version gate: each build job carries `if: ${{ !failure() && !cancelled() }}`. GitHub skips every job
+  that needs a skipped job, so a manual dry run, which skips the gate, built nothing.
+- §Required Inputs: reads what `Cargo.toml` and `.cargo/config.toml` show and asks only for the rest.
+- §Output: plain wording.
+
+### Artifacts
+
+- `release` v3: every job with `needs: verify-versions` gains `if: ${{ !failure() && !cancelled() }}`. A
+  workflow without the gate changes only its marker.
+
 ## [1.2.1] - 2026-12-23
 
 - Release notes: `actions/checkout` before v6.0.2 overwrites the tag only when its step has no `ref:`

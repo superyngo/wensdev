@@ -1,5 +1,10 @@
 # Changelog — git-workflow
 
+## [1.1.1] - 2026-12-23
+
+- Release step 8 creates the Release with `gh` only; the skill allows no MCP tool that can create one.
+  The unused `mcp__github__*` tools leave `allowed-tools`. No artifact change.
+
 ## [1.1.0] - 2026-12-23
 
 - Release step 7: after an auto-release, wait for the run and compare the published page's text and

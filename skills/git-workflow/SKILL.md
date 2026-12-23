@@ -2,9 +2,9 @@
 name: git-workflow
 description: Use when initializing a GitHub repository or Gist for the current directory, or when committing, pushing, and cutting a tagged release with changelog and version bumps. Covers git init, gh pre-flight checks, skeleton file generation (README, CHANGELOG, LICENSE, .gitignore, PRIVACY.md), remote creation, branch/remote sync, quality gates, semver bump, tagging, and GitHub Release creation.
 argument-hint: "[init|gist|release] [version]"
-allowed-tools: Read, Write, Edit, Bash, Grep, Glob, AskUserQuestion, mcp__github__create_pull_request, mcp__github__list_tags, mcp__github__get_latest_release
+allowed-tools: Read, Write, Edit, Bash, Grep, Glob, AskUserQuestion
 metadata:
-  version: "1.1.0"
+  version: "1.1.1"
   capabilities: "init workflow"
 ---
 
@@ -272,7 +272,7 @@ Show last version + change summary + suggested version, then ask:
      §Diagnosing a Failed Release Run before retagging. If the user does not want to wait, report
      the page as not checked.
    - **manual** — continue.
-8. **Create the Release manually.** Priority: GitHub MCP → `gh` CLI → link.
+8. **Create the Release manually**, with `gh` (checked in S.1):
    ```bash
    gh release create vX.Y.Z --title "Release vX.Y.Z" --notes-file <notes-file>
    ```
@@ -299,7 +299,7 @@ Use `-d` only, never `-D`. If git refuses, report and leave the branch.
 
 - Any git operation fails → show the error, stop.
 - Repository name already exists → ask for a different name, or set the existing repo as remote.
-- No auto workflow and no GitHub MCP → `gh` CLI → manual link.
+- `gh release create` fails → give the manual link (R.5.8).
 - A file update fails → ask whether to continue.
 
 ---
