@@ -1,5 +1,17 @@
 # Changelog — create-release-workflow
 
+## [1.5.0] - 2026-12-25
+
+- `SKILL.md` is a router. Debug, audit and update, and the per-platform build details are in `references/`.
+- The dry run is described: `workflow_dispatch` builds every leg, and the publish job runs on a tag only.
+- Fixed: moving a tag to a fix names the checked commit ID, as `git-workflow` does. The VirusTotal example no longer
+  shows a publish job that does not wait for the tests.
+- Retired: rules said in up to four places now have one home.
+
+### Artifacts
+
+- `release` v5: a `workflow_dispatch` trigger; `if: github.ref_type == 'tag'` on the publish job.
+
 ## [1.4.0] - 2026-12-25
 
 - New `references/permissions-and-pins.md`. Retired: write permissions for the whole workflow, `actions: write`,

@@ -2,18 +2,15 @@
 
 Add a `verify-versions` job that every build job `needs:`, running before any platform starts
 building. Check every version-bearing file in the repo against the tag being released, and
-fail fast — not discovered N minutes into a multi-platform build, or worse, only at a
-store-publish step run hours/days later (see `publishing-platform-stores`'s checkout-`ref`/
-`tag` decoupling, whose whole reason to exist is this exact failure mode reaching all the way
-to store submission after a tag is already cut and a full matrix already built).
+fail before the long build starts, not at a store submission days later.
 
 - **Skip on dry runs.** Guard with `if: github.ref_type == 'tag'` — `workflow_dispatch` dry
   runs execute on a branch, not a release tag, and have no tag-derived version to check
   against. GitHub skips every job that needs a skipped job, so each build job also carries
   `if: ${{ !failure() && !cancelled() }}`: it runs when the gate was skipped, and stays blocked
   when the gate failed.
-- **Every build/desktop job depends on it.** Add `needs: verify-versions` to each one (the
-  publish job's existing `needs: [<every build job>]` then chains through automatically).
+- **Every build/desktop job depends on it.** Add `needs: verify-versions` to each one; the
+  publish job waits for them, so it is covered too.
 - **List every version-bearing file, not just `Cargo.toml`.** A workspace's crates typically
   inherit `version.workspace = true` from the root `Cargo.toml`, so one check there covers all
   of them — but a bundled web frontend (`web/package.json`), an editor extension

@@ -19,9 +19,7 @@ check a download before trusting it, and surfaces a false positive before users 
   release on detection counts.
 
 ```yaml
-  release:
-    needs: [build]
-    runs-on: ubuntu-latest
+  release:                        # `needs:`, `if:` and `permissions:` as in permissions-and-pins.md
     environment: release          # only if VT_API_KEY is an environment secret
     env:
       VT_API_KEY: ${{ secrets.VT_API_KEY }}
