@@ -4,7 +4,7 @@ description: Use when initializing a GitHub repository or Gist for the current d
 argument-hint: "[init|gist|release] [version]"
 allowed-tools: Read, Write, Edit, Bash, Grep, Glob, AskUserQuestion
 metadata:
-  version: "1.1.1"
+  version: "1.2.0"
   capabilities: "init workflow"
 ---
 
@@ -52,12 +52,15 @@ git status 2>/dev/null
 
 The single detection table both modes use. Check marker files in order:
 
+For the CI actions, look up the current major version when you write the workflow
+(`gh release view --repo <owner>/<name> --json tagName`).
+
 | Marker file | Type | Format / lint / test | CI caching |
 |---|---|---|---|
-| `Cargo.toml` | Rust | `cargo fmt` / `cargo clippy` / `cargo test` | `Swatinem/rust-cache@v2` |
-| `package.json` | Node.js | project scripts; `tsc --noEmit` if TS | `actions/setup-node@v4`, `cache: 'npm'` (or pnpm/yarn) |
-| `pyproject.toml` / `setup.py` / `requirements.txt` | Python | `ruff format` / `ruff` / `pytest` | `actions/setup-python@v5`, `cache: 'pip'` (or poetry/uv) |
-| `go.mod` | Go | `gofmt` / `go vet` / `go test` | `actions/setup-go@v5`, `cache: true` |
+| `Cargo.toml` | Rust | `cargo fmt` / `cargo clippy` / `cargo test` | `Swatinem/rust-cache` |
+| `package.json` | Node.js | project scripts; `tsc --noEmit` if TS | `actions/setup-node`, `cache: 'npm'` (or pnpm/yarn) |
+| `pyproject.toml` / `setup.py` / `requirements.txt` | Python | `ruff format` / `ruff` / `pytest` | `actions/setup-python`, `cache: 'pip'` (or poetry/uv) |
+| `go.mod` | Go | `gofmt` / `go vet` / `go test` | `actions/setup-go`, `cache: true` |
 | none | Generic | — | standard Actions caching |
 
 Also detect whether the project produces **binary executables** — Rust: `src/main.rs` or
@@ -106,15 +109,12 @@ wrong copyright line is a legal defect that survives every later commit.
 `.env`; Python `__pycache__/`, `*.pyc`, `.venv/`, `dist/`, `*.egg-info/`; Go `*.exe`, `*.exe~`,
 `*.test`, `vendor/`; generic OS noise (`.DS_Store`, `Thumbs.db`).
 
-**PRIVACY.md**:
-
-```markdown
-# Privacy Policy
-
-This application does not collect, store, or transmit any personal data or sensitive user information.
-
-Last updated: <YEAR>-<MONTH>-<DAY>
-```
+**PRIVACY.md** — only for an app that ships to users, and never from a template sentence: it is a public
+statement, and a false one misleads the users. Search the code first for network calls, telemetry, crash reports,
+accounts, logs that leave the machine, and SDKs that do any of these. Then write what was found: what is stored
+where, what is sent to whom and why. "This application does not collect or transmit personal data" is
+right only when the search found nothing; for a new project with no code yet, skip the file. Show the text and
+the findings to the user before writing it. End with `Last updated: YYYY-MM-DD`.
 
 ### I.3 Release workflow for binary projects
 
@@ -136,7 +136,8 @@ project also ships to a platform store, that is a separate follow-up — see
 ```bash
 PROJECT_NAME=$(basename "$PWD")
 
-git add -A && git commit -m "chore: initial commit"
+git status --short -uall      # show the list; stop on a secret, build output or anything unexpected
+git add -- <paths> && git commit -m "chore: initial commit"
 gh repo create "$PROJECT_NAME" \
   --public \
   --description "<description>" \
@@ -209,11 +210,13 @@ committed in R.3. If a check fails and cannot auto-fix, ask whether to continue.
 ### R.3 Commit
 
 ```bash
-git status && git diff --stat
+git status --short -uall && git diff --stat
 ```
 
-Summarize the changes, propose a commit message, let the user confirm or edit, then
-`git add -A && git commit -m "<message>"`.
+Summarize the changes, name the files that go in, and propose a commit message. When the user has
+confirmed or edited it: `git add -- <paths> && git commit -m "<message>"`. Never `git add -A` here: it also takes
+in untracked files, other people's or agents' unfinished work, and a secret nobody looked for. Changes
+that do not belong to this commit stay out, and the user decides about them before a release.
 
 ### R.4 Release or not
 
@@ -235,7 +238,8 @@ Show last version + change summary + suggested version, then ask:
 2. **Bump every version-bearing file** (no `v` prefix) — Rust `Cargo.toml`, Node
    `package.json`, Python `pyproject.toml`. A workspace whose crates use
    `version.workspace = true` needs only the root, but a bundled web frontend or editor
-   extension has its own manifest. Miss one and `create-release-workflow`'s `verify-versions`
+   extension has its own manifest. Update the lockfile too (`cargo update --workspace`, `npm install
+   --package-lock-only`), since the next build would otherwise rewrite it after the commit. Miss one and `create-release-workflow`'s `verify-versions`
    job fails the build.
 3. **CHANGELOG.md** — convert `## [Unreleased]` into a dated section, leaving an empty
    `## [Unreleased]` behind. Move the existing `[Unreleased]` body under the new heading
@@ -246,16 +250,27 @@ Show last version + change summary + suggested version, then ask:
    - from feat: / refactor:,chore: / fix: / docs: commits
    ```
 4. **README.md** — update the version badge or references if present.
-5. **Commit and tag** — write the notes to a file outside the repo first (`Release vX.Y.Z`, a
-   blank line, then the version's CHANGELOG entries); steps 7 and 8 use the same file:
+5. **Commit, then tag** — two separate steps. Write the notes to a file outside the repo first
+   (`Release vX.Y.Z`, a blank line, then the version's CHANGELOG entries); steps 7 and 8 use the same file:
    ```bash
-   git add -A
+   git add -- <the files of steps 2-4, lockfile included>
    git commit -m "chore: release vX.Y.Z"
-   git tag -a vX.Y.Z --cleanup=whitespace -F <notes-file>
    ```
+   Only after that command has succeeded, start the second one. It reads the commit ID once and checks and
+   tags that same ID:
+   ```bash
+   REL=$(git rev-parse HEAD)
+   git status --porcelain               # must print nothing
+   git log -1 --format=%s "$REL"        # must be the release commit
+   git show "$REL:Cargo.toml"           # must hold X.Y.Z; the same for every file of step 2 and the lockfile
+   git tag -a vX.Y.Z --cleanup=whitespace -F <notes-file> "$REL"
+   ```
+   Read the version from the commit, not from the working tree. A tag placed while the commit was still
+   running once landed on the parent commit, and the published binaries reported the old version.
    Without `--cleanup=whitespace`, git drops every line that starts with `#`, so headings such
    as `### Added` vanish from the tag.
-6. **Push**: `git push origin $BRANCH && git push origin --tags`
+6. **Push**: `git push origin $BRANCH && git push origin vX.Y.Z`. Not `--tags`: it pushes every local tag, and
+   each `v*` tag starts a release.
 7. **Auto-release detection**: `[ -f .github/workflows/release.yml ] && echo auto || echo manual`
    - **auto** — GitHub Actions creates the Release; give the Actions link
      `https://github.com/<owner>/<repo>/actions` and skip step 8. Wait for the run, then read

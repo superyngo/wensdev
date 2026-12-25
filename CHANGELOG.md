@@ -491,3 +491,4 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - docs(plan): triage of 45 inbox lessons and a list of practices to retire (T52–T56)
 - feat(publishing-platform-stores): 1.3.0 — trusted publishing replaces the Marketplace token that stops on 2027-01-27; workflows that did not parse or could not find their artifact are fixed; Obsidian, Edge and Firefox steps are current (T52)
 - feat(create-release-workflow): 1.4.0 — read-only jobs, pins to commits, tests before publishing, musl as the portable Linux download and gnu builds on a named image with a glibc check (artifact `release` v4) (T53)
+- feat(git-workflow): 1.2.0 — the tag is a separate step on one checked commit ID; commits name their paths, only the new tag is pushed, and `PRIVACY.md` follows from a search of the code (T54)

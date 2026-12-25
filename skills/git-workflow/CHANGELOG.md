@@ -1,5 +1,15 @@
 # Changelog — git-workflow
 
+## [1.2.0] - 2026-12-25
+
+- Release step 5: the tag is a separate step after the commit. It checks and tags one commit ID, needs a
+  clean tree, and reads the version from that commit, lockfile included. Basis: a release whose tag landed on the
+  parent commit, so its binaries reported the old version.
+- Commits name their paths; `git add -A` is retired. The push sends the one new tag; `--tags` is retired.
+- `PRIVACY.md` is written from a search of the code. The ready-made "collects no data" text is retired.
+- The CI actions carry no version numbers; the ones listed were out of date.
+- No artifact change.
+
 ## [1.1.1] - 2026-12-23
 
 - Release step 8 creates the Release with `gh` only; the skill allows no MCP tool that can create one.
