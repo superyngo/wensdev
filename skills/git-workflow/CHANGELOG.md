@@ -1,5 +1,15 @@
 # Changelog — git-workflow
 
+## [1.3.0] - 2026-12-25
+
+- Fixed: the release brings `main` up to date before it merges the feature branch, and rebases with
+  `--rebase=merges`. The old order merged first; its rebase then dropped the merge commit, and git refused to
+  delete the branch. Reproduced and checked in a throwaway repo.
+- `SKILL.md` is a router. Init and release are in `references/`; a plain commit or push loads neither.
+- Auto-release detection reads which workflow runs on a tag, instead of looking for `release.yml` by name.
+- Retired: the CI caching column (no step used it), the usage examples, and text said twice.
+- No artifact change.
+
 ## [1.2.0] - 2026-12-25
 
 - Release step 5: the tag is a separate step after the commit. It checks and tags one commit ID, needs a
