@@ -27,12 +27,15 @@ No first-party Mozilla action. Community options wrap `web-ext sign` /
 
 1. AMO Developer Hub → *API key* page → generate JWT issuer (`user:<numericID>:<n>`) + JWT
    secret (long hex string).
-2. First add-on still requires a one-time manual submission via the AMO Developer Hub to
-   establish the add-on and mint API credentials tied to it.
+2. First version: `web-ext sign --channel listed` (web-ext 8+) creates the listing when the add-on is not
+   on AMO yet. It needs `--amo-metadata <file.json>` with the summary, categories and license. Submitting the
+   first version by hand in the Developer Hub works too. The API key belongs to the account, not to one add-on.
 3. Set `browser_specific_settings.gecko.id` in `manifest.json` — a stable UUID or email-style
-   ID identifying the add-on across submissions.
-4. If the source is minified/bundled/transpiled, prepare a separate source archive — AMO
-   review requires inspectable source, not just the built bundle.
+   ID identifying the add-on across submissions. Set `gecko.data_collection_permissions` as well: AMO
+   requires it for new add-ons since 2025-11-03, with `"required": ["none"]` when nothing is collected.
+   State what the code really sends.
+4. If the source is minified/bundled/transpiled, prepare a separate source archive and pass it with
+   `--upload-source-code` — AMO review requires inspectable source, not just the built bundle.
 
 ## Required secrets
 
@@ -44,13 +47,21 @@ No first-party Mozilla action. Community options wrap `web-ext sign` /
 ## Workflow
 
 ```yaml
-# publishing-platform-stores template publish-firefox v1 @<version>
+# publishing-platform-stores template publish-firefox v2 @<version>
+permissions:
+  contents: read
+  actions: read   # download-artifact reads another run
+
 jobs:
   publish:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/download-artifact@v5
-        with: { name: <EXTENSION_SOURCE>, path: build, run-id: ${{ inputs.run_id }} }
+      - uses: actions/download-artifact@v8
+        with:
+          name: <EXTENSION_SOURCE>
+          path: build
+          run-id: ${{ inputs.run_id }}
+          github-token: ${{ github.token }}   # without it, run-id is ignored
 
       - name: Sign and submit to AMO
         run: |
@@ -58,7 +69,8 @@ jobs:
             --source-dir build \
             --api-key "${{ secrets.AMO_JWT_ISSUER }}" \
             --api-secret "${{ secrets.AMO_JWT_SECRET }}" \
-            --channel listed
+            --channel listed \
+            --approval-timeout 0   # submit and finish; do not wait for the review
 ```
 
 ## Gotchas
@@ -76,4 +88,5 @@ jobs:
 
 - `web-ext` CLI: <https://github.com/mozilla/web-ext>
 - Command reference: <https://extensionworkshop.com/documentation/develop/web-ext-command-reference/#web-ext-sign>
+- Data collection consent: <https://extensionworkshop.com/documentation/develop/firefox-builtin-data-consent/>
 - API key generation: <https://addons.mozilla.org/developers/addon/api/key/>

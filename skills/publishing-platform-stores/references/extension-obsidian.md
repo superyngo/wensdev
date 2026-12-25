@@ -10,26 +10,28 @@ repo, and downloads `manifest.json`, `main.js`, `styles.css` (if present) as **G
 assets** from a release **tagged exactly to `manifest.json`'s `version`** (no `v` prefix — this
 is a hard client-side match, not a convention).
 
-A one-time PR to `obsidianmd/obsidian-releases` (adding an entry to `community-plugins.json`)
-is required only for initial directory admission — not for every subsequent release.
-`plugin-review-bot` gates that one-time PR (validates manifest shape, `id` match, tag-equals-
-version, required assets) and re-scans automatically on pushes to the plugin repo's default
-branch, no new PR needed.
+The first version is submitted once, at [community.obsidian.md](https://community.obsidian.md/):
+sign in with an Obsidian account, link the GitHub account that owns the repo, add the plugin. The review
+is automatic and reads `manifest.json` at the head of the default branch; the plugin is not installable
+until its errors are fixed, each fix in a new release with a higher version. Later releases need no
+submission. The old way, a pull request to `obsidianmd/obsidian-releases`, is gone from the official
+guide, although older READMEs still describe it.
 
 ## Required files (as release assets)
 
 - `manifest.json` — `id`, `name`, `version`, `minAppVersion`, `description`, `author`,
-  `authorUrl`, `isDesktopOnly`
+  `authorUrl`, `isDesktopOnly`. The version is plain `x.y.z`; the `id` is unique and does not contain
+  `obsidian`. The same file is committed in the repo root.
 - `main.js` — built/bundled entry point
 - `styles.css` — optional, include only if present
+- `README.md` and `LICENSE` (repo root, not release assets) — required for the submission
 - `versions.json` (repo root, not a release asset) — maps historical plugin versions to
   `minAppVersion`, consulted client-side when a user's Obsidian is older than the current
   manifest requires, so an older-but-compatible release can still resolve
 
 ## Workflow
 
-Obsidian's own `obsidian-sample-plugin` template ships the de facto standard workflow every
-plugin author copies:
+Obsidian's own `obsidian-sample-plugin` template ships the workflow most plugin authors copy:
 
 ```yaml
 name: Release Obsidian plugin
@@ -56,6 +58,13 @@ jobs:
         id: styles
         run: echo "exists=$([ -f styles.css ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
 
+      - name: Attest build provenance   # recommended by Obsidian for a submission
+        uses: actions/attest@v4
+        with:
+          subject-path: |
+            main.js
+            ${{ steps.styles.outputs.exists == 'true' && 'styles.css' || '' }}
+
       - name: Create release
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -74,7 +83,7 @@ second, differently-tagged GitHub Release *is* the submission here — there's j
 party on the other end of it (see "Submit" in `CONTEXT.md`):
 
 ```yaml
-# publishing-platform-stores template publish-obsidian v1 @<version>
+# publishing-platform-stores template publish-obsidian v2 @<version>
 name: Publish to Obsidian
 on:
   workflow_dispatch:
@@ -84,38 +93,46 @@ on:
 
 permissions:
   contents: write
+  actions: read   # download-artifact reads another run
 
 jobs:
   publish:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/download-artifact@v5
-        with: { name: <PLUGIN_BUNDLE>, path: build, run-id: ${{ inputs.run_id }} }
+      - uses: actions/download-artifact@v8
+        with:
+          name: <PLUGIN_BUNDLE>
+          path: build
+          run-id: ${{ inputs.run_id }}
+          github-token: ${{ github.token }}   # without it, run-id is ignored
 
       - name: Create Obsidian release
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}   # no checkout here, so gh cannot infer it
+          TAG: ${{ inputs.tag }}
         run: |
           version="$(node -p "require('./build/manifest.json').version")"
+          files=(build/main.js build/manifest.json)
+          if [ -f build/styles.css ]; then files+=(build/styles.css); fi
           gh release create "$version" --title="$version" --draft \
-            build/main.js build/manifest.json build/styles.css
+            --target "$(gh api "repos/$GH_REPO/commits/$TAG" --jq .sha)" "${files[@]}"
 ```
 
 ## Gotchas
 
 - **Tag must equal `manifest.json`'s `version` verbatim** — exact string, case-sensitive, no
   `v` prefix. The most common CI mistake here.
-- Repo *Settings → Actions → General → Workflow permissions* must allow "Read and write
-  permissions" or `GITHUB_TOKEN` can't create the release.
+- The job needs `contents: write` to create the release. The `permissions:` block above grants it; the
+  repo-wide "Read and write permissions" setting is not needed for that.
 - The workflow creates a **draft** release — a human must click Publish; this is an
   intentional manual checkpoint even with full automation.
 - No release-please/semantic-release convention in the ecosystem; version bumps go through the
   sample plugin's `version-bump.mjs` invoked via `npm version` hooks, keeping `package.json`,
   `manifest.json`, `versions.json` in lockstep before tagging.
-- Directory-listing PR review (one-time only) has no SLA and can queue for a long time —
-  unrelated to the instant, unthrottled release mechanics above.
 
 ## Docs
 
 - `obsidianmd/obsidian-sample-plugin`: <https://github.com/obsidianmd/obsidian-sample-plugin>
-- `obsidianmd/obsidian-releases`: <https://github.com/obsidianmd/obsidian-releases>
+- Submit a plugin: <https://docs.obsidian.md/plugins/releasing/submit-plugin>
+- Release with GitHub Actions: <https://docs.obsidian.md/plugins/releasing/github-actions>

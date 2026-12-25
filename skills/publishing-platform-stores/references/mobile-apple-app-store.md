@@ -40,7 +40,7 @@ for full App Store submission — a separate, heavier step than TestFlight.
 ## Workflow
 
 ```yaml
-# publishing-platform-stores template publish-app-store v2 @<version>
+# publishing-platform-stores template publish-app-store v3 @<version>
 jobs:
   publish:
     runs-on: macos-latest
@@ -49,8 +49,9 @@ jobs:
         with:
           ref: ${{ inputs.ref || inputs.tag }}
 
-      - uses: webfactory/ssh-agent@v0.9
-        with: { ssh-private-key: ${{ secrets.MATCH_GIT_SSH_KEY }} }
+      - uses: webfactory/ssh-agent@v0.10.0
+        with:
+          ssh-private-key: ${{ secrets.MATCH_GIT_SSH_KEY }}
 
       - name: Fetch signing identity (readonly)
         run: bundle exec fastlane run setup_ci

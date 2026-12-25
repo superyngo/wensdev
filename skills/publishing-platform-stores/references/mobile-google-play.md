@@ -31,13 +31,21 @@ Google Play Developer API (`edits.*` endpoints). CI wrapper: the GitHub Action
 ## Workflow
 
 ```yaml
-# publishing-platform-stores template publish-play v1 @<version>
+# publishing-platform-stores template publish-play v2 @<version>
+permissions:
+  contents: read
+  actions: read   # download-artifact reads another run
+
 jobs:
   publish:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/download-artifact@v5
-        with: { name: <AAB_ARTIFACT>, path: build, run-id: ${{ inputs.run_id }} }
+      - uses: actions/download-artifact@v8
+        with:
+          name: <AAB_ARTIFACT>
+          path: build
+          run-id: ${{ inputs.run_id }}
+          github-token: ${{ github.token }}   # without it, run-id is ignored
 
       - uses: r0adkll/upload-google-play@v1
         with:

@@ -46,7 +46,7 @@ needs `libsecret` + a D-Bus Secret Service daemon that headless Ubuntu runners d
 Windows DPAPI works headless with no extra setup.
 
 ```yaml
-# publishing-platform-stores template publish-msstore v1 @<version>
+# publishing-platform-stores template publish-msstore v2 @<version>
 name: Publish to Microsoft Store
 on:
   workflow_dispatch:
@@ -60,19 +60,20 @@ on:
 
 permissions:
   contents: read
+  actions: read   # download-artifact reads another run
 
 jobs:
   publish:
     runs-on: windows-latest
     steps:
-      - uses: actions/download-artifact@v5
+      - uses: actions/download-artifact@v8
         with:
           name: <ARTIFACT_NAME>            # e.g. desktop-x86_64-pc-windows-msvc
           path: msix
           run-id: ${{ inputs.run_id }}
           github-token: ${{ secrets.GITHUB_TOKEN }}
 
-      - uses: microsoft/microsoft-store-apppublisher@v1.2
+      - uses: microsoft/microsoft-store-apppublisher@v1.4
 
       - name: Configure Microsoft Store Developer CLI
         shell: bash

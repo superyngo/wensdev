@@ -36,18 +36,27 @@ live per Steamworks branch config immediately (unlike Apple/Google review queues
 ## Workflow
 
 ```yaml
-# publishing-platform-stores template publish-steam v1 @<version>
+# publishing-platform-stores template publish-steam v2 @<version>
+permissions:
+  contents: read
+  actions: read   # download-artifact reads another run
+
 jobs:
   publish:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/download-artifact@v5
-        with: { name: <LINUX_BUILD_ARTIFACT>, path: build, run-id: ${{ inputs.run_id }} }
+      - uses: actions/download-artifact@v8
+        with:
+          name: <LINUX_BUILD_ARTIFACT>
+          path: build
+          run-id: ${{ inputs.run_id }}
+          github-token: ${{ github.token }}   # without it, run-id is ignored
 
       # TOTP method — skip if using configVdf instead
       - uses: CyberAndrii/steam-totp@v1
         id: steam-totp
-        with: { shared_secret: ${{ secrets.STEAM_SHARED_SECRET }} }
+        with:
+          shared_secret: ${{ secrets.STEAM_SHARED_SECRET }}
 
       - uses: game-ci/steam-deploy@v3
         with:

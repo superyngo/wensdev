@@ -488,3 +488,5 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - feat(harvest-lessons): 1.0.0 — send a project's lessons to a skill repo's inbox, each once (T50); `service-inbox/README.md` gains the `Sent` state, and `skill-anatomy.md` covers user-invoked skills
 - feat(skills): harvest-lessons and repo-guides agree on how lessons are recorded and sent (T51) — `harvest-lessons` 1.1.0 adds its rules for a repo-guides repo; `repo-guides` 5.4.0 routes a lesson for a shared skill, exempts an approved inbox line from backup, and reminds at the tmp sweep; wensdev's own `Guide:` re-pinned
+- docs(plan): triage of 45 inbox lessons and a list of practices to retire (T52–T56)
+- feat(publishing-platform-stores): 1.3.0 — trusted publishing replaces the Marketplace token that stops on 2027-01-27; workflows that did not parse or could not find their artifact are fixed; Obsidian, Edge and Firefox steps are current (T52)

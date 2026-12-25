@@ -1,5 +1,33 @@
 # Changelog — publishing-platform-stores
 
+## [1.3.0] - 2026-12-25
+
+- VS Marketplace and Open VSX publish with trusted publishing (OIDC). The Marketplace token is retired: global
+  Azure DevOps PATs stop on 2027-01-27. `npx vsce`, a deprecated package, becomes `npx @vscode/vsce`. Basis:
+  official documentation and the CLIs' own help; not run against a live extension.
+- Fixed: seven stores download an artifact of another run, and six of them lacked `github-token`, without which
+  the action ignores `run-id` and looks in its own run. All now have it and `actions: read`.
+- Fixed: the App Store workflow used `webfactory/ssh-agent@v0.9`, a tag that does not exist; the Obsidian
+  workflow called `gh release create` with neither a checkout nor `GH_REPO`, and failed without a `styles.css`.
+- Fixed: seven workflows did not parse. `{ run-id: ${{ … }} }` on one line is not valid YAML; those steps are
+  now written over several lines.
+- Obsidian: the first submission goes through community.obsidian.md, no longer through a pull request.
+- Edge: the v1 credentials are removed (ended January 2025); an API key lasts 72 days.
+- Firefox: `data_collection_permissions` is required, and `web-ext sign` can create the first listing.
+
+### Artifacts
+
+- `publish-vscode` v2: `id-token: write`; `setup-node` with Node 22; `npx @vscode/vsce publish --oidc`;
+  `npx ovsx publish … --trusted-publishing`; the tag reaches the shell through `env`. Register both trusted publishers
+  first, and delete `VSCE_PAT` and `OVSX_PAT` only after a release was published this way.
+- `publish-chrome` v3, `publish-edge`, `publish-firefox`, `publish-steam`, `publish-play`, `publish-obsidian`,
+  `publish-msstore` v2: `actions: read`; `download-artifact@v8`; `github-token: ${{ github.token }}` where
+  missing.
+- `publish-firefox` v2: also `--approval-timeout 0`.
+- `publish-msstore` v2: also `microsoft-store-apppublisher@v1.4`.
+- `publish-obsidian` v2: also `GH_REPO`, `--target` at the app tag's commit, `styles.css` only if present.
+- `publish-app-store` v3: `webfactory/ssh-agent@v0.10.0`.
+
 ## [1.2.0] - 2026-12-23
 
 - Chrome Web Store: the workflow uses API v2 (`chrome-extension-upload` v7) and needs the new secret

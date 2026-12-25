@@ -46,13 +46,21 @@ tokens on a new integration.
 ## Workflow
 
 ```yaml
-# publishing-platform-stores template publish-chrome v2 @<version>
+# publishing-platform-stores template publish-chrome v3 @<version>
+permissions:
+  contents: read
+  actions: read   # download-artifact reads another run
+
 jobs:
   publish:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/download-artifact@v5
-        with: { name: <EXTENSION_ZIP>, path: build, run-id: ${{ inputs.run_id }} }
+      - uses: actions/download-artifact@v8
+        with:
+          name: <EXTENSION_ZIP>
+          path: build
+          run-id: ${{ inputs.run_id }}
+          github-token: ${{ github.token }}   # without it, run-id is ignored
 
       - uses: mnao305/chrome-extension-upload@v7.0.0
         with:

@@ -4,7 +4,7 @@ description: Use when adding a GitHub Actions workflow that publishes desktop, m
 allowed-tools: Read, Write, Edit, Bash, Grep, Glob, AskUserQuestion
 argument-hint: "[init|audit|update]"
 metadata:
-  version: "1.2.0"
+  version: "1.3.0"
   capabilities: "init audit update"
 ---
 
@@ -66,8 +66,8 @@ Why this shape, not one big workflow:
   `environment:`; it fires once per release and fans out, instead of prompting a reviewer once
   per store.
 - **Artifacts, not rebuilds.** Publish workflows download the exact binary `release.yml`
-  already built and uploaded as a workflow artifact (`actions/download-artifact@v5` with
-  `run-id: <the release run>`), so what ships to a store is byte-identical to what's on the
+  already built and uploaded as a workflow artifact (`actions/download-artifact@v8` with
+  `run-id: <the release run>` and `github-token`), so what ships to a store is byte-identical to what's on the
   GitHub Release — never rebuilt from source a second time.
 - **Decouple checkout `ref` from the release `tag` for source-building publishers.** Stores
   that build from source at publish time (VS Marketplace/Open VSX, Mac App Store, Apple App
@@ -93,9 +93,8 @@ Why this shape, not one big workflow:
 ## Platform Reference
 
 Every platform below needs its **first listing created manually** — a store dashboard form for
-API-backed stores, or a one-time hand-run CLI submission for PR-based stores (winget, Obsidian);
-no researched API can create a brand-new app/extension/product; CI only updates an existing
-one. Load the reference file only for the store you're integrating.
+API-backed stores and for Obsidian, or a one-time hand-run CLI submission for winget. CI only updates
+an existing one. The exception is Firefox: `web-ext sign` can create a listing. Load the reference file only for the store you're integrating.
 
 | Category | Store | Mechanism | Reference |
 |---|---|---|---|
@@ -120,10 +119,9 @@ never grows for a store — only the table and the reference set.
 ## Checklist: Wiring a New Store
 
 1. Create the app/product listing manually first — a store dashboard form (Partner Center, App
-   Store Connect) for API-backed stores, or a one-time hand-run CLI submission (Obsidian's
-   first tagged release, winget's first `komac new`) for PR-based stores. Every platform
-   researched requires this one-time manual step — don't spend time looking for a
-   create-listing API.
+   Store Connect, community.obsidian.md), or a one-time hand-run CLI submission (winget's first
+   `komac new`). Every platform except Firefox requires this one-time manual step — don't spend
+   time looking for a create-listing API.
 2. Read that store's reference file in full before writing YAML.
 3. Add the required GitHub secrets, named `<STORE>_<FIELD>` (uppercase, e.g.
    `MSIX_SUBMISSION_CLIENT_SECRET`).
@@ -145,7 +143,8 @@ never grows for a store — only the table and the reference set.
    stores that just re-upload what `release.yml` built) or `tag` + optional `ref` defaulting to
    `tag`, plus an optional unused `run_id` so the gate's single dispatch line is accepted
    (source-building stores — see Decouple checkout `ref` above) →
-   `actions/download-artifact@v5` (pinned to `run-id: inputs.run_id`) → authenticate (skip for
+   `actions/download-artifact@v8` with `run-id: inputs.run_id` and `github-token`, in a job with
+   `actions: read` → authenticate (trusted publishing where the store has it, else a secret; skip for
    API-less stores — go straight to minting the store's own canonical release artifact) →
    upload → submit for review if the store has one.
 6. If the submit step is hard to reverse (production track, listed review), add a `dry_run`
@@ -160,7 +159,7 @@ never grows for a store — only the table and the reference set.
 |---|---|
 | Coupling store publish to the build job (`if: success()` in the same workflow) | Split into a separate `workflow_dispatch` workflow — a store outage or review rejection then can't fail or block the build/tag/GitHub-Release step |
 | One `environment:` approval per store | One shared `publish-gate` environment/approval that fans out to every `publish-*.yml` — see `docs/adr/0001-shared-publish-gate.md` for why |
-| Assuming store submission is synchronous | Chrome Web Store, Firefox listed review, Mac/iOS App Review, and Google Play closed review are all asynchronous, human-reviewed, and can take hours to days for *every* release — CI can only automate the *upload*, not the *approval*. (Obsidian's directory-admission review is separate: it's a one-time gate on first listing, not a per-release review — ordinary Obsidian releases are unthrottled.) |
+| Assuming store submission is synchronous | Chrome Web Store, Firefox listed review, Mac/iOS App Review, and Google Play closed review are all asynchronous, human-reviewed, and can take hours to days for *every* release — CI can only automate the *upload*, not the *approval*. (Obsidian's directory review gates the first listing only.) |
 | Running a Linux-only credential flow on `ubuntu-latest` | `msstore`'s Linux keyring needs `libsecret` + a D-Bus Secret Service daemon headless runners lack; use `windows-latest` (DPAPI works headless) — check each store's reference for runner-OS constraints (macOS-only for Apple signing/notarization, etc.) |
 | Treating store CLI/API version pins loosely | Pin third-party GitHub Actions to a specific tag; expiring OAuth refresh tokens (Chrome), rotating API keys (Edge), and session files (Steam `config.vdf`) all need scheduled secret rotation, not "set once" |
 | Version drift between the tag and the store manifest | Obsidian requires the release tag to equal `manifest.json`'s `version` verbatim (no `v` prefix); VS Marketplace/Open VSX need `package.json`'s version to match the app tag if versioned in lockstep — verify in CI before publishing, fail loud on mismatch |
@@ -182,11 +181,14 @@ nothing. The targets are `publish-gate.yml`, every `publish-*.yml`, and the rele
 - [ ] The gate dispatches every `publish-*.yml` in the repo, and nothing it dispatches is
       missing.
 - [ ] Artifact stores take `workflow_dispatch` `tag` + `run_id` and download with
-      `run-id: inputs.run_id`. Source-building stores take `tag` + optional `ref`, check out
+      `run-id: inputs.run_id` **and** `github-token`; without the token the action looks in its own
+      run and finds nothing. Source-building stores take `tag` + optional `ref`, check out
       `ref: ${{ inputs.ref || inputs.tag }}`, and check their manifest version against `tag`
       before upload, failing loud.
 - [ ] Third-party actions are pinned to a tag or SHA; secrets are named `<STORE>_<FIELD>`; a
       hard-to-reverse submit has a `dry_run` input.
+- [ ] No `VSCE_PAT` and no `npx vsce`: the PAT stops on 2027-01-27 (VS Marketplace reference, §Moving
+      from tokens).
 - [ ] Each store's file matches its reference's §Workflow and §Gotchas (runner OS, auth flow).
 - [ ] The project's release-status map lists every store that has a publish workflow.
 

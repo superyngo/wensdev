@@ -1,8 +1,6 @@
 # Microsoft Edge Add-ons
 
-**Basis:** official documentation; not run in production by the authoring project. Official
-docs on the v1 legacy-flow sunset date are internally inconsistent — verify current status before
-depending on it.
+**Basis:** official documentation; not run in production by the authoring project.
 
 ## Mechanism
 
@@ -12,11 +10,9 @@ extension via Partner Center's "Publish API" page. Endpoints: upload package
 submission, check publish status. **No endpoint creates a new product or edits listing
 metadata** — first publish and metadata edits are Partner Center UI only.
 
-Two auth generations, both currently documented:
-- **v1.1 (current, recommended)** — API key: headers `Authorization: ApiKey $ApiKey` +
-  `X-ClientID: $ClientID`.
-- **v1 (legacy)** — `client_id`/`client_secret` → Azure AD client-credentials token exchange →
-  `Authorization: Bearer $TOKEN`. Use v1.1 for anything new.
+Authentication is by API key (v1.1): headers `Authorization: ApiKey $ApiKey` and
+`X-ClientID: $ClientID`. The older `client_secret` and access-token flow (v1) ended in January 2025; a
+workflow that still uses it no longer works.
 
 ## GitHub Action
 
@@ -41,13 +37,21 @@ Two auth generations, both currently documented:
 ## Workflow
 
 ```yaml
-# publishing-platform-stores template publish-edge v1 @<version>
+# publishing-platform-stores template publish-edge v2 @<version>
+permissions:
+  contents: read
+  actions: read   # download-artifact reads another run
+
 jobs:
   publish:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/download-artifact@v5
-        with: { name: <EXTENSION_ZIP>, path: build, run-id: ${{ inputs.run_id }} }
+      - uses: actions/download-artifact@v8
+        with:
+          name: <EXTENSION_ZIP>
+          path: build
+          run-id: ${{ inputs.run_id }}
+          github-token: ${{ github.token }}   # without it, run-id is ignored
 
       - uses: wdzeng/edge-addon@v2
         with:
@@ -59,11 +63,8 @@ jobs:
 
 ## Gotchas
 
-- API keys reportedly expire on a rotation window commonly cited as ~72 days — not confirmed
-  in the official docs read; verify the current value in Partner Center and plan secret
-  rotation regardless.
-- Client secret (legacy v1 flow) is shown only once at creation — capture immediately if using
-  the legacy path at all.
+- An API key expires 72 days after it is created. Put the renewal in a calendar or a scheduled
+  reminder; a release after a quiet quarter otherwise fails on an expired key.
 - No API for editing store listing metadata — description/screenshots stay Partner Center only.
 - First publish of a brand-new extension must be done manually; the REST API only updates an
   existing submission.
@@ -71,4 +72,5 @@ jobs:
 ## Docs
 
 - Update REST API: <https://learn.microsoft.com/microsoft-edge/extensions/update/api/using-addons-api>
+- Announcement of API keys, their 72 days and the end of v1: <https://blogs.windows.com/msedgedev/2024/09/30/enhanced-security-for-extensions-with-new-publish-api>
 - Partner Center: <https://partner.microsoft.com/dashboard/microsoftedge/public/login>

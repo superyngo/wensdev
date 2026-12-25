@@ -10,12 +10,17 @@ is the date the row was last checked against the tree — not when it was opened
 
 | ID | Opened | Verified | Pri | Finding | Evidence | Effort | Acceptance |
 |---|---|---|---|---|---|---|---|
+| T53 | 2026-12-25 | 2026-12-25 | High | `create-release-workflow` asks for workflow-wide write permissions, mutable pins, no test job, and gnu builds whose glibc floor moves with `ubuntu-latest` | Same plan, R7–R10 | M | 1.4.0; a gnu build starts on the oldest system the text names |
+| T54 | 2026-12-25 | 2026-12-25 | Med | `git-workflow` commits with `git add -A`, pushes all tags, tags in the same step as the commit, and writes an unchecked privacy claim | Same plan, R11–R14 | S | 1.2.0 |
+| T55 | 2026-12-25 | 2026-12-25 | Med | Lessons on user-owned files, failed lookups, sync recovery and test design have no home in `wens-dev-principles`; three of its rules contradict the owner's own tools | Same plan, §Outcome per lesson, R15–R17 | L | 2.5.0; index, bodies and counts agree |
+| T56 | 2026-12-25 | 2026-12-25 | Med | Platform traps, key chords in dialogs and colour roles are missing from `rust-crossplatform-app`, `tui-components` and `ui-design` | Same plan, §Other skills | M | One new version each; inbox lines removed and lesson states proposed to the source projects |
 
 ## Pending verification
 
 | ID | Landed | Commit | Verify how | Acceptance |
 |---|---|---|---|---|
-| T48 | 2026-12-23 | The commit that adds this row | Run a generated `release.yml` by `workflow_dispatch`; run `publish-chrome` v2 with `publish: false` on a real item | The dry run builds every target; the Chrome upload succeeds through API v2 |
+| T52 | 2026-12-25 | The commit that adds this row | Register both trusted publishers for a real extension, then run `publish-vscode` v2; run one artifact store workflow with a `run_id` of another run | Both stores show the new version with no publishing secret set; the artifact is found |
+| T48 | 2026-12-23 | The commit that adds this row | Run a generated `release.yml` by `workflow_dispatch`; run `publish-chrome` v3 with `publish: false` on a real item | The dry run builds every target; the Chrome upload succeeds through API v2 |
 
 ## Awaiting external
 
@@ -33,6 +38,7 @@ is the date the row was last checked against the tree — not when it was opened
 
 | ID | Finding | Closed by |
 |---|---|---|
+| T52 | `publishing-platform-stores` teaches a Marketplace PAT that stops on 2027-01-27, downloads artifacts of another run without a token, and has out-of-date Obsidian, Edge and Firefox steps | `publishing-platform-stores` 1.3.0 per plan [2026-12-25-inbox-triage-and-retirements.md](2026-12-25-inbox-triage-and-retirements.md) R1–R6; verified 2026-12-25: all 12 workflow snippets parse and pass `actionlint` (one project-defined input aside), `check_structure.py` OK; not run against a store, see Pending verification |
 | T51 | `harvest-lessons` and `repo-guides` did not agree on lesson routing, the outgoing inbox, backups, `VCS: none` and the `work` data boundary | `harvest-lessons` 1.1.0 and `repo-guides` 5.4.0 per plan [2026-12-25-harvest-lessons-repo-guides-protocol.md](2026-12-25-harvest-lessons-repo-guides-protocol.md); verified 2026-12-25: six blind runs over four kinds of project, `check_structure.py` OK |
 | T50 | Turning a project's experience into lessons and sending them to `service-inbox/` was done by hand, and nothing marked a lesson as sent or a commit as already judged | `harvest-lessons` 1.0.0 per plan [2026-12-25-harvest-lessons-skill.md](2026-12-25-harvest-lessons-skill.md); `service-inbox/README.md` gains the `Sent` state; verified 2026-12-25: five trial runs, no lesson proposed twice, `check_structure.py` OK |
 | T49 | Prompt-audit leftovers: a suggested `to-spec` skill that does not exist, an old `wens-dev-principles` pin, a fixed version in the `Guide:` example, a personal path in a `skeleton.py` message | `slow-down` 1.0.3, `repo-guides` 5.3.1 (owner 2026-12-23: fix as suggested); `check_structure.py` OK, `skeleton.py --profile nest` message run |
@@ -42,4 +48,3 @@ is the date the row was last checked against the tree — not when it was opened
 | T45 | Lessons on typed text, unasked dialogs, key targets, redraws during a press, verification and writes that waited had no home in `wens-dev-principles` | `wens-dev-principles` 2.4.0 per plan [2026-12-23-wens-dev-principles-2.4.0.md](2026-12-23-wens-dev-principles-2.4.0.md): 11 new IDs and `references/ui/typed-text.md`; verified 2026-12-23: `check_structure.py` OK, ID and count check OK, read-only audit of the source client corrected three wordings |
 | T44 | No principle required an error the user caused to say what is valid (choices, parameters, next step); `cli.args-degrade` covered only missing arguments, as SHOULD (owner 2026-12-23) | `wens-dev-principles` 2.3.0: `cli.error-shows-valid`, `ui.error-shows-valid` (MUST) |
 | T43 | `wens-dev-principles` had no domain for a client that keeps a local copy of remote data (retries, older copies, deletions, first load) | `wens-dev-principles` 2.2.0: `references/sync/principles.md` (9 IDs), per plan [2026-12-23-wens-dev-principles-2.2.0.md](2026-12-23-wens-dev-principles-2.2.0.md); verified 2026-12-23: `check_structure.py` OK, read-only audit of the source client gave three findings |
-| T42 | `wens-dev-principles` 2.1.0 told lists to keep the cursor highlighted after an explicit clear (in use it read as a selection that could not be cleared) and to drop the selection on every data refresh, against `ui.confirm-destructive` | `wens-dev-principles` 2.1.1: `references/ui/list-selection-model.md` §4, §Edge cases, tests 6–8; exception in `ui.focus-visible`; verified 2026-12-23: `check_structure.py` OK |
