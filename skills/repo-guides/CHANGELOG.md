@@ -1,5 +1,18 @@
 # Changelog — repo-guides
 
+## [5.4.0] - 2026-12-25
+
+MINOR: lessons for a shared skill get a home, and one rule is relaxed in place; no compliant repo becomes
+non-compliant (wensdev T51).
+
+- core/conduct.md: `conduct.backup-outside-git` exempts one approved line appended to a service inbox;
+  `conduct.sync-on-touch` names the exemption. The pinned line in instruction files stays as it is.
+- core/docs.md: `docs.service-inbox` — an inbox a repo only sends to is not one it reads. `docs.note` — a
+  lesson for a shared skill carries its delivery state.
+- procedures §Route a finding: a lesson that should change a shared skill is written as `Proposed` when it
+  is learned. §Sweep tmp: the report suggests running `harvest-lessons` when there is something to send.
+- SKILL.md §Related skills: `harvest-lessons`.
+
 ## [5.3.1] - 2026-12-23
 
 PATCH: prompt-audit leftovers (wensdev T49).

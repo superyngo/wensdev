@@ -4,7 +4,7 @@ description: Turn a project's recent development experience into lessons in its 
 disable-model-invocation: true
 allowed-tools: Read, Grep, Glob, Bash, Edit, Write
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
   capabilities: "workflow"
 ---
 
@@ -23,7 +23,8 @@ commit already judged. The inbox proves nothing about the past, because triage r
 
 ## Procedure
 
-Steps 1–4 only read. Step 5 ends the turn.
+Steps 1–4 only read. Step 5 ends the turn. When the project's `CONTEXT.md` has a `Guide: repo-guides`
+line, §In a repo-guides repo applies as well.
 
 ### 1. Locate
 
@@ -96,7 +97,8 @@ In this order, so an interrupted run leaves traces that step 4 finds:
 
 1. Write the approved lessons, state `Proposed`, to a note named after their topic (§Lesson). Extend an
    existing note on that topic; add a new one to the notes README.
-2. Add one inbox line per target skill.
+2. Read the inbox again, since another project may have written to it, then add one inbox line per target
+   skill.
 3. Set those lessons, and the ones step 4 found in the inbox, to `Sent`.
 4. Update the §Harvest block to the `HEAD` noted at step 1.
 5. Commit by the project's own rules. The inbox may be untracked; read its line back instead.
@@ -106,6 +108,28 @@ The scan point moves past every candidate, so account for the ones not approved:
 - **Rejected:** record it as `Declined`, with the user's reason, only when later work is likely to raise
   it again. Otherwise the scan point is enough.
 - **Undecided or postponed:** write it as `Proposed` and send no line. The next run lists it to settle.
+
+## In a repo-guides repo
+
+These add to the steps above:
+
+- **Records (step 2):** take their places from the folder table in `CONTEXT.md`; besides the backlog, plans,
+  debug and audit records it may list event logs.
+- **`VCS: none` (steps 1, 2, 6):** there is no commit to scan from. Survey the changelog days from the scan
+  point on, that day included, and the records dated in that range. The block then reads
+  `- Surveyed through: changelog YYYY-MM-DD`, the last changelog day surveyed. That day is read again next
+  time, so a candidate from it that the user rejects is always recorded as `Declined`. Close by
+  the repo's rule for a task without git.
+- **Lessons already `Proposed` (step 4):** the guide has them written when they are learned, so one with no
+  inbox line is normally waiting to be sent. Put it through step 3 and the inbox and skill checks of step 4,
+  then list it at step 5 with the new candidates.
+- **Inbox (step 6):** its path stands only in the §Harvest block. In `CONTEXT.md` it would make every session
+  here triage it. An approved line appended to it needs no backup; any other change to it does.
+- **`Profile: work` (steps 1, 5, 6):** before proposing a line, check that `docs/reference/security.md` allows
+  the inbox's location. If it does not, or does not say, send nothing: write the approved lessons as
+  `Proposed`, and the block reads `- Inbox: none — not allowed by security.md`. Later runs then propose no
+  line and do not ask again. In every case lessons and lines hold no company data: no client name, figure,
+  or confidential detail.
 
 ## Lesson
 
@@ -144,11 +168,12 @@ The block in the project's `docs/note/README.md`. Create that file if it is miss
 home directory with `~`, since the project may be public.
 
 ```markdown
-<!-- harvest-lessons template harvest-state v1 @1.0.0 -->
+<!-- harvest-lessons template harvest-state v1 -->
 ## Harvest
 
 - Inbox: `<path to the inbox folder>`
 - Surveyed through: `<commit>` (YYYY-MM-DD)
 ```
 
-The date is the commit's own.
+The date is the commit's own. When writing the block, stamp the marker with this skill's
+`metadata.version`: `harvest-state v1 @<version> -->`.

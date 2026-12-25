@@ -4,7 +4,7 @@ description: "Per-repo guide = document layout plus the agent conduct paired wit
 argument-hint: "[init|audit|update|archive]"
 allowed-tools: Read, Grep, Glob, Bash, Write, Edit
 metadata:
-  version: "5.3.1"
+  version: "5.4.0"
   capabilities: "init audit update guide workflow"
 ---
 
@@ -118,6 +118,8 @@ One registry: [references/profiles/README.md](references/profiles/README.md) (`d
 
 - `repo-docs`: the predecessor, retired. Its principle numbers map to IDs in the migration file.
 - `wens-dev-principles`: UI, CLI, debug, perf, and multi-agent practice that `dev.engineering` links.
+- `harvest-lessons`: started by the owner; collects the `Proposed` lessons in `docs/note/`, sends them to a
+  skill repo's inbox, and owns their later states.
 - `git-workflow`: root skeleton files (`README.md`, `CHANGELOG.md`, `LICENSE`) at repo init.
 
 ## Retired

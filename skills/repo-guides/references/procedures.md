@@ -186,6 +186,7 @@ Ask in order, for each piece:
 
 | Question | Home |
 |---|---|
+| Should a skill shared by several repos change? | `note/<topic>.md`, written when it is learned: a numbered lesson with its evidence, ending in `- Proposed → <skill>: <change>` |
 | True on another system or project? | `note/<topic>.md` |
 | A step the next person will need? | Edit that step in `reference/`, link the note |
 | True only of specific systems? | `reference/` |
@@ -195,6 +196,9 @@ Ask in order, for each piece:
 | Left to do? | The backlog |
 
 Then link both ways: the record links the note; the note's `## Cases` links the record.
+
+A `Proposed` lesson is a record, not a delivery: the owner sends it with the `harvest-lessons` skill, which
+owns the later states, or by hand.
 
 ## Task close
 
@@ -225,7 +229,9 @@ At the profile's cadence. Report and stop; approval every time.
    unreferenced), Live. A task snapshot is Backup until 30 days after its task's changelog
    entry, then Stale; stale snapshots are listed as one batch. A listed pre-change backup stays
    Backup: age only decides when it is listed; ask per item.
-3. **Report** the table and wait for approval.
+3. **Report** the table and wait for approval. When a lesson in `docs/note/` is still `Proposed`, or
+   `docs/note/README.md` has a `## Harvest` block, add one line suggesting that the owner run
+   `harvest-lessons`; never start it. Skip the line when the block reads `Inbox: none`.
 4. **Execute** what was approved: tracked Stale → `docs/tmp/archive/YYYY-MM.tar.gz` plus `git rm`
    in one commit; untracked Stale and Regenerable → OS trash (`conduct.no-destroy`). With
    `VCS: none`, nothing is tracked: Stale goes to the OS trash, the snapshot batch on one
