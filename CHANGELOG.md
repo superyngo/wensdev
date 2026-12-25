@@ -499,6 +499,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - docs(plan): the inbox triage is done (T52–T56): 44 lessons absorbed, one declined, 17 practices retired or corrected
 - docs(service-inbox): every triage consolidates the skills it touches: keep the best and retire the rest, hold or raise signal over noise, move task-only detail to references, split a skill when needed
 - docs(plan): draft plan to slim `git-workflow`, `create-release-workflow` and `publishing-platform-stores` (T57–T59)
+- fix(skills): `git-workflow` 1.3.1, `create-release-workflow` 1.5.1, `publishing-platform-stores` 1.4.1 — conditions lost in the slimming restored after an independent review
 - refactor(publishing-platform-stores): 1.4.0 — router, a complete gate template, actions pinned to commits; `rust-crossplatform-app` 1.2.1 follows a moved reference (T59)
 - refactor(create-release-workflow): 1.5.0 — router with debug, audit and build details in references; the dry run described (T58)
 - refactor(git-workflow): 1.3.0 — router with init and release in references; sync `main` before merging (T57)

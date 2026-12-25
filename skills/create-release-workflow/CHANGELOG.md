@@ -1,5 +1,14 @@
 # Changelog — create-release-workflow
 
+## [1.5.1] - 2026-12-25
+
+- Fixed after an independent review: `debug` points to the Windows-only and frontend causes again; a failed store
+  step is repeated by the kind of store; winget is its own workflow, not a job here.
+- A dry run is a run on a branch; a manual run on a tag publishes. `update` keeps an owner's manual publish that takes
+  the tag as an input.
+- Audit: also checks the `if:` that lets a dry run build.
+- No artifact change.
+
 ## [1.5.0] - 2026-12-25
 
 - `SKILL.md` is a router. Debug, audit and update, and the per-platform build details are in `references/`.

@@ -19,8 +19,8 @@ nothing. The targets are `publish-gate.yml`, every `publish-*.yml`, and the rele
 - [ ] Artifact stores take `workflow_dispatch` `tag` + `run_id` and download with
       `run-id: inputs.run_id` **and** `github-token`; without the token the action looks in its own
       run and finds nothing. Source-building stores take `tag` + optional `ref`, check out
-      `ref: ${{ inputs.ref || inputs.tag }}`, and check their manifest version against `tag`
-      before upload, failing loud.
+      `ref: ${{ inputs.ref || inputs.tag }}`, and check a manifest version that follows the app's
+      against `tag` before upload, failing loud. winget reads the public release and needs only `tag`.
 - [ ] Every action is pinned to a commit with its version in a comment; secrets are named `<STORE>_<FIELD>`; a
       hard-to-reverse submit has a `dry_run` input.
 - [ ] No `VSCE_PAT` and no `npx vsce`: the PAT stops on 2027-01-27 (VS Marketplace reference, §Moving

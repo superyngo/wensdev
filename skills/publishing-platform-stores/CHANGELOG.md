@@ -1,5 +1,11 @@
 # Changelog — publishing-platform-stores
 
+## [1.4.1] - 2026-12-25
+
+- Fixed after an independent review: the version check applies only to a manifest that follows the app's version; the
+  marker for a store without a reference, the winget inputs and the Chrome token are named again.
+- No artifact change.
+
 ## [1.4.0] - 2026-12-25
 
 - `SKILL.md` is a router. Audit and update are in `references/`, and `desktop-msix-cli-alias.md` holds the part of the

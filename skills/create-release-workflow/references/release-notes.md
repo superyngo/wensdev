@@ -20,7 +20,7 @@ straight after checkout can give the wrong text without any error.
       - name: Read release notes from the tag
         id: notes
         env:
-          TAG: ${{ github.ref_name }}   # a manual run with a tag input: use that input
+          TAG: ${{ github.ref_name }}
         run: |
           git fetch --force origin "refs/tags/$TAG:refs/tags/$TAG"
           if [ "$(git cat-file -t "refs/tags/$TAG")" = tag ]; then

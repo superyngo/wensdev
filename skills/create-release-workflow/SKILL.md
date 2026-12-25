@@ -4,7 +4,7 @@ description: Use when generating a GitHub Actions release workflow (.github/work
 allowed-tools: Read, Write, Edit, Bash, Grep, Glob, AskUserQuestion
 argument-hint: "[init|audit|update|debug]"
 metadata:
-  version: "1.5.0"
+  version: "1.5.1"
   capabilities: "init audit update debug"
 ---
 
@@ -35,7 +35,7 @@ the user for the target platforms, and for whatever the files leave open:
 4. **Target platforms**, from the list below
 5. **Custom RUSTFLAGS per target**, e.g. armv7 needs `-C linker=arm-linux-gnueabihf-gcc`
 
-Also offer the extras: a winget job, `cargo-deny`, Dependabot for the pins.
+Also offer the extras: `cargo-deny`, winget (its own workflow, `publishing-platform-stores`), Dependabot for the pins.
 
 ## Target Platform Menu
 
@@ -63,7 +63,7 @@ The jobs are `verify-versions`, `test`, the build jobs, and one publish job.
 
 | Requirement | Detail |
 |---|---|
-| Triggers: a pushed `v*.*.*` tag, and `workflow_dispatch` as a dry run that builds and publishes nothing | the publish job has `if: github.ref_type == 'tag'` |
+| Triggers: a pushed `v*.*.*` tag, and `workflow_dispatch`; started on a branch it is a dry run, which builds and publishes nothing | the publish job has `if: github.ref_type == 'tag'` |
 | `verify-versions` runs on tags only and compares every version-bearing file and the `CHANGELOG.md` heading with the tag; every build job needs it | [version-gate.md](references/version-gate.md) |
 | `test` runs the same commands as CI; the publish job needs `test` and every build job, so one failure publishes nothing | [permissions-and-pins.md](references/permissions-and-pins.md) |
 | `contents: read` for the workflow, `contents: write` in the publish job only | same |
@@ -90,5 +90,6 @@ artifact marker, stamped with this skill's `metadata.version`:
 ```
 
 Windows legs: also write a repo-root `.gitattributes` with `* text=auto eol=lf`, or confirm it exists.
-Run `actionlint` on the workflow when it is available. The first dry run (`gh workflow run release.yml`) builds every
-leg without publishing; offer it before the first tag.
+Run `actionlint` on the workflow when it is available. Once the file is on the default
+branch, a dry run (`gh workflow run release.yml`, without a tag as `--ref`) builds every leg and publishes nothing;
+offer it before the first tag.

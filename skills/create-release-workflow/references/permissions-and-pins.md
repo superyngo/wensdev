@@ -85,7 +85,7 @@ jobs:
 
   release:
     needs: [test, build]   # and every other build job
-    if: github.ref_type == 'tag'   # a dry run builds and stops here
+    if: github.ref_type == 'tag'   # a run on a branch is a dry run
     runs-on: ubuntu-latest
     permissions:
       contents: write

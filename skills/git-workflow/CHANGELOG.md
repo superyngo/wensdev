@@ -1,5 +1,12 @@
 # Changelog — git-workflow
 
+## [1.3.1] - 2026-12-25
+
+- Fixed after an independent review: a plain commit in a repo without a remote no longer leads to init; a branch that was
+  never pushed no longer stops the release; a protected `main` is handled before the tag; only a workflow that
+  creates the GitHub Release counts as auto-release.
+- No artifact change.
+
 ## [1.3.0] - 2026-12-25
 
 - Fixed: the release brings `main` up to date before it merges the feature branch, and rebases with

@@ -11,10 +11,11 @@ target is `.github/workflows/release.yml`, or whichever workflow the `v*.*.*` ta
       `fail-fast: false`; the workflow has `contents: read` and only the publish job
       `contents: write`; no job has `actions: write`.
 - [ ] `verify-versions` is guarded by `if: github.ref_type == 'tag'`, every build job `needs:`
-      it, it has one `check` line per version-bearing manifest in the repo, and it checks the
+      it and has `if: ${{ !failure() && !cancelled() }}` (without that, a dry run builds nothing), it has one `check` line per version-bearing manifest in the repo, and it checks the
       `CHANGELOG.md` heading ([version-gate.md](version-gate.md)).
 - [ ] The publish job `needs:` every build job and a job that runs the tests, and runs on a tag only
-      (`if: github.ref_type == 'tag'`, or an equal condition); `workflow_dispatch` gives a dry run.
+      (`if: github.ref_type == 'tag'`, or an equal condition); `workflow_dispatch` on a branch gives a dry run.
+      An owner's manual publish that takes the tag as an input passes when its condition checks that input.
 - [ ] CI is alive: `gh workflow list --all` shows no disabled workflow that should run.
 - [ ] gnu legs name their runner image, not `ubuntu-latest`, and the release body states the glibc they need.
 - [ ] Every `apt-get` step has the timeout + retry loop ([build-legs.md](build-legs.md)).
@@ -26,7 +27,7 @@ target is `.github/workflows/release.yml`, or whichever workflow the `v*.*.*` ta
       `fetch-depth: 0` ([release-notes.md](release-notes.md)).
 - [ ] Artifacts are named as `SKILL.md` §Requirements says, and `SHA256SUMS` is emitted.
 - [ ] Every `uses:` and the `cross` install are pinned to a commit with the version in a comment;
-      `softprops/action-gh-release` is v3 or later.
+      `softprops/action-gh-release` is v3 or later ([permissions-and-pins.md](permissions-and-pins.md)).
 - [ ] Build and test checkouts set `persist-credentials: false`; no `run:` contains `${{ inputs.` or a tag
       name expression.
 

@@ -4,7 +4,7 @@ description: Use when adding a GitHub Actions workflow that publishes desktop, m
 allowed-tools: Read, Write, Edit, Bash, Grep, Glob, AskUserQuestion
 argument-hint: "[init|audit|update]"
 metadata:
-  version: "1.4.0"
+  version: "1.4.1"
   capabilities: "init audit update"
 ---
 
@@ -62,7 +62,8 @@ Open only the reference of the store at hand.
 | Extension | Firefox Add-ons (AMO) | `web-ext sign` | [browser-firefox-amo.md](references/browser-firefox-amo.md) |
 
 A store that is missing here follows the same pattern and the shape of these references: mechanism, one-time setup,
-secrets, workflow, gotchas, official docs.
+secrets, workflow, gotchas, official docs. Its workflow starts with
+`# publishing-platform-stores template publish-<store> v1 @<version>`.
 
 ## Wiring a store
 
@@ -74,7 +75,8 @@ secrets, workflow, gotchas, official docs.
    [publish-gate.md](references/publish-gate.md).
 5. Write `publish-<store>.yml` from the reference, marker line first, with `@<version>` set to this skill's
    `metadata.version`. Inputs: `tag` and `run_id`; a source-building store takes `tag`, an optional `ref`, and
-   an unused optional `run_id`, so that the gate's line is accepted.
+   an unused optional `run_id`, so that the gate's line is accepted. winget reads the public release: `tag`, and the
+   same unused `run_id`.
 6. **Pin every action to a commit** looked up now, in the gate and in every store workflow:
    `owner/name@<commit> # <version>`. The `@vN` in the references only shows which version the template was written for. A tag
    can be moved to other code, and these jobs hold the store secrets.
@@ -83,12 +85,12 @@ secrets, workflow, gotchas, official docs.
    gh api repos/<owner>/<name>/commits/<tag> --jq .sha
    ```
    Offer Dependabot for `github-actions`: nothing else updates a pin.
-7. Check the manifest version against `tag` before the upload, and fail on a difference. Obsidian needs the tag to
-   equal `manifest.json`'s `version`, without a `v`.
+7. A manifest that follows the app's version: compare it with `tag` (without the `v`) before the upload, and fail on
+   a difference. Obsidian: the plugin's own release tag equals `manifest.json`'s `version`, without a `v`.
 8. When the submit is hard to reverse (production track, public review), add a `dry_run` input that stops before it;
    the VS Marketplace reference shows one.
-9. Record the store in the project's release-status map: channel, method, trigger, current version, status, and when a
-   credential expires (Edge API key, Steam session).
+9. Record the store in the project's release-status map: channel, method, trigger, current version, status. Schedule the
+   renewal of a credential that expires: Edge API key, Steam session, Chrome refresh token in "Testing" mode.
 
 CI automates the upload, not the approval: Chrome, Firefox listed, Apple and Google Play closed reviews take hours to
 days for every release. Report such a store as submitted, not as published.

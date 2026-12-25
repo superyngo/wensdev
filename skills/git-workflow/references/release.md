@@ -10,15 +10,17 @@ needs a clean tree. Then bring the branch up to date **before** any merge:
 ```bash
 git fetch origin
 BRANCH=$(git branch --show-current)
-git log --oneline HEAD..origin/$BRANCH      # commits only on the remote
-git diff HEAD...origin/$BRANCH --stat
+git log --oneline HEAD..origin/main         # commits this release would miss
 ```
 
-**On `main`** and behind or diverged: show the difference and ask: **Rebase**
+**Sync a branch** that exists on the remote (`git rev-parse --verify -q origin/$BRANCH`; without it there is nothing to
+sync). Behind or diverged: show `git log --oneline HEAD..origin/$BRANCH` and
+`git diff HEAD...origin/$BRANCH --stat`, then ask: **Rebase**
 (`git pull --rebase=merges origin $BRANCH`, recommended) / **Merge** / **Cancel**. A plain `--rebase` drops local merge
 commits, and R.6 can then no longer delete the merged branch.
 
-**On another branch**: warn and ask, because a release off `main` may miss CI or target the wrong ref.
+**On `main`:** sync it. **On another branch:** warn and ask, because a release off `main` may miss CI, target the wrong
+ref, or lack the commits listed above.
 
 - **Continue on this branch**: sync it as above; the release stays on `$BRANCH`.
 - **Switch to main**: update `main`, then merge.
@@ -30,7 +32,8 @@ commits, and R.6 can then no longer delete the merged branch.
   If `--ff-only` refuses, local `main` has commits of its own: sync it as above, then merge.
 - **Cancel**.
 
-On any conflict: stop and show it.
+On any conflict: stop and show it. If `main` is protected, a direct push is refused: bring the changes in through a
+pull request first, including the release commit of R.5, and tag the commit that is then on `main`.
 
 ## R.2 Quality gates
 
@@ -94,8 +97,9 @@ Show last version + change summary + suggested version, then ask:
    as `### Added` vanish from the tag.
 6. **Push**: `git push origin $BRANCH && git push origin vX.Y.Z`. Not `--tags`: it pushes every local tag, and
    each `v*` tag starts a release.
-7. **Auto-release detection**: does a workflow run on a `v*` tag?
-   `rg -l 'tags:' .github/workflows/`, then read the match; it is not always `release.yml`.
+7. **Auto-release detection**: does a workflow create the GitHub Release when a `v*` tag is pushed?
+   `rg -l 'tags:|gh-release|gh release create' .github/workflows/`, then read the matches. A tag workflow that only
+   tests or deploys does not count.
    - **auto** — GitHub Actions creates the Release; give the Actions link
      `https://github.com/<owner>/<repo>/actions` and skip step 8. Wait for the run, then read
      the published page, because a green run does not show that the page is right:

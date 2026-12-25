@@ -4,14 +4,14 @@ description: Use when initializing a GitHub repository or Gist for the current d
 argument-hint: "[init|gist|release] [version]"
 allowed-tools: Read, Write, Edit, Bash, Grep, Glob, AskUserQuestion
 metadata:
-  version: "1.3.0"
+  version: "1.3.1"
   capabilities: "init workflow"
 ---
 
 # Git / GitHub Repository Workflow
 
-Without an argument, pick by the request and the state: no git repo or no `origin` remote → init; only a commit
-or a push asked for → §Commit; otherwise → release. Still ambiguous → ask. Open only the file of the chosen mode.
+Without an argument, pick by the request and the state: only a commit or a push asked for → §Commit; no git repo or
+no `origin` remote → init; otherwise → release. Still ambiguous → ask. Open only the file of the chosen mode.
 
 ## Capabilities
 
@@ -29,7 +29,8 @@ gh auth status      # not needed for a plain commit
 
 - **`gh` missing or not signed in** → tell the user to run `brew install gh` or `gh auth login`. Stop.
 - **No git identity** → ask for name and email, and set them before any commit.
-- **No repository, or no remote** → `git init` if needed, `git branch -M main`, then init.
+- **No repository, or no remote** → `git init` if needed, `git branch -M main`, then init. A plain commit needs no
+  remote: leave the branch alone and commit.
 - **Remote exists, init requested** → say so, offer only the missing skeleton files, then stop.
 - **A git or `gh` command fails** → show the error and stop.
 
