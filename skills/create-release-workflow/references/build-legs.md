@@ -56,3 +56,8 @@ matches text by line fails: build scripts, code generation, test fixtures. The r
 When a build job also builds a web frontend, the frontend's type check and tests run on every platform of the matrix,
 so one frontend error breaks all of them, even when the separate web CI on Linux was green. Before tagging a release
 that touches the frontend, run locally the same commands the release build runs, e.g. `tsc --noEmit && npm test`.
+
+## Windows package for the Microsoft Store
+
+An `.msix` is packed in the Windows job, after the build. The manifest, the script and the step are in the
+`publishing-platform-stores` skill, `references/desktop-msix-package.md`.

@@ -1,5 +1,15 @@
 # Changelog — publishing-platform-stores
 
+## [1.5.0] - 2026-12-25
+
+- New `references/desktop-msix-package.md`: how to build an MSIX package from a Tauri app or another desktop executable.
+- Microsoft Store: a signed package is not rejected, the Store replaces the signature; the release notes do not come from
+  a CSV in the repo; never use `--noCommit`. The alias reference names the namespaces it needs.
+
+### Artifacts
+
+- `pack-msix` v1 — new: packs built executables into an unsigned `.msix`.
+
 ## [1.4.1] - 2026-12-25
 
 - Fixed after an independent review: the version check applies only to a manifest that follows the app's version; the

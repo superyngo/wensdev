@@ -8,17 +8,19 @@ Microsoft Store Developer CLI (`msstore`) driving the Partner Center **Submissio
 CLI creates a submission, uploads the package, and commits it in one call — no hand-rolled
 REST calls needed.
 
-**Important:** ship an **unsigned** `.msix`. The Store re-signs every submission with its own
-certificate; a package signed with a non-Store cert is rejected outright.
+Ship an **unsigned** `.msix`: the Store signs every submission with its own certificate, and replaces a signature that is
+already there. No certificate has to be bought.
+
+No `.msix` yet: [desktop-msix-package.md](desktop-msix-package.md) builds one, from Tauri or any other desktop executable.
 
 ## One-time setup (Partner Center)
 
 1. Register a developer account at partner.microsoft.com/dashboard (individual, one-time fee).
 2. Reserve the app name, create the app listing.
 3. *Product management → Product identity* — copy `Package/Identity/Name`,
-   `Package/Identity/Publisher`, `Package/Properties/PublisherDisplayName` into the app's
-   `AppxManifest.xml` (as GitHub **repository variables** if CI bakes them in at build time —
-   until set, a Store upload fails identity validation even though sideload testing works).
+   `Package/Identity/Publisher`, `Package/Properties/PublisherDisplayName` into the GitHub **repository variables**
+   `MSIX_IDENTITY_NAME`, `MSIX_PUBLISHER` and `MSIX_PUBLISHER_DISPLAY`, which the pack step puts into the manifest.
+   Until they are set, a Store upload fails identity validation even though sideload testing works.
 4. Register a Microsoft Entra ID application; in Partner Center *Account settings → User
    management → Microsoft Entra applications*, assign it the **Manager** role. Collect:
    - Tenant ID
@@ -28,6 +30,10 @@ certificate; a package signed with a non-Store cert is rejected outright.
    - Store product ID (*App identity → "Store ID"*)
 5. Create a GitHub **Environment** (e.g. `publish-gate`) with a required reviewer — see
    [publish-gate.md](publish-gate.md).
+
+6. **Make the first submission by hand**, age ratings included: the Submission API refuses an app that has none. Take the
+   `.msix` from the artifact of the first tagged release run, upload it in Partner Center, and reject the
+   gate for that release. The workflow takes over from the next one.
 
 ## Required secrets
 
@@ -109,14 +115,15 @@ whole package rejected.
 
 ## Gotchas
 
-- Ship unsigned; the Store re-signs. Signing with any other cert = rejection.
+- **Never pass `--noCommit` to `msstore publish`.** The Store takes the uploaded package in only when the submission is
+  committed. Without that the draft keeps the previous package, and submitting it by hand publishes the old version again.
 - `windows-latest` runner required for the publish step (headless credential store).
 - `x.y.z.0` version derived from the git tag must match the identity manifest.
 - WebView2 runtime cannot be bundled in the MSIX — rely on the inbox/Edge-updated runtime on
   Windows 10/11; a machine without it shows a WebView2 error at launch.
-- Per-release listing metadata is a **source file, not a portal action** if you keep
-  `listings/listingData-<StoreId>.csv` in the repo: its `ReleaseNotes` column must be updated in
-  the same release commit as the version bumps, or the Store shows the previous version's notes.
+- **The listing text is not part of this upload**, release notes included: the workflow sends only the package. Update the
+  text in Partner Center for each release, or the Store shows the previous version's notes. A
+  `listingData-<StoreId>.csv` exported into the repo is a record; changing it changes nothing in the Store.
 - Review time after submission varies — CI automates the upload/submit, not the approval.
 
 ## Docs

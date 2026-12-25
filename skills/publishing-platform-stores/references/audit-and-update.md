@@ -3,9 +3,9 @@
 ## Audit
 
 Read-only: report each item as pass or fail with the file and line it rests on, and change
-nothing. The targets are `publish-gate.yml`, every `publish-*.yml`, and the release workflow.
+nothing. The targets are `publish-gate.yml`, every `publish-*.yml`, `pack-msix.ps1`, and the release workflow.
 
-- [ ] `publish-gate.yml` and each `publish-*.yml` have their marker on line 1. Missing is v0;
+- [ ] `publish-gate.yml`, each `publish-*.yml` and `pack-msix.ps1` have their marker on line 1. Missing is v0;
       behind this skill's version → recommend §Update.
 - [ ] No store is published from the build workflow itself, except in a project with one store and no approval.
 - [ ] `publish-gate.yml` runs on the release workflow's `workflow_run: completed`, guarded by
@@ -30,10 +30,10 @@ nothing. The targets are `publish-gate.yml`, every `publish-*.yml`, and the rele
 
 ## Update
 
-The publish workflows are generated artifacts, so `update` applies changes to them, never
+The publish workflows and `pack-msix.ps1` are generated artifacts, so `update` applies changes to them, never
 regenerated files.
 
-1. Read the marker on line 1 of `publish-gate.yml` and each `publish-*.yml`. No marker is v0
+1. Read the marker on line 1 of `publish-gate.yml`, each `publish-*.yml` and `pack-msix.ps1`. No marker is v0
    with an unknown baseline.
 2. Read [CHANGELOG.md](../CHANGELOG.md) from the oldest `@` version onward (the whole file if
    unknown) and collect the `### Artifacts` lines for each file present. MAJOR steps crossed

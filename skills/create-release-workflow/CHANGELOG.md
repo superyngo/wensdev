@@ -1,5 +1,9 @@
 # Changelog — create-release-workflow
 
+## [1.5.2] - 2026-12-25
+
+- build-legs.md: names the reference that packs an `.msix` in the Windows job. No artifact change.
+
 ## [1.5.1] - 2026-12-25
 
 - Fixed after an independent review: `debug` points to the Windows-only and frontend causes again; a failed store

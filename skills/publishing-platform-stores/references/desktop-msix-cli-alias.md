@@ -10,6 +10,15 @@ on PATH, **do not give it a second `<Application>` node.** Declare the
 extension itself — `uap3:Extension` takes optional `Executable` and `EntryPoint` attributes
 (plus `uap11:Subsystem="console"`):
 
+Start from the manifest of [desktop-msix-package.md](desktop-msix-package.md), and declare two more namespaces on
+`<Package>`; a missing one fails the package build:
+
+```xml
+  xmlns:uap3="http://schemas.microsoft.com/appx/manifest/uap/windows10/3"
+  xmlns:desktop="http://schemas.microsoft.com/appx/manifest/desktop/windows10"
+  IgnorableNamespaces="uap uap3 desktop rescap">
+```
+
 ```xml
 <Application Id="myapp" Executable="myapp-desktop.exe" EntryPoint="Windows.FullTrustApplication">
   <uap:VisualElements DisplayName="MyApp" … />
@@ -59,7 +68,7 @@ wrong:
   ```
 
 Still true regardless of shape: the release build must place the console binary in the package
-root next to the GUI executable.
+root next to the GUI executable. Build both in one job and give both to `pack-msix.ps1 -Exe`.
 
 ## If you do end up needing `HeadlessAppBypass`
 

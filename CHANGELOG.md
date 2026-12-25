@@ -499,6 +499,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - docs(plan): the inbox triage is done (T52–T56): 44 lessons absorbed, one declined, 17 practices retired or corrected
 - docs(service-inbox): every triage consolidates the skills it touches: keep the best and retire the rest, hold or raise signal over noise, move task-only detail to references, split a skill when needed
 - docs(plan): draft plan to slim `git-workflow`, `create-release-workflow` and `publishing-platform-stores` (T57–T59)
+- feat(publishing-platform-stores): 1.5.0 — how to build an MSIX package from a Tauri app, three Microsoft Store statements corrected; `create-release-workflow` 1.5.2 and `rust-crossplatform-app` 1.2.2 name the new reference (T60; opens T61)
 - docs(plan): draft the plan for an MSIX packaging reference (T60)
 - docs(plan): close the slimming plan (T57–T59); open T60, building an MSIX package
 - fix(skills): `git-workflow` 1.3.1, `create-release-workflow` 1.5.1, `publishing-platform-stores` 1.4.1 — conditions lost in the slimming restored after an independent review

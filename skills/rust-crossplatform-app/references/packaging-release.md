@@ -53,7 +53,8 @@ each channel needs from a Rust workspace*; read those skills before writing any 
     override empties before-commands).
   - Linux → AppImage/deb/rpm if targeted.
 - **Channels:** GitHub Releases (dmg + exe) first; macOS App Store and Microsoft Store (MSIX)
-  later — both add signing, sandbox entitlements, and review cycles; keep them out of the MVP.
+  later: both add review cycles, the App Store also signing and sandbox entitlements; keep them out of the MVP. Tauri does not
+  make an MSIX itself: `publishing-platform-stores` → `references/desktop-msix-package.md` packs one.
 - **Shipping the CLI/TUI binary inside the desktop package is cheap on MSIX — if you know the
   one attribute.** Stage the console exe next to the GUI exe and declare
   `windows.appExecutionAlias` under the **GUI's** `<Application>` node with the alias's own

@@ -1,5 +1,10 @@
 # Changelog — rust-crossplatform-app
 
+## [1.2.2] - 2026-12-25
+
+- packaging-release.md: names the reference that builds an MSIX package; the Microsoft Store needs no signing by the
+  developer. No artifact change.
+
 ## [1.2.1] - 2026-12-25
 
 - packaging-release.md: the MSIX alias details moved to `desktop-msix-cli-alias.md` in `publishing-platform-stores`.

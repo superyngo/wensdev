@@ -4,7 +4,7 @@ description: Use when adding a GitHub Actions workflow that publishes desktop, m
 allowed-tools: Read, Write, Edit, Bash, Grep, Glob, AskUserQuestion
 argument-hint: "[init|audit|update]"
 metadata:
-  version: "1.4.1"
+  version: "1.5.0"
   capabilities: "init audit update"
 ---
 

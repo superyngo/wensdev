@@ -1,6 +1,6 @@
 # Plan: how to build an MSIX package from a Tauri app (T60)
 
-Status: Proposed
+Status: Shipped (2026-12-25)
 Summary: Adds one reference to `publishing-platform-stores` with a manifest, a pack script and the build step, taken
 from confy, and corrects three statements about the Microsoft Store that the same review found.
 
@@ -83,6 +83,23 @@ verification row stays open until a project submits one.
    release, `MSIX_STORE.md` calls it an archive that nothing reads. Default without an answer: the skill says that CI
    does not send the text and that it is entered in Partner Center.
 
+Answered 2026-12-25: 1. on the owner's Windows machine, over SSH, instead of a branch. 2. The default.
+
+The machine (Windows 10 Home) has no Rust and no Windows SDK. The packing tools come from Microsoft's portable SDK
+package, and the app to pack is confy's released v1.4.1 executable instead of a new Tauri app. The build step itself is
+therefore checked only by confy's own runs.
+
 ## Tasks
 
-- [ ] **T60**: write the reference, make the corrections, run the checks, commit.
+- [x] **T60**: write the reference, make the corrections, run the checks, commit.
+
+## Result
+
+- On Windows 10, with the script and manifests taken from the reference: packing works with and without a console binary;
+  a missing namespace or a missing executable stops it. The signed packages installed, the app process started in the
+  desktop session, the update from the first to the second package worked, and the alias ran the console binary without
+  opening the app. Test package and certificate were removed. The app's window was not looked at.
+- A fresh agent worked through a whole request on paper and found gaps, now corrected: the feature flag did not exist in
+  a new Tauri project (reproduced), the paths assumed a Cargo workspace, the console binary's build was not mentioned, the
+  first submission has to be made by hand, and a pre-release tag got a real version number.
+- What it found in the older `publish-msstore` template is T61.
