@@ -27,3 +27,18 @@ At session start, before other work, if `SERVICE-INBOX.md` holds any line:
 3. Remove the line once every lesson it names is filed or declined.
 4. Propose the outcome for each lesson (`Absorbed` or `Declined`, replacing `Sent`) to the source
    project; its note changes only with the owner's approval.
+
+### Consolidate, never only append
+
+Every triage also reviews the skills it touches (owner, 2026-12-25). The plan shown to the owner covers:
+
+- **Keep the best, retire the rest.** Weigh each lesson against the rules already there: merge what
+  overlaps, correct what is wrong, and retire what is out of date or superseded, whether it stands in
+  the skill or in the inbox. Name each retirement and its reason.
+- **Signal over noise.** Each skill touched ends with the same signal-to-noise ratio or a better one. A
+  lesson earns its place by changing what an agent does; prefer sharpening a rule to adding one.
+- **Load only what the task needs.** `SKILL.md` stays a router; what only some tasks need goes to
+  `references/`, linked from the step that needs it
+  ([skill-anatomy.md](../docs/reference/skill-anatomy.md)).
+- **Restructure when needed.** If a skill has outgrown its scope or its parts load for different tasks,
+  propose reorganizing or splitting it.

@@ -497,3 +497,4 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - feat(tui-components): 1.6.0 — Ctrl and Alt chords are neither typed text nor answers; AltGr still types (T56)
 - feat(ui-design): 1.2.0 — text and fill colours are separate roles, contrast computed in every theme (T56)
 - docs(plan): the inbox triage is done (T52–T56): 44 lessons absorbed, one declined, 17 practices retired or corrected
+- docs(service-inbox): every triage consolidates the skills it touches: keep the best and retire the rest, hold or raise signal over noise, move task-only detail to references, split a skill when needed
