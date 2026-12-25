@@ -10,6 +10,9 @@ is the date the row was last checked against the tree — not when it was opened
 
 | ID | Opened | Verified | Pri | Finding | Evidence | Effort | Acceptance |
 |---|---|---|---|---|---|---|---|
+| T57 | 2026-12-25 | 2026-12-25 | P2 | `git-workflow` loads every mode for a plain commit; its release mode merges before it fetches, and the rebase then drops the merge commit | `skills/git-workflow/SKILL.md` §R.1, §R.3; reproduced in a throwaway repo | M | Plan [2026-12-25-slim-release-skills.md](2026-12-25-slim-release-skills.md): its checks pass; waits for the owner's approval |
+| T58 | 2026-12-25 | 2026-12-25 | P2 | `create-release-workflow` loads audit, update and debug for every use; retagging has no commit ID, and the dry run is not described | `skills/create-release-workflow/SKILL.md` §Diagnosing, §Release Metadata | M | Plan [2026-12-25-slim-release-skills.md](2026-12-25-slim-release-skills.md): its checks pass; waits for the owner's approval |
+| T59 | 2026-12-25 | 2026-12-25 | P2 | `publishing-platform-stores` repeats its core pattern in §Common Mistakes, has no gate template, and pins actions by tag | `skills/publishing-platform-stores/SKILL.md` | M | Plan [2026-12-25-slim-release-skills.md](2026-12-25-slim-release-skills.md): its checks pass; waits for the owner's approval |
 
 ## Pending verification
 
