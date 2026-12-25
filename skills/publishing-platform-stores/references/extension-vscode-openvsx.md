@@ -41,7 +41,7 @@ registered; when it is set, it takes precedence.
 ## Workflow
 
 ```yaml
-# publishing-platform-stores template publish-vscode v2 @<version>
+# publishing-platform-stores template publish-vscode v3 @<version>
 name: Publish VS Code Extension
 on:
   workflow_dispatch:

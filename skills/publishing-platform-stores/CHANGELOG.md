@@ -1,5 +1,23 @@
 # Changelog — publishing-platform-stores
 
+## [1.4.0] - 2026-12-25
+
+- `SKILL.md` is a router. Audit and update are in `references/`, and `desktop-msix-cli-alias.md` holds the part of the
+  Microsoft Store reference that only an app with a console binary needs.
+- New `references/publish-gate.md`: a complete gate workflow. Before, it was described but never shown, and the
+  `actions: write` it needs was not mentioned.
+- Actions are pinned to a commit in the gate and in every store workflow. Retired: "pin to a tag". A tag can be moved,
+  and these jobs hold the store secrets.
+- Retired: §Common Mistakes, which repeated the pattern, the checklist and the store references.
+
+### Artifacts
+
+- `publish-gate` v2: `permissions: actions: write`; a manual trigger with `tag` and `run_id`; one store that cannot
+  start does not stop the others.
+- `publish-chrome` v4, `publish-app-store` v4, `publish-edge`, `publish-firefox`, `publish-mac-app-store`,
+  `publish-msstore`, `publish-steam`, `publish-obsidian`, `publish-vscode`, `publish-play` v3, `publish-winget` v2:
+  every `uses:` becomes `owner/name@<commit> # <version>`, looked up when the change is made.
+
 ## [1.3.0] - 2026-12-25
 
 - VS Marketplace and Open VSX publish with trusted publishing (OIDC). The Marketplace token is retired: global

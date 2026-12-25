@@ -31,7 +31,7 @@ Google Play Developer API (`edits.*` endpoints). CI wrapper: the GitHub Action
 ## Workflow
 
 ```yaml
-# publishing-platform-stores template publish-play v2 @<version>
+# publishing-platform-stores template publish-play v3 @<version>
 permissions:
   contents: read
   actions: read   # download-artifact reads another run

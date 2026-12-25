@@ -38,7 +38,7 @@ Runs on **`windows-latest`** — `komac`/`winget-releaser`'s manifest validation
 Windows package-manager ecosystem and is documented and tested against that runner.
 
 ```yaml
-# publishing-platform-stores template publish-winget v1 @<version>
+# publishing-platform-stores template publish-winget v2 @<version>
 name: Publish to winget
 on:
   workflow_dispatch:
@@ -59,7 +59,7 @@ jobs:
   publish:
     runs-on: windows-latest
     steps:
-      - uses: vedantmgoyal9/winget-releaser@v2   # pin a tag, never @main
+      - uses: vedantmgoyal9/winget-releaser@v2   # pin its commit, never @main
         with:
           identifier: <Publisher>.<Package>
           token: ${{ secrets.WINGET_TOKEN }}
@@ -77,8 +77,7 @@ jobs:
   rename the identifier — the two are unrelated once chosen. Changing it means removing the old
   listing and resubmitting fresh (loses version history, re-triggers full moderator review as a
   new package), so pick the identifier deliberately and don't couple it to the repo name.
-- Pin the action to a release tag, not `@main` — see the main SKILL.md's "Treating store
-  CLI/API version pins loosely" mistake.
+- Pin the action to the commit of a release, never `@main` (`SKILL.md` §Wiring a store).
 - Release must be public (not draft) before dispatch — the action reads it via the GitHub API,
   same constraint as Obsidian's client-side fetch.
 - `installers-regex` must exclude non-Windows release assets (`.tar.gz`, plain macOS/Linux

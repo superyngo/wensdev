@@ -40,7 +40,7 @@ for full App Store submission — a separate, heavier step than TestFlight.
 ## Workflow
 
 ```yaml
-# publishing-platform-stores template publish-app-store v3 @<version>
+# publishing-platform-stores template publish-app-store v4 @<version>
 jobs:
   publish:
     runs-on: macos-latest

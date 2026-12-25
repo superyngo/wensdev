@@ -37,7 +37,7 @@ workflow that still uses it no longer works.
 ## Workflow
 
 ```yaml
-# publishing-platform-stores template publish-edge v2 @<version>
+# publishing-platform-stores template publish-edge v3 @<version>
 permissions:
   contents: read
   actions: read   # download-artifact reads another run

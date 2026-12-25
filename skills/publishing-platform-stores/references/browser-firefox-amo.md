@@ -47,7 +47,7 @@ No first-party Mozilla action. Community options wrap `web-ext sign` /
 ## Workflow
 
 ```yaml
-# publishing-platform-stores template publish-firefox v2 @<version>
+# publishing-platform-stores template publish-firefox v3 @<version>
 permissions:
   contents: read
   actions: read   # download-artifact reads another run
@@ -82,7 +82,7 @@ jobs:
 - No documented secret-expiry gotcha (unlike Chrome's 7-day refresh-token trap or Edge's
   rotating API key) — JWT issuer/secret are long-lived, revocable manually.
 - Third-party signing actions here are smaller/less-starred than Chrome's or Edge's — pin a
-  specific tag and re-verify maintenance before relying on one long-term.
+  commit and re-verify maintenance before relying on one long-term.
 
 ## Docs
 

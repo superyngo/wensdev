@@ -1,5 +1,10 @@
 # Changelog — rust-crossplatform-app
 
+## [1.2.1] - 2026-12-25
+
+- packaging-release.md: the MSIX alias details moved to `desktop-msix-cli-alias.md` in `publishing-platform-stores`.
+  No artifact change.
+
 ## [1.2.0] - 2026-12-25
 
 - platform-practices.md, new section Windows: hardlinks used as file links, paths in batch files, `start`,

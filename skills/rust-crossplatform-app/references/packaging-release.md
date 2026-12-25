@@ -61,7 +61,7 @@ each channel needs from a Rust workspace*; read those skills before writing any 
   both). A *second* `<Application>` node is the trap: visible it adds a Start-menu tile a
   CLI cannot serve, hidden (`AppListEntry="none"`) the Store rejects the whole package as a
   headless app absent the `HeadlessAppBypass` waiver. Details:
-  `publishing-platform-stores` → `references/desktop-microsoft-store.md`.
+  `publishing-platform-stores` → `references/desktop-msix-cli-alias.md`.
 - Icons: regen the full set from one source PNG via `cargo tauri icon` (must be RGBA).
 - Updater: Tauri's updater plugin once signing exists; until then, releases page + in-app
   version check is enough.

@@ -46,7 +46,7 @@ tokens on a new integration.
 ## Workflow
 
 ```yaml
-# publishing-platform-stores template publish-chrome v3 @<version>
+# publishing-platform-stores template publish-chrome v4 @<version>
 permissions:
   contents: read
   actions: read   # download-artifact reads another run

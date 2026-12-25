@@ -36,7 +36,7 @@ live per Steamworks branch config immediately (unlike Apple/Google review queues
 ## Workflow
 
 ```yaml
-# publishing-platform-stores template publish-steam v2 @<version>
+# publishing-platform-stores template publish-steam v3 @<version>
 permissions:
   contents: read
   actions: read   # download-artifact reads another run
