@@ -12,7 +12,9 @@ One line per message in `SERVICE-INBOX.md`, added after the owner approves it:
 `- YYYY-MM-DD [<source project>] <file path and lesson numbers> → <target skill>: <what it asks>`
 
 - Write the lessons in the source project (its `docs/note/`), each with a `Proposed` line. Send
-  the pointer, never a copy.
+  the pointer, never a copy. Once the line is in, the lesson's line becomes `Sent (YYYY-MM-DD)`, so
+  it is not sent again after triage removes the line here.
+- The `harvest-lessons` skill runs this from the source project.
 - Never write secrets.
 
 ## Triage
@@ -23,5 +25,5 @@ At session start, before other work, if `SERVICE-INBOX.md` holds any line:
 2. Open a row in [`docs/plan/BACKLOG.md`](../docs/plan/BACKLOG.md) for what is taken in. Tracked
    files describe a private project anonymously.
 3. Remove the line once every lesson it names is filed or declined.
-4. Propose the outcome for each lesson (`Absorbed` or `Declined`) to the source project; its note
-   changes only with the owner's approval.
+4. Propose the outcome for each lesson (`Absorbed` or `Declined`, replacing `Sent`) to the source
+   project; its note changes only with the owner's approval.

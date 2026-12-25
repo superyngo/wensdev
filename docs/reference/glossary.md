@@ -30,6 +30,11 @@ resident in the agent's context for every installed skill, so its length is a sh
 on every request, not a per-use cost. Written as trigger conditions, not as a summary.
 _Avoid_: Summary, blurb, abstract
 
+**User-invoked skill**:
+A **Skill** only the user can start (`disable-model-invocation: true`). Its **Description** is not resident
+in the agent's context, so it costs nothing until used.
+_Avoid_: Manual skill, hidden skill
+
 **Router**:
 The body of a `SKILL.md`: enough to decide *which* reference to open, and nothing more. A router
 holds no payload a reference could hold. A `SKILL.md` that inlines a large artifact has stopped
@@ -118,6 +123,17 @@ that repo's own systems — tool or platform behavior, a gotcha. Explains why; t
 `reference/`. Ends with `## Cases` linking the records where it was learned. Distinct from a
 working record. See [ADR 0005](../adr/0005-repo-docs-gains-profiles-note-folder-and-adr-scope.md).
 _Avoid_: Lessons learned, tip, knowledge-base article
+
+**Lesson** (harvest-lessons):
+One numbered entry in a **Note**: a rule that holds beyond the project, what happened there as evidence,
+and a last line with its state, `Proposed` → `Sent` → `Absorbed` or `Declined`. It stays in the source
+project; `service-inbox/` holds only a pointer to it.
+_Avoid_: Tip, experience, finding (a finding belongs to one repo's records)
+
+**Scan point** (harvest-lessons):
+The last commit of a project already judged for **Lesson**s, with its date, in the `## Harvest` block of
+that project's `docs/note/README.md`. The next run starts there.
+_Avoid_: Watermark, checkpoint
 
 **Profile** (repo-docs):
 A repo's primary kind of work (`dev`, `ops`, `life`, …), declared on a `Profile:` line in its

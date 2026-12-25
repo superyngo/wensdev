@@ -8,7 +8,7 @@
     {
       "name": "wensdev",
       "source": "./",
-      "description": "Engineering principles, repo-guides, Rust cross-platform and TUI specs, UI mock-ups, VS Code extension debugging, release and store-publishing workflows, ideation mode."
+      "description": "Engineering principles, repo-guides, Rust cross-platform and TUI specs, UI mock-ups, VS Code extension debugging, release and store-publishing workflows, ideation mode, lesson harvesting."
     }
   ]
 }

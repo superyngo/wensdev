@@ -65,6 +65,7 @@ capabilities — `init`, `audit`, `debug`, `workflow`, `guide`, and `update` (br
 - `publishing-platform-stores` (init, audit, update) — wire store submission (Microsoft Store, App Store, VS Marketplace, etc.) into a release pipeline.
 - `git-workflow` (init, workflow) — initialize a GitHub repo or Gist; commit, push, tag, and cut a release.
 - `slow-down` (guide) — early-stage ideation at the user's thinking pace, so they clarify the idea and decide in conversation.
+- `harvest-lessons` (workflow) — started by the user only: turn a project's recent experience into lessons in its own notes and send a pointer to a skill repo's inbox, each lesson once.
 - `taganize-design` (guide, audit) — design model for organizers that classify one pool of resources only by path tags (compound tags, tree and keyword views, filters, name checks, edits, index, agent interface), with a stdlib reference core that checks the design and audits a tag export.
 - `tagname-design` (guide, audit) — design model for naming tags: one name per concept, no dimension or relation in a name, dimensions as parallel tagging prompts, a vocabulary with aliases and labels, with a stdlib script that audits a tag list or vocabulary.
 

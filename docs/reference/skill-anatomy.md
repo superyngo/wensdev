@@ -13,6 +13,7 @@ skills/<name>/
   CONTEXT.md          optional — a glossary for the skill's own domain vocabulary
   docs/adr/*.md       optional — decisions about the pattern the skill teaches
   scripts/            optional — self-contained, no repo build step
+  agents/openai.yaml  only for a user-invoked skill (§Frontmatter)
 ```
 
 `<name>` is kebab-case and equals the frontmatter `name`.
@@ -25,6 +26,7 @@ skills/<name>/
 | `description` | yes | Trigger conditions, not a summary. Keep under ~550 characters — every skill's description is resident in the agent's context on every request |
 | `allowed-tools` | yes | The narrowest set the skill actually needs |
 | `argument-hint` | only for command-shaped skills | e.g. `[init\|audit\|update]`; lists the capabilities invoked by name |
+| `disable-model-invocation` | only for user-invoked skills | `true` when only the user starts the skill: it then stays out of the agent's context, and `description` is one line for people, not trigger conditions. Codex reads `policy.allow_implicit_invocation: false` in `agents/openai.yaml` instead, so ship both. No other skill can start it |
 | `metadata.version` | yes | Semver string, e.g. `"1.1.0"` (§Version) |
 | `metadata.capabilities` | yes | Space-separated string, e.g. `"init audit update"` (§Capabilities) |
 

@@ -1,0 +1,5 @@
+interface:
+  display_name: "Harvest Lessons"
+  short_description: "Send a project's new lessons to a skill repo's inbox."
+policy:
+  allow_implicit_invocation: false

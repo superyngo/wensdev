@@ -1,0 +1,154 @@
+---
+name: harvest-lessons
+description: Turn a project's recent development experience into lessons in its own notes, and send a pointer to a skill repo's inbox, each lesson once.
+disable-model-invocation: true
+allowed-tools: Read, Grep, Glob, Bash, Edit, Write
+metadata:
+  version: "1.0.0"
+  capabilities: "workflow"
+---
+
+# Harvest Lessons
+
+Run in the project where the experience was gained. The **lesson** stays there, in `docs/note/`; the
+repo that owns the skills gets one **pointer** line in its inbox and decides what to absorb. Two
+records prevent a second delivery: each lesson's **state**, and the project's **scan point**, the last
+commit already judged. The inbox proves nothing about the past, because triage removes its lines.
+
+## Capabilities
+
+| Capability | Entry | Where |
+|---|---|---|
+| `workflow` | The user invokes `harvest-lessons` in a project | §Procedure |
+
+## Procedure
+
+Steps 1–4 only read. Step 5 ends the turn.
+
+### 1. Locate
+
+Read the §Harvest block in the project's `docs/note/README.md`. If there is none, ask for the inbox and
+the date to start from (suggest 30 days back). Then read the inbox's own README, if it has one: its line
+format and approval rule win over the defaults here.
+
+Find the **target skills**: the skills in the repo that holds the inbox. If it holds none, ask which
+skills the lessons are for. Note the current `HEAD`; it becomes the new scan point.
+
+### 2. Survey
+
+List every commit from the scan point to that `HEAD`: `git log --reverse <commit>..HEAD`. On a first run,
+or when the scan commit is no longer an ancestor of `HEAD`, go by date: `git log --reverse
+--since='YYYY-MM-DD 00:00'` (without the time, git starts at the current time of day and misses commits).
+Then read what the changelog, backlog, plan, debug and audit records say about that range. Open a diff
+only for a promising entry.
+
+Look for work that surprised someone: a fix after a fix, a reverted choice, a wrong diagnosis, a platform
+that behaved unlike its documentation, a rule of a skill that was followed and still failed.
+
+Done when every commit in the range belongs to a candidate or to a group judged to hold none.
+
+### 3. Select
+
+Keep a candidate that passes all three:
+
+- **General:** it holds in a project that shares none of this one's code. A trap of a platform or tool
+  counts.
+- **Evidenced:** a commit or a record shows what happened. State what was not tested.
+- **Changes a skill:** a target skill would gain a rule, a correction, or a missing case, and an agent
+  that had read it would have avoided real rework. A small fault seen once does not pass: every lesson
+  costs the skill's owner a review.
+
+### 4. Dedupe
+
+Check each candidate against, in this order:
+
+1. The project's lessons in `docs/note/`, in any state. Same rule: drop the candidate. New evidence for
+   a lesson that is still `Proposed` or `Sent` is added to that lesson.
+2. The inbox lines, which may come from another project; open the note a line cites when its topic is
+   close. Same rule: drop it and name that line.
+3. The current text of the target skills: search all of them for the topic, then read the rule and
+   references that match. Already covered: drop it. Covered in part: keep only the missing part, if that
+   alone passes step 3. Contradicted: keep it, as a correction that names the rule.
+
+Then check the lessons already in `docs/note/` that are still `Proposed`. A state may stand at the top of a
+note for all of it; where a lesson carries several, the furthest one counts.
+
+- **Its line is in the inbox:** it was sent. Step 6 sets it to `Sent`, dated as that line.
+- **No line:** it was never sent, or was triaged without its state being updated. The user settles it.
+
+### 5. Approve
+
+Show, then stop until the user chooses:
+
+- The candidates, numbered: the rule in one sentence, the evidence, the target skill.
+- How many commits were surveyed, and the lesson ideas dropped at steps 3 and 4: a count and one line per
+  reason.
+- The note file each candidate goes to, and the exact inbox lines.
+- The scan point's move, the `Proposed` lessons to set to `Sent` or to settle, and new evidence for
+  lessons already written.
+
+No candidate is a valid result; then only the scan point moves, still after approval. When the range holds
+nothing but commits of earlier harvests, report that nothing is new and leave the scan point.
+
+### 6. Write and send
+
+In this order, so an interrupted run leaves traces that step 4 finds:
+
+1. Write the approved lessons, state `Proposed`, to a note named after their topic (§Lesson). Extend an
+   existing note on that topic; add a new one to the notes README.
+2. Add one inbox line per target skill.
+3. Set those lessons, and the ones step 4 found in the inbox, to `Sent`.
+4. Update the §Harvest block to the `HEAD` noted at step 1.
+5. Commit by the project's own rules. The inbox may be untracked; read its line back instead.
+
+The scan point moves past every candidate, so account for the ones not approved:
+
+- **Rejected:** record it as `Declined`, with the user's reason, only when later work is likely to raise
+  it again. Otherwise the scan point is enough.
+- **Undecided or postponed:** write it as `Proposed` and send no line. The next run lists it to settle.
+
+## Lesson
+
+```markdown
+### <n>. <the rule, as a sentence>
+
+<What happened, with its commit or record ID. Why the rule follows. What was not tested.>
+
+- Proposed → <target skill>: <the rule or section it adds, extends or corrects>
+```
+
+Numbers run per note and are never reused: inbox lines cite them. The last line carries the state:
+
+| State | Line | Set by |
+|---|---|---|
+| Proposed | `- Proposed → <target skill>: <change>` | step 6.1 |
+| Sent | `- Sent (YYYY-MM-DD) → <target skill>: <change>` | step 6.3 |
+| Absorbed | `- Absorbed (YYYY-MM-DD): <skill> <version> <rule ID>` | the skill repo's triage, with the user's approval |
+| Declined | `- Declined (YYYY-MM-DD): <reason>` | the same, or step 6 |
+
+The note ends with `## Cases`, linking the records where the lessons were learned. Lessons and inbox
+lines hold no secret: name where a credential lives, never its value.
+
+Default inbox line, in the inbox folder's `SERVICE-INBOX.md`:
+
+```
+- YYYY-MM-DD [<project>] <note path> lessons <1, 3–6> → <target skill>: <what it asks>
+```
+
+The note path is one the inbox's reader can open: from `~`, never relative to the project. For lessons in
+several notes, repeat `<note path> lessons <numbers>`, separated by `;`.
+
+## Harvest
+
+The block in the project's `docs/note/README.md`. Create that file if it is missing. Write paths under the
+home directory with `~`, since the project may be public.
+
+```markdown
+<!-- harvest-lessons template harvest-state v1 @1.0.0 -->
+## Harvest
+
+- Inbox: `<path to the inbox folder>`
+- Surveyed through: `<commit>` (YYYY-MM-DD)
+```
+
+The date is the commit's own.
