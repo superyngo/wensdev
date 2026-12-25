@@ -1,8 +1,8 @@
 # Plan: inbox triage of 45 lessons, and practices to retire (T52–T56)
 
-Status: In progress
-Summary: Takes in 44 of 45 lessons from five projects as 19 new principle IDs and corrections to seven
-skills, and retires practices that are out of date or that the owner's own tools contradict.
+Status: Shipped (2026-12-25)
+Summary: Took in 44 of 45 lessons from five projects as 19 new principle IDs and corrections to seven
+skills, and retired 17 practices that were out of date or that the owner's own tools contradicted.
 
 Backlog rows: T52–T56, one commit each, in that order. Source: 14 inbox lines of 2026-12-25 from four
 public projects (confy, agm, wenget, wedi) and one private local-first client.

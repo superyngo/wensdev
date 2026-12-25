@@ -11,12 +11,12 @@ Done rows beyond the 10 most recent move to [BACKLOG-done.md](BACKLOG-done.md).
 
 | Date | Document | Status |
 |---|---|---|
-| 2026-12-25 | [2026-12-25-inbox-triage-and-retirements.md](2026-12-25-inbox-triage-and-retirements.md) | In progress |
 
 ## Landed
 
 | Date | Document | Status |
 |---|---|---|
+| 2026-12-25 | [2026-12-25-inbox-triage-and-retirements.md](2026-12-25-inbox-triage-and-retirements.md) | Shipped (2026-12-25) |
 | 2026-12-25 | [2026-12-25-harvest-lessons-repo-guides-protocol.md](2026-12-25-harvest-lessons-repo-guides-protocol.md) | Shipped (2026-12-25) |
 | 2026-12-25 | [2026-12-25-harvest-lessons-skill.md](2026-12-25-harvest-lessons-skill.md) | Shipped (2026-12-25) |
 | 2026-12-23 | [2026-12-23-release-notes-from-tag.md](2026-12-23-release-notes-from-tag.md) | Shipped (2026-12-23) |

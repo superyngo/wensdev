@@ -496,3 +496,4 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - feat(rust-crossplatform-app): 1.2.0 — a Windows section (hardlinks, batch files, one-line installers), Tauri dot-paths and Quit, redirected pages offline, webview edits with their base text; Marketplace tokens retired (T56)
 - feat(tui-components): 1.6.0 — Ctrl and Alt chords are neither typed text nor answers; AltGr still types (T56)
 - feat(ui-design): 1.2.0 — text and fill colours are separate roles, contrast computed in every theme (T56)
+- docs(plan): the inbox triage is done (T52–T56): 44 lessons absorbed, one declined, 17 practices retired or corrected
