@@ -30,7 +30,7 @@ check a download before trusting it, and surfaces a false positive before users 
       - name: VirusTotal scan (Windows)
         id: virustotal
         if: env.VT_API_KEY != ''
-        uses: crazy-max/ghaction-virustotal@v5
+        uses: crazy-max/ghaction-virustotal@<commit> # <version, v5 or later>
         with:
           vt_api_key: ${{ env.VT_API_KEY }}
           request_rate: 4

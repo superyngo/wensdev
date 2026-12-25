@@ -490,3 +490,4 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - feat(skills): harvest-lessons and repo-guides agree on how lessons are recorded and sent (T51) — `harvest-lessons` 1.1.0 adds its rules for a repo-guides repo; `repo-guides` 5.4.0 routes a lesson for a shared skill, exempts an approved inbox line from backup, and reminds at the tmp sweep; wensdev's own `Guide:` re-pinned
 - docs(plan): triage of 45 inbox lessons and a list of practices to retire (T52–T56)
 - feat(publishing-platform-stores): 1.3.0 — trusted publishing replaces the Marketplace token that stops on 2027-01-27; workflows that did not parse or could not find their artifact are fixed; Obsidian, Edge and Firefox steps are current (T52)
+- feat(create-release-workflow): 1.4.0 — read-only jobs, pins to commits, tests before publishing, musl as the portable Linux download and gnu builds on a named image with a glibc check (artifact `release` v4) (T53)

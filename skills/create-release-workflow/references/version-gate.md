@@ -31,7 +31,9 @@ jobs:
     if: github.ref_type == 'tag'
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@<commit> # <version>
+        with:
+          persist-credentials: false
       - name: Check all version files + CHANGELOG match the tag
         run: |
           tag="${GITHUB_REF_NAME#v}"

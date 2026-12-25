@@ -4,7 +4,7 @@ description: Use when generating a GitHub Actions release workflow (.github/work
 allowed-tools: Read, Write, Edit, Bash, Grep, Glob, AskUserQuestion
 argument-hint: "[init|audit|update]"
 metadata:
-  version: "1.3.0"
+  version: "1.4.0"
   capabilities: "init audit update debug"
 ---
 
@@ -45,11 +45,14 @@ the user for the target platforms, and for whatever the files leave open:
 
 ### Target Platform Menu
 
-**Linux (ubuntu-latest):**
-- `x86_64-unknown-linux-gnu`, `i686-unknown-linux-gnu`
+**Linux, musl (`ubuntu-latest`) — the portable download, suggest it first:**
 - `x86_64-unknown-linux-musl`, `i686-unknown-linux-musl`
-- `armv7-unknown-linux-gnueabihf`, `armv7-unknown-linux-musleabihf`
-- `aarch64-unknown-linux-gnu`, `aarch64-unknown-linux-musl`
+- `armv7-unknown-linux-musleabihf`, `aarch64-unknown-linux-musl`
+
+**Linux, gnu (`ubuntu-22.04`, a named image, never `ubuntu-latest`) — runs only on systems with that
+image's glibc or newer:**
+- `x86_64-unknown-linux-gnu`, `i686-unknown-linux-gnu`
+- `armv7-unknown-linux-gnueabihf`, `aarch64-unknown-linux-gnu`
 
 **Windows (windows-latest):**
 - `x86_64-pc-windows-msvc`, `i686-pc-windows-msvc`
@@ -73,13 +76,13 @@ the user for the target platforms, and for whatever the files leave open:
 
 | Target group | Tool |
 |--------------|------|
-| musl (i686, armv7, aarch64) | `cross` (`cargo install cross --git https://github.com/cross-rs/cross`) |
+| musl (i686, armv7, aarch64) | `cross`, installed at a fixed commit ([permissions-and-pins.md](references/permissions-and-pins.md)) |
 | ARM GNU | install `gcc-arm-linux-gnueabihf`, configure `~/.cargo/config.toml` linker |
 | Other Linux | native `cargo build` |
 
 Any step that shells out to `apt-get install` (ARM GNU linker, musl-tools, etc.) MUST be
 wrapped in a bounded timeout + retry loop, not a bare `sudo apt-get update && sudo apt-get
-install -y <pkg>`. GitHub-hosted `ubuntu-latest` runners occasionally hold a background
+install -y <pkg>`. GitHub-hosted Ubuntu runners occasionally hold a background
 dpkg/apt lock (e.g. `unattended-upgrades`) that makes a bare `apt-get` hang for 10+ minutes
 with no error — it doesn't fail, it just never returns, silently stalling the whole matrix
 (`fail-fast: false` doesn't help; the job itself never completes). Emit every such step as:
@@ -142,6 +145,8 @@ a same-OS CI workflow as a sufficient gate for a build step that also runs cross
   MUST fetch the tag again before reading the message, or the page can show the commit message;
   emit the step in [references/release-notes.md](references/release-notes.md)
 - `draft: false`, `prerelease: false`
+- With gnu builds, the body names the musl file as the one for any Linux and states the glibc version the
+  gnu files need
 - Windows legs present → the release body carries a **VirusTotal** section (see below)
 
 ## VirusTotal Scan (Windows artifacts)
@@ -155,12 +160,18 @@ and YAML.
 ## Workflow Requirements
 
 - `fail-fast: false` — platforms independent
-- Publish job MUST `needs: [<every build job>]` — a single failed leg blocks the release; never let publish run against a partial artifact set
+- Publish job MUST `needs: [test, <every build job>]` — failed tests or a single failed leg block the release; never let publish run against a partial artifact set
 - Every build job MUST `needs: verify-versions` — see Version Consistency Gate below
-- `permissions: contents: write, actions: write`
-- Toolchain: `dtolnay/rust-toolchain@stable`
-- Release action: `softprops/action-gh-release@v3` (Node 24 runtime; v1 ran on the retired Node 16)
-- Ask user about extras: winget workflow_dispatch, `cargo-deny`, test runs, etc. (the VirusTotal scan is not an extra — it is default for Windows targets)
+- `permissions: contents: read` for the workflow; `contents: write` in the publish job only
+- A `test` job runs the same commands as CI
+- Every action, and `cross`, MUST be pinned to a commit looked up at generation time, with its version in a
+  comment; the toolchain comes from `rustup`, not from an action
+- gnu legs name their runner image and check the glibc version they need
+- The reasons, the lookup commands and the YAML for these five:
+  [references/permissions-and-pins.md](references/permissions-and-pins.md)
+- Release action: `softprops/action-gh-release`, v3 or later
+- Ask user about extras: winget workflow_dispatch, `cargo-deny`, Dependabot for the pins, etc. (tests and
+  the VirusTotal scan are not extras)
 
 ## Version Consistency Gate
 
@@ -215,7 +226,7 @@ Write the workflow to `.github/workflows/release.yml` with every `<...>` replace
 The first line is the artifact marker, stamped with this skill's `metadata.version`:
 
 ```yaml
-# create-release-workflow template release v3 @<version>
+# create-release-workflow template release v4 @<version>
 ```
 
 ## Audit
@@ -226,11 +237,14 @@ target is `.github/workflows/release.yml`, or whichever workflow the `v*.*.*` ta
 - [ ] Marker `release v<N> @<version>` on line 1. Missing is v0; behind this skill's version
       → recommend §Update.
 - [ ] A tag push triggers it on `v*.*.*` (a stricter pattern such as `v[0-9]*.*.*` passes);
-      `fail-fast: false`; `permissions: contents: write, actions: write`.
+      `fail-fast: false`; the workflow has `contents: read` and only the publish job
+      `contents: write`; no job has `actions: write`.
 - [ ] `verify-versions` is guarded by `if: github.ref_type == 'tag'`, every build job `needs:`
       it, it has one `check` line per version-bearing manifest in the repo, and it checks the
       `CHANGELOG.md` heading (§Version Consistency Gate).
-- [ ] The publish job `needs:` every build job.
+- [ ] The publish job `needs:` every build job and a job that runs the tests.
+- [ ] CI is alive: `gh workflow list --all` shows no disabled workflow that should run.
+- [ ] gnu legs name their runner image, not `ubuntu-latest`, and the release body states the glibc they need.
 - [ ] Every `apt-get` step has the timeout + retry loop (§Cross-Compilation).
 - [ ] Windows legs present: a repo-root `.gitattributes` with `* text=auto eol=lf`, and the
       VirusTotal step guarded by `env.VT_API_KEY != ''`, with `environment:` when the key is an
@@ -239,7 +253,10 @@ target is `.github/workflows/release.yml`, or whichever workflow the `v*.*.*` ta
       `actions/checkout` is v6.0.2 or later, or that checkout sets `ref:` to the tag with
       `fetch-depth: 0` (references/release-notes.md).
 - [ ] Artifacts are named per §Release Artifacts, and `SHA256SUMS` is emitted.
-- [ ] `dtolnay/rust-toolchain@stable` and `softprops/action-gh-release@v3`.
+- [ ] Every `uses:` and the `cross` install are pinned to a commit with the version in a comment;
+      `softprops/action-gh-release` is v3 or later.
+- [ ] Build and test checkouts set `persist-credentials: false`; no `run:` contains `${{ inputs.` or a tag
+      name expression.
 
 ## Update
 
@@ -255,5 +272,5 @@ file.
    re-ask what it already shows.
 4. Show each change as a hunk the owner accepts or skips. The owner's own jobs, steps, and env
    survive.
-5. Stamp line 1 `# create-release-workflow template release v3 @<version>`. Commit once with
+5. Stamp line 1 `# create-release-workflow template release v4 @<version>`. Commit once with
    explicit paths, naming skipped hunks in the body.

@@ -1,5 +1,26 @@
 # Changelog — create-release-workflow
 
+## [1.4.0] - 2026-12-25
+
+- New `references/permissions-and-pins.md`. Retired: write permissions for the whole workflow, `actions: write`,
+  actions by mutable tag, `dtolnay/rust-toolchain`, `cross` from the head of its repository. Basis: one project
+  released twice this way.
+- Tests are required before publishing, no longer an optional extra; §Audit also lists disabled workflows.
+- musl is the portable Linux download. gnu builds name their image, `ubuntu-22.04`, because `ubuntu-latest`
+  raises the glibc they need without notice: a binary built there failed on Debian 12. Checked: the same program
+  built on Ubuntu 22.04 starts on Debian 12, and the new check step rejects the published binaries that need 2.39.
+
+### Artifacts
+
+- `release` v4:
+  - `permissions: contents: read` for the workflow, `contents: write` in the publish job, no `actions: write`.
+  - Every `uses:` pinned to a commit with a version comment; `rustup` in place of `dtolnay/rust-toolchain`;
+    `cross` with `--rev <commit> --locked`.
+  - `persist-credentials: false` on build, test and gate checkouts, not on the publish job's.
+  - Inputs and tag names reach scripts through `env:`.
+  - A `test` job, and the publish job `needs:` it.
+  - gnu legs on `ubuntu-22.04` with the glibc check; the release body names musl first and the glibc version.
+
 ## [1.3.0] - 2026-12-23
 
 - Version gate: each build job carries `if: ${{ !failure() && !cancelled() }}`. GitHub skips every job
