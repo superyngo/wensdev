@@ -18,7 +18,8 @@ nothing. The targets are `publish-gate.yml`, every `publish-*.yml`, `pack-msix.p
       missing.
 - [ ] Artifact stores take `workflow_dispatch` `tag` + `run_id` and download with
       `run-id: inputs.run_id` **and** `github-token`; without the token the action looks in its own
-      run and finds nothing. Source-building stores take `tag` + optional `ref`, check out
+      run and finds nothing. A package that carries the app's version (Microsoft Store) is checked against `tag`
+      before upload. Source-building stores take `tag` + optional `ref`, check out
       `ref: ${{ inputs.ref || inputs.tag }}`, and check a manifest version that follows the app's
       against `tag` before upload, failing loud. winget reads the public release and needs only `tag`.
 - [ ] Every action is pinned to a commit with its version in a comment; secrets are named `<STORE>_<FIELD>`; a

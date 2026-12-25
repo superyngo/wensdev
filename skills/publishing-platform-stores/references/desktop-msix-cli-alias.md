@@ -7,8 +7,7 @@ One `<Application>` node; the alias names its own `Executable`.
 If the product has a console binary (CLI, TUI, headless worker) and the MSIX should expose it
 on PATH, **do not give it a second `<Application>` node.** Declare the
 `windows.appExecutionAlias` extension under the **GUI's** node and set the target on the
-extension itself — `uap3:Extension` takes optional `Executable` and `EntryPoint` attributes
-(plus `uap11:Subsystem="console"`):
+extension itself — `uap3:Extension` takes optional `Executable` and `EntryPoint` attributes.
 
 Start from the manifest of [desktop-msix-package.md](desktop-msix-package.md), and declare two more namespaces on
 `<Package>`; a missing one fails the package build:

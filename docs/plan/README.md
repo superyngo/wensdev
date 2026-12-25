@@ -11,12 +11,12 @@ Done rows beyond the 10 most recent move to [BACKLOG-done.md](BACKLOG-done.md).
 
 | Date | Document | Status |
 |---|---|---|
-| 2026-12-25 | [2026-12-25-msstore-publish-checks.md](2026-12-25-msstore-publish-checks.md) | Draft |
 
 ## Landed
 
 | Date | Document | Status |
 |---|---|---|
+| 2026-12-25 | [2026-12-25-msstore-publish-checks.md](2026-12-25-msstore-publish-checks.md) | Shipped (2026-12-25) |
 | 2026-12-25 | [2026-12-25-msix-packaging-reference.md](2026-12-25-msix-packaging-reference.md) | Shipped (2026-12-25) |
 | 2026-12-25 | [2026-12-25-slim-release-skills.md](2026-12-25-slim-release-skills.md) | Shipped (2026-12-25) |
 | 2026-12-25 | [2026-12-25-inbox-triage-and-retirements.md](2026-12-25-inbox-triage-and-retirements.md) | Shipped (2026-12-25) |

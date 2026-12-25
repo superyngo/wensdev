@@ -1,5 +1,17 @@
 # Changelog — publishing-platform-stores
 
+## [1.6.0] - 2026-12-25
+
+- Microsoft Store: the upload stops when the package version is not the tag's, and a dry run checks without submitting.
+  Secrets belong to the repository, not to an environment.
+- The alias reference no longer mentions `uap11:Subsystem`: it is optional, and the verified example works without it.
+- The audit also checks the version of a package that carries the app's version.
+
+### Artifacts
+
+- `publish-msstore` v4: a step that compares the package version with `tag` before sign-in; input `dry_run`, which reads
+  the app record and skips the submission.
+
 ## [1.5.0] - 2026-12-25
 
 - New `references/desktop-msix-package.md`: how to build an MSIX package from a Tauri app or another desktop executable.

@@ -1,6 +1,6 @@
 # Checks before a Microsoft Store upload (T61)
 
-Status: Draft, waiting for approval
+Status: Shipped (2026-12-25)
 
 ## Goal
 
@@ -40,10 +40,10 @@ Template v4:
 
 ## Checks
 
-- [ ] `actionlint` on the template; `check_structure.py`.
-- [ ] The check step, taken from the reference, run on ezpad with the real confy v1.4.1 package from its release run: tag
+- [x] `actionlint` on the template; `check_structure.py`.
+- [x] The check step, taken from the reference, run on ezpad with the real confy v1.4.1 package from its release run: tag
       `v1.4.1` passes; `v1.4.0`, `v1.4.1-rc.1` and `main` stop it. A package of version `0.0.0.0` and a missing file stop it.
-- [ ] Not covered: sign-in, `msstore apps get` and the submission need the Store secrets. They join the T60 row under
+- Not covered: sign-in, `msstore apps get` and the submission need the Store secrets. They join the T60 row under
       Pending verification.
 
 Cleaning up on ezpad: over SSH, `SendToRecycleBin` deletes for good. Move test files to a folder the owner empties.
@@ -55,4 +55,9 @@ Cleaning up on ezpad: over SSH, `SendToRecycleBin` deletes for good. Move test f
 
 ## Tasks
 
-- [ ] **T61** Apply the changes, run the checks, close the backlog row, one commit.
+- [x] **T61** Apply the changes, run the checks, close the backlog row, one commit.
+
+## Result
+
+On ezpad, with the real confy v1.4.1 package: `v1.4.1` passed; `v1.4.0`, `v1.4.1-rc.1`, `main` and `V1.4.1` stopped it. A
+`0.0.0.0` package and a missing file stopped it too. The dry run's sign-in and `msstore apps get` have not run.

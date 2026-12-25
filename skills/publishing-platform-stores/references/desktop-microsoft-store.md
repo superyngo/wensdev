@@ -30,12 +30,13 @@ No `.msix` yet: [desktop-msix-package.md](desktop-msix-package.md) builds one, f
    - Store product ID (*App identity → "Store ID"*)
 5. Create a GitHub **Environment** (e.g. `publish-gate`) with a required reviewer — see
    [publish-gate.md](publish-gate.md).
-
 6. **Make the first submission by hand**, age ratings included: the Submission API refuses an app that has none. Take the
    `.msix` from the artifact of the first tagged release run, upload it in Partner Center, and reject the
    gate for that release. The workflow takes over from the next one.
 
 ## Required secrets
+
+Store them as **repository** secrets. The publish job names no environment, so an environment secret arrives empty.
 
 | Secret | Source |
 |---|---|
@@ -52,7 +53,7 @@ needs `libsecret` + a D-Bus Secret Service daemon that headless Ubuntu runners d
 Windows DPAPI works headless with no extra setup.
 
 ```yaml
-# publishing-platform-stores template publish-msstore v3 @<version>
+# publishing-platform-stores template publish-msstore v4 @<version>
 name: Publish to Microsoft Store
 on:
   workflow_dispatch:
@@ -63,6 +64,10 @@ on:
       run_id:
         description: "Run ID of the Release workflow that built the .msix"
         required: true
+      dry_run:
+        description: "Check the package and the sign-in, submit nothing"
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -79,6 +84,23 @@ jobs:
           run-id: ${{ inputs.run_id }}
           github-token: ${{ secrets.GITHUB_TOKEN }}
 
+      - name: Verify the package version matches the tag
+        shell: pwsh
+        env:
+          TAG: ${{ inputs.tag }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if ($env:TAG -cnotmatch '^v(\d+\.\d+\.\d+)$') { throw "tag $env:TAG is not vX.Y.Z" }
+          $expected = "$($Matches[1]).0"
+          Add-Type -AssemblyName System.IO.Compression.FileSystem
+          $zip = [IO.Compression.ZipFile]::OpenRead((Resolve-Path 'msix/<PACKAGE_NAME>.msix').Path)
+          try {
+            $reader = [IO.StreamReader]::new($zip.GetEntry('AppxManifest.xml').Open())
+            $actual = ([xml]$reader.ReadToEnd()).Package.Identity.Version
+          } finally { $zip.Dispose() }
+          if ($actual -ne $expected) { throw "package version $actual does not match tag $env:TAG ($expected)" }
+          "package version $actual matches tag $env:TAG"
+
       - uses: microsoft/microsoft-store-apppublisher@v1.4
 
       - name: Configure Microsoft Store Developer CLI
@@ -90,7 +112,13 @@ jobs:
             --clientId ${{ secrets.MSIX_SUBMISSION_CLIENT_ID }} \
             --clientSecret ${{ secrets.MSIX_SUBMISSION_CLIENT_SECRET }}
 
+      - name: Read the app record (dry run)
+        if: ${{ inputs.dry_run }}
+        shell: bash
+        run: msstore apps get ${{ secrets.MSIX_SUBMISSION_APP_ID }}
+
       - name: Submit and publish to the Store
+        if: ${{ !inputs.dry_run }}
         shell: bash
         run: msstore publish msix/<PACKAGE_NAME>.msix -id ${{ secrets.MSIX_SUBMISSION_APP_ID }}
 ```
@@ -118,7 +146,10 @@ whole package rejected.
 - **Never pass `--noCommit` to `msstore publish`.** The Store takes the uploaded package in only when the submission is
   committed. Without that the draft keeps the previous package, and submitting it by hand publishes the old version again.
 - `windows-latest` runner required for the publish step (headless credential store).
-- `x.y.z.0` version derived from the git tag must match the identity manifest.
+- **The package version must be the tag's `x.y.z.0`.** The workflow stops on a difference: a wrong `run_id`, a pre-release
+  tag, or the `0.0.0.0` package of a dry run of the release.
+- `dry_run` submits nothing. Its `msstore apps get` step follows Microsoft's command reference and has not run in a
+  real project yet.
 - WebView2 runtime cannot be bundled in the MSIX — rely on the inbox/Edge-updated runtime on
   Windows 10/11; a machine without it shows a WebView2 error at launch.
 - **The listing text is not part of this upload**, release notes included: the workflow sends only the package. Update the
