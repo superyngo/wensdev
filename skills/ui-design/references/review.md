@@ -27,6 +27,7 @@ Never report a design that has not been built and looked at.
    - compared views align on titles, captions and mock-up tops;
    - every requested state and option is present, and nothing unrequested;
    - mock-ups use the app theme, the sheet stays light;
+   - new or changed colour pairs have their contrast computed in every theme (tokens-and-css.md);
    - any non-mappable CSS carries a margin note.
 5. Report the page as a clickable link to the HTML (and the PNG), list what changed and any
    open questions, then stop and wait for the user.

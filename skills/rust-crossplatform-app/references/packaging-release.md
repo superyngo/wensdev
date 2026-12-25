@@ -81,12 +81,13 @@ each channel needs from a Rust workspace*; read those skills before writing any 
 
 ## 5. VS Code extension
 
-- **Package:** `vsce package` → `.vsix`. It **must run from inside the git-tracked repo
+- **Package:** `npx @vscode/vsce package` → `.vsix`. It **must run from inside the git-tracked repo
   directory** — run outside and it silently packages an empty file list. Verify the vsix file
   list (icon, media/, dist) every time.
 - **Sideload channel first** (`code --install-extension myapp.vsix`) with a manual acceptance
   checklist on the installed vsix; Marketplace is its own milestone:
-  publisher account (Azure DevOps org) + PAT → `vsce publish`; Marketplace-facing README/
+  a publisher and trusted publishing from CI, without a token (Marketplace tokens stop on
+  2027-01-27; `publishing-platform-stores`, VS Marketplace reference); Marketplace-facing README/
   CHANGELOG/icon (`package.json` `icon` field, verified in the vsix list); keep `.vsix`
   sideload supported alongside the listing.
 - Also consider Open VSX (VSCodium/Cursor users) — same vsix, separate publish.

@@ -493,3 +493,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - feat(create-release-workflow): 1.4.0 — read-only jobs, pins to commits, tests before publishing, musl as the portable Linux download and gnu builds on a named image with a glibc check (artifact `release` v4) (T53)
 - feat(git-workflow): 1.2.0 — the tag is a separate step on one checked commit ID; commits name their paths, only the new tag is pushed, and `PRIVACY.md` follows from a search of the code (T54)
 - feat(wens-dev-principles): 2.5.0 — a `files` domain for programs that save, move or delete the user's files, 13 more principles (late answers, batch edits, resumable syncs, unknown is not absent, tests beyond one step), and three rules relaxed that the owner's own tools contradicted (T55)
+- feat(rust-crossplatform-app): 1.2.0 — a Windows section (hardlinks, batch files, one-line installers), Tauri dot-paths and Quit, redirected pages offline, webview edits with their base text; Marketplace tokens retired (T56)
+- feat(tui-components): 1.6.0 — Ctrl and Alt chords are neither typed text nor answers; AltGr still types (T56)
+- feat(ui-design): 1.2.0 — text and fill colours are separate roles, contrast computed in every theme (T56)

@@ -25,7 +25,7 @@ the build, so each becomes a utility:
 
 | Token group | `theme.ts` export | Tailwind namespace | Utility example |
 |---|---|---|---|
-| Colours | `COLOR` | `--color-*` | `bg-panel`, `text-muted`, `border-accent` |
+| Colours | `COLOR` | `--color-*` | `bg-panel`, `text-muted`, `bg-accent-fill` |
 | Text sizes (with line height) | `TEXT` | `--text-*` | `text-caption`, `text-body` |
 | Radii | `RADIUS` | `--radius-*` | `rounded-control`, `rounded-panel` |
 | Shadows | `SHADOW` | `--shadow-*` | `shadow-menu` |
@@ -34,6 +34,13 @@ the build, so each becomes a utility:
 Rules:
 
 - Name tokens by role (`panel`, `caption`, `control`), never by value (`gray-900`, `px13`).
+- **A colour used as text and as a fill is two tokens** (`accent` and `accentFill`, `error` and `errorFill`),
+  even while both hold the same value. In a dark theme an accent light enough to read on the canvas is too light
+  under white text, so one value cannot serve both. Set the two roles up at the start; splitting them later
+  touches every use.
+- **Check the contrast of every pair that is used, in every theme**: text on its background at least 4.5:1, large
+  text (24 px, or 18.7 px bold) and the edges of controls 3:1; disabled text is exempt. Compute it from the
+  values (WCAG relative luminance), do not judge by eye. Write the pairs beside the tokens.
 - Spacing uses Tailwind's default 4px scale (`gap-2`, `px-3`) — it matches GPUI's. Add no custom
   spacing; an off-scale gap is a design decision to discuss, not a literal to type.
 - A domain palette (track kinds, file types) is a typed `Record` in `theme.ts`, mirrored into

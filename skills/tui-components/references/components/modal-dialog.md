@@ -140,7 +140,8 @@ All events go to the dialog while it is open (contracts C3).
 | Event | Effect |
 |---|---|
 | Enter | Activate the focused button |
-| `y` / `n` (Confirm kinds, optional) | Primary / Cancel directly |
+| `y` / `n` (Confirm kinds, optional), without Ctrl or Alt | Primary / Cancel directly |
+| Any other Ctrl or Alt chord | Nothing: neither an answer nor typed text (C4) |
 | Esc | Cancel; never the primary |
 | Tab / Shift-Tab, Left / Right | Move button focus |
 | Up / Down, PgUp / PgDn, Home / End | Scroll content |
@@ -162,6 +163,8 @@ All events go to the dialog while it is open (contracts C3).
 ## Acceptance
 
 - [ ] A destructive confirm opened and immediately sent Enter does not perform the action.
+- [ ] Ctrl+Y and Alt+Y do not confirm; in a form, Ctrl+V does not type `v`, and a character typed with AltGr
+      arrives.
 - [ ] Esc cancels from every button focus.
 - [ ] Keys do not reach the pane underneath while open.
 - [ ] Click outside a confirm does nothing; click outside an info dialog closes it.

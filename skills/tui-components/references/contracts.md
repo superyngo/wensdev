@@ -106,6 +106,18 @@ not one component.
 | Right / `l` | Tree: expand, or go to first child | — |
 | Tab / Shift-Tab | Next / previous region or button | Next / previous button |
 
+**A chord is not a letter.** Letter keys in this table, `y` / `n` answers and typed text count only without
+Ctrl or Alt. A handler that looks at `KeyCode::Char(c)` alone types `v` for Ctrl+V, and answers yes to "discard
+changes?" on Ctrl+Y. Handle the chords that are bound, ignore the rest. Keep Ctrl+Alt together: Windows
+reports AltGr that way, and it types `@`, `{` or `€` on many keyboards.
+
+```rust
+/// Ctrl or Alt alone makes a chord; both together are AltGr, which types a character.
+pub fn is_chord(m: KeyModifiers) -> bool {
+    m.contains(KeyModifiers::CONTROL) != m.contains(KeyModifiers::ALT)
+}
+```
+
 Navigation does not wrap at the ends unless the spec says so (menus wrap; lists and trees do
 not). Movement keys never activate.
 

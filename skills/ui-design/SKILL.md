@@ -3,7 +3,7 @@ name: ui-design
 description: Use when designing new UI or changing the look of existing UI before writing app code for it, when working in a static design system (design/system, design/pages, TSX + Tailwind mock-ups), when adding design tokens or components, or when handing an approved design to app code (GPUI, React, native). Also when setting up such a design system in a new repo.
 allowed-tools: Read, Grep, Glob, Edit, Write, Bash
 metadata:
-  version: "1.1.2"
+  version: "1.2.0"
   capabilities: "init update workflow guide"
 ---
 

@@ -19,11 +19,15 @@ function fill({ tone, state }: { tone: ButtonTone; state: ControlState }): strin
       return "border-border bg-surface text-dim";
     case "pressed":
       return tone === "primary"
-        ? "border-accent bg-accent text-accent-ink opacity-80"
+        ? "border-accent-fill bg-accent-fill text-accent-ink opacity-80"
         : "border-border bg-hover text-text";
     case "hover":
-      return tone === "primary" ? "border-accent bg-accent text-accent-ink" : "border-muted bg-hover text-text";
+      return tone === "primary"
+        ? "border-accent-fill bg-accent-fill text-accent-ink"
+        : "border-muted bg-hover text-text";
     case "default":
-      return tone === "primary" ? "border-accent bg-accent text-accent-ink" : "border-border bg-surface text-text";
+      return tone === "primary"
+        ? "border-accent-fill bg-accent-fill text-accent-ink"
+        : "border-border bg-surface text-text";
   }
 }

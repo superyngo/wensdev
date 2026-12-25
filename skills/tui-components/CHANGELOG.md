@@ -1,5 +1,11 @@
 # Changelog — tui-components
 
+## [1.6.0] - 2026-12-25
+
+- contracts.md C4: a Ctrl or Alt chord is neither a letter key, nor an answer, nor typed text; AltGr (Ctrl+Alt) still
+  types. modal-dialog.md: the input table and one acceptance item follow. Basis: a terminal editor in which
+  Ctrl+Y answered yes to "unsaved changes will be lost". The lab has no test for it yet.
+
 ## [1.5.1] - 2026-12-23
 
 - §Companion skills: principles are cited by ID, not by number. No artifact change.

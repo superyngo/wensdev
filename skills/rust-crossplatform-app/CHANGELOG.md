@@ -1,5 +1,15 @@
 # Changelog — rust-crossplatform-app
 
+## [1.2.0] - 2026-12-25
+
+- platform-practices.md, new section Windows: hardlinks used as file links, paths in batch files, `start`,
+  one-line PowerShell installers, and how to test them on a CI runner.
+- Tauri: the fs scope skips dot-paths; the predefined Quit skips the close event. Web: a service worker stores
+  redirected pages as plain copies. VS Code: a webview edit carries the text it started from.
+- packaging-release.md: publishing to the VS Marketplace with a personal access token is retired; the token kind
+  stops on 2027-01-27.
+- No artifact change.
+
 ## [1.1.2] - 2026-12-23
 
 - TUI testing: a short pty test of the built binary is part of verification, as `tui-components`

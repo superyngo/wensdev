@@ -1,5 +1,12 @@
 # Changelog — ui-design
 
+## [1.2.0] - 2026-12-25
+
+- tokens-and-css.md: a colour used as text and as a fill is two tokens, and the contrast of every used pair is
+  computed in every theme; review.md checks it. Basis: a dark theme in which one accent could not serve both.
+- Example theme: new `accentFill`, which the example button uses; `muted` is lighter, because it had only 4.0:1 on
+  `surface`. Both files belong to the repo that copied them, so `update` does not touch them. No artifact change.
+
 ## [1.1.2] - 2026-12-23
 
 - review.md: the token audit may print lines that carry `// token-exempt: <reason>`, as

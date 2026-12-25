@@ -3,7 +3,7 @@ name: rust-crossplatform-app
 description: Use when starting, structuring, or extending a Rust application that targets any combination of CLI, TUI, web (wasm), desktop (Tauri), mobile, VS Code extension, or browser extension — covering workspace/folder layout, headless-core architecture, tech selection and recommended stack, per-platform best practices, and end-to-end packaging/store publishing.
 allowed-tools: Read, Write, Edit, Bash, Grep, Glob, AskUserQuestion
 metadata:
-  version: "1.1.2"
+  version: "1.2.0"
   capabilities: "audit guide"
 ---
 
@@ -61,8 +61,9 @@ patterns, and per-platform playbooks kept in `references/`.
   CustomTextEditorProvider/MV3), decisions not to re-litigate (session-in-webview, no JS
   framework, no npm Tauri deps), and heuristics for deviating.
 - **[references/platform-practices.md](references/platform-practices.md)** — per-platform
-  playbooks and shipped-bug gotchas: CLI, TUI, web/wasm (stale-wasm cache, build script
-  unification), Tauri desktop (menu GC, capabilities, config merge, custom-protocol), Android
+  playbooks and shipped-bug gotchas: CLI, Windows files and scripts (hardlinks, batch, `irm | iex`), TUI,
+  web/wasm (stale-wasm cache, build script unification, redirected pages offline), Tauri desktop (menu GC,
+  capabilities, dot-paths, Quit, config merge, custom-protocol), Android
   (SAF URIs, plugin serde field trap, regen-clobbered files), VS Code (keybinding precedence,
   protocol-as-shared-file), browser extension (MV3 CSP, no wasm in service workers).
 - **[references/packaging-release.md](references/packaging-release.md)** — the one-pipeline

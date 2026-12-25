@@ -13,6 +13,25 @@ live in the `wens-dev-principles` skill — apply both.
 - Integration-test the binary's happy/error paths (assert the source file is unchanged on
   failure), not just core units.
 
+## Windows (files and scripts)
+
+- **A file link may be a hardlink**, since symlinks need a privilege. `read_link` fails on one, and it looks like
+  any plain file, so recognize it by file identity (volume and file index), and never take a plain file at the
+  expected path for your link. Whatever replaces the file instead of writing into it breaks the link: a
+  `git pull`, an editor's atomic save. The other name then silently keeps the old content, so note the links
+  before such a step and link again after it. (The break was simulated, not seen with a real pull.)
+- **No user path in the text of a batch file.** `cmd` reads the script in the console's code page, so a
+  user name with non-ASCII letters is garbled, and a delete reports success and deletes nothing. Pass the path in
+  an environment variable, or write it relative to the script (`%~dp0`).
+- `start` runs a batch file with `cmd /K`, so its window stays open. End it on the line that deletes the
+  script: `del /f /q "%~f0" & exit`.
+- **An installer run by `irm … | iex` uses `throw`, never `exit`**: it runs in the user's own session, and `exit`
+  closes the window before the error can be read. A native program that fails does not throw, so check
+  `$LASTEXITCODE` after each one. Functions and `$ErrorActionPreference` stay in the session afterwards; run the
+  body in a script block (`& { … }`) to keep them out.
+- Without a Windows machine: a CI job on `windows-latest` that creates a user without administrator rights, with
+  a name such as `Zoë王`, and runs the installer as that user, in Windows PowerShell 5.1 and PowerShell 7.
+
 ## TUI (ratatui)
 
 - App struct = `Session` + a handful of host-only fields (rows cache, source path, scroll
@@ -40,6 +59,10 @@ live in the `wens-dev-principles` skill — apply both.
   useful.
 - PWA (manifest + service worker) gives installability/offline for near-zero cost — do it
   before any store submission.
+- **A service worker must not store a redirected response**: browsers refuse it for a page load, so the page
+  fails offline. Hosts redirect `/page.html` to `/page` on their own. Store a plain copy,
+  `new Response(body, { status, headers })`, and let the clean URL fall back to the stored file. Add a test that fails when
+  a page loads a file that is not in the stored list.
 - Two web hosts over one core (pointer desktop + touch) is *two orchestrators*: any behavior
   written in one of them is a bug waiting in the other. Diagnostics drains, session-swap
   resets, severity styling, and keyboard→intent maps belong in shared modules the specs assert
@@ -59,6 +82,12 @@ live in the `wens-dev-principles` skill — apply both.
   need them. Plain-key hints go in the label only.
 - Capabilities: `core:default` bundles are curated subsets — expect to add explicit lines
   (e.g. `core:webview:allow-set-webview-zoom`); custom plugins need their permission listed.
+- **The fs scope skips dot-paths** on macOS and Linux: `**` does not match a part that starts with a dot, so a
+  file under `~/.config` opens from the command line and cannot be saved. Set
+  `plugins.fs.requireLiteralLeadingDot: false` in `tauri.conf.json` (the setting needs the `serde_json` dependency).
+- **The predefined Quit item ends the process without a close event**, so a guard for unsaved work never runs. Use a
+  custom item that closes the window, with `core:window:allow-close` and `core:window:allow-destroy`. Quitting
+  from the macOS Dock still does not ask.
 - Hide the in-app toolbar header on desktop; use the native title bar + menus
   (`wens-dev-principles ui.native-surfaces`).
 - Platform-specific config via `tauri.<platform>.conf.json` auto-merge — e.g. Windows override
@@ -110,6 +139,10 @@ live in the `wens-dev-principles` skill — apply both.
   undo, save, revert, and hot-exit.** The webview session is a view: apply user edits via
   `WorkspaceEdit`, reload the tree on text-change events (with expanded/cursor state restored
   by identity). Running a parallel dirty/undo protocol was tried and retired.
+- **An edit from the webview carries the text it started from.** Changes reach the webview late, so an edit
+  applied as a whole undoes what was typed beside it. The host merges it into the newer document; when both
+  changed the same place, the file stays and the user is offered the other version. A textual merge can still
+  add the same key twice, so check the result.
 - Share the protocol as one `.ts` file imported by relative path from both webview and
   extension host — drift becomes a compile error.
 - **A webview `keydown` listener cannot reliably beat a matching VS Code keybinding** — the

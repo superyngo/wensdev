@@ -14,11 +14,13 @@ export const COLOR = {
   hover: "#202024",
   border: "#2b2b31",
   text: "#f2f2f4",
-  muted: "#777780",
-  dim: "#55555e",
-  accent: "#f0b75e",
-  accentInk: "#17120a",
-  error: "#ff8b8b",
+  muted: "#8a8a94",
+  dim: "#55555e", // disabled only
+  // Text and fill are separate roles, even while they share a value: one colour rarely serves both in every theme.
+  accent: "#f0b75e", // accent text on panel or surface
+  accentFill: "#f0b75e", // accent background, under accentInk
+  accentInk: "#17120a", // text on accentFill
+  error: "#ff8b8b", // error text; an error background needs its own errorFill
 } as const;
 
 export type ColorToken = keyof typeof COLOR;
