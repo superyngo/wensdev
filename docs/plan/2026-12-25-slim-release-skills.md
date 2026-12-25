@@ -1,6 +1,6 @@
 # Plan: slim the three release skills (T57–T59)
 
-Status: Proposed
+Status: Shipped (2026-12-25)
 Summary: Turns `git-workflow`, `create-release-workflow` and `publishing-platform-stores` into routers that
 load only the branch in use, removes what is said more than once, and corrects six faults the review found.
 
@@ -75,9 +75,9 @@ every trigger.
 
 One commit each, in this order.
 
-- [ ] **T57 `git-workflow` 1.3.0:** layout, retirements, F1.
-- [ ] **T58 `create-release-workflow` 1.5.0:** layout, retirements, F2–F4; artifact `release` v5 for F3.
-- [ ] **T59 `publishing-platform-stores` 1.4.0:** layout, retirements, F5, F6; artifact `publish-gate` v2; the link in
+- [x] **T57 `git-workflow` 1.3.0:** layout, retirements, F1.
+- [x] **T58 `create-release-workflow` 1.5.0:** layout, retirements, F2–F4; artifact `release` v5 for F3.
+- [x] **T59 `publishing-platform-stores` 1.4.0:** layout, retirements, F5, F6; artifact `publish-gate` v2; the link in
   `rust-crossplatform-app`'s `packaging-release.md` to the alias section follows it (PATCH).
 
 ## Checks
@@ -96,3 +96,17 @@ Not covered: a real release or store upload. T52 and T53 stay in Pending verific
 1. **Commit pins for the store workflows (F6).** Recommended: yes, as one rule applied when a workflow is written;
    the eleven templates keep readable versions. Alternative: allow tags there and say why.
 2. **No new skill.** Recommended, for the reason above.
+
+Answered 2026-12-25: both as recommended.
+
+## Result
+
+`SKILL.md` words, before → after: `git-workflow` 2,235 → 580; `create-release-workflow` 2,159 → 686;
+`publishing-platform-stores` 2,106 → 938.
+
+- An independent comparison of old and new text found 14 points, five of them serious: conditions that the
+  shortening had dropped or made too general. All were corrected in 1.3.1, 1.5.1 and 1.4.1. The corrections themselves were checked
+  by reading, `actionlint` and `check_structure.py`, not by a second comparison.
+- A fresh agent walked through six requests and opened only the files each one needed. It also found a gap older than
+  this plan: no skill says how to build an MSIX package (T60).
+- F1: the new order keeps the merge commit in a throwaway repo, and the branch can be deleted.
