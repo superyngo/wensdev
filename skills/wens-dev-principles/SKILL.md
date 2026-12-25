@@ -1,9 +1,9 @@
 ---
 name: wens-dev-principles
-description: Use when building or reviewing any user-facing UI (TUI, web, touch, app shell) — keyboard navigation, lists, text input, focus/selection, popups, inline editing, reorderable lists, cross-platform sharing, i18n, PWA. Also clients that sync a local copy of remote data, CLI conventions, error messages for user mistakes, debugging discipline (evidence, real-artifact verification, parity), performance work, and multi-agent execution in worktrees. Applies even when the user never says "principles".
+description: Use when building or reviewing any user-facing UI (TUI, web, touch, app shell) — keyboard navigation, lists, text input, focus/selection, popups, inline editing, reorderable lists, cross-platform sharing, i18n, PWA. Also programs that save, move or delete the user's files, clients that sync a local copy of remote data, CLI conventions, error messages for user mistakes, debugging discipline, performance work, and multi-agent execution in worktrees. Applies even when the user never says "principles".
 allowed-tools: Read, Grep, Glob
 metadata:
-  version: "2.4.1"
+  version: "2.5.0"
   capabilities: "audit guide"
 ---
 
@@ -14,7 +14,7 @@ metadata:
 | Capability | Entry | Where |
 |---|---|---|
 | `audit` | `/wens-dev-principles audit`, or reviewing code or a change against the principles | §Audit |
-| `guide` | Building or reviewing UI, CLI, debugging, performance, or multi-agent work | §How to Use, §Domains |
+| `guide` | Building or reviewing UI, CLI, debugging, performance, multi-agent work, sync, or saving the user's files | §How to Use, §Domains |
 
 ## Overview
 
@@ -59,12 +59,13 @@ follow ADR 0009 (`metadata.version`, [CHANGELOG.md](CHANGELOG.md)).
 
 | Domain | Principle list | Scope |
 |---|---|---|
-| UI (all surfaces) | [references/ui/principles.md](references/ui/principles.md) | 32 principles (14 MUST / 16 SHOULD / 1 SHOULD-with-inline-CONSIDER / 1 CONSIDER) + Common Mistakes: architecture, focus/selection, typed text, error messages, unasked dialogs, keyboard & input, popups, reorderable lists, chrome/layout, web PWA |
-| CLI (command-line programs) | [references/cli/principles.md](references/cli/principles.md) | 6 principles (3 MUST / 3 SHOULD) + Common Mistakes: argument degradation, error messages that show what is valid, XDG file placement, ambient-config leakage, next-step prompt vs hint, dependency checks |
-| Debug (diagnosing and fixing defects) | [references/debug/principles.md](references/debug/principles.md) | 17 principles (9 MUST / 7 SHOULD / 1 CONSIDER) + Common Mistakes: evidence, re-measuring a filed cause, instrument choice, shared-layer fixes, cross-engine verification, observed vs assumed ordering, record-don't-bundle, sibling paths, regression tests seen failing, flaky tests, evidence-only-where-it-ran, shipping the tested build |
+| UI (all surfaces) | [references/ui/principles.md](references/ui/principles.md) | 35 principles (16 MUST / 18 SHOULD, three with an inline CONSIDER / 1 CONSIDER) + Common Mistakes: architecture, focus/selection, typed text, batch edits, late answers, error messages, unasked dialogs, keyboard & input, popups, reorderable lists, chrome/layout, web PWA |
+| CLI (command-line programs) | [references/cli/principles.md](references/cli/principles.md) | 8 principles (5 MUST / 3 SHOULD) + Common Mistakes: argument degradation, error messages that show what is valid, unknown is not absent, untrusted text on a terminal, XDG file placement, ambient-config leakage, next-step prompt vs hint, dependency checks |
+| Debug (diagnosing and fixing defects) | [references/debug/principles.md](references/debug/principles.md) | 21 principles (9 MUST / 11 SHOULD / 1 CONSIDER) + Common Mistakes: evidence, re-measuring a filed cause, unproven causes, changing a rule that guesses, random and repeated edits, recorded responses, instrument choice, shared-layer fixes, cross-engine verification, observed vs assumed ordering, record-don't-bundle, sibling paths, regression tests seen failing, flaky tests, evidence-only-where-it-ran, shipping the tested build |
 | Perf (performance work) | [references/perf/principles.md](references/perf/principles.md) | 13 principles (5 MUST / 7 SHOULD / 1 CONSIDER) + Common Mistakes: phase profiling, choosing the axis, context vs algorithm, unmeasured fallback branches, reporting regressions |
 | Agents (multi-agent execution) | [references/agents/principles.md](references/agents/principles.md) | 4 principles (2 MUST / 2 SHOULD) + Common Mistakes: absolute paths across checkouts, verifying a subagent's writes, auditing the other worktree |
-| Sync (a local copy of remote data) | [references/sync/principles.md](references/sync/principles.md) | 10 principles (8 MUST / 2 SHOULD) + Common Mistakes: what to send, retries, writes that waited, deletions and older copies, first load, deadlines, periodic work |
+| Sync (a local copy of remote data) | [references/sync/principles.md](references/sync/principles.md) | 14 principles (9 MUST / 5 SHOULD) + Common Mistakes: what to send, retries, writes that waited, deletions and older copies, first load, resuming, failures by source, the local copy, deadlines, periodic work, visible status |
+| Files (files the user owns) | [references/files/principles.md](references/files/principles.md) | 6 principles (3 MUST / 3 SHOULD) + Common Mistakes: proof before deleting, the save contract, checks on open, broken config, encodings, moving links |
 
 ## UI Deep References
 
@@ -124,7 +125,8 @@ Read-only: check code, a change, or a repo against the domains that apply, and c
 
 1. Pick the domains from what is under review: a user-facing surface → `ui`; a command-line
    program → `cli`; a fix → `debug`; a performance change → `perf`; multi-agent work →
-   `agents`; a client that caches or edits remote data → `sync`.
+   `agents`; a client that caches or edits remote data → `sync`; a program that saves, moves or deletes
+   the user's files → `files`.
 2. Walk each domain's principle list, `MUST` first, then `SHOULD`, plus its Common Mistakes.
    Open a deep reference when a principle's contract is in play.
 3. Report one row per finding: `wens-dev-principles <domain>.<slug>`, grade, file and symbol,

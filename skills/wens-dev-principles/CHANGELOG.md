@@ -1,5 +1,26 @@
 # Changelog — wens-dev-principles
 
+## [2.5.0] - 2026-12-25
+
+- New domain `files`, for programs that save, move or delete files the user owns: `files.prove-before-destroy`,
+  `files.save-contract`, `files.valid-on-open` (MUST), `files.broken-config`, `files.named-encoding`,
+  `files.relative-links` (SHOULD).
+- CLI: `cli.unknown-not-absent`, `cli.visible-control-chars` (MUST). 8 principles.
+- UI: `ui.batch-one-edit`, `ui.late-answer` (MUST), `ui.stacked-lists` (SHOULD). 35 principles.
+- Sync: `sync.local-write-fails` (MUST), `sync.bounded-reads`, `sync.failure-per-source`,
+  `sync.status-visible` (SHOULD); `sync.deadline` says how the app keeps the deadline itself. 14 principles.
+- Debug: `debug.cause-unproven`, `debug.snapshot-before-rule-change`, `debug.beyond-one-step`,
+  `debug.recorded-responses` (SHOULD); `debug.diagnostic-channel` covers a record that survives a restart, and
+  `debug.every-engine` the limits of a test driver. 21 principles.
+- Relaxed, IDs kept, because the owner's own tools contradicted them:
+  - `cli.xdg-paths`: a terminal tool may use `~/.config` on macOS.
+  - `ui.text-editing`: a full-screen TUI editor may copy with Ctrl+C, as long as Ctrl+C never loses an edit;
+    Shift+arrows are the main way to select, with a fallback. "Most terminals do not transmit them" was wrong.
+- References: jumps and reloads end a selection (text-editing-contract.md), items taller than the viewport
+  (scrollable-list-viewport.md), one question for every route that drops a document (typed-text.md), no redraw
+  during a press whatever its source (pointer-ui-gotchas.md item 22).
+- Field evidence: four command-line and desktop tools and one local-first client.
+
 ## [2.4.1] - 2026-12-23
 
 - `agents.verify-write` relaxed: one `git status` per task where two checkouts exist, not a re-read after

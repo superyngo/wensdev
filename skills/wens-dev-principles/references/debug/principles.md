@@ -10,6 +10,7 @@ a shipped bug. The concrete cases are in [case-library.md](case-library.md).
 |---|---|---|
 | `debug.real-repro` | MUST | Reproduce on the real artifact, before and after, with identical input |
 | `debug.remeasure-cause` | MUST | Re-measure the filed cause before implementing the filed fix |
+| `debug.cause-unproven` | SHOULD | "It works now" closes the symptom, not the cause |
 | `debug.moving-instrument` | MUST | Choose an instrument that can move, and say what it can resolve |
 | `debug.isolate-mechanism` | SHOULD | Isolate the mechanism, not the call site |
 | `debug.enumerate-siblings` | SHOULD | Fix every path with the same cause, not only the reported one |
@@ -17,12 +18,15 @@ a shipped bug. The concrete cases are in [case-library.md](case-library.md).
 | `debug.record-not-bundle` | MUST | A defect found while fixing another is recorded, not bundled |
 | `debug.extract-not-copy` | SHOULD | A bug caused by duplication is fixed by extraction, never by a second copy |
 | `debug.freeze-table` | SHOULD | Freeze the measured table as a test, including the negative rows |
+| `debug.snapshot-before-rule-change` | SHOULD | Before changing a rule that guesses, store its result over all real input |
+| `debug.beyond-one-step` | SHOULD | Tests cover random edits and repeated do-and-undo, not one correct step |
 | `debug.test-seen-failing` | MUST | A regression test has been seen failing without the fix |
 | `debug.flaky-is-a-finding` | SHOULD | A test that fails now and then is traced, not given more time |
 | `debug.no-silent-partial` | MUST | Silent partial success is a worse bug than the failure it hides |
 | `debug.diagnostic-channel` | CONSIDER | Give the app an in-session diagnostic channel, and verify it records |
 | `debug.observe-ordering` | SHOULD | Never build a guard on assumed platform ordering — observe the sequence |
 | `debug.every-engine` | MUST | A platform-behavior bug is verified on every engine you ship to |
+| `debug.recorded-responses` | SHOULD | A response recorded from a real account keeps only what the probe wrote |
 | `debug.tests-where-run` | MUST | Tests are verified where they run — unfiltered, on every CI platform, before a tag |
 | `debug.ship-tested-build` | SHOULD | Ship the build that was tested, and ask the service what it serves |
 
@@ -42,6 +46,12 @@ a shipped bug. The concrete cases are in [case-library.md](case-library.md).
    fix. Verdicts to expect: already fixed, fixed differently, worse than filed, or right symptom
    with the wrong mechanism. Correct the record in the same commit — and if the premise is
    refuted, close it as refuted rather than silently doing something else.
+
+- **`debug.cause-unproven`** **[SHOULD]** A symptom that is gone does not prove the suspected cause, least of all
+   when the fix came with a restart that had always helped for a while. Before choosing a fix, ask the
+   question whose answer separates the candidates ("does it ever show an error?"). If the cause stays
+   unproven, close with what was seen, call the cause unknown, and leave a watch item with its trigger and
+   the evidence to collect next time.
 
 - **`debug.moving-instrument`** **[MUST]** Pick an instrument whose reading can actually move with the change, and state its
    resolution alongside the number. Process RSS cannot see a 200-entry cap (allocator retention
@@ -89,6 +99,21 @@ a shipped bug. The concrete cases are in [case-library.md](case-library.md).
    spellings that must stay untouched). A fix pinned only by its own happy row will be widened
    by the next person.
 
+- **`debug.snapshot-before-rule-change`** **[SHOULD]** A rule that sorts real input by guesswork (file names, formats,
+   languages) breaks cases nobody reported. Before the change, store its result over all real input at hand.
+   Change one rule at a time, read the whole diff of each step, and stop when something is lost that was right.
+   Also check what the old rule already produced: installed items the new rule no longer offers would have
+   made every update fail. The snapshot cannot show errors it already holds.
+
+- **`debug.beyond-one-step`** **[SHOULD]** Commands that are each correct can fail when repeated or combined, and tests of
+   one step on a fixture do not show it. Two kinds of test do:
+
+   - *Random edits on generated documents*, for anything that edits a user's data. After each edit, assert that
+     everything outside the edited place is unchanged, and compare the values with a parser the project did not
+     write. The generator limits what is found, so widen it when a fault came from a shape it never made.
+   - *A command and its inverse, over several cycles.* Do, undo, do again, and assert that every cycle ends in
+     the same state. Link and unlink each worked, and three cycles turned one item into 15.
+
 - **`debug.test-seen-failing`** **[MUST]** A regression test for a fixed defect counts only after it has been seen failing
    without the fix, for the reason that was reported. Run it against the build from before the fix. If
    that build cannot run it, take the fix out of the current tree, watch the test fail and put the fix
@@ -116,6 +141,11 @@ a shipped bug. The concrete cases are in [case-library.md](case-library.md).
     only the events that were already displayed? And does the viewer window the **tail** of the
     ring rather than its head — a `min(len, N)` box fed a full oldest-first vector clips exactly
     the recent activity it exists to show.
+    A fault that a restart cures, seen only on the user's device, needs the record to survive the restart:
+    stored on the device, bounded, copied with one tap together with the version. Write a request when it goes
+    out, so one that never ends is visible; record start, front and background, and connection changes too;
+    merge repeats. Keep out tokens, search text and content, and only the name of an error, whose message
+    can repeat a header.
 
 - **`debug.observe-ordering`** **[SHOULD]** Never build a diagnosis — or a guard — on *assumed* platform ordering. If the
     hypothesis is "A happens before B", observe the sequence with an explicit in-process log
@@ -133,7 +163,15 @@ a shipped bug. The concrete cases are in [case-library.md](case-library.md).
     headed, with real input events, and run it on **all** engines you ship to (Chromium, the
     Chromium-derived browsers you claim, Gecko, WebKit) — plus the pre-fix build, which must fail
     exactly the reported checks and nothing else. Keep the harness in the record: the next
-    platform-behavior bug is cheaper with it than without.
+    platform-behavior bug is cheaper with it than without. First check what the test driver really
+    sends: one that turns Enter or an arrow key into an editing command, or that cannot drag, proves nothing
+    about keys or drags on that engine. Start it so that it cannot attach to the user's own browser.
+
+- **`debug.recorded-responses`** **[SHOULD]** Fixtures recorded from a real account keep a value only when it matches
+    what the probe itself wrote, such as its own link and title prefixes. Replace every ID, and keep the
+    type of a dropped field so parsers still see the shape. A filter by a word lets owner data through that
+    happens to contain the word, and a list of ID fields misses the ones nobody listed. Check run logs as well
+    as fixtures.
 
 ## Common Mistakes
 
@@ -162,6 +200,11 @@ a shipped bug. The concrete cases are in [case-library.md](case-library.md).
 - Fixing the one form in the report while four others lose text the same way (violates
   `debug.enumerate-siblings`).
 - Writing the regression test after the fix and only ever seeing it pass (violates `debug.test-seen-failing`).
+- Closing a report as fixed because the deploy, and its restart, made the symptom go away (violates
+  `debug.cause-unproven`).
+- Testing link once and unlink once, never link, unlink, link (violates `debug.beyond-one-step`).
+- Tightening a file-name rule with a test for the reported name only (violates
+  `debug.snapshot-before-rule-change`).
 - Raising a timeout until the red run goes away (violates `debug.flaky-is-a-finding`).
 - Building again for the deploy after the tests ran, or calling a deploy done when the copy finished
   (violates `debug.ship-tested-build`).

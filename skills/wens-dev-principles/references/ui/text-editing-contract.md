@@ -49,9 +49,9 @@ twin.
 
 | Action | macOS | Win / Linux | TUI |
 |---|---|---|---|
-| Extend by char | `Shift+←` / `Shift+→` | `Shift+←` / `Shift+→` | Unreliable — see TUI fallback |
-| Extend by word | `Shift+Option+←` / `Shift+Option+→` | `Shift+Ctrl+←` / `Shift+Ctrl+→` | Unreliable |
-| Extend to line edge | `Shift+Cmd+←` / `Shift+Cmd+→` | `Shift+Home` / `Shift+End` | Unreliable |
+| Extend by char | `Shift+←` / `Shift+→` | `Shift+←` / `Shift+→` | Same, plus a fallback — see below |
+| Extend by word | `Shift+Option+←` / `Shift+Option+→` | `Shift+Ctrl+←` / `Shift+Ctrl+→` | Same, plus a fallback |
+| Extend to line edge | `Shift+Cmd+←` / `Shift+Cmd+→` | `Shift+Home` / `Shift+End` | Same, plus a fallback |
 | Select all | `Cmd+A` | `Ctrl+A` *(conflict — see below)* | `Ctrl+A` conflicts; use a host binding |
 | Collapse selection | `Esc`, or any unshifted move | same | same |
 
@@ -63,6 +63,10 @@ twin.
   list-selection model: one edge is fixed (the anchor), one edge moves (the caret), and reversing
   direction naturally shrinks the range because it is recomputed from `min/max(anchor, cursor)`
   each step — no incremental bookkeeping.
+- **A jump made by a command is a cursor move.** Go to line, Find and similar collapse the selection too.
+  Otherwise the next key replaces text that is off screen.
+- **A reload ends every position.** It drops or recomputes all that holds one: the cursor, the anchor, search
+  matches, cached line wraps.
 - `Select all` sets `anchor = 0`, `cursor = len`.
 - Mouse drag sets `anchor` on mousedown, moves `cursor` on mousemove, drops both on mouseup
   (commit). Double-click selects a word (anchor/cursor on word boundaries); triple-click selects
@@ -77,8 +81,9 @@ provide `Select-all` through a different binding (or omit it — single-line fie
 
 ### TUI fallback for Shift+arrows
 
-Most terminals **do not transmit** `Shift+←` / `Shift+→` as distinct keys to the application —
-they arrive as bare arrows or are swallowed. Do not make `Shift+arrow` the *only* way to select
+Terminals that follow xterm send `Shift+←` / `Shift+→` as keys of their own, and libraries such as
+crossterm report them, so a TUI editor uses them as the main way to select. Some terminals and
+multiplexer setups still drop the modifier or keep the key for themselves. Do not make `Shift+arrow` the *only* way to select
 text in a TUI. Provide at least one fallback:
 
 1. **Emacs mark mode** (most portable): `Ctrl+Space` toggles `mark`; the caret becomes the moving
@@ -89,9 +94,8 @@ text in a TUI. Provide at least one fallback:
    shortcuts that combine "select + cut" — the killed region goes to a kill ring, not the system
    clipboard, unless the host bridges them.
 
-Practical rule: in a TUI, expose the Emacs-style kill/yank shortcuts (`Ctrl+A/E/K/U/W/Y`) as the
-primary editing vocabulary, and treat any `Shift+arrow` selection as a bonus when the terminal
-delivers it. On web/native, expose the `Shift/Cmd/Ctrl` vocabulary as primary.
+Practical rule: a single-line TUI input offers the Emacs-style shortcuts (`Ctrl+A/E/K/U/W/Y`); a
+full-screen editor offers `Shift+arrow` selection with one of the fallbacks above. On web/native, expose the `Shift/Cmd/Ctrl` vocabulary as primary.
 
 ## Editing operations
 
@@ -104,7 +108,7 @@ delivers it. On web/native, expose the `Shift/Cmd/Ctrl` vocabulary as primary.
 | Delete to line end | — | — | `Ctrl+K` |
 | Delete to line start | — | — | `Ctrl+U` |
 | Cut selection | `Cmd+X` | `Ctrl+X` | `Ctrl+W` (kill region, if mark set) |
-| Copy selection | `Cmd+C` | `Ctrl+C` *(conflict — see below)* | host mouse-select + copy |
+| Copy selection | `Cmd+C` | `Ctrl+C` *(conflict — see below)* | `Ctrl+C` in a full-screen editor (see below), else host mouse-select + copy |
 | Paste | `Cmd+V` | `Ctrl+V` | `Ctrl+Y` (yank from kill ring) |
 | Undo | `Cmd+Z` | `Ctrl+Z` | host-dependent |
 | Redo | `Cmd+Shift+Z` | `Ctrl+Y` | host-dependent |
@@ -112,12 +116,12 @@ delivers it. On web/native, expose the `Shift/Cmd/Ctrl` vocabulary as primary.
 
 ### The `Ctrl+C` / `Ctrl+Z` conflicts
 
-- **TUI**: `Ctrl+C` is conventionally SIGINT (interrupt the app), not copy. Never bind `Ctrl+C`
-  to "copy" inside a TUI raw-mode editor — users will hit it to abort and lose their edit. Use the
-  host's mouse-select → copy path, or a dedicated key. Same for `Ctrl+Z` (SIGTSTP / suspend).
-- **Win/Linux GUI**: `Ctrl+C` as copy is fine, but inside a terminal-hosted TUI the host still
-  owns `Ctrl+C`. Defer to the host's clipboard conventions (OSC 52 for clipboard write, mouse
-  selection for read).
+- **TUI**: `Ctrl+C` is by habit "stop the program". The harm to avoid is a lost edit, so `Ctrl+C` never
+  quits with unsaved work. A full-screen editor in raw mode may bind it to copy, and `Ctrl+Z` to undo, when
+  another key quits and that key is always on the screen; `Ctrl+C` without a selection then does nothing
+  or says how to quit. A prompt or a program that is no editor leaves `Ctrl+C` as "stop". Over SSH, OSC 52
+  writes the clipboard of the user's own computer.
+- **Win/Linux GUI**: `Ctrl+C` is copy.
 - **macOS GUI**: `Cmd+C/X/V/Z` have no SIGINT conflict — use them directly.
 
 ### Clipboard failure must preserve work (`ui.keep-work`)
@@ -162,7 +166,7 @@ delivers it. On web/native, expose the `Shift/Cmd/Ctrl` vocabulary as primary.
 
 | Mistake | Consequence | Fix |
 |---|---|---|
-| Binding `Ctrl+C` to copy inside a TUI raw-mode editor | User hits `Ctrl+C` to abort, loses edit | Use Emacs-style `Ctrl+W` or host mouse-select; leave `Ctrl+C` to the host |
+| `Ctrl+C` that quits a TUI editor with unsaved text | The edit is lost | Bind it to copy, or ask before quitting; show the key that quits |
 | Making `Shift+arrow` the only selection path in a TUI | Selection silently broken on terminals that swallow `Shift` | Provide Emacs mark mode (`Ctrl+Space`) as fallback |
 | Using byte offsets for cursor movement | Cursor lands inside multibyte chars on CJK / emoji | Operate on grapheme clusters |
 | Cut that deletes before copy succeeds | Clipboard locked → text lost, nothing on clipboard | Copy first, delete only on success; or push as one undo entry |
@@ -186,4 +190,5 @@ delivers it. On web/native, expose the `Shift/Cmd/Ctrl` vocabulary as primary.
 9. **Copy on empty selection**: no selection → `Cmd+C` is a no-op, clipboard untouched.
 10. **Wide-character cursor**: in "ＡＢ|" (fullwidth), `←` → caret before Ｂ, `←` again → before Ａ (two steps, not six).
 11. **IME commit**: compose and commit "が" → one undo entry, not two.
-12. **Password copy**: masked field, `Cmd+C` → clipboard unchanged (or explicitly blocked).
+12. **Jump by command**: select, then go to a line → no selection; the next key replaces nothing.
+13. **Password copy**: masked field, `Cmd+C` → clipboard unchanged (or explicitly blocked).

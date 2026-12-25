@@ -20,6 +20,8 @@ that fits the stack. Heavy detail lives in the sibling references linked per pri
 | `ui.confirm-destructive` | MUST | Confirm destructive actions; preserve state across redraws |
 | `ui.keep-work` | MUST | Failure never destroys work-in-progress |
 | `ui.typed-text-survives` | MUST | Typed text is discarded only by the user |
+| `ui.batch-one-edit` | MUST | An action on several items is one edit |
+| `ui.late-answer` | MUST | A late answer reaches only the document that asked for it |
 | `ui.error-shows-valid` | MUST | A refused input or action says what is valid |
 | `ui.text-editing` | MUST | Text inputs honor full editing contract |
 | `ui.overflow-scrolls` | SHOULD | Everything overflow-able scrolls, with keys |
@@ -34,6 +36,7 @@ that fits the stack. Heavy detail lives in the sibling references linked per pri
 | `ui.about-panel` | SHOULD | Header/version/About checklist (Help+About panel merge: CONSIDER) |
 | `ui.resize-aware` | SHOULD | Layout is resize-aware |
 | `ui.panes-adjustable` | SHOULD | Side panes resize, collapse, reset and persist |
+| `ui.stacked-lists` | SHOULD | Lists stacked in one pane each keep a minimum height; then the pane scrolls |
 | `ui.truncate-not-push` | SHOULD | Long text truncates; it never pushes the layout |
 | `ui.controls-stay-put` | CONSIDER | A control does not move when its neighbour has nothing to do |
 | `ui.degrade` | SHOULD | Degrade gracefully |
@@ -109,6 +112,18 @@ that fits the stack. Heavy detail lives in the sibling references linked per pri
    that record. Text waiting for a debounce counts as typed. **Full contract + tests:**
    [references/ui/typed-text.md](typed-text.md).
 
+- **`ui.batch-one-edit`** **[MUST]** An action on several selected items is one edit, not a loop of single ones.
+   Find every target in the unchanged data, apply all changes at once in their original order, and record one
+   undo step. In a loop, each step shifts the positions of the rest, so later steps hit the wrong items, and a
+   failure halfway leaves changes that undo does not know. As one edit, a failure changes nothing, and it is
+   far faster: 200 of 8,000 rows went from 210 s to 0.03 s. The index shift alone is `ui.reorder-index`; a
+   batch sent to a server follows `sync.skip-gone`.
+
+- **`ui.late-answer`** **[MUST]** An answer that arrives late (a load, a save, a lookup) applies only to the document
+   or session that asked. Tie the request to it, and drop the answer when it is gone. Otherwise a save that
+   finishes after another file was opened marks that file as saved, and a schema for the last file changes the
+   new one. An answer never refills a form that is open.
+
 - **`ui.error-shows-valid`** **[MUST]** A refused input or action never shows only that it failed. The same message
    says what was refused, what is valid (the choices, the format with an example, the missing
    value, or the condition that must hold first), and offers the next step as a control where there
@@ -126,7 +141,8 @@ that fits the stack. Heavy detail lives in the sibling references linked per pri
     arrows + Home/End (and PgUp/PgDn for multi-line), every text field supports Shift+move
     selection, word/line jumps, delete char/word, cut/copy/paste, and undo/redo — using the
     platform-correct modifier (Cmd on macOS, Ctrl on Win/Linux, Emacs-style `Ctrl+A/E/K/U/W/Y`
-    in a TUI where `Shift+arrow` and `Ctrl+C`/`Ctrl+Z` are unreliable or host-owned). Cut is
+    in a TUI line input; a full-screen TUI editor may use Shift+arrows and Ctrl+C/X/V, with a
+    fallback for terminals that drop them). Cut is
     atomic (copy-first, delete-on-success); failed paste preserves the field; undo restores the
     caret, not just the text. **Full key tables, TUI fallbacks, and the `Ctrl+A`/`Ctrl+C`
     conflicts:** [references/ui/text-editing-contract.md](text-editing-contract.md).
@@ -197,7 +213,17 @@ that fits the stack. Heavy detail lives in the sibling references linked per pri
     border resizes it within bounds, and a double-click on the border resets the default width.
     The main content keeps a minimum width, whatever the panes do. The layout persists per device.
     Fixed pane widths fail both ways: long paths need a wider tree, focused reading a narrower one.
+    **[CONSIDER]** Draw the control as a panel, on the side of its pane and filled while the pane is
+    open; an arrow is taken for back and forward.
     Terminal implementation: `tui-components` split-panes §Collapse, reset, persistence.
+
+- **`ui.stacked-lists`** **[SHOULD]** In a pane with several lists, each open one keeps a minimum height (three rows,
+    or all it has); when the minimums do not fit, the whole pane scrolls. With one flexible list and
+    fixed neighbours, the flexible one, often the most important, shrinks to nothing. Rows keep a fixed
+    height, or a flex column squashes them instead of scrolling. Browser zoom is a smaller window: test at
+    125, 150 and 175 % with full lists. **[CONSIDER]** Make the lists folding sections with a divider to drag
+    between open neighbours, a double-click to reset it, the state kept per device, and a folded section
+    skipped by the arrow keys.
 
 - **`ui.truncate-not-push`** **[SHOULD]** Long text truncates; it never pushes the layout. Text the
     user controls (names, paths, chips, crumbs, dialog fields) ends in … inside its box and shows
@@ -240,8 +266,8 @@ that fits the stack. Heavy detail lives in the sibling references linked per pri
 - Error/paste states that dim rows or recolor the cursor until focus is unfindable (violates `ui.focus-visible`).
 - Storing the cursor's screen position instead of deriving it (violates `ui.sticky-cursor`).
 - Resetting selection/scroll/expanded state on reload or re-render (violates `ui.confirm-destructive`; see `ui.toggle-close`'s reference).
-- Binding `Ctrl+C` to copy, or `Shift+arrow` as the only selection path, in a TUI raw-mode editor
-  (violates `ui.text-editing` — host owns `Ctrl+C`/`Ctrl+Z`; most terminals swallow `Shift+arrow`).
+- `Ctrl+C` that quits a TUI editor with unsaved text, or `Shift+arrow` as the only way to select there
+  (violates `ui.text-editing` — some terminals keep `Shift+arrow` for themselves).
 - Cursor moving by byte/codepoint in CJK or emoji text, or landing mid-surrogate (violates `ui.text-editing`).
 - Cut that deletes before the clipboard copy succeeds, losing the text on a locked clipboard
   (violates `ui.keep-work`, `ui.text-editing`).
@@ -266,6 +292,9 @@ that fits the stack. Heavy detail lives in the sibling references linked per pri
   (violates `ui.panes-adjustable`).
 - A tag column with no cap beside a title that may shrink to zero, so many tags hide the title;
   a long chip running past a dialog edge (violates `ui.truncate-not-push`).
+- Deleting the selected rows one by one, by position (violates `ui.batch-one-edit`).
+- "Saved" shown on the file that was opened while the last one was being written (violates `ui.late-answer`).
+- A tree that is 0 px high at 150 % zoom because the lists below it do not shrink (violates `ui.stacked-lists`).
 - Closing a form and then running its operation, or guarding unsaved text in each click handler
   (violates `ui.typed-text-survives`).
 - Saving a field to "the current row" after a refresh has moved it (violates `ui.typed-text-survives`).

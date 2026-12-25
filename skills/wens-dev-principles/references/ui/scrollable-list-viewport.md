@@ -74,6 +74,15 @@ Guards:
   of the buffer shows the item at `scroll_offset`. (The buffer assertion alone can pass even
   when the stored offset is stale — the library's correction hides the desync.)
 
+## Items taller than the viewport
+
+The rules above assume that every item fits. A wrapped line or a card can be taller than the screen, and then
+its later part can never be seen, and text typed there is invisible. Add one more piece of state,
+`offset_in_top_item`: how many rows of the top item are scrolled off. Scrolling, drawing, cursor placement and
+paging all use the pair (`scroll_offset`, `offset_in_top_item`), and the cursor's own row inside the item, not the
+item's first row, is what must stay visible. Test with one item three screens long: reach its end with the
+arrow keys and with PgDn, and type there.
+
 ## State preservation
 
 - Operations that trigger a redraw (edit / save / reload) **must preserve** `selected_index` and `scroll_offset`; never reset them to 0.

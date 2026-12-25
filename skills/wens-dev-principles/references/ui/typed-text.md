@@ -29,6 +29,11 @@ Some causes are not gestures and need their own answer:
 | The connection is lost | Leave the field as it is; refuse the save, not the text |
 | The tab or window closes or reloads | Ask first, also while a batch of writes runs. Some browsers (iOS Safari) cannot ask: there, keep a local draft if the text is long |
 
+An app that edits whole files has the same rule for the document. Every route that drops it asks one shared
+question: open, open recent, new, close the window, quit. Quitting from the system (a dock or taskbar menu,
+logging out) is a route too, and often does not pass the window's close event. How the save itself
+works is `files.save-contract`.
+
 ## 3. A draft belongs to one record
 
 - The field carries the ID of the record it was opened for, and saving goes to that ID, never to "the

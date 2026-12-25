@@ -2,7 +2,7 @@
 
 Conventions for command-line programs: how a command behaves when the user has not given it
 enough to work with, where it is allowed to write files, how it hands the user the next step,
-and how it surfaces what it depends on. Applies to any binary or script a user invokes from a
+how it reports what it could not find out, and how it surfaces what it depends on. Applies to any binary or script a user invokes from a
 shell, on any platform.
 
 ## Index
@@ -11,6 +11,8 @@ shell, on any platform.
 |---|---|---|
 | `cli.args-degrade` | SHOULD | Missing required arguments degrade to interactive selection or full help, never a bare error |
 | `cli.error-shows-valid` | MUST | An error caused by the user's input says what is valid: the options, the parameters, the next command |
+| `cli.unknown-not-absent` | MUST | Only a definite "not there" is reported as not found |
+| `cli.visible-control-chars` | MUST | Text from outside is made visible before it is printed to a terminal |
 | `cli.xdg-paths` | MUST | User-level application files follow the XDG Base Directory Specification, with per-platform defaults |
 | `cli.ambient-override` | SHOULD | Ambient config that changes output has a session-only override flag, pinned in tests |
 | `cli.next-step` | SHOULD | A suggested next step is a confirm prompt when it is the tool's own command, a printed command hint when it is external |
@@ -58,13 +60,28 @@ shell, on any platform.
   a machine-readable mode carries the choices as a field. Test each refusal by asserting that its
   message holds the valid choices, not only that it failed.
 
+- **`cli.unknown-not-absent`** **[MUST]** Say "not found" only when the source said so: a 404, a file that does not
+  exist. A rate limit, a server error, a refused permission or a timeout is reported as what it is. Do not
+  fill the gap with a guess, and do not act as if the thing were absent: a checksum file that answered 403
+  counted as "no checksum published". Every caller of the lookup needs three
+  outcomes: there, not there, not known.
+
+- **`cli.visible-control-chars`** **[MUST]** File content, file names and messages from outside can carry
+  escape sequences that set the terminal's title or write its clipboard. A program that prints directly maps the
+  control characters (C0, DEL, C1) to visible symbols of the same width at every point that prints, and
+  leaves the stored bytes alone. Newline and tab keep their meaning where the output is text. Output
+  into a pipe or a file stays raw when it is the data itself. A TUI library may do this already (`ratatui` 0.30
+  drops control characters from drawn text); check, since its direct prints do not.
+
 ## B. File placement
 
 - **`cli.xdg-paths`** **[MUST]** User-level application files go where the platform expects them, resolved in this
    order: (1) the XDG environment variable, if set; (2) the platform default below; (3) a
    legacy path the application previously used, read-only, migrated forward on first write.
    Never scatter dotfiles or state directories directly in `$HOME` on any platform, and never
-   hardcode `~/.config` on Windows or macOS.
+   hardcode `~/.config` on Windows. On macOS a terminal tool may use the Linux column on purpose, as
+   many do: its users look for `~/.config/<app>` and keep it with their dotfiles. A GUI app uses the macOS
+   column. Choose once per app and use one column for all kinds.
 
    | Kind | XDG variable | Linux/BSD default | macOS default | Windows default |
    |---|---|---|---|---|
@@ -139,8 +156,11 @@ shell, on any platform.
   `cli.error-shows-valid`).
 - Blocking on an interactive prompt inside CI because the TTY check was never written
   (violates `cli.args-degrade`).
-- Hardcoding `~/.config/<app>` on every platform, or dropping `~/.<app>rc` into `$HOME`
+- Hardcoding `~/.config/<app>` on Windows, using it in a macOS GUI app, or dropping `~/.<app>rc` into `$HOME`
   (violates `cli.xdg-paths`).
+- "Version not found" after a rate limit (violates `cli.unknown-not-absent`).
+- Printing a file name as it is, so that listing a folder runs the escape sequence in it (violates
+  `cli.visible-control-chars`).
 - Writing logs and history into the cache directory, so clearing the cache destroys them
   (violates `cli.xdg-paths`).
 - An integration test asserting a message in English with no `--lang` flag, so it reads the

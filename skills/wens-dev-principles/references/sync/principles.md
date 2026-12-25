@@ -16,9 +16,13 @@ and the data is wrong. How a dialog or a form behaves when a write fails belongs
 | `sync.absence-is-not-deletion` | MUST | A record missing from a listing is asked for before it is dropped |
 | `sync.never-older` | MUST | An older copy never replaces a newer one |
 | `sync.complete-before-write` | MUST | An operation that depends on the whole set waits for the whole set |
+| `sync.bounded-reads` | SHOULD | A long read goes on from where it stopped, and a delta stays short |
+| `sync.failure-per-source` | SHOULD | A copy kept from several sources records each failure by source |
+| `sync.local-write-fails` | MUST | A failed write to the local copy is kept and tried again, in order |
 | `sync.skip-gone` | SHOULD | A target deleted elsewhere is skipped and reported; the batch goes on |
 | `sync.deadline` | MUST | Every request ends, by an answer or a deadline |
 | `sync.due-while-open` | SHOULD | Periodic work runs in an app that is never restarted |
+| `sync.status-visible` | SHOULD | The user sees whether a sync runs, how the last one ended, and why |
 
 ## A. Writing
 
@@ -81,6 +85,29 @@ and the data is wrong. How a dialog or a form behaves when a write fails belongs
   Keep the gate for user edits separate from the one that lets requests out, or the load waits for
   itself.
 
+- **`sync.bounded-reads`** **[SHOULD]** The cost of a sync does not depend on luck or on last week's import.
+  - *A long read resumes.* A lost connection or a server error keeps the job and its page; it goes on after a
+    pause, or at once when the app comes to the front, the connection returns or the user asks. A read of 192
+    requests that starts over at each lost one never ends on a connection that loses one in eight. The list
+    can move while the job waits, so `sync.absence-is-not-deletion` applies all the more. Any other refusal
+    ends the job. A read of a few requests may start over.
+  - *A delta stops early.* List the latest change first and stop a fixed margin before the last sync. A filter by
+    whole days returns the entire account for as long as the day of a bulk change is in range. The margin
+    covers a lagging index and a wrong clock; a periodic full comparison finds what falls outside it, and that
+    is written down. Unless the server documents the order, one record out of order does not end the listing.
+
+- **`sync.failure-per-source`** **[SHOULD]** When a fetch fails and the old data is kept, record the failure for
+  that source. Retry only that source, after a pause. Never show carried-over data as refreshed. A source the
+  user removed is a warning, not an error. One flag for the whole cache instead makes a single dead source
+  fetch everything again on every command. Test a source that always fails and one that was removed, not
+  only an error that passes.
+
+- **`sync.local-write-fails`** **[MUST]** The local copy can refuse a write too: quota, a locked database, a private
+  window. If that is ignored, the next start shows the old copy, and a lagging server listing confirms it: a
+  deleted item came back this way. Keep the failed write and try it again, in order, so that an older one
+  never lands after a newer one. At the start, read a record that holds many entries by its ID, not
+  through a search.
+
 - **`sync.skip-gone`** **[SHOULD]** A write whose target was deleted elsewhere is skipped, reported by a message, and the
   rest of the batch goes on. Stopping there makes every retry stop at the same place. This holds for
   "gone" only; any other refusal still stops the batch and says how far it got.
@@ -90,12 +117,25 @@ and the data is wrong. How a dialog or a form behaves when a write fails belongs
 - **`sync.deadline`** **[MUST]** Every request has a deadline that turns silence into an ordinary network error. In a
   one-at-a-time queue, one request that never settles stops all sync and all writes, with no error to
   show. A write that timed out has an unknown outcome, not a failed one: it goes through
-  `sync.retry-rechecks`.
+  `sync.retry-rechecks`. The app keeps the deadline itself, because a platform's timeout can fail to settle the
+  request and a phone suspends timers:
+  - Store the end time as a wall-clock value beside the request. Check it on the regular tick and when the app
+    comes to the front.
+  - Past it, free the queue first, then abort. An answer that comes later is recognized by the request's
+    identity and ignored.
+  - An answer that arrived while the app was suspended gets a second to be read before the request is
+    given up.
 
 - **`sync.due-while-open`** **[SHOULD]** Work that is due once a day, or after some interval, is checked on focus, on
   reconnect and on the regular timer, not only at start. Installed apps and pinned tabs stay open for
   days. A sync asked for while one is running is either run afterwards or knowingly ignored; when
   ignored, write down how long a change can stay unseen.
+
+- **`sync.status-visible`** **[SHOULD]** Show the state on a line of its own: running (with a percentage when the
+  total is known), unfinished and why, or done and when. With only the time of the last sync on screen, running,
+  failed, ignored and "done just now" look alike. An error is the state of the last attempt: it goes when
+  work goes on and comes back if that fails too. A quick sync and a full comparison promise different things,
+  so each has its own time. A phone layout without a status bar shows the same facts elsewhere.
 
 ## Common Mistakes
 
@@ -112,8 +152,16 @@ and the data is wrong. How a dialog or a form behaves when a write fails belongs
 - Allowing "delete this tag everywhere" when half of the records have loaded (violates `sync.complete-before-write`).
 - A batch that fails at the same deleted record on each retry (violates `sync.skip-gone`).
 - Testing only answers and errors, never a server that stays silent (violates `sync.deadline`).
+- A "busy" flag that only the awaited request clears, so one that never settles stops all sync until a restart
+  (violates `sync.deadline`).
+- A full comparison that starts at page one after each lost request (violates `sync.bounded-reads`).
+- One "expired" flag for a cache filled from ten sources (violates `sync.failure-per-source`).
+- Ignoring the error of the local database, because the server has the data (violates `sync.local-write-fails`).
+- A "Sync now" button after which nothing on the screen changes (violates `sync.status-visible`).
 - A daily check scheduled in the start-up code alone (violates `sync.due-while-open`).
-- A fake server that never delays, reorders, loses an answer or deletes between pages: it cannot show any of these.
+- A fake that behaves. A fake server has to delay, reorder, lose an answer, delete between pages, lose one
+  request in eight over many pages, and hold a request open even when it is aborted; a fake browser has to refuse
+  writes to its storage. Each of these showed a fault that the others did not.
 
 ## Evidence limits
 
@@ -121,4 +169,6 @@ One client with one owner and one backend. Most failures were reproduced against
 real account. Three points come from review and were not seen in use: the lagging check in
 `sync.retry-rechecks` and the waiting write in `sync.recheck-after-wait`, both reproduced only against the
 fake server, and the gap between read and write in `sync.shared-record`. The lag itself was measured on
-the real service, whose search was minutes behind.
+the real service, whose search was minutes behind. `sync.failure-per-source` comes from a package manager with
+several sources. The fault behind the app-kept deadline was reproduced with the fake server only; its cause on the
+user's device is not known.
