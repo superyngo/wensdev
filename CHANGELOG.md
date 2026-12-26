@@ -7,26 +7,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-### 2026-09-18
-
-- **Corrected a wrong rule that had cost confy four Store-blocking defects.**
-  `publishing-platform-stores` → `desktop-microsoft-store.md` said an MSIX
-  `AppExecutionAlias` must sit on an `<Application>` node whose `Executable` *is* the console
-  binary, making a CLI-in-the-GUI-package cost a second node — which is then a dead end both
-  ways (visible: a Start-menu tile a CLI requiring arguments cannot serve; hidden via
-  `AppListEntry="none"`: the Store rejects the whole package as a headless app, the check
-  being per-`<Application>`, so a visible GUI sibling does not exempt it). The alias target is
-  actually settable on the extension: `uap3:Extension` takes optional `Executable` /
-  `EntryPoint`, so **one** node suffices — verified on real Windows (confy 2026-09-18:
-  `makeappx pack` accepts it, `mytool --help` prints the TUI usage, one Start-menu entry, file
-  associations intact). The section now leads with that shape and keeps the four defects as
-  the trap list, adds the PATH-shadowing gotcha (a winget/scoop copy of the same binary
-  precedes `…\WindowsApps`, which is how a broken alias survives weeks of "works for me"),
-  and confines the `HeadlessAppBypass` waiver request procedure (storeops email, then the
-  Business-support category that actually exists) to the pure-CLI case that genuinely needs
-  it. `rust-crossplatform-app` → `packaging-release.md`'s one-line cross-reference carried the
-  same wrong claim and now states the attribute.
-
 ### 2026-09-29
 
 - Prompt-audit fixes across the skills:
@@ -514,6 +494,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - docs(agents): each repo runs its own `repo-guides` update; a release edits only this repo (owner)
 - docs(backlog): open T72, a false "does not resolve" flag in `budget.py`
 - fix(repo-guides): 5.6.2, `budget.py` no longer takes a link's backticked text for a second path (T72)
+- docs(changelog): 2026-09-18, older than 90 days, moved to `docs/reference/changelog/2026.md`
 - feat(ui-design): 1.3.0, the code and text adapted from `waterblower/opencut` are rewritten independently (T71)
 - fix(repo-guides): 5.6.1, `budget.py` flags a changelog read whole and counts recent days under released sections (T69)
 - docs(plan): draft the plan to replace the copied parts of `ui-design` (T71)
