@@ -297,7 +297,8 @@ whose fix is [§Update](#update). Skills: list each `### Development skills` row
 behind the installed skill, and each `unknown`, as a note, not a defect
 ([§Check a newer skill version](#check-a-newer-skill-version)). Budget: run `uv run --no-python-downloads
 <skill>/scripts/budget.py <repo>` and put its cold-start total in the record; each flag it prints
-is a defect (`docs.backlog-archive`, `docs.changelog-window`, an unresolved reading-order link).
+is a defect (`docs.backlog-archive`, `docs.changelog-window`, a changelog read whole, an unresolved
+reading-order link).
 
 ## Archive the changelog
 

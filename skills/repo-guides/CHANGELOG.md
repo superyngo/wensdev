@@ -1,5 +1,14 @@
 # Changelog — repo-guides
 
+## [5.6.1] - 2026-12-26
+
+PATCH: `scripts/budget.py` reports what a changelog costs at a cold start; no rule changes (wensdev T69).
+
+- It flags a `CHANGELOG.md` of over 16,000 bytes and three days that the reading order asks for whole.
+- Fixed: the three most recent days were taken from `## [Unreleased]` only, so a repo that had just
+  released was under-reported. Days under released sections now count.
+- procedures §Documentation audit names the new flag.
+
 ## [5.6.0] - 2026-12-26
 
 MINOR: repos on one host find each other's facts through a host index; a new SHOULD, and one rule
