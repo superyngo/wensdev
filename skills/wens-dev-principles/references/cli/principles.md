@@ -2,7 +2,8 @@
 
 Conventions for command-line programs: how a command behaves when the user has not given it
 enough to work with, where it is allowed to write files, how it hands the user the next step,
-how it reports what it could not find out, and how it surfaces what it depends on. Applies to any binary or script a user invokes from a
+how it reports what it could not find out, how several copies of it share a database, and how it surfaces what it
+depends on. Applies to any binary or script a user invokes from a
 shell, on any platform.
 
 ## Index
@@ -11,9 +12,11 @@ shell, on any platform.
 |---|---|---|
 | `cli.args-degrade` | SHOULD | Missing required arguments degrade to interactive selection or full help, never a bare error |
 | `cli.error-shows-valid` | MUST | An error caused by the user's input says what is valid: the options, the parameters, the next command |
+| `cli.check-output-first` | SHOULD | Where the result goes is checked before the work starts |
 | `cli.unknown-not-absent` | MUST | Only a definite "not there" is reported as not found |
 | `cli.visible-control-chars` | MUST | Text from outside is made visible before it is printed to a terminal |
 | `cli.xdg-paths` | MUST | User-level application files follow the XDG Base Directory Specification, with per-platform defaults |
+| `cli.shared-database` | MUST | A local database can be opened, created and migrated by several processes at once |
 | `cli.ambient-override` | SHOULD | Ambient config that changes output has a session-only override flag, pinned in tests |
 | `cli.next-step` | SHOULD | A suggested next step is a confirm prompt when it is the tool's own command, a printed command hint when it is external |
 | `cli.dependency-check` | MUST | Every tool checks its runtime dependencies and reports each missing one with an install hint — no silent failure |
@@ -60,6 +63,11 @@ shell, on any platform.
   a machine-readable mode carries the choices as a field. Test each refusal by asserting that its
   message holds the valid choices, not only that it failed.
 
+- **`cli.check-output-first`** **[SHOULD]** A command that works for a while, or changes something, and then writes a
+  result checks the output first: the format is known, the folder exists, the path is not itself a folder. A dry
+  run checks the same. Otherwise a typo in `--out` shows only after the remote work has run, and the result
+  is lost.
+
 - **`cli.unknown-not-absent`** **[MUST]** Say "not found" only when the source said so: a 404, a file that does not
   exist. A rate limit, a server error, a refused permission or a timeout is reported as what it is. Do not
   fill the gap with a guess, and do not act as if the thing were absent: a checksum file that answered 403
@@ -97,6 +105,15 @@ shell, on any platform.
    disposable at any moment. Deleting the cache directory must never lose anything. Prefer a
    maintained library (`directories`/`dirs` in Rust, `platformdirs` in Python) over
    re-deriving this table by hand.
+
+- **`cli.shared-database`** **[MUST]** Users and scripts start a command several times at once, also on the first run
+   and right after an update. For SQLite, two separate steps are needed, and a busy timeout alone gives neither:
+
+   - *Switching to WAL* can fail with "database is locked" in spite of the timeout. Retry it until a deadline.
+   - *A migration* takes the write lock first (`BEGIN IMMEDIATE`) and then reads the schema version again inside it.
+     A version read before the lock is stale, and the second process fails with "duplicate column name".
+
+   Test with several real processes that open a new and an old database together, over many rounds.
 
 ## C. Reproducible output
 
@@ -165,10 +182,6 @@ shell, on any platform.
   (violates `cli.xdg-paths`).
 - An integration test asserting a message in English with no `--lang` flag, so it reads the
   developer's own config file and fails on a machine set to another language (violates `cli.ambient-override`).
-- Isolating integration tests with `HOME=<tmpdir>`: on Windows, `dirs::home_dir()` uses the
-  Known Folder API and ignores `HOME`, so tests run against the real home and pass vacuously.
-  Give the program its own override (`<APP>_HOME`) and set that in the test harness
-  (violates `cli.ambient-override`).
 - Config missing → `error: run '<app> init' first` and exit, when the program could have asked
   and run its own `init` in place (violates `cli.next-step`).
 - Running `winget`/`apt` on the user's behalf instead of printing the command (violates `cli.next-step`).

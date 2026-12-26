@@ -507,3 +507,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - refactor(publishing-platform-stores): 1.4.0 — router, a complete gate template, actions pinned to commits; `rust-crossplatform-app` 1.2.1 follows a moved reference (T59)
 - refactor(create-release-workflow): 1.5.0 — router with debug, audit and build details in references; the dry run described (T58)
 - refactor(git-workflow): 1.3.0 — router with init and release in references; sync `main` before merging (T57)
+
+### 2026-12-26
+
+- feat(wens-dev-principles): 2.6.0 — six rules: unsaved state against the disk, copy times, where backups go, a database shared by processes, output checked first, tests kept off real files (T62)

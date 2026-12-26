@@ -21,6 +21,7 @@ a shipped bug. The concrete cases are in [case-library.md](case-library.md).
 | `debug.snapshot-before-rule-change` | SHOULD | Before changing a rule that guesses, store its result over all real input |
 | `debug.beyond-one-step` | SHOULD | Tests cover random edits and repeated do-and-undo, not one correct step |
 | `debug.test-seen-failing` | MUST | A regression test has been seen failing without the fix |
+| `debug.tests-off-real-files` | MUST | Tests cannot reach the developer's real config, state or data |
 | `debug.flaky-is-a-finding` | SHOULD | A test that fails now and then is traced, not given more time |
 | `debug.no-silent-partial` | MUST | Silent partial success is a worse bug than the failure it hides |
 | `debug.diagnostic-channel` | CONSIDER | Give the app an in-session diagnostic channel, and verify it records |
@@ -103,7 +104,9 @@ a shipped bug. The concrete cases are in [case-library.md](case-library.md).
    languages) breaks cases nobody reported. Before the change, store its result over all real input at hand.
    Change one rule at a time, read the whole diff of each step, and stop when something is lost that was right.
    Also check what the old rule already produced: installed items the new rule no longer offers would have
-   made every update fail. The snapshot cannot show errors it already holds.
+   made every update fail. The snapshot cannot show errors it already holds. For a parser that splits files, the
+   format's own read-only checker can (`bash -n` on every piece): a byte-exact round trip proves only that nothing
+   was lost. A piece that passes can still be too large.
 
 - **`debug.beyond-one-step`** **[SHOULD]** Commands that are each correct can fail when repeated or combined, and tests of
    one step on a fixture do not show it. Two kinds of test do:
@@ -119,6 +122,12 @@ a shipped bug. The concrete cases are in [case-library.md](case-library.md).
    that build cannot run it, take the fix out of the current tree, watch the test fail and put the fix
    back. A test that passes both ways guards nothing. To check a whole suite, remove handlers one at a
    time; each removal has to turn a test red.
+
+- **`debug.tests-off-real-files`** **[MUST]** Tests get a temporary folder, and the one function that finds the
+   default folder fails when a test calls it. A new test that forgets the folder then turns red instead of
+   writing to the developer's real config, as two did. In Rust, `cfg!(test)` in that function covers unit tests only: an
+   integration test runs the normal binary, so give the program its own override (`<APP>_HOME`) and set it in the
+   harness.
 
 - **`debug.flaky-is-a-finding`** **[SHOULD]** A test that fails now and then is an open finding until its cause is known.
    Reproduce it under load, trace the failing run, and then wait for the condition the assertion
@@ -200,6 +209,8 @@ a shipped bug. The concrete cases are in [case-library.md](case-library.md).
 - Fixing the one form in the report while four others lose text the same way (violates
   `debug.enumerate-siblings`).
 - Writing the regression test after the fix and only ever seeing it pass (violates `debug.test-seen-failing`).
+- Isolating integration tests with `HOME=<tmpdir>`: on Windows, `dirs::home_dir()` uses the Known Folder API and
+  ignores `HOME`, so the tests run against the real home (violates `debug.tests-off-real-files`).
 - Closing a report as fixed because the deploy, and its restart, made the symptom go away (violates
   `debug.cause-unproven`).
 - Testing link once and unlink once, never link, unlink, link (violates `debug.beyond-one-step`).

@@ -11,8 +11,11 @@ program's own files go is `cli.xdg-paths`; text typed into a field and not saved
 |---|---|---|
 | `files.prove-before-destroy` | MUST | Delete or replace only what is proven safe to lose; unknown means keep |
 | `files.save-contract` | MUST | A save writes only what was changed, keeps what others changed, and leaves the file whole |
+| `files.unsaved-from-disk` | MUST | Whether something is unsaved is worked out against the disk, never stored in the undo history |
+| `files.copy-keeps-time` | MUST | Where the time decides which copy is newer, a copy carries the time of its source |
 | `files.valid-on-open` | MUST | A condition that edits rely on is checked when the file opens |
 | `files.broken-config` | SHOULD | A broken setting falls back alone; the file is left as it is |
+| `files.backup-elsewhere` | SHOULD | A program keeps its backups in its own folder, not beside the original |
 | `files.named-encoding` | SHOULD | An encoding the user names beats detection, and a tool can reopen what it wrote |
 | `files.relative-links` | SHOULD | Relative links are handled before a directory moves |
 
@@ -41,11 +44,28 @@ program's own files go is `cli.xdg-paths`; text typed into a field and not saved
     predictable name can be planted as a symlink. Remove only a temp file that this save created.
   - **A rename makes a new file.** Copy mode, owner and group. When that is refused, or the directory is
     read-only, write into the existing file instead, and accept that this is not crash-safe. A file the
-    user may not write is refused, not replaced.
+    user may not write is refused, not replaced. On Windows the attributes are lost instead: a rename drops
+    Hidden and System, so set them again. A direct write into a hidden file, and a rename over a read-only one,
+    are refused by the system.
 
   A rename still drops extended attributes and access lists, and breaks a hardlink; say so if it matters. Test
   with a symlinked file, a private file, a file owned by someone else, an outside change, and typing during a
   slow save.
+
+- **`files.unsaved-from-disk`** **[MUST]** Compare the content with the bytes last read or written. An undo
+  snapshot that carries its own "unsaved" flag is wrong after a save: edit, save, undo showed the old value,
+  reported nothing to save, and quit without asking. When the file changed outside and is read again, clear the
+  history: an undo back past that point, then a save, erased the line added outside. Test edit, save, undo,
+  quit, and the same with an outside edit before the undo.
+
+- **`files.copy-keeps-time`** **[MUST]** In a sync or copy that keeps the newer file, set the copy's
+  modification time to that of its source. Stamped with the time of the transfer, an old copy looks newer than a
+  later edit elsewhere, and the next run overwrites that edit.
+
+- **`files.backup-elsewhere`** **[SHOULD]** Some folders are loaded whole, such as `~/.bashrc.d`, and a
+  `<name>.bak` in there is loaded too: a deleted alias stayed defined. A program that keeps backups puts them
+  in its own state folder (`cli.xdg-paths`) under the file's full path, in folders only the owner can open, since
+  they can hold secrets. Beside the original is fine only where nothing loads or lists the folder.
 
 - **`files.named-encoding`** **[SHOULD]** Read by byte-order mark first, then by the encoding the user named, then
   by detection, and save with the encoding that was actually read. Detection cannot be trusted over the
@@ -81,11 +101,13 @@ program's own files go is `cli.xdg-paths`; text typed into a field and not saved
 - A settings screen that writes back the whole config it read an hour ago (violates `files.save-contract`).
 - Marking the document as saved when the write ends, although the user typed meanwhile (violates
   `files.save-contract`).
+- Saving the "unsaved" flag inside each undo step (violates `files.unsaved-from-disk`).
 - Comparing modification times to find an outside change (violates `files.save-contract`).
 - A parse error that stops every command, `config` included (violates `files.broken-config`).
 - Moving a folder of links and reporting success while they dangle (violates `files.relative-links`).
 
 ## Evidence limits
 
-Four command-line and desktop tools of one owner, most faults reproduced on macOS or in a Linux container. Not
-covered: two programs saving at the same moment. The saved-file loss through a hardlink was only simulated.
+Six command-line and desktop tools of one owner, most faults reproduced on macOS or in a Linux container; the
+Windows attributes on Windows 10. Not covered: two programs saving at the same moment, and backup paths for
+Windows drives. The saved-file loss through a hardlink was only simulated.

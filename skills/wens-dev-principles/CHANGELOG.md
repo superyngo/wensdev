@@ -1,5 +1,13 @@
 # Changelog — wens-dev-principles
 
+## [2.6.0] - 2026-12-26
+
+- Files: `files.unsaved-from-disk`, `files.copy-keeps-time` (MUST), `files.backup-elsewhere` (SHOULD). 9 principles.
+  `files.save-contract` says what a rename loses on Windows; a clarification, ID kept.
+- CLI: `cli.shared-database` (MUST), `cli.check-output-first` (SHOULD). 10 principles.
+- Debug: `debug.tests-off-real-files` (MUST). 22 principles. The mistake about `HOME=<tmpdir>` moved to it from
+  `cli.ambient-override`. `debug.snapshot-before-rule-change` names a check that shows errors the snapshot holds.
+
 ## [2.5.0] - 2026-12-25
 
 - New domain `files`, for programs that save, move or delete files the user owns: `files.prove-before-destroy`,
