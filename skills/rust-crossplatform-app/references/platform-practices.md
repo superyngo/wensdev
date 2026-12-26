@@ -13,24 +13,9 @@ live in the `wens-dev-principles` skill — apply both.
 - Integration-test the binary's happy/error paths (assert the source file is unchanged on
   failure), not just core units.
 
-## Windows (files and scripts)
+## Windows
 
-- **A file link may be a hardlink**, since symlinks need a privilege. `read_link` fails on one, and it looks like
-  any plain file, so recognize it by file identity (volume and file index), and never take a plain file at the
-  expected path for your link. Whatever replaces the file instead of writing into it breaks the link: a
-  `git pull`, an editor's atomic save. The other name then silently keeps the old content, so note the links
-  before such a step and link again after it. (The break was simulated, not seen with a real pull.)
-- **No user path in the text of a batch file.** `cmd` reads the script in the console's code page, so a
-  user name with non-ASCII letters is garbled, and a delete reports success and deletes nothing. Pass the path in
-  an environment variable, or write it relative to the script (`%~dp0`).
-- `start` runs a batch file with `cmd /K`, so its window stays open. End it on the line that deletes the
-  script: `del /f /q "%~f0" & exit`.
-- **An installer run by `irm … | iex` uses `throw`, never `exit`**: it runs in the user's own session, and `exit`
-  closes the window before the error can be read. A native program that fails does not throw, so check
-  `$LASTEXITCODE` after each one. Functions and `$ErrorActionPreference` stay in the session afterwards; run the
-  body in a script block (`& { … }`) to keep them out.
-- Without a Windows machine: a CI job on `windows-latest` that creates a user without administrator rights, with
-  a name such as `Zoë王`, and runs the installer as that user, in Windows PowerShell 5.1 and PowerShell 7.
+Files, scripts, installers, and driving PowerShell or `cmd` from another program: [windows.md](windows.md).
 
 ## TUI (ratatui)
 

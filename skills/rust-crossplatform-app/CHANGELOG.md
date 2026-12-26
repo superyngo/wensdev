@@ -1,5 +1,10 @@
 # Changelog — rust-crossplatform-app
 
+## [1.3.0] - 2026-12-26
+
+- New reference windows.md: how to drive PowerShell and `cmd` from another program (code pages, quotes, literal paths,
+  exit codes, localized output). The Windows section of platform-practices.md moved there unchanged.
+
 ## [1.2.2] - 2026-12-25
 
 - packaging-release.md: names the reference that builds an MSIX package; the Microsoft Store needs no signing by the

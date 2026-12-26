@@ -510,4 +510,5 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### 2026-12-26
 
+- feat(rust-crossplatform-app): 1.3.0 — `windows.md`: driving PowerShell and `cmd` from another program; the Windows section moved there (T63)
 - feat(wens-dev-principles): 2.6.0 — six rules: unsaved state against the disk, copy times, where backups go, a database shared by processes, output checked first, tests kept off real files (T62)
