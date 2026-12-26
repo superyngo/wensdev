@@ -10,6 +10,7 @@ is the date the row was last checked against the tree — not when it was opened
 
 | ID | Opened | Verified | Pri | Finding | Evidence | Effort | Acceptance |
 |---|---|---|---|---|---|---|---|
+| T66 | 2026-12-26 | 2026-12-26 | P2 | Owner's proposal, waits for the owner's decision: `repo-guides` gives a repo no place for the version of a design or guidance skill it follows, so nobody can tell what to check again after a skill update. Skills for audits, debugging and single tasks stay out, and so do files that already carry a marker with `@<version>` | wenmarks made its own `### Development skills` table in `CONTEXT.md`, without versions; its versions are in the dated `2026-12-17-mvp.md`, amended for 2.0.0 and 2.1.0 of `taganize-design` (which opened D25-D32) and still at 2.1.0 after the check against 2.3.0 that opened D115. tagy `docs/reference/ui-guide.md` names four skills, no version | M | Decided: where the table lives, what the version means (last checked against, not last used), when a newer version is looked at. If accepted: a SHOULD rule, the `context` template, the audit and update steps, and wenmarks and tagy carry the table |
 
 ## Pending verification
 

@@ -510,6 +510,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### 2026-12-26
 
+- docs(backlog): open T66 (repos record the version of the design skills they follow)
 - docs(plan): the inbox triage is done (T62–T65): 12 lessons absorbed; the plan was drafted the same day
 - feat(git-workflow): 1.3.2 — after a commit, check that no part of the change was left out (T65)
 - fix(create-release-workflow): 1.5.3 — the audit no longer passes a manual publish that builds another commit than its tag (T64)
