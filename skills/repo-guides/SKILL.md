@@ -4,7 +4,7 @@ description: "Per-repo guide = document layout plus the agent conduct paired wit
 argument-hint: "[init|audit|update|archive]"
 allowed-tools: Read, Grep, Glob, Bash, Write, Edit
 metadata:
-  version: "5.6.2"
+  version: "5.7.0"
   capabilities: "init audit update guide workflow"
 ---
 
@@ -68,9 +68,10 @@ the two applies. Where they are silent, or both can be followed, the guide appli
 | You are about to | Rules | Procedure or template |
 |---|---|---|
 | Set up a new repo, or move one from `repo-docs` | `docs.entry`, `docs.folder-set`, `docs.profile`, `docs.vcs`, `docs.workstation` | [procedures.md](references/procedures.md) §Initialize, [migrations/](references/migrations/from-repo-docs.md) |
-| Install an outside skill, or keep a repo with no remote | `docs.skill-source`, `docs.backup-destination`, the profile's remote rule | [skills.md](references/skills.md), procedures §Initialize |
+| Install an outside skill, copy or adapt outside code or text, or keep a repo with no remote | `docs.skill-source`, `docs.adapted-source`, `docs.backup-destination`, the profile's remote rule | [skills.md](references/skills.md), procedures §Initialize |
 | Design by a shared skill, or meet a newer version of one | `docs.skill-baseline` | procedures §Check a newer skill version |
 | Write `CONTEXT.md` or the agent instruction file | `docs.entry`, `docs.instruction-index`, `docs.instruction-file`, `docs.authorization-list` | [templates.md](references/templates.md) |
+| Shorten, merge or restructure a document of rules or procedures | `docs.rewrite-compare` | — |
 | Start or record a `work` project, or move an incubating one to its work folder | `work.task-home`, `work.file-refs` | procedures §New project, §Graduate |
 | Move a nest `incubator/` project into its own repo | `docs.folder-set`, `docs.one-home` | procedures §Fledge |
 | Decide where a document, finding, or follow-up goes | `docs.route-finding`, `docs.one-home`, `docs.reference-current`, `docs.note`, `docs.backlog` | procedures §Route a finding |

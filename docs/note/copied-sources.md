@@ -10,7 +10,7 @@ and parts of the text were then rewritten independently (T71, `723ed8c`). The ol
 history. A check on the first day costs one look at the source; afterwards it costs a rewrite, and the history keeps the
 copy. Not tested: the owner reports that the author allows sharing, but no link is recorded.
 
-- Sent (2026-12-26) → repo-guides: add a rule for adapted code and text beside `docs.skill-source`, which covers only skills installed unmodified
+- Absorbed (2026-12-26): repo-guides 5.7.0 `docs.adapted-source`
 
 ## Cases
 

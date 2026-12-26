@@ -1,5 +1,16 @@
 # Changelog — repo-guides
 
+## [5.7.0] - 2026-12-26
+
+MINOR: two new SHOULD rules in core/docs.md, so no compliant repo becomes non-compliant; no template changes (wensdev T73).
+
+- `docs.rewrite-compare`: a shortened, merged or restructured document of rules or procedures is compared with the old
+  text, rule by rule, by someone other than whoever rewrote it.
+- `docs.adapted-source`: the license of outside code or text is checked before it is copied or adapted, and its source is
+  recorded in the same commit. Short quotations and logs kept as a record are exempt; `docs.skill-source` still covers
+  skills installed unmodified.
+- SKILL.md §Find the rule names both.
+
 ## [5.6.2] - 2026-12-26
 
 PATCH: `scripts/budget.py` no longer reports a correct link as broken; no rule or template changes (wensdev T72).

@@ -10,7 +10,7 @@ condition or made it too general. They were corrected in `ecc8039`, as three pat
 condition leaves a sentence that still reads well, so neither the author's own reading nor a structure check shows it.
 Not tested: the corrections themselves got no second comparison.
 
-- Sent (2026-12-26) → repo-guides: extend `dev.diff-review`, so that shortening or restructuring a rules document always gets this comparison, whatever the size of the diff
+- Absorbed (2026-12-26): repo-guides 5.7.0 `docs.rewrite-compare`
 
 ## Cases
 
