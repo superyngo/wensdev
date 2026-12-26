@@ -11,6 +11,7 @@ Done rows beyond the 10 most recent move to [BACKLOG-done.md](BACKLOG-done.md).
 
 | Date | Document | Status |
 |---|---|---|
+| 2026-12-26 | [2026-12-26-inbox-triage.md](2026-12-26-inbox-triage.md) | Draft |
 
 ## Landed
 

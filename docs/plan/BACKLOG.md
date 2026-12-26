@@ -10,6 +10,10 @@ is the date the row was last checked against the tree — not when it was opened
 
 | ID | Opened | Verified | Pri | Finding | Evidence | Effort | Acceptance |
 |---|---|---|---|---|---|---|---|
+| T62 | 2026-12-26 | 2026-12-26 | P2 | `wens-dev-principles` has no rule for tests that reach real user files, copy times, undo after a save, where backups go, a database opened by several processes, or a late check of the output path | `references/files/principles.md`, `references/cli/principles.md`, `references/debug/principles.md` | M | 2.6.0 per plan [2026-12-26-inbox-triage.md](2026-12-26-inbox-triage.md) |
+| T63 | 2026-12-26 | 2026-12-26 | P3 | `rust-crossplatform-app` does not cover driving Windows shells from another program; its Windows part loads for every platform | `references/platform-practices.md` §Windows | S | 1.3.0 per plan; `references/windows.md` holds the old and new text |
+| T64 | 2026-12-26 | 2026-12-26 | P2 | The audit of `create-release-workflow` passes a manual publish that builds another commit than its tag | `references/audit-and-update.md` §Audit, the publish job item | S | 1.5.3 per plan; the item fails such a workflow |
+| T65 | 2026-12-26 | 2026-12-26 | P3 | `git-workflow` does not check for parts of a change left out of a commit | `SKILL.md` §Commit | S | 1.3.2 per plan |
 
 ## Pending verification
 
