@@ -510,6 +510,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### 2026-12-26
 
+- docs(plan): the inbox triage is done (T62–T65): 12 lessons absorbed; the plan was drafted the same day
 - feat(git-workflow): 1.3.2 — after a commit, check that no part of the change was left out (T65)
 - fix(create-release-workflow): 1.5.3 — the audit no longer passes a manual publish that builds another commit than its tag (T64)
 - feat(rust-crossplatform-app): 1.3.0 — `windows.md`: driving PowerShell and `cmd` from another program; the Windows section moved there (T63)

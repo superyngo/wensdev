@@ -1,9 +1,9 @@
 # Plan: inbox triage of 12 lessons (T62–T65)
 
-Status: Draft, waits for approval
+Status: Shipped (2026-12-26)
 
 Source: five inbox lines from two public projects, sshi (9 lessons) and wenv (3). Every lesson was read at its source.
-Outcome proposed: 12 taken in, none declined; two are narrower than asked.
+Outcome: 12 taken in, none declined; two are narrower than asked.
 
 ## Checked before planning
 
@@ -69,8 +69,8 @@ the release audit and permissions files, and all of `git-workflow` except `init.
 
 ## Tasks
 
-- [ ] **T62**, **T63**, **T64**, **T65**: one commit each with skill version, skill changelog, root changelog, backlog row.
-- [ ] Source projects, one commit each: `Sent` becomes `Absorbed`. Then the five inbox lines go.
+- [x] **T62**, **T63**, **T64**, **T65**: one commit each with skill version, skill changelog, root changelog, backlog row.
+- [x] Source projects, one commit each: `Sent` becomes `Absorbed`. Then the five inbox lines go.
 
 ## Checks
 
@@ -80,5 +80,12 @@ the release audit and permissions files, and all of `git-workflow` except `init.
 
 ## Not included
 
-- agm puts `<dir>.agm-<time>.bak` beside skill folders, which other tools may load whole. Whether one is loaded was not
-  tested. Proposed as a line for agm's backlog, on the owner's word.
+- agm keeps its backups beside the original, in the config folder of the tool. Whether any tool loads them was not tested.
+  Filed as B89 in agm's backlog.
+
+## Result
+
+All checks passed. The moved Windows text is identical. The new audit item fails sshi's workflow from before its fix
+(build job without a `ref`, no publish box) and passes the current one. Added while writing, and run on Windows PowerShell
+5.1: `-ErrorAction Stop` makes a failed cmdlet return 1 in spite of `; exit $LASTEXITCODE`; and, also on 7.6, a doubled
+U+2018 to U+201B stays inside the string.
