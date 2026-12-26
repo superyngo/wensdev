@@ -10,6 +10,7 @@ is the date the row was last checked against the tree — not when it was opened
 
 | ID | Opened | Verified | Pri | Finding | Evidence | Effort | Acceptance |
 |---|---|---|---|---|---|---|---|
+| T72 | 2026-12-26 | 2026-12-26 | P3 | `budget.py` flags a correct link in a reading order when its text is a file name in backticks: the text is taken as a second path from the repo root and "does not resolve". Seen in two repos, which now use plain link text | `skills/repo-guides/scripts/budget.py` `TARGET` | S | A link whose text is a backticked file name counts once, by its target; a backticked path outside a link still counts |
 
 ## Pending verification
 
