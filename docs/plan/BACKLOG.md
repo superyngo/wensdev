@@ -10,7 +10,7 @@ is the date the row was last checked against the tree — not when it was opened
 
 | ID | Opened | Verified | Pri | Finding | Evidence | Effort | Acceptance |
 |---|---|---|---|---|---|---|---|
-| T71 | 2026-12-26 | 2026-12-26 | P2 | The `ui-design` scaffold carries code from `waterblower/opencut`, which has no license that GitHub detects, while this public repo ships it as MIT. Distinct non-blank lines shared with upstream `b6739f30f0`: 35 in `build.ts` (60 lines here), 46 in `jsx-runtime.ts` (72 lines here) | `skills/ui-design/scripts/scaffold/system/build.ts`, `jsx/jsx-runtime.ts` | S | The upstream author grants a license, or both files are rewritten independently; [sources.md](../reference/sources.md) says which |
+| T71 | 2026-12-26 | 2026-12-26 | P2 | `ui-design` carries code and some text from `waterblower/opencut`, which has no license that GitHub detects, while this public repo ships it as MIT: most of `build.ts` and `jsx-runtime.ts`, parts of `page-layout.md`, example values in `theme.ts` | Plan [2026-12-26-ui-design-independent-scaffold.md](2026-12-26-ui-design-independent-scaffold.md), waiting for approval | M | The copied parts are independently rewritten with the same behaviour, and [sources.md](../reference/sources.md) says so |
 | T69 | 2026-12-26 | 2026-12-26 | P2 | `budget.py` prints no flag when a reading order asks for a whole changelog: confy starts at about 95,000 tokens, 62,700 of them `CHANGELOG.md`; tagy and confyg read theirs whole too | `skills/repo-guides/scripts/budget.py` `main` | S | The flag fires on such a repo and not on wensdev; the three reading orders name the three most recent days |
 
 ## Pending verification
