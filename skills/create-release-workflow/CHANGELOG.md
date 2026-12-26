@@ -1,5 +1,10 @@
 # Changelog — create-release-workflow
 
+## [1.5.3] - 2026-12-26
+
+- Audit: a manual publish with the tag as an input passes only when every job builds the commit of that tag and
+  publishing is off by default. The old item passed a workflow that built another branch. No artifact change.
+
 ## [1.5.2] - 2026-12-25
 
 - build-legs.md: names the reference that packs an `.msix` in the Windows job. No artifact change.

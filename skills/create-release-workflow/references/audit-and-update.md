@@ -15,7 +15,9 @@ target is `.github/workflows/release.yml`, or whichever workflow the `v*.*.*` ta
       `CHANGELOG.md` heading ([version-gate.md](version-gate.md)).
 - [ ] The publish job `needs:` every build job and a job that runs the tests, and runs on a tag only
       (`if: github.ref_type == 'tag'`, or an equal condition); `workflow_dispatch` on a branch gives a dry run.
-      An owner's manual publish that takes the tag as an input passes when its condition checks that input.
+      An owner's manual publish that takes the tag as an input passes only when every job, tests included, checks out
+      the commit of that tag, and publishing is off unless ticked. Otherwise it publishes the branch it was started
+      from under the typed version.
 - [ ] CI is alive: `gh workflow list --all` shows no disabled workflow that should run.
 - [ ] gnu legs name their runner image, not `ubuntu-latest`, and the release body states the glibc they need.
 - [ ] Every `apt-get` step has the timeout + retry loop ([build-legs.md](build-legs.md)).
