@@ -1,5 +1,9 @@
 # Changelog — git-workflow
 
+## [1.3.2] - 2026-12-26
+
+- §Commit: after the commit, look for parts of the change that were left out. No artifact change.
+
 ## [1.3.1] - 2026-12-25
 
 - Fixed after an independent review: a plain commit in a repo without a remote no longer leads to init; a branch that was

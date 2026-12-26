@@ -4,7 +4,7 @@ description: Use when initializing a GitHub repository or Gist for the current d
 argument-hint: "[init|gist|release] [version]"
 allowed-tools: Read, Write, Edit, Bash, Grep, Glob, AskUserQuestion
 metadata:
-  version: "1.3.1"
+  version: "1.3.2"
   capabilities: "init workflow"
 ---
 
@@ -58,6 +58,9 @@ Summarize the changes, name the files that go in, and propose a commit message. 
 confirmed or edited it: `git add -- <paths> && git commit -m "<message>"`. Never `git add -A` here: it also takes
 in untracked files, other people's or agents' unfinished work, and a secret nobody looked for. Changes
 that do not belong to this commit stay out, and the user decides about them before a release.
+
+Then run `git status --short` again. If something left over belongs to this change, add it before any push: checks run on
+the working tree, so they pass while the commit itself is incomplete.
 
 To push only: `git fetch origin`; if the branch is behind, show the remote commits and ask before
 `git pull --rebase=merges origin <branch>`; then `git push origin <branch>`. A protected `main` may refuse a direct
