@@ -1,5 +1,14 @@
 # Changelog — repo-guides
 
+## [5.7.1] - 2026-12-26
+
+PATCH: closes a gap in a rule added in 5.7.0; no template changes (wensdev T73).
+
+- Fixed: `docs.adapted-source` exempted an unmodified skill from the license check as well as from the source record.
+  Only the record differs: it follows `docs.skill-source`.
+- Left out of the 5.7.0 entry: without a license that allows the use, or the author's permission, outside code or text
+  is neither copied nor adapted, and only its ideas are used.
+
 ## [5.7.0] - 2026-12-26
 
 MINOR: two new SHOULD rules in core/docs.md, so no compliant repo becomes non-compliant; no template changes (wensdev T73).

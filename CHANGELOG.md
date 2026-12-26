@@ -490,6 +490,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### 2026-12-26
 
+- fix(repo-guides): 5.7.1, the license check of `docs.adapted-source` also covers an unmodified skill (T73)
 - feat(repo-guides): 5.7.0, a rewritten rules document is compared with the old text by someone else, and outside code or text needs a license check and a source record (T73). Pre-change backup: `service-inbox/.bak/SERVICE-INBOX.md.bak-20261226` — 2026-12-26
 - docs(note): first harvest of this repo's own experience: two lessons for `repo-guides`, on rewriting rules and on copied sources
 - docs(reference): the git history with the old `ui-design` code stays; the owner reports the author's public permission (T71)

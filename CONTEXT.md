@@ -5,7 +5,7 @@ cross-project software development. Root-level files (`README.md`, `CHANGELOG.md
 everything else lives under `docs/`, inside a skill, in `service-inbox/`, or under `retired/` (a retired skill kept
 read-only, never installed; [ADR 0021](docs/adr/0021-public-distribution-via-npx-skills.md)).
 
-Guide: repo-guides 5.7.0
+Guide: repo-guides 5.7.1
 Profile: dev
 
 | Folder | Holds | Canonical? | Lifecycle |
