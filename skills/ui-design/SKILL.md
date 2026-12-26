@@ -3,17 +3,16 @@ name: ui-design
 description: Use when designing new UI or changing the look of existing UI before writing app code for it, when working in a static design system (design/system, design/pages, TSX + Tailwind mock-ups), when adding design tokens or components, or when handing an approved design to app code (GPUI, React, native). Also when setting up such a design system in a new repo.
 allowed-tools: Read, Grep, Glob, Edit, Write, Bash
 metadata:
-  version: "1.2.1"
+  version: "1.3.0"
   capabilities: "init update workflow guide"
 ---
 
 # UI Design
 
 A shared visual language between the human and the agent: UI is designed as static TSX +
-Tailwind mock-ups, reviewed as rendered pages, and only then implemented in app code. Adapted
-from the `ui-design` skill and design system of
-[`waterblower/opencut`](https://github.com/waterblower/opencut), scaffold code included, and
-tightened where that repo's rules went unenforced.
+Tailwind mock-ups, reviewed as rendered pages, and only then implemented in app code. Based on
+ideas from the `ui-design` skill of [`waterblower/opencut`](https://github.com/waterblower/opencut);
+the code and text here are written independently.
 
 Paths below assume the default layout (`design/system/` source, `design/pages/` build output);
 a repo may relocate them — read its `CONTEXT.md` first.
@@ -31,9 +30,9 @@ a repo may relocate them — read its `CONTEXT.md` first.
 
 1. **Design first.** UI that does not exist in code is designed first; changes to existing UI
    start in the design pages. No app code until the user has reviewed the rendered page.
-2. **Static only.** The built HTML has no JavaScript; the build fails if it does. Interaction
-   states (hover, selected, disabled, editing, error, empty, loading) are separate static
-   mock-ups side by side, not behaviour.
+2. **Static only.** Ship zero JavaScript in the output; the build enforces this. Draw every
+   interaction state (hover, selected, disabled, editing, error, empty, loading) as its own
+   static mock-up next to the others, never as behaviour.
 3. **Tokens, not literals.** Inside mock-ups: no `[#hex]`, no `[Npx]` text sizes or radii, no
    hex strings in props. Missing value → add a token to `theme.ts` in the same change.
 4. **Mappable subset.** Mock-ups use only CSS the target app framework can reproduce. Anything
@@ -42,8 +41,8 @@ a repo may relocate them — read its `CONTEXT.md` first.
 6. **One owner per value.** A component, colour or state set exists once; repeated parts are
    extracted, never copied. `design/system/components/` is the source; the `00-design-system`
    page only *shows* it.
-7. **Show each fact once.** No hints, labels or buttons the user did not ask for. Notes go in
-   the page margin; text inside a mock-up reads as real UI.
+7. **Show each fact once.** Add no hint, label or button that was not requested. Put notes in
+   the page margin, because any words inside a mock-up are read as part of the interface.
 8. **Stop and review.** After each design step: build, screenshot, inspect, then report the page
    as a clickable link and wait. Options are drawn side by side, each with a one-line note.
 

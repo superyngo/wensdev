@@ -4,23 +4,23 @@
 
 export const COLOR = {
   // Sheet (the light page around mock-ups)
-  sheet: "#f4f4f6",
-  ink: "#1b1b1e",
-  rule: "#d9d9de",
-  note: "#6b6b74",
+  sheet: "#f3f6f5",
+  ink: "#16211f",
+  rule: "#d3ddda",
+  note: "#56655f",
   // App theme (inside mock-ups)
-  panel: "#0d0d0f",
-  surface: "#17171a",
-  hover: "#202024",
-  border: "#2b2b31",
-  text: "#f2f2f4",
-  muted: "#8a8a94",
-  dim: "#55555e", // disabled only
+  panel: "#0e1516",
+  surface: "#162022",
+  hover: "#1f2b2e",
+  border: "#2d3c3f",
+  text: "#e8f1ef",
+  muted: "#94a8a5",
+  dim: "#5a6b6c", // disabled only
   // Text and fill are separate roles, even while they share a value: one colour rarely serves both in every theme.
-  accent: "#f0b75e", // accent text on panel or surface
-  accentFill: "#f0b75e", // accent background, under accentInk
-  accentInk: "#17120a", // text on accentFill
-  error: "#ff8b8b", // error text; an error background needs its own errorFill
+  accent: "#5fd4c0", // accent text on panel or surface
+  accentFill: "#5fd4c0", // accent background, under accentInk
+  accentInk: "#06201c", // text on accentFill
+  error: "#ff9a94", // error text; an error background needs its own errorFill
 } as const;
 
 export type ColorToken = keyof typeof COLOR;
@@ -41,11 +41,11 @@ export const RADIUS = {
 } as const;
 
 export const SHADOW = {
-  panel: "0 5px 14px rgb(0 0 0 / 24%)",
-  menu: "0 8px 20px rgb(0 0 0 / 55%)",
+  panel: "0 4px 16px rgb(4 18 18 / 28%)",
+  menu: "0 10px 28px rgb(2 12 12 / 60%)",
 } as const;
 
 export const FONT = {
-  sans: '-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif',
-  mono: '"SF Mono",Menlo,Monaco,Consolas,monospace',
+  sans: 'system-ui,"Segoe UI",Roboto,"Noto Sans",sans-serif',
+  mono: 'ui-monospace,"Cascadia Mono","DejaVu Sans Mono",monospace',
 } as const;

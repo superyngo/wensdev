@@ -1,7 +1,7 @@
 # Page Layout
 
-A design page is a document *about* the UI, not the UI itself. Its layout makes visible, at a
-glance, what is UI and what is commentary, which views belong together, and which are compared.
+A design page explains an interface; it is not the interface. Make it obvious at a glance what
+is drawn UI and what is annotation, which views belong to one group, and which to compare.
 
 ## File and structure
 
@@ -13,19 +13,18 @@ glance, what is UI and what is commentary, which views belong together, and whic
 
 ## Sheet vs mock-up
 
-- The page is a light sheet with dark text (titles, headings, captions, notes).
-- Only mock-ups use the app theme (often dark), so they read as UI on paper.
-- Never paint a page-wide app background.
+Keep the page light, with dark text for its titles, captions and notes. Apply the app theme
+only inside mock-ups. Never spread the app background across the page.
 
 ## Sections and rows
 
-- One section per logical unit (the states of one component, the menus of one panel): a
-  heading, a one-line description, a rule above it.
-- Rows inside a section hold related variants that are meant to be compared.
-- Align what is compared: every view in a row shares tracks — titles on one line, captions on
-  one line, mock-ups starting at the same height even when a caption is longer or missing.
-  Use a row grid with `grid-rows-subgrid` children, not per-item offsets.
-- Captions wrap; the row grows. Text never overlaps.
+Give each logical unit one section, such as all states of a component or the menus of one
+panel. Open it with a rule on top, a heading and a one-line description.
+
+Put variants meant for comparison in one row. Align their titles, mock-up tops and captions,
+even when a caption is long or missing. Build the row as a grid whose children use
+`grid-rows-subgrid`; do not nudge items with per-item offsets. Let a long caption wrap and make
+the row taller. Never let text overlap.
 
 ## Flow, not coordinates
 

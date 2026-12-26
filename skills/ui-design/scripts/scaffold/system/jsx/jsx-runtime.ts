@@ -1,83 +1,70 @@
-// ui-design template jsx-runtime v1
-// Renders JSX straight to HTML/SVG markup at build time. No virtual DOM, no client JS.
+// ui-design template jsx-runtime v2
+// A JSX runtime that renders straight to an HTML string; there is no DOM and no client code.
 
+/** Finished HTML. Anything that is not wrapped in this class gets escaped on the way out. */
 export class Markup {
   constructor(readonly html: string) {}
-  toString(): string {
-    return this.html;
-  }
 }
 
-export type Child = Markup | string | number | boolean | null | undefined | Child[];
-type Props = Record<string, unknown> & { children?: Child };
-type Component = (props: Props) => Markup;
+export type Child = Markup | string | number | boolean | null | undefined | readonly Child[];
 
-const voidElements = new Set([
-  "area",
-  "base",
-  "br",
-  "col",
-  "embed",
-  "hr",
-  "img",
-  "input",
-  "link",
-  "meta",
-  "source",
-  "track",
-  "wbr",
-]);
+type Component = (props: never) => Markup;
 
-export function jsx(type: string | Component, props: Props): Markup {
-  if (typeof type === "function") return type(props);
+const VOID_TAGS = new Set("area base br col embed hr img input link meta source track wbr".split(" "));
+
+const ENTITIES: Record<string, string> = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" };
+
+function escape(text: string): string {
+  return text.replace(/[&<>"]/g, (char) => ENTITIES[char]);
+}
+
+function render(child: unknown): string {
+  if (child instanceof Markup) return child.html;
+  if (Array.isArray(child)) return child.map(render).join("");
+  if (child === null || child === undefined || typeof child === "boolean") return "";
+  return escape(String(child));
+}
+
+function attribute([name, value]: [string, unknown]): string {
+  if (value === false || value === null || value === undefined) return "";
+  return value === true ? ` ${name}` : ` ${name}="${escape(String(value))}"`;
+}
+
+export function jsx(type: string | Component, props: Record<string, unknown>): Markup {
+  if (typeof type === "function") return type(props as never);
   const { children, ...attributes } = props;
-  const attributeText = Object.entries(attributes)
-    .filter(([, value]) => value !== undefined && value !== null && value !== false)
-    .map(([name, value]) => value === true ? ` ${name}` : ` ${name}="${escape(String(value))}"`)
-    .join("");
-  if (voidElements.has(type)) return new Markup(`<${type}${attributeText}>`);
-  return new Markup(`<${type}${attributeText}>${renderChildren(children)}</${type}>`);
+  const open = `<${type}${Object.entries(attributes).map(attribute).join("")}>`;
+  return new Markup(VOID_TAGS.has(type) ? open : `${open}${render(children)}</${type}>`);
 }
 
 export const jsxs = jsx;
 
-export function Fragment(props: Props): Markup {
-  return new Markup(renderChildren(props.children));
+export function Fragment(props: { children?: Child }): Markup {
+  return new Markup(render(props.children));
 }
 
-/// Inserts markup as is, e.g. an SVG asset read from disk.
+/** Inserts trusted HTML without escaping it. */
 export function raw(html: string): Markup {
   return new Markup(html);
 }
 
-function renderChildren(children: Child): string {
-  if (children === undefined || children === null || children === false || children === true) return "";
-  if (Array.isArray(children)) return children.map(renderChildren).join("");
-  if (children instanceof Markup) return children.html;
-  return escape(String(children));
-}
+// deno-lint-ignore no-namespace
+export namespace JSX {
+  export type Element = Markup;
 
-function escape(text: string): string {
-  return text.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;");
-}
-
-/// Attributes every element accepts. Event handlers and React's `className` are type errors:
-/// the output is static HTML, and the attribute is `class`.
-type Attributes = {
-  class?: string;
-  style?: string;
-  children?: Child;
-  className?: never;
-  [handler: `on${string}`]: never;
-  [name: string]: unknown;
-};
-
-export declare namespace JSX {
-  type Element = Markup;
-  interface IntrinsicElements {
-    [name: string]: Attributes;
-  }
-  interface ElementChildrenAttribute {
+  export interface ElementChildrenAttribute {
     children: unknown;
+  }
+
+  /** Any attribute is allowed, except event handlers and React's spelling of `class`. */
+  export interface Attributes {
+    children?: Child;
+    className?: never;
+    [handler: `on${string}`]: never;
+    [name: string]: unknown;
+  }
+
+  export interface IntrinsicElements {
+    [tag: string]: Attributes;
   }
 }

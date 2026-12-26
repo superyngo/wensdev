@@ -24,7 +24,7 @@ Licenses were checked 2026-12-26.
 
 | Source | Type | Relation | Used for | Version | Date | License |
 |---|---|---|---|---|---|---|
-| [`waterblower/opencut`](https://github.com/waterblower/opencut/tree/b6739f30f0/.agents/skills/ui-design), `.agents/skills/ui-design` and `design/system/` | Skill, code | Adapted | `ui-design`: the workflow, and the scaffold's `build.ts`, `jsx-runtime.ts` and `deno.json`. Not a fork of `OpenCut-app/OpenCut` | `b6739f30f0` | 2026-11-03 | None found |
+| [`waterblower/opencut`](https://github.com/waterblower/opencut/tree/b6739f30f0/.agents/skills/ui-design), `.agents/skills/ui-design` and `design/system/` | Skill, code | Reference | `ui-design`: ideas for the design-first workflow and the static design system. Text and code were adapted until 1.2.1 and rewritten independently in 1.3.0. Not a fork of `OpenCut-app/OpenCut` | `b6739f30f0` | 2026-11-03 | None found |
 | [`anthropics/skills`](https://github.com/anthropics/skills/tree/main/skills/claude-api), `claude-api` (prompt audit) | Skill | Tool | Prompt audit of all skills (T48, T49) | Not recorded | 2026-12-23 | Apache-2.0 |
 | [`mattpocock/skills`](https://github.com/mattpocock/skills/tree/main/skills/engineering/grill-with-docs), `grill-with-docs` (runs `grilling` and `domain-modeling`) | Skill | Tool | Spec of the `repo-guides` work profile | Not recorded | 2026-12-10 | MIT |
 | [`mattpocock/skills`](https://github.com/mattpocock/skills/tree/main/skills/productivity/writing-for-agents), `writing-for-agents` | Skill | Tool | Writing and editing skills | Not recorded | From 2026-11-12 | MIT |

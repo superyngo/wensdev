@@ -510,6 +510,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### 2026-12-26
 
+- feat(ui-design): 1.3.0, the code and text adapted from `waterblower/opencut` are rewritten independently (T71)
 - fix(repo-guides): 5.6.1, `budget.py` flags a changelog read whole and counts recent days under released sections (T69)
 - docs(plan): draft the plan to replace the copied parts of `ui-design` (T71)
 - docs(reference): add `sources.md`, an index of the outside sources behind the skills; `ui-design` 1.2.1 credits `waterblower/opencut` (T70); open T71 (that repo has no license)

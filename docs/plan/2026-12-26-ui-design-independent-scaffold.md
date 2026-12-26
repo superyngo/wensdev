@@ -1,6 +1,6 @@
 # Plan: replace the copied parts of `ui-design` (T71)
 
-Status: Draft, waiting for approval
+Status: Shipped (2026-12-26)
 Summary: `ui-design` ships code and some text from `waterblower/opencut`, which has no license. This plan
 replaces them with independently written versions that behave the same, as `ui-design` 1.3.0.
 
@@ -77,3 +77,16 @@ The specification handed to the author.
 - `wenmarks` holds a copy of both files. It is private, so nothing is published there; `/ui-design update` in that
   repo is a separate task.
 - Asking upstream for a license.
+
+## Result
+
+- Approved by the owner on 2026-12-26: this scope, history kept, push when done.
+- Two subagents wrote the code and the text; both reported opening none of the excluded files.
+- Same HTML body and same screenshots, old against new: the example page, the test page, and all 26 `wenmarks` pages.
+  The old build never generated `bg-sheet`, so pages were white; the reference build had that one class added.
+- `onclick` and `className` fail the type check; a script element, a `javascript:` URL and an `onclick` through `raw`
+  fail the build; the same words as plain text pass.
+- §Behaviour missed one rule, added during the work: utilities stay outside any cascade layer, after `styles.css`.
+- Upstream comparison: no shared run of 8 words in the rewritten text or `theme.ts`. In `build.ts` 19 runs remain (the
+  HTML head, import lines, reading `styles.css`, a common kebab-case expression) and in `jsx-runtime.ts` 14 (the list
+  of HTML void elements, and the exports that pages and Deno require).
