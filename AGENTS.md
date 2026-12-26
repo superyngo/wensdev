@@ -1,7 +1,7 @@
-<!-- repo-guides template instructions v9 @5.6.1 -->
+<!-- repo-guides template instructions v9 @5.6.2 -->
 # AGENTS — wensdev
 
-Start at [CONTEXT.md](CONTEXT.md). Guide: repo-guides 5.6.1, Profile: dev.
+Start at [CONTEXT.md](CONTEXT.md). Guide: repo-guides 5.6.2, Profile: dev.
 Follow the conduct of that profile (`repo-guides` skill, references/profiles/dev.md).
 User-level instructions win a contradiction with this file, except for `conduct.no-destroy`,
 `conduct.no-secrets`, `conduct.backup-outside-git`, `ops.remote-gate`,

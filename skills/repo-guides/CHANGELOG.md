@@ -1,5 +1,12 @@
 # Changelog — repo-guides
 
+## [5.6.2] - 2026-12-26
+
+PATCH: `scripts/budget.py` no longer reports a correct link as broken; no rule or template changes (wensdev T72).
+
+- Fixed: a reading-order link whose text is a backticked file name was counted twice, once by its text,
+  and flagged "does not resolve". A backticked path that is not link text still counts.
+
 ## [5.6.1] - 2026-12-26
 
 PATCH: `scripts/budget.py` reports what a changelog costs at a cold start; no rule changes (wensdev T69).

@@ -24,7 +24,8 @@ from datetime import date, timedelta
 from pathlib import Path
 
 DONE_MAX, WINDOW_DAYS, DAYS_READ, WHOLE_MAX = 10, 90, 3, 16000
-TARGET = re.compile(r"\]\(([^)#\s]+)|`([^`\s]+\.md)`")  # a link target or a backticked .md path
+# A link target, or a backticked .md path that is not link text.
+TARGET = re.compile(r"\]\(([^)#\s]+)|`([^`\s]+\.md)`(?![^\[\]]*\]\()")
 DAY = re.compile(r"^### (\d{4}-\d{2}-\d{2})\s*$", re.M)
 RELEASED = re.compile(r"^## \[v?\d+\.\d+\.\d+\]", re.M)
 

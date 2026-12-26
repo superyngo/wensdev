@@ -10,7 +10,6 @@ is the date the row was last checked against the tree — not when it was opened
 
 | ID | Opened | Verified | Pri | Finding | Evidence | Effort | Acceptance |
 |---|---|---|---|---|---|---|---|
-| T72 | 2026-12-26 | 2026-12-26 | P3 | `budget.py` flags a correct link in a reading order when its text is a file name in backticks: the text is taken as a second path from the repo root and "does not resolve". Seen in two repos, which now use plain link text | `skills/repo-guides/scripts/budget.py` `TARGET` | S | A link whose text is a backticked file name counts once, by its target; a backticked path outside a link still counts |
 
 ## Pending verification
 
@@ -37,6 +36,7 @@ is the date the row was last checked against the tree — not when it was opened
 
 | ID | Finding | Closed by |
 |---|---|---|
+| T72 | `budget.py` flagged a correct link in a reading order when its text is a file name in backticks | `repo-guides` 5.6.2; verified 2026-12-26: the flag is gone on ffmpeg_toolkit and wenskills as they were before their wording change, a missing file is still flagged, and the output for 26 other repos is unchanged |
 | T71 | `ui-design` carried code and text from `waterblower/opencut`, which has no license | `ui-design` 1.3.0 per plan [2026-12-26-ui-design-independent-scaffold.md](2026-12-26-ui-design-independent-scaffold.md); verified 2026-12-26: old and new builds give the same pages, including all 26 of `wenmarks`; the plan lists what still matches upstream |
 | T69 | `budget.py` printed no flag when a reading order asks for a whole changelog, and counted recent days in `[Unreleased]` only | `repo-guides` 5.6.1; reading orders of confy, confyg, wenget, agm, wedi, bento and wappman name the three most recent days (tagy did so itself, `29b21e3`); verified 2026-12-26: the flag fires on the seven before the change and on none after, not on wensdev; the day count checked on a changelog with recent days under released sections |
 | T70 | No single index of the outside sources behind the skills, and `ui-design` credited "OpenCut" without naming the repo | [sources.md](../reference/sources.md), `ui-design` 1.2.1; verified 2026-12-26: `check_structure.py` OK, every source link opened, one (HyC Wiki) is a 404 and marked so |
@@ -46,4 +46,3 @@ is the date the row was last checked against the tree — not when it was opened
 | T65 | `git-workflow` does not check for parts of a change left out of a commit | `git-workflow` 1.3.2 per plan [2026-12-26-inbox-triage.md](2026-12-26-inbox-triage.md); verified 2026-12-26: `check_structure.py` OK, text only |
 | T64 | The audit of `create-release-workflow` passes a manual publish that builds another commit than its tag | `create-release-workflow` 1.5.3 per plan [2026-12-26-inbox-triage.md](2026-12-26-inbox-triage.md); verified 2026-12-26: `check_structure.py` OK, the item read against two versions of sshi's workflow: the one before its B115 fails, the current one passes |
 | T63 | `rust-crossplatform-app` does not cover driving Windows shells from another program; its Windows part loads for every platform | `rust-crossplatform-app` 1.3.0 per plan [2026-12-26-inbox-triage.md](2026-12-26-inbox-triage.md): `references/windows.md`; verified 2026-12-26: `check_structure.py` OK, moved text identical, PowerShell rules run on Windows 10 in 5.1 and 7 |
-| T62 | `wens-dev-principles` has no rule for tests that reach real user files, copy times, undo after a save, where backups go, a database opened by several processes, or a late check of the output path | `wens-dev-principles` 2.6.0 per plan [2026-12-26-inbox-triage.md](2026-12-26-inbox-triage.md): 6 new IDs, two clarified; verified 2026-12-26: `check_structure.py` OK, IDs and grades equal in index and text |

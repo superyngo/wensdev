@@ -1,7 +1,7 @@
 # Templates
 
 Copy these; the strings are exact. Keep each marker line and stamp it with this skill's
-`metadata.version` (`<!-- repo-guides template context v5 @5.6.1 -->`); `<version>` below is the
+`metadata.version` (`<!-- repo-guides template context v5 @5.6.2 -->`); `<version>` below is the
 same value. The stamp is the baseline `update` starts from.
 
 ## Root `CONTEXT.md`
