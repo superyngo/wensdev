@@ -11,6 +11,7 @@ Done rows beyond the 10 most recent move to [BACKLOG-done.md](BACKLOG-done.md).
 
 | Date | Document | Status |
 |---|---|---|
+| 2026-12-26 | [2026-12-26-skill-baselines.md](2026-12-26-skill-baselines.md) | Draft |
 
 ## Landed
 
