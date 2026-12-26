@@ -33,6 +33,8 @@ Ideas (static mock-ups, tokens in one file, aligned rows) are kept, and stay cre
    `@design/jsx`, which existing pages import.
 4. **History is not rewritten.** Old commits still contain the copied code. Removing it would need a force push and
    break `update`, which reads that history. The owner can still choose it later.
+   Confirmed by the owner on 2026-12-26, knowing that this repo is public: the author allows sharing and fair use
+   in a YouTube video (the owner's report; link not recorded).
 5. **Version 1.3.0.** `update` can carry the change (ADR 0009, MINOR). Markers: `build` v2, `jsx-runtime` v2.
 
 ## Behaviour
