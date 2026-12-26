@@ -490,6 +490,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### 2026-12-26
 
+- docs(note): first harvest of this repo's own experience: two lessons for `repo-guides`, on rewriting rules and on copied sources
 - docs(reference): the git history with the old `ui-design` code stays; the owner reports the author's public permission (T71)
 - docs(agents): each repo runs its own `repo-guides` update; a release edits only this repo (owner)
 - docs(backlog): open T72, a false "does not resolve" flag in `budget.py`

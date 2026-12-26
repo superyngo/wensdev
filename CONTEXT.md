@@ -17,6 +17,7 @@ Profile: dev
 | [`docs/plan/BACKLOG.md`](docs/plan/BACKLOG.md) | The one living tracker of open work; Done rows beyond the 10 most recent in [`BACKLOG-done.md`](docs/plan/BACKLOG-done.md) | No — live state | Never frozen while anything is open |
 | [`docs/debug/`](docs/debug/README.md) | Handoff notes from investigations, with repro scripts | No — historical | Frozen once resolved; only `Status:` changes |
 | [`docs/audit/`](docs/audit/README.md) | Point-in-time sweeps for bugs, dead code, inconsistency | No — historical | Frozen once findings are addressed; only `Status:` changes |
+| [`docs/note/`](docs/note/README.md) | Topic knowledge true beyond this repo; lessons for the skills, with their delivery state | Yes, for what it states | Living; corrected in place |
 | [`docs/memo/`](docs/memo/README.md) | The human's notes: ideas still forming, loose thinking, background | No — not evidence of behavior | Free-form; edited by people, by agents only on request |
 | [`service-inbox/`](service-inbox/README.md) | Pointers to other projects' experience that may change a skill, waiting for triage | No | Capture queue; gitignored except `README.md`; triaged at session start |
 | `docs/tmp/` | Scratch; `<agent>-scratch/` is gitignored | No | wensdev cuts no releases, so swept monthly (first session of the month): promoted, archived to `tmp/archive/YYYY-MM.tar.gz`, or trashed |
