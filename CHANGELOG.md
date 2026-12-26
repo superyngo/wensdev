@@ -510,6 +510,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### 2026-12-26
 
+- docs(backlog): open T69 (`budget.py` does not flag a reading order that asks for a whole changelog)
+- feat(repo-guides): 5.6.0, repos on one host find each other's facts through a host index (T68, ADR 0023); glossary gains **Context overhead** and **Host index**; `AGENTS.md` +1 line, about 28 tokens
 - docs(plan): T66 and T67 are done; wenmarks, tagy and sshi follow `repo-guides` 5.5.0
 - feat(repo-guides): 5.5.0, a repo records the version of each design skill it was checked against (T66)
 - docs(plan): draft the skill baselines plan (T66) and the sshi update (T67)

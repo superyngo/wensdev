@@ -4,7 +4,7 @@ description: "Per-repo guide = document layout plus the agent conduct paired wit
 argument-hint: "[init|audit|update|archive]"
 allowed-tools: Read, Grep, Glob, Bash, Write, Edit
 metadata:
-  version: "5.5.0"
+  version: "5.6.0"
   capabilities: "init audit update guide workflow"
 ---
 
@@ -74,6 +74,7 @@ the two applies. Where they are silent, or both can be followed, the guide appli
 | Start or record a `work` project, or move an incubating one to its work folder | `work.task-home`, `work.file-refs` | procedures §New project, §Graduate |
 | Move a nest `incubator/` project into its own repo | `docs.folder-set`, `docs.one-home` | procedures §Fledge |
 | Decide where a document, finding, or follow-up goes | `docs.route-finding`, `docs.one-home`, `docs.reference-current`, `docs.note`, `docs.backlog` | procedures §Route a finding |
+| Need a fact about the host or another system that this repo lacks | `docs.host-index`, `docs.workstation` | templates `host-index` |
 | Write a spec, plan, debug, or audit record | `docs.freeze`, `docs.status-line`, `docs.summary-line`, `docs.filename-lifecycle` | templates §Status line |
 | Decide whether something needs an ADR | `docs.adr-scope`, `docs.deviation-adr` | the profile's Decision scope |
 | Notice another repo, store, or system disagrees with this repo's record of it | `conduct.sync-on-touch`, `docs.one-home` | — |

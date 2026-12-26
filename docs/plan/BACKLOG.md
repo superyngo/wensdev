@@ -10,6 +10,7 @@ is the date the row was last checked against the tree — not when it was opened
 
 | ID | Opened | Verified | Pri | Finding | Evidence | Effort | Acceptance |
 |---|---|---|---|---|---|---|---|
+| T69 | 2026-12-26 | 2026-12-26 | P2 | `budget.py` prints no flag when a reading order asks for a whole changelog: confy starts at about 95,000 tokens, 62,700 of them `CHANGELOG.md`; tagy and confyg read theirs whole too | `skills/repo-guides/scripts/budget.py` `main` | S | The flag fires on such a repo and not on wensdev; the three reading orders name the three most recent days |
 
 ## Pending verification
 
@@ -36,6 +37,7 @@ is the date the row was last checked against the tree — not when it was opened
 
 | ID | Finding | Closed by |
 |---|---|---|
+| T68 | Repos on one host could not find each other's facts, and two kept workstation surveys that disagreed; the glossary had no term for tokens spent before the task | `repo-guides` 5.6.0, [ADR 0023](../adr/0023-host-index-outside-every-repo.md), **Context overhead** in the glossary |
 | T67 | sshi was behind `repo-guides`, and its two files disagreed on the version | sshi `e42d5e9` per plan [2026-12-26-skill-baselines.md](2026-12-26-skill-baselines.md); verified 2026-12-26: `--guide-repo` on sshi without a note, all 56 Done rows kept in order, a cold start reads about 7,200 tokens instead of 32,800 |
 | T66 | `repo-guides` gave a repo no place for the checked version of a design skill | `repo-guides` 5.5.0 (`89a9d96`), wenmarks `055723f`, tagy `ff4dc0d` per plan [2026-12-26-skill-baselines.md](2026-12-26-skill-baselines.md); verified 2026-12-26: `--guide-repo` accepts the four kinds of value and fails on three bad ones; new `dev`, `ops` and `work` repos get the table |
 | T65 | `git-workflow` does not check for parts of a change left out of a commit | `git-workflow` 1.3.2 per plan [2026-12-26-inbox-triage.md](2026-12-26-inbox-triage.md); verified 2026-12-26: `check_structure.py` OK, text only |
@@ -45,4 +47,3 @@ is the date the row was last checked against the tree — not when it was opened
 | T61 | The `publish-msstore` template takes `tag` but never compares it with the package, so a wrong `run_id` is published; it has no `dry_run`, which the skill asks for; the alias text mentions `uap11:Subsystem` but the example leaves it out | `publishing-platform-stores` 1.6.0, artifact `publish-msstore` v4, per plan [2026-12-25-msstore-publish-checks.md](2026-12-25-msstore-publish-checks.md); version check run 2026-12-25 on Windows 10 with a real package |
 | T60 | No skill says how to build an MSIX package from a Tauri app; the Microsoft Store reference starts from a finished `.msix` | `publishing-platform-stores` 1.5.0, artifact `pack-msix` v1, per plan [2026-12-25-msix-packaging-reference.md](2026-12-25-msix-packaging-reference.md); verified 2026-12-25 on Windows 10: packed, installed, started, updated, alias run |
 | T59 | `publishing-platform-stores` repeats its core pattern in §Common Mistakes, has no gate template, and pins actions by tag | `publishing-platform-stores` 1.4.0 and 1.4.1, artifact `publish-gate` v2 per plan [2026-12-25-slim-release-skills.md](2026-12-25-slim-release-skills.md); verified 2026-12-25: `check_structure.py` OK, `actionlint` on changed skeletons, independent comparison of old and new text; no real release or store run |
-| T58 | `create-release-workflow` loads audit, update and debug for every use; retagging has no commit ID, and the dry run is not described | `create-release-workflow` 1.5.0 and 1.5.1, artifact `release` v5 per plan [2026-12-25-slim-release-skills.md](2026-12-25-slim-release-skills.md); verified 2026-12-25: `check_structure.py` OK, `actionlint` on changed skeletons, independent comparison of old and new text; no real release or store run |

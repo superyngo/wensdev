@@ -31,6 +31,7 @@ that skill's own `docs/adr/` — see 0001.
 | [0020](0020-work-profile-is-task-centric.md) | The `work` profile is task-centric: one BACKLOG, project pages, incubate and graduate, no pointer files; supersedes 0018 decision 2 | Accepted (2026-12-11) |
 | [0021](0021-public-distribution-via-npx-skills.md) | Skills are distributed publicly through `npx skills add superyngo/wensdev`; `repo-docs` moves to `retired/repo-docs/` and is not distributed; amends 0014 decision 2 | Implemented (2026-12-15) |
 | [0022](0022-claude-plugin-marketplace.md) | The repo is a plugin marketplace (`.claude-plugin/marketplace.json`, one `wensdev` plugin) for Claude Code, omp and Codex; `plugin.json` carries no version; Claude `/wensdev:<skill>` names accepted; supersedes 0009's "`plugin.json` stays at `0.1.0`" | Implemented (2026-12-15) |
+| [0023](0023-host-index-outside-every-repo.md) | Repos on one host find each other's facts through a host index outside every repo, keyed by kind of fact; one line per repo names it; without it a repo works alone | Accepted (2026-12-26) |
 
 Partial supersessions: 0009 restates 0008 decision 4 (`v<N>` bump → semver MAJOR). 0012 supersedes
 spec 2026-12-09-repo-guides-skill decision 16 and replaces the deployment reason in 0009's Context. 0019 amends 0012 decision 3

@@ -1,7 +1,7 @@
 # Templates
 
 Copy these; the strings are exact. Keep each marker line and stamp it with this skill's
-`metadata.version` (`<!-- repo-guides template context v5 @5.5.0 -->`); `<version>` below is the
+`metadata.version` (`<!-- repo-guides template context v5 @5.6.0 -->`); `<version>` below is the
 same value. The stamp is the baseline `update` starts from.
 
 ## Root `CONTEXT.md`
@@ -92,6 +92,22 @@ variables. Re-survey a section when a tool it lists turns out wrong.
 | Browsers (bookmark stores) | | | | |
 | Sync folders | | | | Documents synced? |
 ```
+
+## Host index (`~/.config/repo-guides/index.md`)
+
+```markdown
+<!-- repo-guides template host-index v1 -->
+# Host index
+
+Which file on this host owns each kind of fact (`repo-guides` `docs.host-index`). A row names the
+owner itself, never another index. Outside every repo: back up before editing.
+
+| Need | Owner file |
+|---|---|
+| This host: tools and versions | <repo path>/docs/reference/workstation.md |
+```
+
+Paths may start with `~`. A row is added only for a fact a second repo needs.
 
 ## Project page (`work`: `docs/reference/projects/<id>.md`, or `projects/<id>/README.md` while incubating)
 
@@ -221,7 +237,7 @@ none
 ## Agent instruction file (`AGENTS.md`)
 
 ```markdown
-<!-- repo-guides template instructions v8 -->
+<!-- repo-guides template instructions v9 -->
 # AGENTS
 
 Start at [CONTEXT.md](CONTEXT.md). Guide: repo-guides <version>, Profile: ops.
@@ -246,6 +262,7 @@ User-level instructions win a contradiction with this file, except for `conduct.
 
 ## This repo
 
+- Host or cross-repo facts this repo lacks: `~/.config/repo-guides/index.md`, if it exists (`docs.host-index`).
 - <repo rule, one line, linking docs/reference/… or docs/adr/…>
 - Overrides: docs.language — <reason>
 ```

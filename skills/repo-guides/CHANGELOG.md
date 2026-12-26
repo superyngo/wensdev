@@ -1,5 +1,21 @@
 # Changelog — repo-guides
 
+## [5.6.0] - 2026-12-26
+
+MINOR: repos on one host find each other's facts through a host index; a new SHOULD, and one rule
+relaxed in place, so no compliant repo becomes non-compliant (wensdev T68, ADR 0023).
+
+- core/docs.md: `docs.host-index`, new. `docs.workstation` relaxed: a repo writes no survey of a host
+  whose survey the index places elsewhere.
+- procedures §Initialize, §Survey, §Update and skills.md look at the index before a survey.
+- scripts/skeleton.py writes the new instruction line. SKILL.md §Find the rule names the rule.
+- Context overhead: one line, about 28 tokens, in each repo's instruction file.
+
+### Artifacts
+
+- `instructions` v8 → v9: the host index line, first under `## This repo`.
+- `host-index` v1, new: a file per host, offered only to the `ops` or `nest` repo holding the survey.
+
 ## [5.5.0] - 2026-12-26
 
 MINOR: a repo records which version of a design skill it was last checked against; a new SHOULD, so no

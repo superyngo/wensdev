@@ -69,6 +69,13 @@ def conflict_line():
     return re.search(r"^User-level instructions win.*?applies\.$", block, re.M | re.S).group(0)
 
 
+def host_index_line():
+    """The instructions template's host-index line (`docs.host-index`), verbatim."""
+    text = (SKILL / "references/templates.md").read_text(encoding="utf-8")
+    block = text.split("repo-guides template instructions v")[1].split("## This repo")[1]
+    return re.search(r"^- .*`docs\.host-index`.*$", block, re.M).group(0)
+
+
 def profile_rules(profile):
     """{id: Rule column} for the MUST rows of the profile's Conduct table, in the template's form."""
     text = (SKILL / f"references/profiles/{profile}.md").read_text(encoding="utf-8")
@@ -213,7 +220,7 @@ def main(repo, profile, vcs="git"):
         f"Follow the conduct of that profile (`repo-guides` skill, references/profiles/{profile}.md).\n"
         f"{conflict_line()}\n\n"
         "## Pinned MUST rules\n\n" + "\n".join(pins) + "\n\n"
-        "## This repo\n\n"
+        f"## This repo\n\n{host_index_line()}\n"
         "- <repo rule, one line, linking docs/reference/… or docs/adr/…>\n")
     write_if_absent(repo / "AGENTS.md", agents, created, skipped)
     write_if_absent(repo / "CLAUDE.md", "@AGENTS.md\n", created, skipped)

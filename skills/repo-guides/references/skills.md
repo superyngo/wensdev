@@ -4,7 +4,7 @@ Read by procedures §Initialize Skills, at `init` only. Each row is offered
 to the owner when the repo's profile matches and the survey passes its `Requires`; an installed
 skill is recorded per `docs.skill-source`.
 
-`Requires` tokens, checked against `docs/reference/workstation.md`: `os:windows`, `os:macos`,
+`Requires` tokens, checked against the host's survey (`docs.workstation`): `os:windows`, `os:macos`,
 `git`, `python`, `python:<pkg>`, `uv`, `node`, `bun`, `deno`, `rg`, `fd`, `jq`, `libreoffice`,
 `office-com`, `outlook-classic`, `osascript`. A runtime token may carry a floor, e.g.
 `python>=3.11`, `node>=18`. Space means all of; `|` means either side. `python:<pkg>` and

@@ -10,6 +10,7 @@ The share of what an agent reads, loads, or finds in a search that the task at h
 is finite and every byte of noise displaces signal, so a change that adds text must earn it, and
 history moves out of what is read at start rather than piling up there. Raise SNR by moving, never
 by deleting (`conduct.no-destroy`). Measured, for an adopting repo, by its **Context budget**.
+Read beside **Context overhead**: SNR judges relevance, overhead counts the amount.
 _Avoid_: Token efficiency, brevity (SNR is about relevance, not length)
 
 **Skill**:
@@ -261,6 +262,20 @@ What a cold start in an adopting repo reads: `CONTEXT.md`, the instruction file,
 files its reading order names, in bytes and ~tokens (bytes / 4). Reported by
 `skills/repo-guides/scripts/budget.py`; the measure of **Signal-to-noise ratio (SNR)** at start.
 _Avoid_: Token count, context size
+
+**Context overhead**:
+The tokens a session spends before the task's own content, whatever the task is. Two parts: the
+**resident** part the tool loads by itself and sends with every request (instruction files, skill
+**Description**s, tool schemas), and the cold-start reading, measured by **Context budget** (which
+also counts the repo's instruction file). The companion measure to **Signal-to-noise ratio (SNR)**,
+never a goal alone: lowering it by dropping a safety rule is a loss. A change to resident text
+states its difference in tokens in the changelog.
+_Avoid_: Context tax, base token load, attention budget (the model's limit, not what is spent)
+
+**Host index** (repo-guides):
+`~/.config/repo-guides/index.md`: one file per host, outside every repo, mapping a kind of fact to
+the file that owns it (`docs.host-index`). Read only when a task needs a fact its repo lacks.
+_Avoid_: Peer list, repo registry (it lists facts, not repos)
 
 **Summary line** (repo-guides):
 The `Summary:` line right after `Status:` in a **Working record**: one sentence, the goal while

@@ -7,9 +7,9 @@ Each is done when every box is ticked.
 In the first commits, before the first feature or operation is recorded, in four phases:
 Survey → Skeleton → Skills → Backup.
 
-**Survey** ([§Survey](#survey)). Its result sets `VCS:` (`docs.vcs`) and whether `skeleton.py`
-can run. It is held until the skeleton exists, then written to `docs/reference/workstation.md`
-(`docs.workstation`).
+**Survey** ([§Survey](#survey)), or the host's existing one when the host index names it. Its result sets `VCS:` (`docs.vcs`) and whether `skeleton.py`
+can run. A new survey is held until the skeleton exists, then written to
+`docs/reference/workstation.md` (`docs.workstation`).
 
 **Skeleton.** `dev`, `ops`, and `work`:
 `uv run --no-python-downloads <skill dir>/scripts/skeleton.py <repo> --profile dev|ops|work --vcs git|none`
@@ -50,7 +50,7 @@ network calls, and installs on a second approval (`work.approved-software`).
 
 - [ ] `CONTEXT.md` has `Guide: repo-guides <version>`, one `Profile:`, and `VCS:`; every folder
       row resolves.
-- [ ] `docs/reference/workstation.md` has a section for this host.
+- [ ] `docs/reference/workstation.md` has a section for this host, or the host index names its owner.
 - [ ] Every installed skill is under `## Skills` `### Installed skills`.
 - [ ] With no remote, a `Backup:` line (destination or `none — <reason>`) is present.
 - [ ] Every template marker carries `@<version>`.
@@ -71,16 +71,22 @@ agent runs the commands in [survey.md](survey.md) one by one for the host's OS; 
 optional. It records only what a decision uses: each item maps to a `Requires` token in
 [skills.md](skills.md) or to a script's need.
 
+First read the host index (`docs.host-index`). When it names a survey of this host in another repo,
+use that one and write none here; a tool it has wrong is a line proposed to that repo
+(`conduct.sync-on-touch`). An `ops` or `nest` repo that holds the survey offers to add its row, from
+the `host-index` template: the index is outside git, so it waits for approval, and an existing one is
+backed up first (`conduct.backup-outside-git`).
+
 Never in the survey: `Win32_Product` (it triggers MSI repair), `-ExecutionPolicy Bypass`,
 `-EncodedCommand`, WSH scripts, network calls, installs (uv can fetch Python without admin; that
 is an install, gated by `conduct.approve-change` and, in `work`, `work.approved-software`), starting Office apps, reading file or mail
 content. Browser profile display names and sync-folder names can carry a person's or company's
 name; they are recorded as directory ids and environment-variable paths.
 
-- [ ] One dated section for this host in `docs/reference/workstation.md`, from the `workstation`
+- [ ] Unless the host index names another owner: one dated section for this host in `docs/reference/workstation.md`, from the `workstation`
       template; paths written with environment variables.
 - [ ] Each missing shell tool names its fallback; nothing was installed.
-- [ ] `docs/reference/README.md` lists `workstation.md`.
+- [ ] `docs/reference/README.md` lists `workstation.md` where the repo has one.
 
 ## Fledge
 
@@ -171,7 +177,7 @@ without the owner's yes.
 5. **Close.** Restamp every reviewed marker `v<N> @<version>`. Set `Guide: repo-guides <version>`.
    Offer any template added since the baseline (a new `### Artifacts` entry), not ones the owner
    left out at `init`; offer [§Survey](#survey) when this host has no section in
-   `workstation.md`, and a `VCS:` line, a `Backup:` line (no remote), and the `## Skills`
+   `workstation.md` and the host index names no owner, and a `VCS:` line, a `Backup:` line (no remote), and the `## Skills`
    split when missing. Offer `### Development skills` only with a row to put in it
    (`docs.skill-baseline`). Commit once with explicit paths, listing skipped hunks in the body; with
    `VCS: none`, the changelog entry lists them, and the task snapshot is the undo.
