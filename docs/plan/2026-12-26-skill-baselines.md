@@ -1,7 +1,7 @@
 # Plan: a repo records which version of a design skill it was checked against (T66, T67)
 
-Status: In progress
-Summary: `repo-guides` 5.5.0 gives design and guidance skills a table with versions in `CONTEXT.md`; wenmarks, tagy and sshi follow it.
+Status: Shipped (2026-12-26)
+Summary: `repo-guides` 5.5.0 records the checked version of each design skill in `CONTEXT.md`; wenmarks and tagy have the table, and sshi is updated and starts at about 7,200 tokens instead of 32,800.
 
 Owner's decisions, 2026-12-26: the table is in `CONTEXT.md`, not a file of its own; `wens-dev-principles` is listed only in a
 repo whose design was decided by it; sshi is updated in the same plan.
@@ -77,6 +77,6 @@ Today a cold start reads about 32,800 tokens, 22,400 of them the changelog.
 
 ## Tasks
 
-- [ ] **T66** `repo-guides` 5.5.0 and the check, one commit in wensdev; then one commit each in wenmarks and tagy.
-- [ ] **T67** sshi, one commit.
-- [ ] Push wensdev, wenmarks and sshi, if the owner agrees. tagy has unpushed commits of another session, so its push is left to that session.
+- [x] **T66** `repo-guides` 5.5.0 and the check, one commit in wensdev; then one commit each in wenmarks and tagy.
+- [x] **T67** sshi, one commit.
+- [x] Push wensdev, wenmarks and sshi (approved by the owner 2026-12-26). tagy has unpushed commits of another session, so its push is left to that session.

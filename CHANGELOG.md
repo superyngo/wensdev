@@ -510,6 +510,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### 2026-12-26
 
+- docs(plan): T66 and T67 are done; wenmarks, tagy and sshi follow `repo-guides` 5.5.0
 - feat(repo-guides): 5.5.0, a repo records the version of each design skill it was checked against (T66)
 - docs(plan): draft the skill baselines plan (T66) and the sshi update (T67)
 - docs(backlog): open T66 (repos record the version of the design skills they follow)
