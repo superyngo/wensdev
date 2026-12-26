@@ -172,13 +172,30 @@ without the owner's yes.
    Offer any template added since the baseline (a new `### Artifacts` entry), not ones the owner
    left out at `init`; offer [§Survey](#survey) when this host has no section in
    `workstation.md`, and a `VCS:` line, a `Backup:` line (no remote), and the `## Skills`
-   split when missing. Commit once with explicit paths, listing skipped hunks in the body; with
+   split when missing. Offer `### Development skills` only with a row to put in it
+   (`docs.skill-baseline`). Commit once with explicit paths, listing skipped hunks in the body; with
    `VCS: none`, the changelog entry lists them, and the task snapshot is the undo.
 
 - [ ] `Guide:` equals this skill's `metadata.version`; every marker outside a landed record
       carries `@` that version.
 - [ ] Every MUST conduct rule of core and the profile is pinned.
 - [ ] Skipped hunks are named in the commit body (with `VCS: none`, in the changelog entry).
+
+## Check a newer skill version
+
+For a row of `CONTEXT.md` `### Development skills` (`docs.skill-baseline`). Compare when the skill is
+loaded for work in the covered area, and in the documentation audit; a PATCH difference is ignored.
+When behind, tell the owner; the check is work of its own.
+
+1. Read the skill's changelog entries newer than `Checked against`. For `unknown`, read the skill's
+   current rules for the covered area instead.
+2. Check what `Covers here` names against them.
+3. Open a backlog row for each gap; fixing it is a separate task.
+4. Set `Checked against` and `Date` in the same commit. A spec or plan keeps the version it was
+   written under (`docs.freeze`).
+
+- [ ] Every entry since the old version was checked or does not touch the covered area.
+- [ ] Each gap has a backlog row; the number moved only after the check.
 
 ## Route a finding
 
@@ -270,7 +287,9 @@ fixed silently: every path in a project page's `## Files` still exists where thi
 it, and a linked repo's `CONTEXT.md` still has `Guide:`. Land it as
 `docs/audit/YYYY-MM-DD-documentation-audit.md` and schedule the defects. Version: the `Guide:`
 line and template markers against this skill's `metadata.version`; anything behind is a defect
-whose fix is [§Update](#update). Budget: run `uv run --no-python-downloads
+whose fix is [§Update](#update). Skills: list each `### Development skills` row a MAJOR or MINOR
+behind the installed skill, and each `unknown`, as a note, not a defect
+([§Check a newer skill version](#check-a-newer-skill-version)). Budget: run `uv run --no-python-downloads
 <skill>/scripts/budget.py <repo>` and put its cold-start total in the record; each flag it prints
 is a defect (`docs.backlog-archive`, `docs.changelog-window`, an unresolved reading-order link).
 

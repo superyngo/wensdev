@@ -266,12 +266,21 @@ def check_guide_repo(repo, rules, fails, skill):
     if skills:  # flat table (pre-4.2.0) counts as repo skills
         part = "repo"
         for line in skills.group(1).splitlines():
-            head = re.match(r"^### (Repo|Installed) skills\s*$", line)
+            head = re.match(r"^### (Repo|Development|Installed) skills\s*$", line)
             if head:
-                part = head.group(1).lower()
+                part, col = head.group(1).lower(), None
                 continue
             if not line.startswith("|"):
                 continue
+            if part == "development":
+                cells = [c.strip().strip("`") for c in line.strip().strip("|").split("|")]
+                if "Checked against" in cells:
+                    col = cells.index("Checked against")
+                elif col is not None and not set(line) <= set("|-: "):
+                    have = cells[col] if col < len(cells) else ""
+                    if not re.fullmatch(r"\d+\.\d+\.\d+|[0-9a-f]{7,40}|markers|unknown", have):
+                        fails.append(f"{repo}: {cells[0]}: Checked against is {have!r}, not a version, a commit, "
+                                     "markers or unknown (docs.skill-baseline)")
             for target in re.findall(r"\]\(([^)\s]+)\)", line):
                 m = re.fullmatch(r"\.agents/skills/([^/]+)/SKILL\.md", target)
                 if not m or not (repo / target).is_file():

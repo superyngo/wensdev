@@ -1,6 +1,6 @@
 # Plan: a repo records which version of a design skill it was checked against (T66, T67)
 
-Status: Draft, waits for approval
+Status: In progress
 Summary: `repo-guides` 5.5.0 gives design and guidance skills a table with versions in `CONTEXT.md`; wenmarks, tagy and sshi follow it.
 
 Owner's decisions, 2026-12-26: the table is in `CONTEXT.md`, not a file of its own; `wens-dev-principles` is listed only in a

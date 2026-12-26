@@ -1,5 +1,19 @@
 # Changelog — repo-guides
 
+## [5.5.0] - 2026-12-26
+
+MINOR: a repo records which version of a design skill it was last checked against; a new SHOULD, so no
+compliant repo becomes non-compliant (wensdev T66).
+
+- core/docs.md: `docs.skill-baseline` — the `### Development skills` table in `CONTEXT.md`.
+- procedures: §Check a newer skill version; §Documentation audit lists rows that are behind as notes;
+  §Update offers the table only with a row to put in it.
+- scripts/skeleton.py writes the empty table. SKILL.md §Find the rule names the rule.
+
+### Artifacts
+
+- `context` v4 → v5: `### Development skills` between Repo skills and Installed skills.
+
 ## [5.4.0] - 2026-12-25
 
 MINOR: lessons for a shared skill get a home, and one rule is relaxed in place; no compliant repo becomes

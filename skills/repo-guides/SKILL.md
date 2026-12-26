@@ -4,7 +4,7 @@ description: "Per-repo guide = document layout plus the agent conduct paired wit
 argument-hint: "[init|audit|update|archive]"
 allowed-tools: Read, Grep, Glob, Bash, Write, Edit
 metadata:
-  version: "5.4.0"
+  version: "5.5.0"
   capabilities: "init audit update guide workflow"
 ---
 
@@ -69,6 +69,7 @@ the two applies. Where they are silent, or both can be followed, the guide appli
 |---|---|---|
 | Set up a new repo, or move one from `repo-docs` | `docs.entry`, `docs.folder-set`, `docs.profile`, `docs.vcs`, `docs.workstation` | [procedures.md](references/procedures.md) §Initialize, [migrations/](references/migrations/from-repo-docs.md) |
 | Install an outside skill, or keep a repo with no remote | `docs.skill-source`, `docs.backup-destination`, the profile's remote rule | [skills.md](references/skills.md), procedures §Initialize |
+| Design by a shared skill, or meet a newer version of one | `docs.skill-baseline` | procedures §Check a newer skill version |
 | Write `CONTEXT.md` or the agent instruction file | `docs.entry`, `docs.instruction-index`, `docs.instruction-file`, `docs.authorization-list` | [templates.md](references/templates.md) |
 | Start or record a `work` project, or move an incubating one to its work folder | `work.task-home`, `work.file-refs` | procedures §New project, §Graduate |
 | Move a nest `incubator/` project into its own repo | `docs.folder-set`, `docs.one-home` | procedures §Fledge |
@@ -102,7 +103,7 @@ One registry: [references/profiles/README.md](references/profiles/README.md) (`d
   and the changelog's `### Artifacts` says what `update` carries.
 - `scripts/check_structure.py` in the skill's repo checks IDs, `Leaves:`, `Tightens:`, the
   Retired table, and profile sections. `--guide-repo <path>` checks a target repo's `Guide:`
-  line, markers, `Overrides:`, and pinned IDs.
+  line, markers, `Overrides:`, pinned IDs, and `Checked against` values.
 - `scripts/budget.py <repo>` (stdlib, read-only) reports what the target repo's reading order
   costs at a cold start, file by file, and flags what the archive rules would move.
 

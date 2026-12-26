@@ -191,6 +191,8 @@ def main(repo, profile, vcs="git"):
         "Read the matching skill's `SKILL.md` when what the owner says matches a row.\n\n"
         "### Repo skills\n\n"
         "| Skill | Owner says (examples) | Runs on its own when |\n|---|---|---|\n\n"
+        "### Development skills\n\n"
+        "| Skill | Checked against | Date | Covers here |\n|---|---|---|---|\n\n"
         "### Installed skills\n\n"
         "| Skill | Source (repo, path, pinned ref) | Installed | License | Requires |\n|---|---|---|---|---|\n\n"
         "## Reading order\n\n"

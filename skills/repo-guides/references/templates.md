@@ -1,13 +1,13 @@
 # Templates
 
 Copy these; the strings are exact. Keep each marker line and stamp it with this skill's
-`metadata.version` (`<!-- repo-guides template context v4 @5.1.0 -->`); `<version>` below is the
+`metadata.version` (`<!-- repo-guides template context v5 @5.5.0 -->`); `<version>` below is the
 same value. The stamp is the baseline `update` starts from.
 
 ## Root `CONTEXT.md`
 
 ```markdown
-<!-- repo-guides template context v4 -->
+<!-- repo-guides template context v5 -->
 # CONTEXT
 
 Entry point for all documentation. Root files (`README.md`, `CHANGELOG.md`, `LICENSE`) stay at
@@ -40,6 +40,11 @@ Read the matching skill's `SKILL.md` when what the owner says matches a row.
 | Skill | Owner says (examples) | Runs on its own when |
 |---|---|---|
 
+### Development skills
+
+| Skill | Checked against | Date | Covers here |
+|---|---|---|---|
+
 ### Installed skills
 
 | Skill | Source (repo, path, pinned ref) | Installed | License | Requires |
@@ -57,7 +62,8 @@ Read the matching skill's `SKILL.md` when what the owner says matches a row.
 Under a profile that maps the layout, replace the working-record rows with the profile's
 Layout rows. `VCS:` comes from the survey (`docs.vcs`). Drop the `Backup:` line when the repo has
 a remote (`docs.backup-destination`); `skeleton.py` leaves it to §Initialize Backup. A skill row links `.agents/skills/<name>/SKILL.md`
-(`docs.repo-skills`, `docs.skill-source`).
+(`docs.repo-skills`, `docs.skill-source`). A Development skills row names a skill the agent already has and
+may link longer guidance in `docs/reference/` (`docs.skill-baseline`).
 
 ## Workstation (`docs/reference/workstation.md`)
 
