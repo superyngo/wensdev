@@ -7,6 +7,8 @@ investigation — lives in `../spec/`, `../plan/`, `../debug/`, or `../audit/`, 
 - **[skill-anatomy.md](skill-anatomy.md)** — the required shape of a skill in this repo.
 - **[skill-notes.md](skill-notes.md)** — standing content decisions per skill; read a skill's
   section before editing it.
+- **[sources.md](sources.md)** — outside sources the skills were adapted from, consulted, or
+  processed with.
 - **[instruction-file-loading.md](instruction-file-loading.md)** — which `AGENTS.md`, `CLAUDE.md`,
   and project skills each agent tool loads, as tested per version.
 - **[changelog/](changelog/README.md)** — root `CHANGELOG.md` days older than 90 days, by year.

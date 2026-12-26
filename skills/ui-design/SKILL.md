@@ -3,7 +3,7 @@ name: ui-design
 description: Use when designing new UI or changing the look of existing UI before writing app code for it, when working in a static design system (design/system, design/pages, TSX + Tailwind mock-ups), when adding design tokens or components, or when handing an approved design to app code (GPUI, React, native). Also when setting up such a design system in a new repo.
 allowed-tools: Read, Grep, Glob, Edit, Write, Bash
 metadata:
-  version: "1.2.0"
+  version: "1.2.1"
   capabilities: "init update workflow guide"
 ---
 
@@ -11,7 +11,9 @@ metadata:
 
 A shared visual language between the human and the agent: UI is designed as static TSX +
 Tailwind mock-ups, reviewed as rendered pages, and only then implemented in app code. Adapted
-from OpenCut's `ui-design` skill and tightened where that repo's rules went unenforced.
+from the `ui-design` skill and design system of
+[`waterblower/opencut`](https://github.com/waterblower/opencut), scaffold code included, and
+tightened where that repo's rules went unenforced.
 
 Paths below assume the default layout (`design/system/` source, `design/pages/` build output);
 a repo may relocate them — read its `CONTEXT.md` first.

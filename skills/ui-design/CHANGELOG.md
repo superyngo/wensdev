@@ -1,5 +1,10 @@
 # Changelog — ui-design
 
+## [1.2.1] - 2026-12-26
+
+- The credit names the source repo, `waterblower/opencut`, and says the scaffold code is adapted from it too.
+  No artifact change.
+
 ## [1.2.0] - 2026-12-25
 
 - tokens-and-css.md: a colour used as text and as a fill is two tokens, and the contrast of every used pair is

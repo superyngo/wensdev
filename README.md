@@ -76,6 +76,11 @@ its files stay read-only to resolve old `repo-docs <n>` citations
 Migrated from `wenskills` on 2026-09-02, then consolidated from 8 skills to 6 on 2026-09-09
 (see [`docs/audit/2026-09-09-skills-consolidation.md`](docs/audit/2026-09-09-skills-consolidation.md)).
 
+## Sources
+
+The outside skills, code and articles these skills draw on are listed in
+[`docs/reference/sources.md`](docs/reference/sources.md).
+
 ## License
 
 MIT — see [`LICENSE`](LICENSE).

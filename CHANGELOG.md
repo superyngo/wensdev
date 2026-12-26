@@ -510,6 +510,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### 2026-12-26
 
+- docs(reference): add `sources.md`, an index of the outside sources behind the skills; `ui-design` 1.2.1 credits `waterblower/opencut` (T70); open T71 (that repo has no license)
 - docs(backlog): open T69 (`budget.py` does not flag a reading order that asks for a whole changelog)
 - feat(repo-guides): 5.6.0, repos on one host find each other's facts through a host index (T68, ADR 0023); glossary gains **Context overhead** and **Host index**; `AGENTS.md` +1 line, about 28 tokens
 - docs(plan): T66 and T67 are done; wenmarks, tagy and sshi follow `repo-guides` 5.5.0

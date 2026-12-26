@@ -51,6 +51,8 @@ The body is a router. It states when the skill applies, then dispatches to refer
   [`../audit/2026-09-09-skills-consolidation.md`](../audit/2026-09-09-skills-consolidation.md).
 - One owner per topic. If two skills would both explain a thing, one owns it and the other
   links.
+- A commit that adopts an outside source adds its row to [sources.md](sources.md). Adapted text or
+  code is also credited inside the skill, which travels without this repo's docs.
 - Every skill that presupposes or hands off to another names it, so no skill is reachable only
   by the agent guessing it exists.
 
