@@ -513,3 +513,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - fix(create-release-workflow): 1.5.3 — the audit no longer passes a manual publish that builds another commit than its tag (T64)
 - feat(rust-crossplatform-app): 1.3.0 — `windows.md`: driving PowerShell and `cmd` from another program; the Windows section moved there (T63)
 - feat(wens-dev-principles): 2.6.0 — six rules: unsaved state against the disk, copy times, where backups go, a database shared by processes, output checked first, tests kept off real files (T62)
+
+### 2026-12-27
+
+- feat(repo-guides): 5.8.0, a nest links the repos its owner uses often in `repos/` and never holds them (T74, ADR 0024)

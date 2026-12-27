@@ -243,7 +243,8 @@ the **Project page** (procedures §Graduate). Unlike nest fledging, repo-guides 
 _Avoid_: Fledge (nest only), promote
 
 **Linked repo** (repo-guides):
-A location on a **Project page** that is itself a guide repo; its progress stays in that repo.
+A repo a **Base** points to without holding it: in `work`, a `## Files` location on a **Project page**
+that is itself a guide repo; in `nest`, a symlink `repos/<name>`. Its progress stays in that repo.
 _Avoid_: Sub-repo
 
 **Done archive** (repo-guides):

@@ -13,6 +13,7 @@ written, never rewritten. Current behavior lives in [`../reference/`](../referen
 
 | Date | Document | Status |
 |---|---|---|
+| 2026-12-27 | [repo-guides nest: reach managed repos through a `repos/` folder](2026-12-27-nest-repo-links.md) | Shipped (2026-12-27) |
 | 2026-12-18 | [Tag names: one vocabulary, dimensions as parallel prompts](2026-12-18-tagname-concept.md) | Shipped (2026-12-18) |
 | 2026-12-16 | [Tag pool: resources classified only by path tags, with tree and flat views](2026-12-16-tag-pool-concept.md) | Shipped (2026-12-16) |
 | 2026-12-11 | [repo-guides 5.0.0: task-centric work profile](2026-12-11-repo-guides-work-task-centric.md) | Shipped (2026-12-11) |

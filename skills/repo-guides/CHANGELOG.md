@@ -1,5 +1,18 @@
 # Changelog — repo-guides
 
+## [5.8.0] - 2026-12-27
+
+MINOR: an optional folder and one SHOULD rule for `nest`, so no compliant repo becomes non-compliant; no template
+changes (wensdev ADR 0024, T74).
+
+- A nest may keep `repos/`: relative links to the repos the owner reaches often, never a real repo. The owner changes
+  the set at any time; other repos keep an index row with their path, or none.
+- `nest.linked-repo`: a change made through a link follows the linked repo's own rules and is recorded and committed there.
+- procedures §Link a repo: link an existing or a new repo, unlink, replace the link of a repo that moved. §Fledge may
+  end with a link.
+- The weekly index-area check also asks that each link resolves and has a row.
+- An existing nest may adopt `repos/` at its next `update`; the owner names what to link.
+
 ## [5.7.1] - 2026-12-26
 
 PATCH: closes a gap in a rule added in 5.7.0; no template changes (wensdev T73).

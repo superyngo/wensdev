@@ -105,11 +105,33 @@ A nest `incubator/<name>/` becomes its own repo once the owner approves (profile
    `VCS: none`, the first changelog entry names it.
 5. **Nest side.** Add a row to the matching index area linking the new repo (`docs.one-home`),
    then move `incubator/<name>/` to the OS trash (`conduct.no-destroy`) in one commit (with
-   `VCS: none`, one changelog entry).
+   `VCS: none`, one changelog entry). When the owner wants the new repo within reach, link it in the
+   same commit ([§Link a repo](#link-a-repo)).
 
 - [ ] The new repo passes §Initialize's checklist.
 - [ ] Every file of `incubator/<name>/` has a home in the new repo or was dropped by the owner.
 - [ ] The nest index area links the new repo; no fact is left in both places.
+
+## Link a repo
+
+`nest` only. Each case waits for the owner's word (`nest.owner-decides`). Before the first link, ask
+which folder new repos are created in and write it in `repos/README.md`.
+
+- **An existing repo.** From the base's root, `ln -s <path> repos/<name>`, the name being the repo's
+  own and the path relative to `repos/`, not to the root: a repo beside the base is `../../<name>`.
+  Check that `repos/<name>/` lists the intended repo. Add its index-area row, or replace the path in
+  the row it has with the link.
+- **A new repo.** Create it in the folder `repos/README.md` names, never in `repos/`, run §Initialize
+  there, then link it. An idea not ready to be a repo starts in `incubator/`.
+- **Unlink.** Move the link itself to the OS trash, named without a trailing slash; the repo is not
+  touched. The row takes the path back, or goes if the owner drops it.
+- **A repo that moved.** Unlink the old one as above, then link the new path; the row needs no change.
+  Never run `ln` over an existing link: it would write the new link inside the linked repo.
+
+- [ ] Every entry in `repos/` but `README.md` is a link that resolves.
+- [ ] Each has an index-area row, and no row repeats its path.
+- [ ] The link and any row change are in one commit (with `VCS: none`, one changelog entry); linking
+      wrote nothing in the linked repo.
 
 ## New project
 
