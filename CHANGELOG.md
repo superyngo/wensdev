@@ -516,4 +516,5 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### 2026-12-27
 
+- feat(repo-guides): `nest.linked-repo` also covers changes made by a repo's own path, still 5.8.0, not yet pushed (T74)
 - feat(repo-guides): 5.8.0, a nest links the repos its owner uses often in `repos/` and never holds them (T74, ADR 0024)

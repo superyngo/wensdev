@@ -92,8 +92,8 @@ The review in step 5 found no rule lost and agreed on MINOR. Its wording fixes c
 - A linked repo may lack an instruction file or git, and its rules never relax a core MUST.
 - A moved repo is unlinked first: `ln` over a live link writes inside the linked repo.
 
-Not taken, since it widens the approved rule: `nest.linked-repo` covering changes made by the repo's
-real path as well.
+It also proposed that `nest.linked-repo` cover changes made by the repo's own path, since the risk is
+the same. That widened the approved rule; the owner agreed the same day, before 5.8.0 was pushed.
 
 ## Not in this plan
 

@@ -7,7 +7,8 @@ changes (wensdev ADR 0024, T74).
 
 - A nest may keep `repos/`: relative links to the repos the owner reaches often, never a real repo. The owner changes
   the set at any time; other repos keep an index row with their path, or none.
-- `nest.linked-repo`: a change made through a link follows the linked repo's own rules and is recorded and committed there.
+- `nest.linked-repo`: a change made from the nest in another repo, through a link or by its path, follows that repo's own
+  rules and is recorded and committed there.
 - procedures §Link a repo: link an existing or a new repo, unlink, replace the link of a repo that moved. §Fledge may
   end with a link.
 - The weekly index-area check also asks that each link resolves and has a row.

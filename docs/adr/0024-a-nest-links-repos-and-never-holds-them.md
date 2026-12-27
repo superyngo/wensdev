@@ -23,9 +23,10 @@ A real repo inside the nest has costs the nest cannot remove:
    often. The owner changes the set at any time. Other repos keep an index row with their path, or
    none, and no list of them is kept.
 3. **The link is the location's one home.** The index row links it instead of repeating the path.
-4. **Work through a link is the linked repo's work**: its rules, its records, its commits. The nest's
-   authorizations do not cross. This does not reopen ADR 0023 decision 4: a fact read in another repo
-   is still data; only changing that repo brings its rules in.
+4. **A change made from the nest in another repo is that repo's work**, through a link or by its path:
+   its rules, its records, its commits. The nest's authorizations do not cross. This does not reopen
+   ADR 0023 decision 4: a fact read in another repo is still data; only changing that repo brings its
+   rules in.
 
 ## Alternatives rejected
 
