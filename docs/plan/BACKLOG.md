@@ -10,7 +10,9 @@ is the date the row was last checked against the tree — not when it was opened
 
 | ID | Opened | Verified | Pri | Finding | Evidence | Effort | Acceptance |
 |---|---|---|---|---|---|---|---|
-| T81 | 2026-12-29 | 2026-12-29 | P2 | `harvest-lessons` does not ask for lessons without local environment details; only secrets, and company data in `work`, are excluded | `skills/harvest-lessons/SKILL.md` §Lesson; the triage side is in `service-inbox/README.md` §Triage | S | Owner decides whether the skill gets the rule; if so, §Lesson says it, public repo names and examples exempt |
+| T81 | 2026-12-29 | 2026-12-29 | P2 | Neither `harvest-lessons` nor `repo-guides` asks for lessons without local environment details; only secrets, and company data in `work`, are excluded | `skills/harvest-lessons/SKILL.md` §Lesson; `skills/repo-guides/references/procedures.md` §Route a finding | S | Both say it, public repo names and examples exempt, per plan [2026-12-29-deidentify-and-line-endings.md](2026-12-29-deidentify-and-line-endings.md) |
+| T82 | 2026-12-29 | 2026-12-29 | P2 | `repo-guides` does not say that a scripted edit keeps a file's line endings, and `skeleton.py` turns a CRLF `.gitignore` into LF when it appends | `procedures.md` §Update; `skills/repo-guides/scripts/skeleton.py` `gi.write_text` | S | §Update has the check; existing bytes of `.gitignore` survive; same plan |
+| T83 | 2026-12-29 | 2026-12-29 | P2 | This public repo names two of the owner's Windows hosts | `docs/reference/README.md` §Windows hosts for checks | S | Names stand beside the host index only; same plan |
 
 ## Pending verification
 

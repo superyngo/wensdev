@@ -534,3 +534,4 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - feat(taganize-design)!: 3.0.0, one view where the tree and the keywords filter one list together, in place of two views; saved queries keep every filter; interface code never cuts a path at `/` (T79)
 - feat(repo-guides): 5.11.0, where a message for later agents goes when git cannot hold it: the repo's own `service-inbox/`, or a file beside the host index (T80)
 - docs: inbox triage keeps local environment details of a lesson out of tracked files; public repo names and examples may stay (owner); T81 opened, whether `harvest-lessons` gets the rule
+- docs: draft plan for lessons without local details, kept line endings, and host names out of this repo (T81, T82, T83)
