@@ -10,6 +10,8 @@ is the date the row was last checked against the tree — not when it was opened
 
 | ID | Opened | Verified | Pri | Finding | Evidence | Effort | Acceptance |
 |---|---|---|---|---|---|---|---|
+| T79 | 2026-12-29 | 2026-12-29 | P2 | `taganize-design` requires two views, saves only the query text, and its `path.escape` probe misses interface code that cuts a path at `/` | wenmarks `docs/note/tag-organizer-ux.md` lessons 22–24; `view.primary`, `view.saved-query`, `path.escape` | M | 2.4.0 per [plan](2026-12-29-inbox-triage-2.md), awaiting approval |
+| T80 | 2026-12-29 | 2026-12-29 | P3 | `repo-guides` has no home for a message to later agents that git cannot hold | wenmarks `docs/note/messages-outside-git.md` lesson 1; procedures §Route a finding | S | 5.11.0 per [plan](2026-12-29-inbox-triage-2.md), awaiting approval |
 
 ## Pending verification
 
