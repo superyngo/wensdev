@@ -5,6 +5,7 @@ recent (repo-guides `docs.backlog-archive`). Living tracker; no reading order li
 
 | ID | Finding | Closed by |
 |---|---|---|
+| T69 | `budget.py` printed no flag when a reading order asks for a whole changelog, and counted recent days in `[Unreleased]` only | `repo-guides` 5.6.1; reading orders of confy, confyg, wenget, agm, wedi, bento and wappman name the three most recent days (tagy did so itself, `29b21e3`); verified 2026-12-26: the flag fires on the seven before the change and on none after, not on wensdev; the day count checked on a changelog with recent days under released sections |
 | T70 | No single index of the outside sources behind the skills, and `ui-design` credited "OpenCut" without naming the repo | [sources.md](../reference/sources.md), `ui-design` 1.2.1; verified 2026-12-26: `check_structure.py` OK, every source link opened, one (HyC Wiki) is a 404 and marked so |
 | T68 | Repos on one host could not find each other's facts, and two kept workstation surveys that disagreed; the glossary had no term for tokens spent before the task | `repo-guides` 5.6.0, [ADR 0023](../adr/0023-host-index-outside-every-repo.md), **Context overhead** in the glossary |
 | T67 | sshi was behind `repo-guides`, and its two files disagreed on the version | sshi `e42d5e9` per plan [2026-12-26-skill-baselines.md](2026-12-26-skill-baselines.md); verified 2026-12-26: `--guide-repo` on sshi without a note, all 56 Done rows kept in order, a cold start reads about 7,200 tokens instead of 32,800 |

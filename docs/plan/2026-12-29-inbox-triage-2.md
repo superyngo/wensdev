@@ -1,5 +1,5 @@
 # Plan: inbox triage of 4 lessons (T79–T80)
-Status: In progress
+Status: Shipped (2026-12-29)
 Summary: `taganize-design` 3.0.0 requires one view with stacked filters; `repo-guides` 5.11.0 says where a message git cannot hold goes.
 
 Source: two inbox lines from one public project, wenmarks: `docs/note/tag-organizer-ux.md` lessons 22–24 and
@@ -61,8 +61,8 @@ The two-view requirement, and "stores the query text" as the whole of a saved qu
 
 ## Tasks
 
-- [ ] **T79**, **T80**: one commit each with skill version, skill changelog, root changelog, backlog row.
-- [ ] wenmarks, one commit: four `Sent` lines become `Absorbed`, lesson 22 corrects its sentence on counts. Then the two
+- [x] **T79**, **T80**: one commit each with skill version, skill changelog, root changelog, backlog row.
+- [x] wenmarks, one commit: four `Sent` lines become `Absorbed`, lesson 22 corrects its sentence on counts. Then the two
   inbox lines go.
 
 ## Checks

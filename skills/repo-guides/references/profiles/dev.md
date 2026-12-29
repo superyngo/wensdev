@@ -15,6 +15,7 @@ The repo ships software: there is code, a build, and releases or versions.
 | `debug/` | Working record | Investigation handoffs with repro scripts |
 | `audit/` | Working record | Sweeps and verification runs |
 | `note/` | Living canonical | Toolchain or platform behavior that keeps being rediscovered (optional) |
+| `service-inbox/` | Capture queue | Optional, at the repo root (`docs.service-inbox`): messages from services or other repos, and short-lived ones git cannot hold; gitignored except `README.md` where VCS is git |
 
 ## Conduct
 

@@ -10,7 +10,6 @@ is the date the row was last checked against the tree — not when it was opened
 
 | ID | Opened | Verified | Pri | Finding | Evidence | Effort | Acceptance |
 |---|---|---|---|---|---|---|---|
-| T80 | 2026-12-29 | 2026-12-29 | P3 | `repo-guides` has no home for a message to later agents that git cannot hold | wenmarks `docs/note/messages-outside-git.md` lesson 1; procedures §Route a finding | S | 5.11.0 per [plan](2026-12-29-inbox-triage-2.md), awaiting approval |
 
 ## Pending verification
 
@@ -37,6 +36,7 @@ is the date the row was last checked against the tree — not when it was opened
 
 | ID | Finding | Closed by |
 |---|---|---|
+| T80 | `repo-guides` had no home for a message to later agents that git cannot hold | `repo-guides` 5.11.0, procedures §Route a finding, per plan [2026-12-29-inbox-triage-2.md](2026-12-29-inbox-triage-2.md); verified 2026-12-29: `check_structure.py` OK, also with `--guide-repo .` |
 | T79 | `taganize-design` required two views, saved only the query text, and its `path.escape` probe missed interface code that cuts a path at `/` | `taganize-design` 3.0.0 per plan [2026-12-29-inbox-triage-2.md](2026-12-29-inbox-triage-2.md); one view is required by owner decision; verified 2026-12-29: self-test and `check_structure.py` OK, new text read against wenmarks `docs/spec/2026-12-29-single-view.md` |
 | T78 | `repo-guides` core did not say where work another repo owns goes | `repo-guides` 5.10.0, `conduct.route-work`, [ADR 0026](../adr/0026-work-goes-to-the-repo-that-owns-it.md), per plan [2026-12-29-repo-guides-5.10.0.md](2026-12-29-repo-guides-5.10.0.md); verified 2026-12-29: `check_structure.py` OK, old and new rules compared by a second agent, four cases read against the text |
 | T75 | `repo-guides` `init` left missing shell tools unmentioned, and the `Requires` of the document skills were incomplete | `repo-guides` 5.9.0 (`3384a00`), [ADR 0025](../adr/0025-init-offers-missing-tools.md), per plan [2026-12-29-repo-guides-5.9.0.md](2026-12-29-repo-guides-5.9.0.md); verified 2026-12-29 on ezpad: all six Windows checks hold, in a session with administrator rights |
@@ -46,4 +46,3 @@ is the date the row was last checked against the tree — not when it was opened
 | T73 | `repo-guides` had no rule for conditions lost when a rules document is shortened, nor for the license and source of adapted code and text | `repo-guides` 5.7.0, `docs.rewrite-compare` and `docs.adapted-source`, from [rewriting-rules.md](../note/rewriting-rules.md) and [copied-sources.md](../note/copied-sources.md); verified 2026-12-26: `check_structure.py` OK, also with `--guide-repo .`; an independent agent read both rules against the lessons and the other rules, and its two required wording fixes are in; its second reading found nothing required, and its two optional points are 5.7.1; not yet used in another repo |
 | T72 | `budget.py` flagged a correct link in a reading order when its text is a file name in backticks | `repo-guides` 5.6.2; verified 2026-12-26: the flag is gone on ffmpeg_toolkit and wenskills as they were before their wording change, a missing file is still flagged, and the output for 26 other repos is unchanged |
 | T71 | `ui-design` carried code and text from `waterblower/opencut`, which has no license | `ui-design` 1.3.0 per plan [2026-12-26-ui-design-independent-scaffold.md](2026-12-26-ui-design-independent-scaffold.md); verified 2026-12-26: old and new builds give the same pages, including all 26 of `wenmarks`; the plan lists what still matches upstream |
-| T69 | `budget.py` printed no flag when a reading order asks for a whole changelog, and counted recent days in `[Unreleased]` only | `repo-guides` 5.6.1; reading orders of confy, confyg, wenget, agm, wedi, bento and wappman name the three most recent days (tagy did so itself, `29b21e3`); verified 2026-12-26: the flag fires on the seven before the change and on none after, not on wensdev; the day count checked on a changelog with recent days under released sections |

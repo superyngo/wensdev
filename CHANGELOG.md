@@ -532,3 +532,4 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - feat(repo-guides): 5.10.0, `conduct.route-work`: work another repo owns goes to that repo's inbox or backlog, asked per item unless the sender lists sending; a nest is exempt as the sender (T78, ADR 0026)
 - docs: draft plan for the inbox triage of 4 lessons from wenmarks (T79, T80)
 - feat(taganize-design)!: 3.0.0, one view where the tree and the keywords filter one list together, in place of two views; saved queries keep every filter; interface code never cuts a path at `/` (T79)
+- feat(repo-guides): 5.11.0, where a message for later agents goes when git cannot hold it: the repo's own `service-inbox/`, or a file beside the host index (T80)

@@ -1,5 +1,14 @@
 # Changelog — repo-guides
 
+## [5.11.0] - 2026-12-29
+
+MINOR: optional homes only; no MUST and no template changes, so no compliant repo becomes non-compliant (T80).
+
+- Procedures §Route a finding: where a message for a later agent goes when git cannot hold it. Short-lived: a line in
+  the repo's own `service-inbox/`. Lasting: the private repo that owns the fact, else a file beside the host index.
+- `docs.service-inbox` and `docs.host-index` say the same for their part; the `dev` layout lists `service-inbox/` as optional.
+- Evidence: one lasting file and one public repo's inbox. No later agent is known to have found the file yet.
+
 ## [5.10.0] - 2026-12-29
 
 MINOR: one new SHOULD and two relaxed MUST rules that keep their IDs, so no compliant repo becomes non-compliant; no
