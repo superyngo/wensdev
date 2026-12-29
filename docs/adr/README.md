@@ -33,10 +33,12 @@ that skill's own `docs/adr/` — see 0001.
 | [0022](0022-claude-plugin-marketplace.md) | The repo is a plugin marketplace (`.claude-plugin/marketplace.json`, one `wensdev` plugin) for Claude Code, omp and Codex; `plugin.json` carries no version; Claude `/wensdev:<skill>` names accepted; supersedes 0009's "`plugin.json` stays at `0.1.0`" | Implemented (2026-12-15) |
 | [0023](0023-host-index-outside-every-repo.md) | Repos on one host find each other's facts through a host index outside every repo, keyed by kind of fact; one line per repo names it; without it a repo works alone | Accepted (2026-12-26) |
 | [0024](0024-a-nest-links-repos-and-never-holds-them.md) | A nest reaches the repos its owner uses often through optional links in `repos/`, and never holds a real repo; the linked repo's own rules apply there | Accepted (2026-12-27) |
+| [0025](0025-init-offers-missing-tools.md) | On Windows, `init` offers the shell tools the survey found missing; the owner runs the winget command and the agent only checks the result | Accepted (2026-12-29) |
 
 Partial supersessions: 0009 restates 0008 decision 4 (`v<N>` bump → semver MAJOR). 0012 supersedes
 spec 2026-12-09-repo-guides-skill decision 16 and replaces the deployment reason in 0009's Context. 0019 amends 0012 decision 3
 (adds the five `work` MUST rules to the stricter-applies list). 0020 supersedes 0018 decision 2
 (the `work` project shape). 0021 amends 0014 decision 2 (the retired files move to
 `retired/repo-docs/`). 0022 supersedes the 0009 sentence "`plugin.json` stays at
-`0.1.0`" (the manifest carries no version).
+`0.1.0`" (the manifest carries no version). 0025 amends 0016 decision 1 (the survey still installs
+nothing; a separate phase after it offers missing tools).

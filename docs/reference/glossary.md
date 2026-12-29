@@ -198,6 +198,12 @@ and mail client, browsers, sync folders), run at `init` and offered at `update`,
 `docs/reference/workstation.md` ([ADR 0016](../adr/0016-init-survey-and-recommended-skills.md)).
 _Avoid_: Environment scan, host audit
 
+**Tool offer** (repo-guides):
+The step of `init`, on Windows, that lists the shell tools the **Workstation survey** found missing for
+the profile (`skills/repo-guides/references/tools.md`). The owner picks and runs the install; the agent
+only checks the result ([ADR 0025](../adr/0025-init-offers-missing-tools.md)).
+_Avoid_: Auto-install, required toolset, bootstrap
+
 **Recommended skill** (repo-guides):
 A row of `skills/repo-guides/references/skills.md`: a skill offered per profile at `init`, with
 its source, pinned ref, license, and `Requires` tokens checked against the **Workstation survey**.

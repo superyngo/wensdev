@@ -2,13 +2,13 @@
 
 Read by procedures §Survey, at `init` and `update` only. Every command is read-only; run them one
 at a time, never as one generated script, and record the results in the `workstation` template
-([templates.md](templates.md)). Each item serves a `Requires` token in [skills.md](skills.md) or
-a script's need; add an item only when a skill or script needs it.
+([templates.md](templates.md)). Each item serves a `Requires` token in [skills.md](skills.md), a
+script's need, or a row of [tools.md](tools.md); add an item only when one of them needs it.
 
 Verified: the macOS column on macOS 26 (2026-12-10), except the rows marked "unverified"; the
 Windows column on Windows 11 Enterprise 25H2 with Windows PowerShell 5.1 inside an agent sandbox
 (2026-12-11, wensdev `docs/audit/2026-12-11-repo-guides-work-windows-field-report.md`), except
-Firefox's store (no Firefox on that host).
+Firefox's store (no Firefox on that host) and what 5.9.0 added: yq, sed, gh, and the document tools.
 
 **Inside an agent sandbox.** An item the sandbox denies (access denied, a file it cannot reach,
 an alias it cannot run) is recorded as `denied (sandbox)`: unknown, not absent. It is never retried
@@ -24,7 +24,8 @@ git cannot read the user's global config, the first commit waits for the owner (
 | VCS, runtimes | `Get-Command git,python,py,uv,node,bun,deno,winget -ErrorAction SilentlyContinue`, then `--version` for each one found; `py -0p`; `uv python list --only-installed` | Each tool's path and version. A `python` under `WindowsApps` is the Store alias: absent. `winget` is an alias under `WindowsApps` too: found but failing to run is `denied (sandbox)`, not absent |
 | Package sources | `Get-Command winget,scoop,choco -ErrorAction SilentlyContinue`; `pip config list`; `npm config get registry`; `uv` settings from `%APPDATA%\uv\uv.toml` if present | Which sources exist and which registry or proxy they use. No network call |
 | Script hosts | `Get-Command cscript -ErrorAction SilentlyContinue` | Present or not; never used for automation |
-| Shell tools | `Get-Command rg,fd,jq -ErrorAction SilentlyContinue`, then `--version` | Each found; else the fallback: `Select-String`, `Get-ChildItem`, `ConvertFrom-Json` |
+| Shell tools | `Get-Command rg,fd,jq,yq,sed -ErrorAction SilentlyContinue` (in `dev` also `gh`), then `--version`. No sed on PATH but git found: `Test-Path '<Git folder>\usr\bin\sed.exe'`, the Git folder being the parent of the `cmd` folder git runs from | Each found, sed with the path it was found at; else the fallback in [tools.md](tools.md). A `yq` whose version does not name `mikefarah` is another tool with other syntax: note it |
+| Document tools (`work`) | `Get-Command pandoc,pdftoppm,soffice -ErrorAction SilentlyContinue`, then `--version` for pandoc and `-v` for pdftoppm; `(Get-Item "$env:ProgramFiles\LibreOffice\program\soffice.exe" -ErrorAction SilentlyContinue).VersionInfo.ProductVersion` | Each found. LibreOffice found only by its folder is off PATH: note it, since a skill that calls `soffice` needs that folder on PATH for its process. `soffice` is not started |
 | Office | `Get-ItemProperty HKLM:\SOFTWARE\Microsoft\Office\ClickToRun\Configuration`; the `Uninstall` keys under `HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall` whose `DisplayName` matches Office | Product, version, channel, bitness |
 | Mail client | `[Type]::GetTypeFromProgID('Outlook.Application')` (registers nothing, starts nothing); `Get-AppxPackage Microsoft.OutlookForWindows` | Classic COM registered; new Outlook installed |
 | Browsers | `Get-ChildItem "$env:LOCALAPPDATA\Microsoft\Edge\User Data\*\Bookmarks" -ErrorAction SilentlyContinue \| ForEach-Object { $_.Directory.Name }`; the same for `...\Google\Chrome\User Data\*\Bookmarks` and Firefox `$env:APPDATA\Mozilla\Firefox\Profiles\*\places.sqlite` | Profile directory ids with a bookmark store; never display names |

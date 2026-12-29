@@ -4,12 +4,25 @@ Each is done when every box is ticked.
 
 ## Initialize
 
-In the first commits, before the first feature or operation is recorded, in four phases:
-Survey → Skeleton → Skills → Backup.
+In the first commits, before the first feature or operation is recorded, in five phases:
+Survey → Tools → Skeleton → Skills → Backup.
 
-**Survey** ([§Survey](#survey)), or the host's existing one when the host index names it. Its result sets `VCS:` (`docs.vcs`) and whether `skeleton.py`
+**Survey** ([§Survey](#survey)), or the host's existing one when the host index names it. Its result,
+as the Tools phase leaves it, sets `VCS:` (`docs.vcs`) and whether `skeleton.py`
 can run. A new survey is held until the skeleton exists, then written to
 `docs/reference/workstation.md` (`docs.workstation`).
+
+**Tools.** On Windows, where a tool of [tools.md](tools.md) for the profile is missing. A listed tool the
+survey has no row for is checked first with its command in [survey.md](survey.md).
+
+- In `work`, two things come before the offer: settle the base path (`work.base-local`, from the survey's
+  sync-folder line), then `docs/reference/security.md`. Where the file is absent, lay it down by hand from
+  the `security` template, marker stamped; an existing one is kept. The owner fills what is empty
+  (`work.approved-software`). `skeleton.py` keeps the file.
+- Offer the missing tools as tools.md says. The owner picks and runs the install; the agent checks the
+  result and updates the held survey with it, declined tools included. Where the host index names another
+  repo's survey, the result is a line proposed to that repo (`conduct.sync-on-touch`).
+- Nothing missing, or another OS: go on.
 
 **Skeleton.** `dev`, `ops`, and `work`:
 `uv run --no-python-downloads <skill dir>/scripts/skeleton.py <repo> --profile dev|ops|work --vcs git|none`
@@ -19,7 +32,7 @@ the script uses only the standard library) lays down steps 1-6 below, create-if-
 some of it. Without Python, the agent lays them down by hand from [templates.md](templates.md).
 `nest` is not scripted (see profiles/nest.md). In `work`, the base path follows
 `work.base-local`, judged from the survey's sync-folder line, and the owner fills
-`docs/reference/security.md` before the Skills phase.
+`docs/reference/security.md` before the Skills phase, if it was not filled in Tools.
 
 1. `docs/reference/glossary.md` (`docs.glossary`).
 2. The folder set or the profile's layout, each `README.md` stub with an empty `## In progress`;
@@ -51,6 +64,9 @@ network calls, and installs on a second approval (`work.approved-software`).
 - [ ] `CONTEXT.md` has `Guide: repo-guides <version>`, one `Profile:`, and `VCS:`; every folder
       row resolves.
 - [ ] `docs/reference/workstation.md` has a section for this host, or the host index names its owner.
+- [ ] On Windows, every missing tool of the profile was offered, was declined before, is not allowed by
+      `security.md`, or had no working source; the workstation section, or the line proposed to the repo
+      that owns it, shows what a check found after the install, not what was picked.
 - [ ] Every installed skill is under `## Skills` `### Installed skills`.
 - [ ] With no remote, a `Backup:` line (destination or `none — <reason>`) is present.
 - [ ] Every template marker carries `@<version>`.
@@ -69,7 +85,7 @@ network calls, and installs on a second approval (`work.approved-software`).
 A read-only inventory of what the host offers, run at §Initialize and offered at §Update. The
 agent runs the commands in [survey.md](survey.md) one by one for the host's OS; a script is
 optional. It records only what a decision uses: each item maps to a `Requires` token in
-[skills.md](skills.md) or to a script's need.
+[skills.md](skills.md), to a script's need, or to a row of [tools.md](tools.md).
 
 First read the host index (`docs.host-index`). When it names a survey of this host in another repo,
 use that one and write none here; a tool it has wrong is a line proposed to that repo
@@ -85,7 +101,8 @@ name; they are recorded as directory ids and environment-variable paths.
 
 - [ ] Unless the host index names another owner: one dated section for this host in `docs/reference/workstation.md`, from the `workstation`
       template; paths written with environment variables.
-- [ ] Each missing shell tool names its fallback; nothing was installed.
+- [ ] Each missing shell tool names its fallback; the survey itself installed nothing. A re-survey keeps
+      each `declined` date.
 - [ ] `docs/reference/README.md` lists `workstation.md` where the repo has one.
 
 ## Fledge
@@ -199,7 +216,7 @@ without the owner's yes.
 5. **Close.** Restamp every reviewed marker `v<N> @<version>`. Set `Guide: repo-guides <version>`.
    Offer any template added since the baseline (a new `### Artifacts` entry), not ones the owner
    left out at `init`; offer [§Survey](#survey) when this host has no section in
-   `workstation.md` and the host index names no owner, and a `VCS:` line, a `Backup:` line (no remote), and the `## Skills`
+   `workstation.md` and the host index names no owner (on Windows followed by §Initialize Tools), and a `VCS:` line, a `Backup:` line (no remote), and the `## Skills`
    split when missing. Offer `### Development skills` only with a row to put in it
    (`docs.skill-baseline`). Commit once with explicit paths, listing skipped hunks in the body; with
    `VCS: none`, the changelog entry lists them, and the task snapshot is the undo.

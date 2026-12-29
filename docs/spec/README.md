@@ -7,6 +7,7 @@ written, never rewritten. Current behavior lives in [`../reference/`](../referen
 
 | Date | Document | Status |
 |---|---|---|
+| 2026-12-29 | [repo-guides: offer missing shell tools at `init`](2026-12-29-repo-guides-tool-offer.md) | Approved |
 | 2026-12-10 | [repo-guides: VCS-optional core, init survey, work profile, capability skills](2026-12-10-repo-guides-work-profile-and-skills.md) | Approved |
 
 ## Landed

@@ -1,7 +1,7 @@
 # Templates
 
 Copy these; the strings are exact. Keep each marker line and stamp it with this skill's
-`metadata.version` (`<!-- repo-guides template context v5 @5.8.0 -->`); `<version>` below is the
+`metadata.version` (`<!-- repo-guides template context v5 @5.9.0 -->`); `<version>` below is the
 same value. The stamp is the baseline `update` starts from.
 
 ## Root `CONTEXT.md`
@@ -68,11 +68,13 @@ may link longer guidance in `docs/reference/` (`docs.skill-baseline`).
 ## Workstation (`docs/reference/workstation.md`)
 
 ```markdown
-<!-- repo-guides template workstation v1 -->
+<!-- repo-guides template workstation v2 -->
 # Workstation
 
-What each host offers, from procedures §Survey (`docs.workstation`). Paths use environment
-variables. Re-survey a section when a tool it lists turns out wrong.
+What each host offers, from procedures §Survey (`docs.workstation`), after any install the owner made
+then. Paths use environment variables. Re-survey a section when a tool it lists turns out wrong. A
+tool the owner turned down reads `declined YYYY-MM-DD` in the last column, beside its fallback.
+A row the host's survey has no command for is left out.
 
 ## <host label> — surveyed YYYY-MM-DD
 
@@ -85,7 +87,10 @@ variables. Re-survey a section when a tool it lists turns out wrong.
 | uv | | | | |
 | node / bun / deno | | | | |
 | Script hosts | | | | |
-| rg / fd / jq | | | | |
+| rg / fd / jq / yq | | | | |
+| sed | | | | |
+| gh (`dev`) | | | | |
+| pandoc / pdftoppm / LibreOffice (`work`) | | | | |
 | Package sources | | | | |
 | Office | | | | |
 | Mail client | | | | |

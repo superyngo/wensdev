@@ -1,5 +1,25 @@
 # Changelog — repo-guides
 
+## [5.9.0] - 2026-12-29
+
+MINOR: `init` gains a phase and one template changes; no rule is added or changed, so no compliant repo becomes
+non-compliant (wensdev ADR 0025, T75).
+
+- New phase Tools between Survey and Skeleton, on Windows: the tools the survey found missing are offered per profile
+  ([references/tools.md](references/tools.md)), the owner picks and runs the winget commands, and the agent checks the
+  result before `workstation.md` is written. The survey stays read-only and the agent never runs the install.
+- In `work`, the base path is settled and `security.md` is laid down and filled before the offer.
+- The Windows survey also looks for yq, sed (on PATH, then in Git for Windows), gh, pandoc, pdftoppm, and LibreOffice.
+- Fixed: the `Requires` of `xlsx`, `docx`, and `pptx` left out packages and tools those skills need. New tokens
+  `npm:<pkg>`, `pandoc`, `pdftoppm`. A missing Python or npm package is listed for approval and no longer drops the row.
+- Not yet run on a Windows host: the new survey commands, several winget IDs in one command, and the PATH re-read.
+
+### Artifacts
+
+- `workstation` v2: yq joins the rg / fd / jq row; new rows for sed, gh (`dev`), and pandoc / pdftoppm / LibreOffice
+  (`work`); a declined tool keeps its date. `update` carries the intro text only; an existing section gets the
+  new rows at its next survey, never blank.
+
 ## [5.8.0] - 2026-12-27
 
 MINOR: an optional folder and one SHOULD rule for `nest`, so no compliant repo becomes non-compliant; no template

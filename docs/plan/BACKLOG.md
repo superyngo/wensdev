@@ -15,6 +15,7 @@ is the date the row was last checked against the tree — not when it was opened
 
 | ID | Landed | Commit | Verify how | Acceptance |
 |---|---|---|---|---|
+| T75 | 2026-12-29 | The commit that adds this row | On a Windows host, run the checks in plan [2026-12-29-repo-guides-5.9.0.md](2026-12-29-repo-guides-5.9.0.md) §Windows checks | One command installs several IDs, or `tools.md` gives one command per ID; the PATH re-read finds the tools; sed is found in Git's folder. Then ask the owner about pushing |
 | T60 | 2026-12-25 | The commit that adds this row | Pack a project's app with `pack-msix` v1 in its release workflow, then submit it to the Store with `publish-msstore` v4, first with `dry_run` | The build step passes on `windows-latest`; the app's window opens after install; the dry run signs in and submits nothing; the Store accepts the package |
 | T53 | 2026-12-25 | The commit that adds this row | Run a generated `release` v5 by `workflow_dispatch`, then a tagged release, one project private | Every leg builds with read-only permissions; the publish job creates the release |
 | T52 | 2026-12-25 | The commit that adds this row | Register both trusted publishers for a real extension, then run `publish-vscode` v3 through a `publish-gate` v2; run one artifact store workflow with a `run_id` of another run | Both stores show the new version with no publishing secret set; the artifact is found |
