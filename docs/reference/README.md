@@ -18,4 +18,11 @@ Machine-checked: `skill-anatomy.md`'s structural rules by
 (`uv run --no-python-downloads scripts/check_structure.py`). The frozen original stays in
 `../audit/2026-09-09-skills-consolidation/` as that audit's repro.
 
+## Windows hosts for checks
+
+When a check needs a real Windows host, one of the owner's two may do (owner, 2026-12-29): **smbnfs** (32-bit) or
+**ezpad** (64-bit), over SSH. Both do other work, so ask the owner before a check that writes or installs anything there.
+How to reach them and what is allowed: the node inventory of the ops repo, found through the host index
+(`~/.config/repo-guides/index.md`).
+
 See also [`../adr/`](../adr/README.md) for decision records.

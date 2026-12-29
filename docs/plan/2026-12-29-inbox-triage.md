@@ -1,6 +1,6 @@
 # Plan: inbox triage of 3 lessons (T76–T77)
 
-Status: Draft
+Status: Shipped (2026-12-29)
 
 Source: two inbox lines from one public project, wenget (3 lessons). Every lesson was read at its source and in its fixing commit.
 Proposed: 3 taken in, none declined; lessons 1 and 2 become one rule.
@@ -43,8 +43,8 @@ needs a split.
 
 ## Tasks
 
-- [ ] **T76**, **T77**: one commit each with skill version, skill changelog, root changelog, backlog row.
-- [ ] wenget, one commit: three `Sent` lines become `Absorbed`; lesson 2 also records the macOS result. Then the two inbox lines go.
+- [x] **T76**, **T77**: one commit each with skill version, skill changelog, root changelog, backlog row.
+- [x] wenget, one commit: three `Sent` lines become `Absorbed`; lesson 2 also records the macOS result. Then the two inbox lines go.
 
 ## Checks
 
