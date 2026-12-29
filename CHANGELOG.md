@@ -536,3 +536,4 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - docs: inbox triage keeps local environment details of a lesson out of tracked files; public repo names and examples may stay (owner); T81 opened, whether `harvest-lessons` gets the rule
 - docs: draft plan for lessons without local details, kept line endings, and host names out of this repo (T81, T82, T83)
 - feat(repo-guides, harvest-lessons): 5.12.0 and 1.2.0, lessons hold no local environment details; scripted edits and `skeleton.py` keep line endings (T81, T82)
+- docs: the names of the Windows hosts for checks stand beside the host index, not in this public repo (T83)

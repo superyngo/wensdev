@@ -43,7 +43,7 @@ The owner agreed to all three items on 2026-12-29 and asked for this plan.
 ## Tasks
 
 - [x] T81 and T82, one commit: both skills with versions and changelogs, `CONTEXT.md` and the `AGENTS.md` restamp, root changelog, backlog.
-- [ ] T83, one commit; the two files outside git first.
+- [x] T83, one commit; the two files outside git first.
 - [ ] Source project, one commit there: the lesson's `Sent` becomes `Absorbed`. Then the inbox line goes, after a backup.
 - [ ] Push only if the owner says so.
 

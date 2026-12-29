@@ -10,7 +10,6 @@ is the date the row was last checked against the tree — not when it was opened
 
 | ID | Opened | Verified | Pri | Finding | Evidence | Effort | Acceptance |
 |---|---|---|---|---|---|---|---|
-| T83 | 2026-12-29 | 2026-12-29 | P2 | This public repo names two of the owner's Windows hosts | `docs/reference/README.md` §Windows hosts for checks | S | Names stand beside the host index only; same plan |
 
 ## Pending verification
 
@@ -37,6 +36,7 @@ is the date the row was last checked against the tree — not when it was opened
 
 | ID | Finding | Closed by |
 |---|---|---|
+| T83 | This public repo named two of the owner's Windows hosts in its reference docs | `docs/reference/README.md` points to the host index, which has a row for a file beside it, per plan [2026-12-29-deidentify-and-line-endings.md](2026-12-29-deidentify-and-line-endings.md); landed plans and Done rows unchanged; verified 2026-12-29: no host name left in `docs/reference/` |
 | T82 | `repo-guides` did not say that a scripted edit keeps a file's line endings, and `skeleton.py` turned a CRLF `.gitignore` into LF when it appended | `repo-guides` 5.12.0 per plan [2026-12-29-deidentify-and-line-endings.md](2026-12-29-deidentify-and-line-endings.md): procedures §Update, `skeleton.py`; verified 2026-12-29 on macOS: four kinds of `.gitignore` keep their bytes, a second run changes nothing |
 | T81 | Neither `harvest-lessons` nor `repo-guides` asked for lessons without local environment details | `harvest-lessons` 1.2.0 §Lesson and `repo-guides` 5.12.0 §Route a finding per plan [2026-12-29-deidentify-and-line-endings.md](2026-12-29-deidentify-and-line-endings.md); verified 2026-12-29: `check_structure.py` OK, also with `--guide-repo .` |
 | T80 | `repo-guides` had no home for a message to later agents that git cannot hold | `repo-guides` 5.11.0, procedures §Route a finding, per plan [2026-12-29-inbox-triage-2.md](2026-12-29-inbox-triage-2.md); verified 2026-12-29: `check_structure.py` OK, also with `--guide-repo .` |
@@ -46,4 +46,3 @@ is the date the row was last checked against the tree — not when it was opened
 | T77 | `rust-crossplatform-app` advises `%~dp0` without saying that it fails for a target on another drive | `rust-crossplatform-app` 1.3.1 per plan [2026-12-29-inbox-triage.md](2026-12-29-inbox-triage.md); verified 2026-12-29: `check_structure.py` OK, text only, compared with the fix in wenget `e149ae6`; not run on a Windows host |
 | T76 | `wens-dev-principles` has no rule for commands that change one app folder at the same time | `wens-dev-principles` 2.7.0, `cli.one-writer`, per plan [2026-12-29-inbox-triage.md](2026-12-29-inbox-triage.md); verified 2026-12-29: `check_structure.py` OK, index and count agree, a closed but not unlocked `flock` refused 40 of 40 times on macOS while a child held it, 0 of 40 after an unlock |
 | T74 | `repo-guides` `nest` reached other repos only through index rows | `repo-guides` 5.8.0, [ADR 0024](../adr/0024-a-nest-links-repos-and-never-holds-them.md), per plan [2026-12-27-nest-repo-links.md](2026-12-27-nest-repo-links.md); verified 2026-12-27: `check_structure.py` OK, `--guide-repo` OK on a scratch nest with working and broken links, every case of §Link a repo walked there with the target unchanged after unlinking, an independent agent compared old and new rules and its required fixes are in; adopted the same day by the owner's nest: five links, each resolves and has its index row |
-| T73 | `repo-guides` had no rule for conditions lost when a rules document is shortened, nor for the license and source of adapted code and text | `repo-guides` 5.7.0, `docs.rewrite-compare` and `docs.adapted-source`, from [rewriting-rules.md](../note/rewriting-rules.md) and [copied-sources.md](../note/copied-sources.md); verified 2026-12-26: `check_structure.py` OK, also with `--guide-repo .`; an independent agent read both rules against the lessons and the other rules, and its two required wording fixes are in; its second reading found nothing required, and its two optional points are 5.7.1; not yet used in another repo |
