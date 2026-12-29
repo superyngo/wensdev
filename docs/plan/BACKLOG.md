@@ -10,6 +10,7 @@ is the date the row was last checked against the tree — not when it was opened
 
 | ID | Opened | Verified | Pri | Finding | Evidence | Effort | Acceptance |
 |---|---|---|---|---|---|---|---|
+| T81 | 2026-12-29 | 2026-12-29 | P2 | `harvest-lessons` does not ask for lessons without local environment details; only secrets, and company data in `work`, are excluded | `skills/harvest-lessons/SKILL.md` §Lesson; the triage side is in `service-inbox/README.md` §Triage | S | Owner decides whether the skill gets the rule; if so, §Lesson says it, public repo names and examples exempt |
 
 ## Pending verification
 

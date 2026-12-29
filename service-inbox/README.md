@@ -23,7 +23,9 @@ At session start, before other work, if `SERVICE-INBOX.md` holds any line:
 
 1. List the lines to the owner and evaluate the lessons at their source.
 2. Open a row in [`docs/plan/BACKLOG.md`](../docs/plan/BACKLOG.md) for what is taken in. Tracked
-   files describe a private project anonymously.
+   files describe a private project anonymously, and hold no concrete detail of a local environment
+   (host, user or account names, machine paths, addresses) taken from a lesson: state it generically.
+   Names of public repos and made-up examples may stay (owner, 2026-12-29).
 3. Remove the line once every lesson it names is filed or declined.
 4. Propose the outcome for each lesson (`Absorbed` or `Declined`, replacing `Sent`) to the source
    project; its note changes only with the owner's approval.
