@@ -7,18 +7,25 @@ classification.
 
 ### `view.primary` (MUST)
 
-Two primary views:
+One view, not two to switch between. The tag tree and the keyword list are two filters on one
+resource list, both computed from the trie:
 
 - **Tree**: the tag trie as folders, with a distinct member count per node. People browse it like a
-  file manager (`op.move-copy`).
-- **Keyword view** (flat): every keyword with its count, plus include and exclude filters over them
-  ([query.md](query.md)). `a/b` and `b/a` both contribute the keywords `a` and `b`. The list shows
-  keywords only, never compound tags; the search box takes keywords and compound tags alike.
-  The list and the search box share one query: picking a keyword in the list adds it as an
-  include or an exclude, picking one already in the query removes it, and the box shows the same
-  terms as text (gestures: [interface](interface.md#gestures-and-names)).
-  Ordering the list by depth (`view.keyword-tiers`) and highlighting related keywords while a
-  filter is on (`view.keyword-related`) are optional.
+  file manager (`op.move-copy`). Picking a node sets the **place**; the root is no place.
+- **Keyword list**: every keyword with its count. `a/b` and `b/a` both contribute the keywords `a`
+  and `b`. The list shows keywords only, never compound tags. Picking a keyword includes or
+  excludes it, picking one already in the filter takes it out (gestures:
+  [interface](interface.md#gestures-and-names)).
+- **They stack.** The list holds what matches the place AND the keywords AND any other filter
+  offered, such as a text search. Setting or clearing one never clears another, and every filter in
+  force is visible.
+
+On a small screen the parts may open one at a time (a level per screen, the keywords in a sheet), as
+long as the filters stay in force together. An inbox, a health page or a pivot may be a place of its own.
+What a search box takes, query text ([query.md](query.md)) or plain text, is the implementation's
+choice; in both cases it shows the keywords in force.
+Ordering the list by depth (`view.keyword-tiers`) and highlighting related keywords while a filter
+is on (`view.keyword-related`) are optional.
 
 ### `view.leaf-placement` (MUST)
 
@@ -46,6 +53,9 @@ An implementation may offer a switch on the tree that lists, at a node, every me
 instead of its direct members. When offered:
 
 - The switch state is visible, and the default stays direct members (`view.leaf-placement`).
+- Only the person changes the switch. When a filter matches more below the place than direct mode
+  lists, the list says how many and offers to list them; without that, matches below read as no
+  result.
 - Each resource is listed once, however many tags it has below the node: the list is the node's
   subtree set, the same set its count measures (`view.distinct-counts`).
 - Members not tagged at the node itself look different (dimmed, or marked with their path relative
@@ -98,6 +108,9 @@ everywhere, not only at the edges.
 
 The tree limited to a filter's result: intersect each node's subtree set with the result, prune
 nodes with no hit, and show the recomputed counts. This is how a keyword filter reads as folders.
+The result here leaves out the place itself, so the tree still shows where else to go. The selected
+place and its ancestors stay, with 0, when nothing in them matches. Keyword counts are within the
+whole result, place included.
 
 ### `view.derived` (CONSIDER)
 
@@ -114,10 +127,13 @@ contexts a pivot lists are nodes: each one links to its place in the tree.
 
 ### `view.saved-query` (CONSIDER)
 
-An implementation may let people name a query and keep it. When offered:
+An implementation may let people name the filters in force and keep them. When offered:
 
-- It stores the query as text, with the case switch when there is one (`query.case-fold`), never
-  the resources it matched. Opening it runs the query on the pool as it is now.
+- It stores every part that decides what matches: the place, the keywords, the text search and its
+  mode, and the case switch when there is one (`query.case-fold`). It never stores the resources it matched.
+  A filter from outside the tag model, such as a backend's collection, may be left out. Opening it
+  replaces the stored parts and runs on the pool as it is now.
+- A stored place means its whole subtree in the count, whatever the subtree switch says.
 - Its count is live and covers the whole pool, whatever filter or node is on screen.
 - A rename, move or merge does not rewrite it. A keyword can sit at many nodes, so an edit to one
   node cannot tell whether the query meant that one. A kept old path may still answer a rooted
@@ -125,7 +141,8 @@ An implementation may let people name a query and keep it. When offered:
 - A query with a term that names no keyword or node is marked, and the mark names the term; with
   OR, each alternative is checked. The count alone does not show it. Renaming `dev` takes a stale
   include to 0, but `tools -dev` then matches **more**, and a homonym keeps a stale include above
-  0. An empty tag still names something, so it is not marked.
+  0. An empty tag still names something, so it is not marked. A stored place that is gone is marked
+  too, and matches nothing; it never falls back to the root.
 - Saving under a name in use asks before it replaces. When undo is offered (`op.undo`), saving,
   renaming, updating and deleting a saved query are steps like any other; none changes a tag.
 

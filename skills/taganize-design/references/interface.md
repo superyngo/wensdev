@@ -12,9 +12,10 @@ The skill covers three layers, and the interface sits in the middle one:
 
 1. **Semantic core** (graded): the pool, path tags, the trie, queries, what every edit does to
    tags, and the invariants ([model](model.md), [query](query.md), [operations](operations.md)).
-2. **Two human views, each with its own metaphor.** The tree follows folders: open, create,
-   rename, drag, delete. The keyword view follows query building: include, exclude, take out. It
-   is a peer of the tree, not a flattened tree, and folder gestures do not apply there.
+2. **One human view with two filters, each with its own metaphor** (`view.primary`). The tree
+   follows folders: open, create, rename, drag, delete. The keyword list follows query building:
+   include, exclude, take out. It is a peer of the tree, not a flattened tree, and folder gestures
+   do not apply there.
 3. **Machine surfaces**: the index ([performance](performance.md)) and the agent calls
    ([agent-layer](agent-layer.md)).
 
@@ -28,7 +29,7 @@ Three places break on purpose, and the interface makes the break visible instead
   (**Link folder**, `op.node-link`). Putting the folder word on a resource suggests a second copy.
 - **Three removals, three words.** **Remove** takes a tag off a resource, or deletes a tag with
   its subtree; no resource leaves the pool. **Delete** removes the resource itself (to the trash,
-  `op.delete-source`). **Take out** drops a term from the query in the keyword view; no tag
+  `op.delete-source`). **Take out** drops a keyword from the filter; no tag
   changes.
 - **Cursor movement is not Move.** Walking the tree or the list is **Browse**; **Move** always
   changes tags.
@@ -42,8 +43,7 @@ What the tree lists inside a node:
 - Indentation grows at every depth, never capped, so the shape of the tree stays readable.
 - Picking a node row shows the node in the detail panel: its path, description and counts.
   Counts use the concept word ("12 bookmarks in this tag"), not the row word.
-- A tag chip on a resource navigates in the terms of the current view: in the tree it opens
-  that node; in the keyword view it adds the keyword or compound tag to the query.
+- A tag chip on a resource always opens its place. It never edits the keyword filter.
 - One sort choice (newest, oldest, title) covers every list of resources: node view, subtree mode
   and query results. It is kept per device. Child rows stay first, by name.
 - Names and titles sort with the locale's collation, not by code point.
@@ -53,9 +53,19 @@ What the tree lists inside a node:
   would reorder the list being tidied. For a manual order there is no rule
   ([prior-art](prior-art.md#folder-parity)).
 
+## One view, stacked filters
+
+- Three groups are enough for keywords: must have, any of, exclude. They read without brackets or a
+  chain of and, or, not. Each group has its own look, told apart by more than color.
+- With a plain-text box, picked keywords are chips in it, and typing offers the keywords that contain
+  the text. No typed character then has a special meaning. The price: fragments and a second OR group
+  can no longer be typed; agents keep the full grammar ([query](query.md)).
+- "Clear filters" clears keywords and text. The place, the subtree switch and the sort stay.
+- A filter whose panel is folded still shows somewhere, so no filter works out of sight.
+
 ## Saved queries and pivot rows
 
-- List saved queries where both primary views reach them; they belong to neither.
+- Saved queries get a section of their own beside the tree and the keyword list.
 - A pivot row or a saved query offers only what it can do (`op.node-rows-only`): open it, and for a
   saved query rename, update or delete it. The tag entries are absent and the tag keys do nothing.
 - An empty pivot or saved query says what is empty: "No bookmarks match this query", not "This tag
@@ -76,8 +86,8 @@ What the tree lists inside a node:
 
 - A selection may mix node rows and resources; each item takes its own meaning of the operation,
   as one undo step (`op.mixed-selection`).
-- Every object (node, keyword, resource) has a context menu in every view where it appears. The
-  menu lists what that view allows for that object; an entry that does not apply is absent, not
+- Every object (node, keyword, resource) has a context menu everywhere it appears. The
+  menu lists what that spot allows for that object; an entry that does not apply is absent, not
   disabled. Buttons in the detail panel mirror the same entries and their keys.
 - In the node view, the plain Delete key is **Remove**, in direct and subtree mode alike.
   **Delete** (the resource) gets its own key, such as Cmd/Ctrl-Delete, and its menu entry names
@@ -139,7 +149,7 @@ tags.
   (`op.fork`), and a gesture that worked only for some would surprise.
 - **Cut, Copy, Paste:** Cut remembers the source node, so Paste after Cut is a move. After Copy,
   "Paste as tag" adds a tag; a plain Paste makes new resources (Copy), only for resources that
-  can be copied (`op.fork`). A resource cut from a keyword-view result list has no source node and
+  can be copied (`op.fork`). A resource cut with no place selected has no source node and
   nothing to replace; offer Paste as tag there.
 - **Keyword list:** a click includes a keyword, Alt/Option-click excludes it, and a click on a
   keyword already in the query takes it out; on touch, a long press offers include or exclude.
@@ -166,5 +176,10 @@ data point, not a survey. What it showed:
   resources stayed outside it.
 - Of the optional features, the owner took clean-up, the pivot and saved queries. Copy, aliases and
   the crosstab were turned down; facets and the timeline got no view of their own.
+- The two views to switch between, which this skill required until 3.0.0, did not feel intuitive after about 12
+  days of use: both filter the same bookmarks, but only one showed. One view replaced them on desktop
+  and phone. It went live on 2026-12-29, so there is no long use behind it yet.
+- In direct mode a search at the root listed nothing while matches sat below. The owner refused an
+  automatic switch and took a line with a button.
 - Generic layout lessons (resizable panes, truncation, clearing a selection) belong to the host
   UI, not to this model; see `wens-dev-principles`.

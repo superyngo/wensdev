@@ -77,7 +77,7 @@ The interface guidance ([interface](interface.md)) borrows these from macOS Find
 | System | What matches | What differs | Source |
 |---|---|---|---|
 | TMSU | Tags files and mounts a virtual file system that gives other programs a tag view | Paths are queries over flat tags | [tmsu.org](https://www.tmsu.org/) |
-| Supertag | Tag-based file system; files "filtered by folders" | `/A/B/C` is the intersection of A, B and C, in any order: the keyword view with include filters, not a hierarchy | [Supertag](https://amoffat.github.io/supertag/) |
+| Supertag | Tag-based file system; files "filtered by folders" | `/A/B/C` is the intersection of A, B and C, in any order: the keyword list with include filters, not a hierarchy | [Supertag](https://amoffat.github.io/supertag/) |
 | Tagsistant | Directories under `tags/` are tags; copying a file into `store/<tag>/@` tags it | Paths are tag lists closed by `@` | [tagsistant.net](http://www.tagsistant.net/) |
 | Haiku queries | A saved query reruns on open, its results are live, and it can be drilled into like a folder | Queries over indexed file attributes, not tags | [Queries](https://www.haiku-os.org/docs/userguide/en/queries.html) |
 | macOS Finder | A file or folder takes several tags; a Smart Folder lists files matching saved criteria | Tags are flat | [Tags](https://support.apple.com/guide/mac-help/tag-files-and-folders-mchlp15236/mac), [Smart Folders](https://support.apple.com/guide/mac-help/create-or-change-smart-folders-mchlp2804/mac) |

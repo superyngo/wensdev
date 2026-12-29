@@ -14,11 +14,11 @@ For each rule ID, find the code that decides it and run its probe. Evidence is a
 |---|---|
 | Tag a resource `a/b/c` only; filter `a`, then `a/b` | `path.ancestors-implied` |
 | Open `a` and `a/b` in the tree: is the resource listed there, or only at `a/b/c`? | `view.leaf-placement` |
-| If a subtree switch exists: tag one resource `a/b/c` and `a/b/d`, list `a` with it on, then remove the resource there | `view.subtree-mode` |
+| If a subtree switch exists: tag one resource `a/b/c` and `a/b/d`, list `a` with it on, then remove the resource there. With it off, filter at the root for something tagged deeper: does the list say so, and does the switch stay? | `view.subtree-mode` |
 | Tag one resource `a/b/c` and `a/b/d`; read the count on `a/b` | `view.distinct-counts` |
 | If the keyword list has sections: put `tools` as a second and a third segment, then filter by something unrelated | `view.keyword-tiers` |
 | If related keywords light up: tag one resource `lang/python` and `project/web`, include `python` | `view.keyword-related` |
-| Import a segment containing `/`; read it back in the tree and in a query | `path.escape`, `agent.path-strings` |
+| Import a segment containing `/`, once at the top level and once deeper; read it back in the tree and in a query. Below the deeper one, click its breadcrumb and drop a resource on it; read the name on the remove button; drop the top-level tag on the root, which must do nothing | `path.escape`, `agent.path-strings` |
 | Put `tools` under two roots; query `tools`, then `tools -dev` | `query.keywords`, `query.exclude` |
 | Query `Tools` against a tag spelled `tools`; look for a case switch | `query.case-fold` |
 | Query `a/b` and `*/x/y`; query `a, b` against `a b` | `query.path-terms` |
@@ -33,7 +33,7 @@ For each rule ID, find the code that decides it and run its probe. Evidence is a
 | Open a node with children in direct mode: are child rows listed before members, and left out of the member count? | `view.child-rows` |
 | If undo exists: merge two nodes and undo; delete a tag and undo; drag several resources and undo once; change a resource elsewhere, then undo an earlier edit to it | `op.undo` |
 | If a selection can hold nodes and resources: move, link and remove one of each; in subtree mode, select a node and a resource tagged inside it; include a node cycle | `op.mixed-selection` |
-| If queries can be saved: save `tools -dev`, rename `dev`, and look for a mark on the saved query; change the filter on screen and read its count; save again under the same name | `view.saved-query` |
+| If queries can be saved: save `tools -dev`, rename `dev`, and look for a mark on the saved query; change the filter on screen and read its count; save again under the same name. Save one with a place and each other filter offered, reopen it from the root, then rename the place: is it marked, with no match? | `view.saved-query` |
 | On a pivot row, a keyword and a saved query: open the menu, press the rename and delete-tag keys, drop a node on it, and a resource on the pivot row and the saved query. Does a tag change, here or at the current node? | `op.node-rows-only` |
 | Rename a node with many members; check that resources were not rewritten one by one | `op.node-ids`, `perf.interning` |
 | Move a folder onto a sibling with the same name; move `x/x` to the top level where `x` exists; move a folder under its own child | `op.folder-merge` |
@@ -41,6 +41,8 @@ For each rule ID, find the code that decides it and run its probe. Evidence is a
 | Call an operation with a case variant of a stored path | `agent.path-strings` |
 | Create an empty tag with a description; run any clean-up, also with a filter on that hides the members of another tag | `pool.empty-tags`, `op.cleanup-empty`, `agent.descriptions` |
 | Read how sets and counts are computed: bitmap algebra, or a scan? | `perf.member-bitmaps`, `perf.ancestor-refresh` |
+| Pick a node, then a keyword: does one list hold only what matches both, with both still shown? Clear the keyword: does the place stay? | `view.primary` |
+| Pick a node, then a keyword nothing in it has: do the node and its ancestors stay with 0, and do other nodes with hits show? | `view.filtered-tree` |
 | List the views on offer | `view.primary`, `view.filtered-tree`, `view.derived`, `view.health` |
 | List the agent-facing calls | `agent.small-calls` |
 

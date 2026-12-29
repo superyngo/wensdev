@@ -15,9 +15,10 @@ Edits come in two families, and an interface keeps them apart:
 The match is with the mental model only. Nothing here mirrors a disk; a resource still has no
 location (`pool.one-pool`).
 
-In the tree both families take file-manager gestures ([interface](interface.md#gestures-and-names)). The keyword view offers resource edits only, as adding or
-removing a tag (a keyword or a compound tag) on the selected resources; it has no source node, so
-it has no move. Every tag entered is checked first (`path.valid`). A selection may mix nodes and
+In the tree both families take file-manager gestures ([interface](interface.md#gestures-and-names)). The keyword list offers resource edits only, as adding or
+removing a tag (a keyword or a compound tag) on the selected resources. A move needs a source
+node, which is the place: with no place selected there is no move and no Remove by key, whatever
+keywords are on; filters never change which tag an edit acts on. Every tag entered is checked first (`path.valid`). A selection may mix nodes and
 resources (`op.mixed-selection`), and every edit can be undone when the interface offers undo
 (`op.undo`).
 
@@ -139,7 +140,7 @@ too: there is no one tag to add. (On a keyword row it may add that keyword as a 
 edit.) This holds for every way in: menu, key, drag and agent call.
 Such an edit never falls back to a node shown elsewhere, such as the current node or the one in the
 detail panel: the person pointed at another row, and a tag they were not looking at would change.
-To edit, open one of the nodes the row links to. Editing a saved query itself (its name, its text)
+To edit, open one of the nodes the row links to. Editing a saved query itself (its name, its filters)
 is not a tag edit.
 
 ### `op.undo` (CONSIDER)

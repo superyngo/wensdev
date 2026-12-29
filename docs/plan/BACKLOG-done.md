@@ -5,6 +5,7 @@ recent (repo-guides `docs.backlog-archive`). Living tracker; no reading order li
 
 | ID | Finding | Closed by |
 |---|---|---|
+| T70 | No single index of the outside sources behind the skills, and `ui-design` credited "OpenCut" without naming the repo | [sources.md](../reference/sources.md), `ui-design` 1.2.1; verified 2026-12-26: `check_structure.py` OK, every source link opened, one (HyC Wiki) is a 404 and marked so |
 | T68 | Repos on one host could not find each other's facts, and two kept workstation surveys that disagreed; the glossary had no term for tokens spent before the task | `repo-guides` 5.6.0, [ADR 0023](../adr/0023-host-index-outside-every-repo.md), **Context overhead** in the glossary |
 | T67 | sshi was behind `repo-guides`, and its two files disagreed on the version | sshi `e42d5e9` per plan [2026-12-26-skill-baselines.md](2026-12-26-skill-baselines.md); verified 2026-12-26: `--guide-repo` on sshi without a note, all 56 Done rows kept in order, a cold start reads about 7,200 tokens instead of 32,800 |
 | T66 | `repo-guides` gave a repo no place for the checked version of a design skill | `repo-guides` 5.5.0 (`89a9d96`), wenmarks `055723f`, tagy `ff4dc0d` per plan [2026-12-26-skill-baselines.md](2026-12-26-skill-baselines.md); verified 2026-12-26: `--guide-repo` accepts the four kinds of value and fails on three bad ones; new `dev`, `ops` and `work` repos get the table |

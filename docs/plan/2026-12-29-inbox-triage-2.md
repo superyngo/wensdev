@@ -1,6 +1,6 @@
 # Plan: inbox triage of 4 lessons (T79–T80)
-Status: Draft
-Summary: `taganize-design` 2.4.0 allows one screen with stacked filters; `repo-guides` 5.11.0 says where a message git cannot hold goes.
+Status: In progress
+Summary: `taganize-design` 3.0.0 requires one view with stacked filters; `repo-guides` 5.11.0 says where a message git cannot hold goes.
 
 Source: two inbox lines from one public project, wenmarks: `docs/note/tag-organizer-ux.md` lessons 22–24 and
 `docs/note/messages-outside-git.md` lesson 1. Proposed: all 4 taken in, two of them changed.
@@ -10,21 +10,23 @@ Source: two inbox lines from one public project, wenmarks: `docs/note/tag-organi
 | Claim | Result |
 |---|---|
 | 22: one view replaced two, on desktop and phone | Read in its ADR 0008, its spec and `a097f4c`, `b5f6f94`; the app was not run |
-| 22: the counts of each part leave out its own selection | **Not for keywords.** Its spec §2 counts keywords within the whole result. Only the tree leaves out the place |
+| 22: the counts of each part leave out its own selection | **Not for keywords.** Its spec §2 counts keywords within the whole result; the tree and the collections leave out their own choice |
+| 22: a saved query keeps every part in force | **Not the collection**, by its spec §5 |
 | 23: a line gives the subtree total, only the user changes the switch | Read in its spec §2 |
 | 24: three faults with a tag named `I/O`, and the probe misses them | Read in `c97caa0`, `2b3da71` and its D136, D137; `audit.md` probes only the tree and a query |
 | Messages: no rule covers one for later agents of the same repo or host | True of `docs.service-inbox`, `docs.host-index` and procedures §Route a finding |
 | Messages: the short-lived case has no example | It has one: this repo is public and `dev`, and keeps an untracked `service-inbox/` for this reason |
 
-Evidence is one owner, and the one view went live the same day. So lesson 22 loosens a rule and does not turn it around.
+Evidence is one owner, and the one view went live the same day. The draft therefore proposed to allow both layouts.
+**Owner, 2026-12-29: one view is required; the rest approved; push wensdev and wenmarks when done.** An app with two
+views then no longer complies, so the version is 3.0.0 with a migration file, not 2.4.0 (ADR 0009).
 
-## T79: `taganize-design` 2.4.0
+## T79: `taganize-design` 3.0.0
 
-- **`view.primary`** (stays MUST, loosened). Required: the tree and the keyword list, both computed from the trie, no compound
-  tag in the list. Free: two views to switch between, or one screen where both filter one list. An app with two views stays compliant.
-  The shared query between list and box holds where the box takes query text; a box may take plain text instead, with
-  picked keywords as chips. Agents keep the full query grammar.
-- **One screen** (`interface.md`, ungraded; recommended for a new design, evidence stated):
+- **`view.primary`** (stays MUST, changed). Required: one view, where the tree and the keyword list filter one list together; both computed
+  from the trie, no compound tag in the list. On a small screen the parts may open one at a time. Free: whether the box takes
+  query text or plain text. Agents keep the full query grammar.
+- **Details of the one view** (`view.filtered-tree` for the counts, else `interface.md`, ungraded):
   - the list is place AND keywords AND text; clearing the filters keeps the place
   - tree counts leave out the selected place; keyword counts are within the whole result; the selected place and its
     ancestors stay at 0
@@ -66,5 +68,5 @@ The two-view requirement, and "stores the query text" as the whole of a saved qu
 ## Checks
 
 - `check_structure.py` before each commit, and with `--guide-repo .`; `scripts/taganize.py` self-test for T79.
-- Old and new rule text compared: no condition lost, no MUST tightened, except the `path.escape` sentence, which states what the rule implied.
-- The new `view.*` text read against wenmarks (one screen) and against an app with two views: both compliant.
+- Old and new rule text compared: no condition lost; the only MUSTs that ask more are `view.primary` and the `path.escape` sentence.
+- The new `view.*` text read against wenmarks (one view): compliant.

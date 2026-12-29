@@ -1,5 +1,20 @@
 # Changelog — taganize-design
 
+## [3.0.0] - 2026-12-29
+
+MAJOR: an implementation with two views to switch between no longer complies. Upgrade steps:
+`references/migrations/v2-to-v3.md`. Still 44 rule IDs, no grade changed.
+
+- Breaking: `view.primary` asks for one view. The tree (the place) and the keyword list filter one
+  resource list together; what the search box takes is free. "Keyword view" is now "keyword list".
+- `view.saved-query` stores every filter in force, not only the query text; a place that is gone is
+  marked and matches nothing.
+- `view.subtree-mode`: only the person changes the switch, and matches below the place are announced.
+- `view.filtered-tree`: tree counts leave out the place, which stays at 0; keyword counts are within the whole result.
+- `path.escape`: interface code never cuts or joins a path at `/`; the probe covers crumbs, drops and buttons.
+- operations.md: with no place selected there is no move, whatever keywords are on.
+- interface.md: §One view, stacked filters; a tag chip always opens its place; field evidence.
+
 ## [2.3.0] - 2026-12-23
 
 - New rules: `view.saved-query` (CONSIDER: stores the query text, live count over the whole pool,

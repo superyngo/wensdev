@@ -1,7 +1,8 @@
 # Query
 
-The filter language of the keyword view's search box, also the one agents call
-([agent-layer.md](agent-layer.md)).
+The filter language agents call ([agent-layer.md](agent-layer.md)), and one form in which keyword
+filters can be kept. A search box may take it too, or take plain text and leave keywords to the
+list (`view.primary`).
 
 ## Grammar
 
@@ -32,9 +33,9 @@ Example: `tools -dev` is every resource under any `tools` node except those that
 
 ### `query.keywords` (MUST)
 
-The keyword view splits every path into keywords. The same segment name is the same keyword wherever
+The keyword list splits every path into keywords. The same segment name is the same keyword wherever
 it sits: `dev/tools` and `software/tools` both answer `tools`. Keywords are never qualified by
-position in the keyword view; that is what rooted and fragment terms are for.
+position in the keyword list; that is what rooted and fragment terms are for.
 
 ### `query.exclude` (MUST)
 

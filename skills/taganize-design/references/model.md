@@ -12,18 +12,18 @@ The data model every other reference builds on: one pool, tags that are paths, a
 | **Compound tag** | A tag of two or more segments, `a/b/c`. It states its keywords and one place in the tree, and is itself one tag |
 | **Segment** | One name between delimiters, stored as written after normalization (`path.valid`) |
 | **Node** | One position in the tag trie (the path `a/b` is one node), addressed internally by an ID |
-| **Keyword** | A segment as the keyword view lists and filters it, wherever it sits in a path. An interface names it with one word of its own ([interface](interface.md#words)) |
+| **Keyword** | A segment as the keyword list shows and filters it, wherever it sits in a path. An interface names it with one word of its own ([interface](interface.md#words)) |
 | **Facet root** | Any first segment of a path, best used as a dimension: `topic/`, `type/`, `status/`, `source/` |
 | **Untagged class** | The single reserved class holding every resource with no tag; the inbox |
 | **Direct members** | Resources tagged exactly at a node |
 | **Subtree members** | Direct members of a node and of every node below it |
 | **Child node** | A node directly below another; its folder counterpart is a subfolder |
-| **Current node** | The node whose list the tree view shows; the default parent of Create |
+| **Current node** | The node picked in the tree, also called the place; the default parent of Create |
 | **Node view** | The list shown for the current node: child node rows, then members (`view.child-rows`) |
 | **Node row** | A child node as one line in the node view. It opens the child and is not a member |
 | **Ancestor trail** | The current node's ancestors from the root, shown as clickable crumbs |
 | **Mixed selection** | A selection holding node rows and resources together (`op.mixed-selection`) |
-| **Saved query** | A query kept under a name; it stores the text, not the matches (`view.saved-query`) |
+| **Saved query** | The filters in force kept under a name; it stores the filters, not the matches (`view.saved-query`) |
 | **Pivot row** | A row of the pivot view: every node carrying one keyword, merged. Not a node (`op.node-rows-only`) |
 | **Undo step** | What one gesture changed, undone as one (`op.undo`) |
 
@@ -65,6 +65,9 @@ display, query and agent call uses the same escaped form. A path placed in a que
 escapes on top (`\|`, `\,`, a leading `\*`, [query.md](query.md)); otherwise a name such as
 `Smith, J` splits into two terms. A collection imported without the escape silently grows false
 hierarchy.
+
+Interface code carries the stored path or the node ID. It never splits a path at every `/`, nor
+joins one from shown names: a crumb, a button or a drop target built that way points at another tag.
 
 ### `path.valid` (MUST)
 

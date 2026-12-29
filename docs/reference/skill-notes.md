@@ -23,3 +23,7 @@ skill's own `docs/adr/`.
   fixes which rows a tag edit may act on, `view.saved-query` what is stored and what its count
   measures. Sorting, clean-up wording and string-tag backends stay ungraded: a call plan is judged
   by the `op.*` rule of the edit it carries out, so it needs no rule of its own.
+- **One view is a MUST (3.0.0).** Owner decision of 2026-12-29, over a proposal to allow both layouts, on one
+  implementation's use of two views for about 12 days. `view.primary` fixes what the resource list holds
+  (every filter in force at once), not the layout, so it is no exception to the first point. The rest
+  of the layout (keyword groups, chips, what the box takes) stays ungraded.
