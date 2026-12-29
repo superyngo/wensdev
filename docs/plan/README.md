@@ -11,12 +11,12 @@ Done rows beyond the 10 most recent move to [BACKLOG-done.md](BACKLOG-done.md).
 
 | Date | Document | Status |
 |---|---|---|
-| 2026-12-29 | [2026-12-29-repo-guides-5.9.0.md](2026-12-29-repo-guides-5.9.0.md) | In progress |
 
 ## Landed
 
 | Date | Document | Status |
 |---|---|---|
+| 2026-12-29 | [2026-12-29-repo-guides-5.9.0.md](2026-12-29-repo-guides-5.9.0.md) | Shipped (2026-12-29) |
 | 2026-12-29 | [2026-12-29-inbox-triage.md](2026-12-29-inbox-triage.md) | Shipped (2026-12-29) |
 | 2026-12-27 | [2026-12-27-nest-repo-links.md](2026-12-27-nest-repo-links.md) | Shipped (2026-12-27) |
 | 2026-12-26 | [2026-12-26-ui-design-independent-scaffold.md](2026-12-26-ui-design-independent-scaffold.md) | Shipped (2026-12-26) |

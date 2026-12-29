@@ -8,7 +8,8 @@ script's need, or a row of [tools.md](tools.md); add an item only when one of th
 Verified: the macOS column on macOS 26 (2026-12-10), except the rows marked "unverified"; the
 Windows column on Windows 11 Enterprise 25H2 with Windows PowerShell 5.1 inside an agent sandbox
 (2026-12-11, wensdev `docs/audit/2026-12-11-repo-guides-work-windows-field-report.md`), except
-Firefox's store (no Firefox on that host) and what 5.9.0 added: yq, sed, gh, and the document tools.
+Firefox's store (no Firefox on that host) and a found pandoc, pdftoppm, or
+LibreOffice (none was on the host where the checks added in 5.9.0 ran).
 
 **Inside an agent sandbox.** An item the sandbox denies (access denied, a file it cannot reach,
 an alias it cannot run) is recorded as `denied (sandbox)`: unknown, not absent. It is never retried

@@ -12,7 +12,7 @@ non-compliant (wensdev ADR 0025, T75).
 - The Windows survey also looks for yq, sed (on PATH, then in Git for Windows), gh, pandoc, pdftoppm, and LibreOffice.
 - Fixed: the `Requires` of `xlsx`, `docx`, and `pptx` left out packages and tools those skills need. New tokens
   `npm:<pkg>`, `pandoc`, `pdftoppm`. A missing Python or npm package is listed for approval and no longer drops the row.
-- Not yet run on a Windows host: the new survey commands, several winget IDs in one command, and the PATH re-read.
+- Run on a Windows 10 host: the new survey commands, two winget IDs in one command, and the PATH re-read (limits in tools.md).
 
 ### Artifacts
 

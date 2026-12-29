@@ -4,7 +4,8 @@ Read by procedures §Initialize Tools, on a Windows host whose survey found a li
 has no offer yet: a missing tool keeps its fallback.
 
 Checked: package IDs, scopes, and dependencies against the manifests in microsoft/winget-pkgs
-(2026-12-29). Not yet run on a Windows host: several IDs in one command, and the PATH re-read below.
+(2026-12-29). Run on one Windows 10 host the same day, over SSH with administrator rights: jq and yq in one
+command, sed in Git's folder, and the PATH re-read below. Not tried: the other IDs, and a normal window.
 
 ## Tools
 

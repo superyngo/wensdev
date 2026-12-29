@@ -1,6 +1,6 @@
 # Plan: repo-guides 5.9.0, `init` offers missing shell tools (T75)
-Status: In progress
-Summary: Add the Tools phase, its tool list, and the Windows survey items; what is left is a run on a Windows host.
+Status: Shipped (2026-12-29)
+Summary: Add the Tools phase, its tool list, and the Windows survey items, checked on a Windows host.
 
 Spec: [2026-12-29-repo-guides-tool-offer.md](../spec/2026-12-29-repo-guides-tool-offer.md). Approved by the
 owner 2026-12-29 for steps 1-5 and the list in step 6.
@@ -80,3 +80,24 @@ In a normal (not administrator) PowerShell window. Checks 1, 2, 5, and 6 only re
 
 6. **From the agent.** Ask the agent on that host to run the PATH line and `jq --version` in one command. Expected: a
    version, without restarting the agent.
+
+## Result of the Windows checks
+
+Run 2026-12-29 on ezpad (Windows 10 19045, 64-bit, winget 1.30.320, Windows PowerShell 5.1), by the agent over SSH with the
+owner's approval. All six hold.
+
+| Check | Result |
+|---|---|
+| 1 | Rows for git, uv, gh, winget; no error for the others |
+| 2 | `True` |
+| 3 | One command installed jq 1.8.2 and yq 4.54.3, exit code 0, no prompt |
+| 4 | Nothing before the PATH line; after it both print a version, yq's names `mikefarah` |
+| 5 | Nothing; LibreOffice is not installed |
+| 6 | Simulated: a child of a PowerShell started before the install finds jq with the line and not without it |
+
+- **Not a normal window:** the SSH session has administrator rights, and `runas /trustlevel` gave no output there. So
+  "no administrator prompt" for jq and yq rests on their manifests.
+- Over SSH winget says that updating its source failed (`0x80070520`, no such logon session). It used the
+  index it had, and the install worked.
+- Changed on ezpad: the two packages, and `%LOCALAPPDATA%\Microsoft\WinGet\Links` in the user PATH. Revert:
+  `winget uninstall --exact --id jqlang.jq`, the same for `MikeFarah.yq`, then take that folder out of the user PATH.
