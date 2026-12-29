@@ -1,5 +1,10 @@
 # Changelog — rust-crossplatform-app
 
+## [1.3.1] - 2026-12-29
+
+- windows.md: `%~dp0` works only for a target on the same drive; what to write for one on another drive, and `%` doubled in
+  a written path.
+
 ## [1.3.0] - 2026-12-26
 
 - New reference windows.md: how to drive PowerShell and `cmd` from another program (code pages, quotes, literal paths,

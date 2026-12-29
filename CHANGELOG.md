@@ -524,3 +524,4 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - feat(repo-guides): 5.9.0, `init` on Windows offers the shell tools the survey found missing, and the document skills' `Requires` are complete (T75, ADR 0025)
 - feat(wens-dev-principles): 2.7.0, `cli.one-writer` (MUST): commands that change the same app folder take one lock for the whole run (T76)
+- fix(rust-crossplatform-app): 1.3.1, `%~dp0` works only on the same drive; what to write for a target on another drive (T77)

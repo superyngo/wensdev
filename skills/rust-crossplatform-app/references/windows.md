@@ -13,6 +13,10 @@ lesson.
 - **No user path in the text of a batch file.** `cmd` reads the script in the console's code page, so a
   user name with non-ASCII letters is garbled, and a delete reports success and deletes nothing. Pass the path in
   an environment variable, or write it relative to the script (`%~dp0`).
+  - **A target on another drive has no relative path.** A path library then returns the absolute one, and `"%~dp0C:\..."`
+    fails with a path syntax error. Write the absolute path alone, and let the code that recognizes your own launchers
+    accept that form too. If this path has non-ASCII letters, it can still be garbled (not tested).
+  - Double every `%` in a path you write into the file, relative or absolute.
 - `start` runs a batch file with `cmd /K`, so its window stays open. End it on the line that deletes the
   script: `del /f /q "%~f0" & exit`.
 - **An installer run by `irm … | iex` uses `throw`, never `exit`**: it runs in the user's own session, and `exit`
