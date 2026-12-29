@@ -3,7 +3,8 @@ Status: Draft
 Summary: Add `conduct.route-work`, narrow `conduct.sync-on-touch`, and let a repo authorize sending without asking.
 
 Owner, 2026-12-29: the rule goes into core; asking per item is the default, and each repo may open it; this repo sends
-without asking per item. The text below waits for approval.
+without asking per item. Later the same day: a `nest` is exempt, because it is the owner's control center. The text below waits
+for approval.
 
 MINOR: one new SHOULD, one relaxed MUST that keeps its ID, no template change, no migration. This plan edits this repo only.
 
@@ -18,7 +19,7 @@ SHOULD. Leaves: Living tracker, Capture queue.
 > to that repo and not kept as open work here: one line in the service inbox that repo has or reads, else one row in
 > its living backlog, else the reply to the owner. It names the source repo, the date, the finding, and evidence the
 > receiver can open, so it can be picked up without this conversation. Before writing there, read that repo's
-> `AGENTS.md` and `CONTEXT.md` and follow them, though they never relax a core MUST. A backlog row is committed there on
+> `AGENTS.md` and `CONTEXT.md` and follow them, though they never relax a core MUST; a nest receives in its inbox only. A backlog row is committed there on
 > its own, with what that repo's rules require, and not pushed unless those rules say so; when that backlog has
 > uncommitted changes, propose the row in the reply instead. Each item waits for approval, unless this repo's
 > instruction file lists sending under `## Authorized without asking`; the reply lists every item, sent or proposed; one
@@ -62,8 +63,13 @@ the backlog is backed up first.
 
 ### 6. Profiles
 
-- `nest.linked-repo`: "The base's `## Authorized without asking` does not reach it" gains ", except to send an item under
-  `conduct.route-work`".
+- `nest.md`, a paragraph after **Linked repos**; `nest.linked-repo` does not change:
+
+  > **Control center.** `conduct.route-work` does not bind a nest as the sender: the owner directs work on many repos from here, so
+  > following it across them is the nest's own work. An area backlog may hold an item that spans repos or that the owner
+  > wants to follow, linking the repo's own record; the detail and progress stay in that repo (`docs.one-home`). Work done
+  > there from here goes by `nest.linked-repo`. Other repos send to the nest's `service-inbox/`, never to an area backlog
+  > (`nest.owner-decides`).
 - `work.md`: the paragraph "Under `conduct.sync-on-touch`, a request for a linked repo" cites `conduct.route-work` instead. It stays
   stricter: inbox only, approved per item, `work.data-boundary`.
 - `ops.md`, `dev.md`: no change. `ops.remote-gate` still gates a repo on another host.
@@ -76,7 +82,7 @@ the backlog is backed up first.
 | `skills/repo-guides/references/core/docs.md` | Text 4 |
 | `skills/repo-guides/references/profiles/nest.md`, `work.md` | Text 6 |
 | `skills/repo-guides/references/procedures.md` | §Route a finding: first row "Work another repo owns?" → `conduct.route-work`; §Initialize and §Survey cite it for a line proposed to another repo; §Task close: one check |
-| `skills/repo-guides/SKILL.md`, `CHANGELOG.md` | Router row "Find work that another repo owns"; 5.10.0 |
+| `skills/repo-guides/SKILL.md`, `CHANGELOG.md` | Router row "Find work that another repo owns"; §Layers and §Extending: a core SHOULD may except a profile that says so in its own file, a core MUST never; 5.10.0 |
 | ADR 0026 and its index | Why, and the rejected alternatives below |
 | `AGENTS.md` | The §This repo line is replaced by `## Authorized without asking`: "Sending work to the repo that owns it (`conduct.route-work`): the inbox line, or the backlog row and its commit there, never a push (owner 2026-12-29)" |
 | `CONTEXT.md`, `AGENTS.md` marker, root `CHANGELOG.md`, backlog, this plan | 5.10.0, T78 closed |
@@ -87,6 +93,7 @@ Scripts and templates do not change.
 
 - **MUST.** Every repo on the guide would become non-compliant, for a habit whose failure is recoverable.
 - **Only widening `conduct.sync-on-touch`.** It would then hold two directions, and cover only what a task meets on the way.
+- **One copy each in `dev` and `ops`, none in core.** The same text under two IDs; 2.0.0 merged such pairs into core.
 - **Backlog before inbox.** An inbox line touches no tracked file, and the receiver decides its priority.
 - **The receiving repo decides whether to ask.** The sender would have to read it before knowing its own limits; the receiver's
   rules still govern how the row is written.
@@ -96,6 +103,6 @@ Scripts and templates do not change.
 1. Edit the skill → verify: `check_structure.py` passes, 98 rules.
 2. Another agent compares the old and new rules → verify: nothing lost from `conduct.sync-on-touch`, no MUST tightened.
 3. Write the records and this repo's own files → verify: `check_structure.py --guide-repo .` passes, links resolve.
-4. Try the text on three cases: macmini-ops B37 (reads the wenest inbox), a repo with only a backlog, a `work` base →
-   verify: each gives one destination and one answer on asking.
+4. Try the text on three cases: macmini-ops B37 (reads the wenest inbox), a repo with only a backlog, a `work` base, and
+   a nest (exempt as sender, inbox as receiver) → verify: each gives one destination and one answer on asking.
 5. One local commit; ask about pushing. Other repos get it from their own `update`.

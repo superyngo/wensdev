@@ -528,4 +528,4 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - docs: the inbox triage plan is shipped (T76, T77); `docs/reference/` names two Windows hosts that may serve for checks
 - docs(repo-guides): the Windows checks of 5.9.0 hold on a real host, still 5.9.0, not pushed before (T75)
 - docs: work another repo owns goes to that repo's inbox or backlog (owner, `AGENTS.md`); T78 opened, whether `repo-guides` core gets the rule
-- docs: draft plan for `repo-guides` 5.10.0, `conduct.route-work`; this repo sends without asking per item (owner, T78)
+- docs: draft plan for `repo-guides` 5.10.0, `conduct.route-work`; this repo sends without asking per item, and a nest is exempt as the sender (owner, T78)
