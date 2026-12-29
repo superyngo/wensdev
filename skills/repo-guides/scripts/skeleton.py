@@ -236,12 +236,14 @@ def main(repo, profile, vcs="git"):
     if vcs == "none":
         pass  # no VCS: nothing to ignore (docs.tmp)
     else:
-        text = gi.read_text(encoding="utf-8") if gi.exists() else ""
+        text = gi.read_bytes().decode("utf-8") if gi.exists() else ""  # bytes: text mode turns CRLF into LF
         missing = [ln for ln in lines if ln not in text.splitlines()]
         if not missing:
             skipped.append(str(gi))
         else:
-            gi.write_text((text.rstrip("\n") + "\n" if text else "") + "\n".join(missing) + "\n", encoding="utf-8")
+            nl = "\r\n" if "\r\n" in text else "\n"
+            sep = nl if text and not text.endswith("\n") else ""
+            gi.write_bytes((text + sep + nl.join(missing) + nl).encode("utf-8"))
             created.append(f"{gi}" + (" (appended)" if text else ""))
 
     print(f"created: {len(created)}")

@@ -220,7 +220,12 @@ without the owner's yes.
    split when missing. Offer `### Development skills` only with a row to put in it
    (`docs.skill-baseline`). Commit once with explicit paths, listing skipped hunks in the body; with
    `VCS: none`, the changelog entry lists them, and the task snapshot is the undo.
+   A scripted restamp or changelog entry keeps each file's line endings: in Python, open with
+   `newline=""` for both reading and writing, and end new lines as the file does. Text mode turns every
+   CRLF into LF, and the whole file into a diff.
 
+- [ ] `git diff --numstat`, before the commit, counts only the lines meant to change (with `VCS: none`,
+      compare with the snapshot).
 - [ ] `Guide:` equals this skill's `metadata.version`; every marker outside a landed record
       carries `@` that version.
 - [ ] Every MUST conduct rule of core and the profile is pinned.
@@ -248,7 +253,7 @@ Ask in order, for each piece:
 
 | Question | Home |
 |---|---|
-| Should a skill shared by several repos change? | `note/<topic>.md`, written when it is learned: a numbered lesson with its evidence, ending in `- Proposed → <skill>: <change>` |
+| Should a skill shared by several repos change? | `note/<topic>.md`, written when it is learned: a numbered lesson with its evidence, ending in `- Proposed → <skill>: <change>`. No concrete detail of a local environment (host, user or account names, machine paths, addresses) and no name of another private repo: say it generically. Names of public repos and made-up examples may stay |
 | Work on something another repo owns? | That repo's inbox or backlog (`conduct.route-work`); in `work`, its inbox only; in a nest, see its Control center |
 | Must a later agent know it, but git cannot hold it (a private fact in a public repo)? | Ends once acted on: a line in this repo's own `service-inbox/` (`docs.service-inbox`). Lasting: a document of the private repo that owns the fact, else a file beside the host index (`docs.host-index`). Never scratch, never a secret; both the inbox and the index folder are on one machine with no git backup |
 | True on another system or project? | `note/<topic>.md` |

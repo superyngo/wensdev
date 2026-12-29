@@ -4,7 +4,7 @@ description: Turn a project's recent development experience into lessons in its 
 disable-model-invocation: true
 allowed-tools: Read, Grep, Glob, Bash, Edit, Write
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   capabilities: "workflow"
 ---
 
@@ -76,6 +76,7 @@ note for all of it; where a lesson carries several, the furthest one counts.
 
 - **Its line is in the inbox:** it was sent. Step 6 sets it to `Sent`, dated as that line.
 - **No line:** it was never sent, or was triaged without its state being updated. The user settles it.
+  Before it is sent, make its text meet the limits in §Lesson; show the change at step 5.
 
 ### 5. Approve
 
@@ -152,6 +153,11 @@ Numbers run per note and are never reused: inbox lines cite them. The last line 
 
 The note ends with `## Cases`, linking the records where the lessons were learned. Lessons and inbox
 lines hold no secret: name where a credential lives, never its value.
+
+They hold no concrete detail of a local environment either (host, user or account names, machine paths,
+addresses), and no name of another private repo: say it generically, "a Windows host". Names of public
+repos, made-up examples, and commit and record IDs may stay. So may what finds a file: the project name
+and note path of an inbox line, and the inbox path in the Harvest block.
 
 Default inbox line, in the inbox folder's `SERVICE-INBOX.md`:
 

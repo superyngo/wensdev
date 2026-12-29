@@ -1,5 +1,11 @@
 # Changelog — harvest-lessons
 
+## [1.2.0] - 2026-12-29
+
+- Lessons and inbox lines hold no concrete detail of a local environment and no name of another private repo. Names of
+  public repos, made-up examples, commit and record IDs, and the paths that find a file may stay (owner, T81).
+- A lesson already `Proposed` is brought in line with this before it is sent.
+
 ## [1.1.0] - 2026-12-25
 
 - New section "In a repo-guides repo": where records are, a scan point without git, lessons already

@@ -1,5 +1,5 @@
 # Plan: lessons without local details, line endings kept, host names out of this repo (T81–T83)
-Status: Draft
+Status: In progress
 Summary: `harvest-lessons` 1.2.0 and `repo-guides` 5.12.0 keep local environment details out of lessons; `repo-guides` also keeps a file's line endings; this repo no longer names the owner's Windows hosts.
 
 Source: the owner's rule of 2026-12-29 (`service-inbox/README.md` §Triage), and one inbox line from a private project (1 lesson).
@@ -42,7 +42,7 @@ The owner agreed to all three items on 2026-12-29 and asked for this plan.
 
 ## Tasks
 
-- [ ] T81 and T82, one commit: both skills with versions and changelogs, `CONTEXT.md` and the `AGENTS.md` restamp, root changelog, backlog.
+- [x] T81 and T82, one commit: both skills with versions and changelogs, `CONTEXT.md` and the `AGENTS.md` restamp, root changelog, backlog.
 - [ ] T83, one commit; the two files outside git first.
 - [ ] Source project, one commit there: the lesson's `Sent` becomes `Absorbed`. Then the inbox line goes, after a backup.
 - [ ] Push only if the owner says so.

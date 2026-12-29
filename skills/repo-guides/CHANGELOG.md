@@ -1,5 +1,17 @@
 # Changelog — repo-guides
 
+## [5.12.0] - 2026-12-29
+
+MINOR: guidance in two procedures and a script fix; no MUST and no template changes, so no compliant repo becomes
+non-compliant (T81, T82).
+
+- Procedures §Update: a scripted restamp or changelog entry keeps each file's line endings, checked by the diff's line
+  counts before the commit. Seen in one repo, where a 4-line entry became a diff of the whole file.
+- `skeleton.py`: adding to an existing `.gitignore` leaves its bytes as they are and uses its line ending. Before, it
+  turned CRLF into LF and dropped blank lines at the end.
+- Procedures §Route a finding: a lesson holds no concrete detail of a local environment and no name of another private
+  repo; names of public repos and made-up examples may stay.
+
 ## [5.11.0] - 2026-12-29
 
 MINOR: optional homes only; no MUST and no template changes, so no compliant repo becomes non-compliant (T80).
