@@ -1,7 +1,8 @@
 # Core: documents (`docs.*`)
 
 Where documents live, which are the truth, and when they freeze. Holds for every profile; a
-profile may map the working-record folders (`docs.profile`) but never changes these rules.
+profile may map the working-record folders (`docs.profile`) but never changes these rules,
+except a SHOULD it exempts itself from (SKILL.md §Layers).
 
 | ID | Grade | Rule |
 |---|---|---|
@@ -11,7 +12,7 @@ profile may map the working-record folders (`docs.profile`) but never changes th
 | `docs.backup-destination` | SHOULD | A repo with no remote has a `Backup:` line in `CONTEXT.md`: a destination and method, or `none — <reason>`. A repo with a remote needs none. With git, it backs up by copy or `git bundle`, and its live `.git` never sits in a synced folder |
 | `docs.folder-set` | MUST | `docs/` holds `reference/`, `adr/`, `spec/`, `plan/`, `debug/`, `audit/`, `tmp/` (plus `note/`, `memo/` where used), or the profile's mapped layout; each but `tmp/` has an indexing `README.md`, updated in the same commit as the file; laid down at init |
 | `docs.instruction-index` | MUST | The agent instruction file is an index: entry, `Guide:`/`Profile:`, every MUST conduct rule pinned as `` `id` — one line ``, "follow the profile conduct", then repo rules one line each; facts live in `docs/reference/` |
-| `docs.authorization-list` | SHOULD | Kinds of change an agent makes without asking (`conduct.approve-change`) are listed only in the instruction file's `## Authorized without asking` section, one kind per line, each inside the repo and undone by git; no section means nothing is authorized beyond the records `conduct.approve-change` exempts, and with `VCS: none` no change is undone by git, so the section stays absent; the list never covers what a profile rule holds for approval (`dev.plan-before-code`, `dev.bugfix-report`, `ops.remote-gate`) |
+| `docs.authorization-list` | SHOULD | Kinds of change an agent makes without asking (`conduct.approve-change`) are listed only in the instruction file's `## Authorized without asking` section, one kind per line, each inside the repo and undone by git, or the sending of items to other repos (`conduct.route-work`); no section means nothing is authorized beyond the records `conduct.approve-change` exempts, and with `VCS: none` no change is undone by git, so the section stays absent; the list never covers what a profile rule holds for approval (`dev.plan-before-code`, `dev.bugfix-report`, `ops.remote-gate`) |
 | `docs.instruction-file` | SHOULD | The instruction file is `AGENTS.md`; `CLAUDE.md` is always present as the single line `@AGENTS.md`, so tools that read only `CLAUDE.md` (and omp subagents, which drop `AGENTS.md`) still get the rules |
 | `docs.language` | SHOULD | Documents are in English whatever the conversation language; `memo/` is exempt |
 | `docs.reference-current` | MUST | `reference/` (and every Living canonical file) describes current state only; no History section |

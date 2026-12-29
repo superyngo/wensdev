@@ -1,5 +1,21 @@
 # Changelog — repo-guides
 
+## [5.10.0] - 2026-12-29
+
+MINOR: one new SHOULD and two relaxed MUST rules that keep their IDs, so no compliant repo becomes non-compliant; no
+template changes (wensdev ADR 0026, T78).
+
+- New SHOULD `conduct.route-work`: work another repo owns is sent to that repo's service inbox, else its backlog, else
+  the reply, and is not kept open where it was found. The sending repo alone decides whether to ask, and asking per
+  item is the default. An item not sent yet is a row under Awaiting external.
+- `docs.authorization-list` and `conduct.approve-change`: a repo may list sending under `## Authorized without asking`. A
+  deletion, a secret, a push, and a remote connection still always wait.
+- `conduct.backup-outside-git`: the inbox exemption covers an authorized line as well as an approved one.
+- `conduct.sync-on-touch` keeps only this repo's own records; telling the other location moved to `conduct.route-work`.
+- `nest`: exempt as the sender, because it is the owner's control center; it receives in its inbox only.
+- `work`: sends to an inbox only, approved per item.
+- SKILL.md: a profile may exempt itself from a core SHOULD in its own file, never from a MUST.
+
 ## [5.9.0] - 2026-12-29
 
 MINOR: `init` gains a phase and one template changes; no rule is added or changed, so no compliant repo becomes

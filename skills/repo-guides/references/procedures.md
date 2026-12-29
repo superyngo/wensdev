@@ -21,7 +21,7 @@ survey has no row for is checked first with its command in [survey.md](survey.md
   (`work.approved-software`). `skeleton.py` keeps the file.
 - Offer the missing tools as tools.md says. The owner picks and runs the install; the agent checks the
   result and updates the held survey with it, declined tools included. Where the host index names another
-  repo's survey, the result is a line proposed to that repo (`conduct.sync-on-touch`).
+  repo's survey, the result is a line for that repo (`conduct.route-work`).
 - Nothing missing, or another OS: go on.
 
 **Skeleton.** `dev`, `ops`, and `work`:
@@ -65,7 +65,7 @@ network calls, and installs on a second approval (`work.approved-software`).
       row resolves.
 - [ ] `docs/reference/workstation.md` has a section for this host, or the host index names its owner.
 - [ ] On Windows, every missing tool of the profile was offered, was declined before, is not allowed by
-      `security.md`, or had no working source; the workstation section, or the line proposed to the repo
+      `security.md`, or had no working source; the workstation section, or the line for the repo
       that owns it, shows what a check found after the install, not what was picked.
 - [ ] Every installed skill is under `## Skills` `### Installed skills`.
 - [ ] With no remote, a `Backup:` line (destination or `none — <reason>`) is present.
@@ -88,8 +88,8 @@ optional. It records only what a decision uses: each item maps to a `Requires` t
 [skills.md](skills.md), to a script's need, or to a row of [tools.md](tools.md).
 
 First read the host index (`docs.host-index`). When it names a survey of this host in another repo,
-use that one and write none here; a tool it has wrong is a line proposed to that repo
-(`conduct.sync-on-touch`). An `ops` or `nest` repo that holds the survey offers to add its row, from
+use that one and write none here; a tool it has wrong is a line for that repo
+(`conduct.route-work`). An `ops` or `nest` repo that holds the survey offers to add its row, from
 the `host-index` template: the index is outside git, so it waits for approval, and an existing one is
 backed up first (`conduct.backup-outside-git`).
 
@@ -249,6 +249,7 @@ Ask in order, for each piece:
 | Question | Home |
 |---|---|
 | Should a skill shared by several repos change? | `note/<topic>.md`, written when it is learned: a numbered lesson with its evidence, ending in `- Proposed → <skill>: <change>` |
+| Work on something another repo owns? | That repo's inbox or backlog (`conduct.route-work`); in `work`, its inbox only; in a nest, see its Control center |
 | True on another system or project? | `note/<topic>.md` |
 | A step the next person will need? | Edit that step in `reference/`, link the note |
 | True only of specific systems? | `reference/` |
@@ -265,6 +266,8 @@ owns the later states, or by hand.
 ## Task close
 
 - [ ] Every finding and follow-up is in its file (`conduct.record-now`); paths stated.
+- [ ] Work another repo owns was sent there, or proposed in the reply with its Awaiting external row
+      (`conduct.route-work`; a nest is exempt).
 - [ ] Scratch triaged: a conclusion is an `audit/` record, a recurring check is tooling, the rest
       stays in one dated task directory whose path is stated (`docs.audit`).
 - [ ] Changelog entry under today's `### YYYY-MM-DD`; indexes and affected docs updated.

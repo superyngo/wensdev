@@ -10,7 +10,6 @@ is the date the row was last checked against the tree — not when it was opened
 
 | ID | Opened | Verified | Pri | Finding | Evidence | Effort | Acceptance |
 |---|---|---|---|---|---|---|---|
-| T78 | 2026-12-29 | 2026-12-29 | P2 | `repo-guides` core says where a fact another repo owns lives, but not where work it owns goes: `conduct.sync-on-touch` covers only what a task meets on the way, and falls back to the owner, not to that repo's backlog, when it has no inbox | `core/conduct.md` `conduct.sync-on-touch`, `core/docs.md` `docs.one-home`; the rule this repo uses meanwhile: `AGENTS.md` §This repo | S | `repo-guides` 5.10.0 released with its ADR (owner agreed 2026-12-29; plan [2026-12-29-repo-guides-5.10.0.md](2026-12-29-repo-guides-5.10.0.md), text waits for approval) |
 
 ## Pending verification
 
@@ -37,6 +36,7 @@ is the date the row was last checked against the tree — not when it was opened
 
 | ID | Finding | Closed by |
 |---|---|---|
+| T78 | `repo-guides` core did not say where work another repo owns goes | `repo-guides` 5.10.0, `conduct.route-work`, [ADR 0026](../adr/0026-work-goes-to-the-repo-that-owns-it.md), per plan [2026-12-29-repo-guides-5.10.0.md](2026-12-29-repo-guides-5.10.0.md); verified 2026-12-29: `check_structure.py` OK, old and new rules compared by a second agent, four cases read against the text |
 | T75 | `repo-guides` `init` left missing shell tools unmentioned, and the `Requires` of the document skills were incomplete | `repo-guides` 5.9.0 (`3384a00`), [ADR 0025](../adr/0025-init-offers-missing-tools.md), per plan [2026-12-29-repo-guides-5.9.0.md](2026-12-29-repo-guides-5.9.0.md); verified 2026-12-29 on ezpad: all six Windows checks hold, in a session with administrator rights |
 | T77 | `rust-crossplatform-app` advises `%~dp0` without saying that it fails for a target on another drive | `rust-crossplatform-app` 1.3.1 per plan [2026-12-29-inbox-triage.md](2026-12-29-inbox-triage.md); verified 2026-12-29: `check_structure.py` OK, text only, compared with the fix in wenget `e149ae6`; not run on a Windows host |
 | T76 | `wens-dev-principles` has no rule for commands that change one app folder at the same time | `wens-dev-principles` 2.7.0, `cli.one-writer`, per plan [2026-12-29-inbox-triage.md](2026-12-29-inbox-triage.md); verified 2026-12-29: `check_structure.py` OK, index and count agree, a closed but not unlocked `flock` refused 40 of 40 times on macOS while a child held it, 0 of 40 after an unlock |
@@ -46,4 +46,3 @@ is the date the row was last checked against the tree — not when it was opened
 | T71 | `ui-design` carried code and text from `waterblower/opencut`, which has no license | `ui-design` 1.3.0 per plan [2026-12-26-ui-design-independent-scaffold.md](2026-12-26-ui-design-independent-scaffold.md); verified 2026-12-26: old and new builds give the same pages, including all 26 of `wenmarks`; the plan lists what still matches upstream |
 | T69 | `budget.py` printed no flag when a reading order asks for a whole changelog, and counted recent days in `[Unreleased]` only | `repo-guides` 5.6.1; reading orders of confy, confyg, wenget, agm, wedi, bento and wappman name the three most recent days (tagy did so itself, `29b21e3`); verified 2026-12-26: the flag fires on the seven before the change and on none after, not on wensdev; the day count checked on a changelog with recent days under released sections |
 | T70 | No single index of the outside sources behind the skills, and `ui-design` credited "OpenCut" without naming the repo | [sources.md](../reference/sources.md), `ui-design` 1.2.1; verified 2026-12-26: `check_structure.py` OK, every source link opened, one (HyC Wiki) is a 404 and marked so |
-| T68 | Repos on one host could not find each other's facts, and two kept workstation surveys that disagreed; the glossary had no term for tokens spent before the task | `repo-guides` 5.6.0, [ADR 0023](../adr/0023-host-index-outside-every-repo.md), **Context overhead** in the glossary |

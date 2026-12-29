@@ -1,10 +1,10 @@
 # Plan: repo-guides 5.10.0, work goes to the repo that owns it (T78)
-Status: Draft
+Status: Shipped (2026-12-29)
 Summary: Add `conduct.route-work`, narrow `conduct.sync-on-touch`, and let a repo authorize sending without asking.
 
 Owner, 2026-12-29: the rule goes into core; asking per item is the default, and each repo may open it; this repo sends
-without asking per item. Later the same day: a `nest` is exempt, because it is the owner's control center. The text below waits
-for approval.
+without asking per item. Later the same day: a `nest` is exempt, because it is the owner's control center. Approved with the
+push the same day; the shipped wording is in the skill, and `## Outcome` lists what the review changed.
 
 MINOR: one new SHOULD, one relaxed MUST that keeps its ID, no template change, no migration. This plan edits this repo only.
 
@@ -103,6 +103,22 @@ Scripts and templates do not change.
 1. Edit the skill → verify: `check_structure.py` passes, 98 rules.
 2. Another agent compares the old and new rules → verify: nothing lost from `conduct.sync-on-touch`, no MUST tightened.
 3. Write the records and this repo's own files → verify: `check_structure.py --guide-repo .` passes, links resolve.
-4. Try the text on three cases: macmini-ops B37 (reads the wenest inbox), a repo with only a backlog, a `work` base, and
+4. Try the text on three cases: an `ops` repo that reads another repo's inbox, a repo with only a backlog, a `work` base, and
    a nest (exempt as sender, inbox as receiver) → verify: each gives one destination and one answer on asking.
 5. One local commit; ask about pushing. Other repos get it from their own `update`.
+
+## Outcome
+
+- `check_structure.py`: 98 rules, OK. The review found no MUST tightened and no compliant repo made non-compliant.
+- It found wording with two readings, closed before the commit: the sending repo alone decides whether to ask; an item
+  names its receiver; an item not sent this turn is a row under Awaiting external until it is settled, as `conduct.record-now` already
+  requires; an item from a private repo to a public one says "another repo"; any file the commit would touch counts, not
+  only the backlog; a fact another repo needs is covered, not only work; a lesson for a shared skill still goes by `docs.note`.
+- The four cases, read against the final text:
+
+| Case | Destination | Ask? |
+|---|---|---|
+| To an `ops` repo that reads another repo's inbox | One line in that inbox, naming the receiver | Yes, unless the sender lists sending |
+| To a repo with only a backlog | One row there, committed, not pushed | Same |
+| From a `work` base | The linked repo's own inbox, else the reply | Always |
+| From a nest / to a nest | The reply, then where the owner says / its inbox only | Yes / the sender's list decides |

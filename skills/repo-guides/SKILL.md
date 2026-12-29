@@ -4,7 +4,7 @@ description: "Per-repo guide = document layout plus the agent conduct paired wit
 argument-hint: "[init|audit|update|archive]"
 allowed-tools: Read, Grep, Glob, Bash, Write, Edit
 metadata:
-  version: "5.9.0"
+  version: "5.10.0"
   capabilities: "init audit update guide workflow"
 ---
 
@@ -39,11 +39,11 @@ Profile: ops
 
 Rules come from three layers. A lower layer may **add** rules or **tighten** one (stricter
 wording, equal or higher grade, marked `Tightens: <id>`). It never relaxes a MUST and never
-changes a lifecycle rule.
+changes a lifecycle rule. A profile may state in its own file that a core SHOULD does not bind it.
 
 | Layer | Where | Holds |
 |---|---|---|
-| Core | [core/docs.md](references/core/docs.md), [core/conduct.md](references/core/conduct.md), [core/classes.md](references/core/classes.md) | Rules that hold for **every** registered profile |
+| Core | [core/docs.md](references/core/docs.md), [core/conduct.md](references/core/conduct.md), [core/classes.md](references/core/classes.md) | Rules that hold for **every** registered profile, but for a SHOULD a profile exempts itself from |
 | Profile | [profiles/](references/profiles/README.md) | Layout mapping, cadences, decision scope, conduct for one kind of repo |
 | Repo | The repo's `AGENTS.md` (`CLAUDE.md` is the line `@AGENTS.md`) | Repo-specific rules, one line each, facts linked from `docs/reference/` |
 
@@ -81,6 +81,7 @@ the two applies. Where they are silent, or both can be followed, the guide appli
 | Write a spec, plan, debug, or audit record | `docs.freeze`, `docs.status-line`, `docs.summary-line`, `docs.filename-lifecycle` | templates §Status line |
 | Decide whether something needs an ADR | `docs.adr-scope`, `docs.deviation-adr` | the profile's Decision scope |
 | Notice another repo, store, or system disagrees with this repo's record of it | `conduct.sync-on-touch`, `docs.one-home` | — |
+| Find work that another repo owns | `conduct.route-work`, `docs.host-index`; in `nest` and `work`, the profile's Layout | procedures §Route a finding |
 | Act: change something, connect somewhere, record a fact | [core/conduct.md](references/core/conduct.md) + the profile's Conduct | — |
 | Finish a task, or stop one unfinished | `conduct.task-commit`, `conduct.record-now`, `conduct.handoff`, `docs.tmp` | procedures §Task close |
 | Keep what an agent reads at start small (signal over history) | `docs.backlog-archive`, `docs.changelog-window`, `docs.summary-line` | templates `context` Reading order, procedures §Task close, §Sweep tmp, `scripts/budget.py` |
@@ -113,7 +114,8 @@ One registry: [references/profiles/README.md](references/profiles/README.md) (`d
 
 ## Extending
 
-- **Rule:** add a row to the right table with a new ID. Core only if it holds for every profile.
+- **Rule:** add a row to the right table with a new ID. Core only if it holds for every profile; a SHOULD may except a
+  profile that says so in its own file, a MUST never.
 - **Profile:** follow the contract in [profiles/README.md](references/profiles/README.md); unproven
   points go in its `## Open`.
 - **Lifecycle class:** add a row to [core/classes.md](references/core/classes.md) and at least one

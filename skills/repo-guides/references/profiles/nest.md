@@ -32,7 +32,8 @@ for a secret, only where it is kept is written (`conduct.no-secrets`). Tools liv
 
 **Incubating.** A new project idea starts in `incubator/<name>/` from its first note — an
 evaluation, a comparison, a sketch — never in an area's `log/`. Work on a project that already
-has its own repo is recorded in that repo; the base keeps only its index-area row.
+has its own repo is recorded in that repo; the base keeps only its index-area row, and
+any item it follows (**Control center**).
 
 **Fledging.** `incubator/README.md` holds the criteria for leaving the base (code with
 dependencies, a service, its own decisions, sessions of its own). When one holds, propose it; the
@@ -48,6 +49,13 @@ Where symlinks do not work (a Windows checkout without them, a synced folder tha
 targets), use no `repos/` and keep the path in the row. A real repo is never kept in the base (a
 re-fetchable clone in `docs/tmp/` is scratch): its sessions would also load the base's instruction
 file, and the base's clones and bundles would miss it (wensdev ADR 0024). Procedure: [procedures §Link a repo](../procedures.md#link-a-repo).
+
+**Control center.** `conduct.route-work` does not bind a nest as the sender: the owner directs work on many
+repos from here, so following it across them is the nest's own work. An area backlog may hold an item
+that spans repos or that the owner wants to follow, linking the repo's own record; the detail and
+progress stay in that repo (`docs.one-home`). A finding is raised in the reply, and the owner says where it
+goes (`nest.owner-decides`). Work done there from here goes by `nest.linked-repo`.
+Other repos send to the nest's `service-inbox/`, never to an area backlog (`nest.owner-decides`).
 
 ## Conduct
 
