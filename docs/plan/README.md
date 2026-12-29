@@ -11,12 +11,12 @@ Done rows beyond the 10 most recent move to [BACKLOG-done.md](BACKLOG-done.md).
 
 | Date | Document | Status |
 |---|---|---|
-| 2026-12-29 | [2026-12-29-deidentify-and-line-endings.md](2026-12-29-deidentify-and-line-endings.md) | In progress |
 
 ## Landed
 
 | Date | Document | Status |
 |---|---|---|
+| 2026-12-29 | [2026-12-29-deidentify-and-line-endings.md](2026-12-29-deidentify-and-line-endings.md) | Shipped (2026-12-29) |
 | 2026-12-29 | [2026-12-29-inbox-triage-2.md](2026-12-29-inbox-triage-2.md) | Shipped (2026-12-29) |
 | 2026-12-29 | [2026-12-29-repo-guides-5.10.0.md](2026-12-29-repo-guides-5.10.0.md) | Shipped (2026-12-29) |
 | 2026-12-29 | [2026-12-29-repo-guides-5.9.0.md](2026-12-29-repo-guides-5.9.0.md) | Shipped (2026-12-29) |
