@@ -5,6 +5,7 @@ recent (repo-guides `docs.backlog-archive`). Living tracker; no reading order li
 
 | ID | Finding | Closed by |
 |---|---|---|
+| T65 | `git-workflow` does not check for parts of a change left out of a commit | `git-workflow` 1.3.2 per plan [2026-12-26-inbox-triage.md](2026-12-26-inbox-triage.md); verified 2026-12-26: `check_structure.py` OK, text only |
 | T64 | The audit of `create-release-workflow` passes a manual publish that builds another commit than its tag | `create-release-workflow` 1.5.3 per plan [2026-12-26-inbox-triage.md](2026-12-26-inbox-triage.md); verified 2026-12-26: `check_structure.py` OK, the item read against two versions of sshi's workflow: the one before its B115 fails, the current one passes |
 | T63 | `rust-crossplatform-app` does not cover driving Windows shells from another program; its Windows part loads for every platform | `rust-crossplatform-app` 1.3.0 per plan [2026-12-26-inbox-triage.md](2026-12-26-inbox-triage.md): `references/windows.md`; verified 2026-12-26: `check_structure.py` OK, moved text identical, PowerShell rules run on Windows 10 in 5.1 and 7 |
 | T62 | `wens-dev-principles` has no rule for tests that reach real user files, copy times, undo after a save, where backups go, a database opened by several processes, or a late check of the output path | `wens-dev-principles` 2.6.0 per plan [2026-12-26-inbox-triage.md](2026-12-26-inbox-triage.md): 6 new IDs, two clarified; verified 2026-12-26: `check_structure.py` OK, IDs and grades equal in index and text |

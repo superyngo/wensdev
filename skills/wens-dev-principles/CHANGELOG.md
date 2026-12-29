@@ -1,5 +1,10 @@
 # Changelog — wens-dev-principles
 
+## [2.7.0] - 2026-12-29
+
+- CLI: `cli.one-writer` (MUST): commands that change the same app folder take one lock for the whole run, and unlock it
+  explicitly. 11 principles.
+
 ## [2.6.0] - 2026-12-26
 
 - Files: `files.unsaved-from-disk`, `files.copy-keeps-time` (MUST), `files.backup-elsewhere` (SHOULD). 9 principles.

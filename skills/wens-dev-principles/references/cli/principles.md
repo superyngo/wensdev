@@ -2,8 +2,8 @@
 
 Conventions for command-line programs: how a command behaves when the user has not given it
 enough to work with, where it is allowed to write files, how it hands the user the next step,
-how it reports what it could not find out, how several copies of it share a database, and how it surfaces what it
-depends on. Applies to any binary or script a user invokes from a
+how it reports what it could not find out, how several copies of it share a folder or a database, and how it
+surfaces what it depends on. Applies to any binary or script a user invokes from a
 shell, on any platform.
 
 ## Index
@@ -17,6 +17,7 @@ shell, on any platform.
 | `cli.visible-control-chars` | MUST | Text from outside is made visible before it is printed to a terminal |
 | `cli.xdg-paths` | MUST | User-level application files follow the XDG Base Directory Specification, with per-platform defaults |
 | `cli.shared-database` | MUST | A local database can be opened, created and migrated by several processes at once |
+| `cli.one-writer` | MUST | Commands that change the same app folder run one at a time, under one lock for the whole run |
 | `cli.ambient-override` | SHOULD | Ambient config that changes output has a session-only override flag, pinned in tests |
 | `cli.next-step` | SHOULD | A suggested next step is a confirm prompt when it is the tool's own command, a printed command hint when it is external |
 | `cli.dependency-check` | MUST | Every tool checks its runtime dependencies and reports each missing one with an install hint — no silent failure |
@@ -115,6 +116,22 @@ shell, on any platform.
 
    Test with several real processes that open a new and an old database together, over many rounds.
 
+- **`cli.one-writer`** **[MUST]** Two commands that are each correct alone can destroy each other's work in the app's own
+   folder: a `repair` during an install removed 670 of 4000 files, and the install still reported success.
+
+   - *One lock for the whole run.* Every command that changes the folder takes the same lock at its start, not one per
+     step. Commands that only read do not take it. One that has to wait says so.
+   - *A lock of the operating system* (`flock`, `LockFileEx`, the standard library's file locks), never "the lock file
+     exists": it ends with the process, however that ends, so a leftover file blocks nobody.
+   - *Unlock explicitly, then close.* On Unix a child process being started shares an `flock` until it runs its
+     program, so after a close alone the next attempt can be refused, at random.
+   - *Deleting the whole folder:* wait for the lock, then release it before deleting, because Windows cannot delete an
+     open file.
+   - *Where locking does not work* (no write access, some network file systems), warn and run unlocked.
+
+   Test with real processes: while the lock is held, each changing command waits and a reading one finishes.
+   A database has its own lock and needs `cli.shared-database` instead.
+
 ## C. Reproducible output
 
 - **`cli.ambient-override`** **[SHOULD]** Anything ambient that can change what the program prints — language/locale from
@@ -178,6 +195,7 @@ shell, on any platform.
 - "Version not found" after a rate limit (violates `cli.unknown-not-absent`).
 - Printing a file name as it is, so that listing a folder runs the escape sequence in it (violates
   `cli.visible-control-chars`).
+- A lock taken around each step, so another command cleans up between two of them (violates `cli.one-writer`).
 - Writing logs and history into the cache directory, so clearing the cache destroys them
   (violates `cli.xdg-paths`).
 - An integration test asserting a message in English with no `--lang` flag, so it reads the
