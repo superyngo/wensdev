@@ -10,6 +10,7 @@ is the date the row was last checked against the tree — not when it was opened
 
 | ID | Opened | Verified | Pri | Finding | Evidence | Effort | Acceptance |
 |---|---|---|---|---|---|---|---|
+| T78 | 2026-12-29 | 2026-12-29 | P2 | `repo-guides` core says where a fact another repo owns lives, but not where work it owns goes: `conduct.sync-on-touch` covers only what a task meets on the way, and falls back to the owner, not to that repo's backlog, when it has no inbox | `core/conduct.md` `conduct.sync-on-touch`, `core/docs.md` `docs.one-home`; the rule this repo uses meanwhile: `AGENTS.md` §This repo | S | The owner decides whether core gets the rule; if so, it is released with its ADR |
 
 ## Pending verification
 

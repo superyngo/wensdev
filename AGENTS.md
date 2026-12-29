@@ -28,5 +28,6 @@ User-level instructions win a contradiction with this file, except for `conduct.
 - Each skill under `skills/<name>/` travels as a self-contained unit with its own docs ([ADR 0001](docs/adr/0001-skills-carry-their-own-docs-payload.md)).
 - A skill change bumps that skill's `metadata.version` and adds a line to its own `CHANGELOG.md` ([ADR 0009](docs/adr/0009-skills-carry-a-version-and-capabilities.md)).
 - A `repo-guides` release edits this repo only; every other repo runs its own `update` from its own session (owner 2026-12-26).
+- Work another repo owns goes to that repo, never this backlog: a line in its `service-inbox/`, or, if it has none, a row in its `docs/plan/BACKLOG.md` by that repo's own rules; the reply names each one sent (owner 2026-12-29).
 - Skill rules never rest on how a skill is deployed or on user-level instructions ([ADR 0012](docs/adr/0012-skills-ignore-deployment-and-user-level-instructions.md)).
 - `uv run --no-python-downloads scripts/check_structure.py` passes before each commit ([docs/reference/README.md](docs/reference/README.md)).
