@@ -545,3 +545,4 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - docs(skills): remarks on how much a skill's evidence is worth are removed from the other skills: `repo-guides` 5.12.1, `rust-crossplatform-app` 1.3.2, `wens-dev-principles` 2.7.2, `taganize-design` 3.0.2, `create-release-workflow` 1.5.4
 - docs: README says the skills are opinionated, from Wen's own development work
 - docs: README lists the public repos that use each skill or fed lessons into it; `sources.md` points to the list
+- docs(tagname-design): 1.1.1, its changelog no longer names a private repo
