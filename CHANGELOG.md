@@ -541,3 +541,4 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### 2026-12-30
 - docs(taganize-design): 3.0.1, remarks on how much the field evidence is worth are removed
+- docs(wens-dev-principles): 2.7.1, the evidence limits state only what was and was not tested

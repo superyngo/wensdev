@@ -165,7 +165,7 @@ and the data is wrong. How a dialog or a form behaves when a write fails belongs
 
 ## Evidence limits
 
-One client with one owner and one backend. Most failures were reproduced against a fake server, not on a
+Most failures were reproduced against a fake server, not on a
 real account. Three points come from review and were not seen in use: the lagging check in
 `sync.retry-rechecks` and the waiting write in `sync.recheck-after-wait`, both reproduced only against the
 fake server, and the gap between read and write in `sync.shared-record`. The lag itself was measured on

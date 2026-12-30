@@ -1,5 +1,9 @@
 # Changelog — wens-dev-principles
 
+## [2.7.1] - 2026-12-30
+
+- Files and sync, §Evidence limits: only what was and was not tested, no count of tools or owners. No rule changes.
+
 ## [2.7.0] - 2026-12-29
 
 - CLI: `cli.one-writer` (MUST): commands that change the same app folder take one lock for the whole run, and unlock it

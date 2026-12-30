@@ -108,6 +108,6 @@ program's own files go is `cli.xdg-paths`; text typed into a field and not saved
 
 ## Evidence limits
 
-Six command-line and desktop tools of one owner, most faults reproduced on macOS or in a Linux container; the
+Most faults were reproduced on macOS or in a Linux container; the
 Windows attributes on Windows 10. Not covered: two programs saving at the same moment, and backup paths for
 Windows drives. The saved-file loss through a hardlink was only simulated.
