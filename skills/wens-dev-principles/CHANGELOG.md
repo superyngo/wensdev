@@ -1,5 +1,9 @@
 # Changelog — wens-dev-principles
 
+## [2.7.2] - 2026-12-30
+
+- Older entries of this changelog no longer say how much their evidence is worth. No rule changes.
+
 ## [2.7.1] - 2026-12-30
 
 - Files and sync, §Evidence limits: only what was and was not tested, no count of tools or owners. No rule changes.
@@ -36,7 +40,6 @@
 - References: jumps and reloads end a selection (text-editing-contract.md), items taller than the viewport
   (scrollable-list-viewport.md), one question for every route that drops a document (typed-text.md), no redraw
   during a press whatever its source (pointer-ui-gotchas.md item 22).
-- Field evidence: four command-line and desktop tools and one local-first client.
 
 ## [2.4.1] - 2026-12-23
 
@@ -56,7 +59,6 @@
 - Sync: `sync.recheck-after-wait` (MUST). 10 principles.
 - `ui.global-keys` names the dialog exception; `ui.keep-work` and `perf.ceiling-fails` gain a pointer.
   No existing ID or grade changed. SKILL.md counts fourteen bug classes, as the case library has.
-- Field evidence: one local-first web client, checked read-only against the new principles.
 
 ## [2.3.0] - 2026-12-23
 
@@ -82,7 +84,6 @@
 - `ui.focus-visible`: names that state as its one exception. Grade and ID unchanged.
 - list-selection-model.md §Edge cases: a data refresh keeps the selection by stable key and drops
   only what left the data (was: clears both sets), in line with `ui.confirm-destructive`.
-- Field evidence: one tag-organizer implementation, checked by its owner in daily use.
 
 ## [2.1.0] - 2026-12-21
 
@@ -92,7 +93,6 @@
 - list-selection-model.md: a click on empty list space clears the selection; the cursor stays.
 - pointer-ui-gotchas.md §Trees: double-click toggles a tree row (item 20); indentation grows at
   every depth (item 21).
-- Field evidence: one tag-organizer implementation.
 
 ## [2.0.3] - 2026-12-16
 

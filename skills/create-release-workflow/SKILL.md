@@ -4,7 +4,7 @@ description: Use when generating a GitHub Actions release workflow (.github/work
 allowed-tools: Read, Write, Edit, Bash, Grep, Glob, AskUserQuestion
 argument-hint: "[init|audit|update|debug]"
 metadata:
-  version: "1.5.3"
+  version: "1.5.4"
   capabilities: "init audit update debug"
 ---
 

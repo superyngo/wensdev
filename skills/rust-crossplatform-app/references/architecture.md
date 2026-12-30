@@ -2,8 +2,8 @@
 
 The load-bearing idea: **one pure Rust core crate, N thin host shells.** Every platform below
 (CLI, TUI, web, desktop, mobile, VS Code extension, browser extension) is just another host over
-the same core. Proven end-to-end in one project that shipped all of TUI + web + touch web +
-macOS/Windows desktop + Android + VS Code from a single workspace.
+the same core. It comes from a project that ships TUI, web, touch web, macOS/Windows desktop,
+Android and VS Code from a single workspace.
 
 ## 1. The headless core crate — hard rules
 

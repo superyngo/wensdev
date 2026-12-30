@@ -105,7 +105,7 @@ or judgment becomes a taste line with a case. A domain that matures becomes a re
 
 ## Open
 
-Built without a real repo (wensdev ADR 0018; task-centric since 5.0.0, ADR 0020); these points are unproven and bind no repo:
+These points are open and bind no repo (wensdev ADR 0018, ADR 0020):
 
 - Whether some projects want Office files under git.
 - How §Graduate works when the destination is shared or synced (copy check, file locks).

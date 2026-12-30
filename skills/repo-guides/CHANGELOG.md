@@ -1,5 +1,10 @@
 # Changelog — repo-guides
 
+## [5.12.1] - 2026-12-30
+
+- profiles/work.md §Open lists the open points without rating the profile. No rule or template changes.
+- Older entries of this changelog no longer say how much their evidence is worth.
+
 ## [5.12.0] - 2026-12-29
 
 MINOR: guidance in two procedures and a script fix; no MUST and no template changes, so no compliant repo becomes
@@ -19,7 +24,6 @@ MINOR: optional homes only; no MUST and no template changes, so no compliant rep
 - Procedures §Route a finding: where a message for a later agent goes when git cannot hold it. Short-lived: a line in
   the repo's own `service-inbox/`. Lasting: the private repo that owns the fact, else a file beside the host index.
 - `docs.service-inbox` and `docs.host-index` say the same for their part; the `dev` layout lists `service-inbox/` as optional.
-- Evidence: one lasting file and one public repo's inbox. No later agent is known to have found the file yet.
 
 ## [5.10.0] - 2026-12-29
 

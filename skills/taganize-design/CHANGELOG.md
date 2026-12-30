@@ -1,5 +1,9 @@
 # Changelog — taganize-design
 
+## [3.0.2] - 2026-12-30
+
+- Older entries of this changelog no longer say how much their evidence is worth. No rule changes.
+
 ## [3.0.1] - 2026-12-30
 
 - interface.md §Field evidence states what was found, without remarks on how much the evidence is worth. No rule changes.
@@ -41,7 +45,7 @@ MAJOR: an implementation with two views to switch between no longer complies. Up
   tree as folders, keyword view as a query; machine surfaces), where folder parity breaks on
   purpose, the node view, crumbs and drop targets, create where you are, one menu per object,
   Delete vs Remove keys, undo and confirmation, one word per operation (resources: Add tag; nodes:
-  Link folder; Remove / Delete / Take out / Browse), and field evidence from one implementation.
+  Link folder; Remove / Delete / Take out / Browse), and field evidence.
   operations.md §Gestures and names moved there; its suggested words change from "Link here" and
   "Paste as Link" to "Add tag here" and "Paste as tag".
 - New rules: `op.node-link` (SHOULD: a link gesture on a node is Link folder, or refused; never

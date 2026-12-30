@@ -1,5 +1,9 @@
 # Changelog — rust-crossplatform-app
 
+## [1.3.2] - 2026-12-30
+
+- SKILL.md and architecture.md say where the blueprint comes from, without rating it. No rule changes.
+
 ## [1.3.1] - 2026-12-29
 
 - windows.md: `%~dp0` works only for a target on the same drive; what to write for one on another drive, and `%` doubled in

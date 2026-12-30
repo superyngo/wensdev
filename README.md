@@ -4,6 +4,10 @@ Bundled Claude/agent skills for cross-project software development workflow: set
 project's engineering conventions, building a Rust cross-platform app, debugging VS Code
 extensions, initializing a GitHub repo, cutting releases, and publishing to platform stores.
 
+These skills are opinionated. They collect what Wen has learned from hands-on development: building,
+shipping and using real projects, with the choices that worked written down as rules an agent can
+follow. They keep changing as those projects do. Take what fits your work, or fork and adapt.
+
 Start at [`CONTEXT.md`](CONTEXT.md) for how this repo is organized.
 
 ## Install

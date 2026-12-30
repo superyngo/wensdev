@@ -1,5 +1,9 @@
 # Changelog — create-release-workflow
 
+## [1.5.4] - 2026-12-30
+
+- Older entries of this changelog no longer say how much their evidence is worth. No rule or template changes.
+
 ## [1.5.3] - 2026-12-26
 
 - Audit: a manual publish with the tag as an input passes only when every job builds the commit of that tag and
@@ -33,8 +37,7 @@
 ## [1.4.0] - 2026-12-25
 
 - New `references/permissions-and-pins.md`. Retired: write permissions for the whole workflow, `actions: write`,
-  actions by mutable tag, `dtolnay/rust-toolchain`, `cross` from the head of its repository. Basis: one project
-  released twice this way.
+  actions by mutable tag, `dtolnay/rust-toolchain`, `cross` from the head of its repository.
 - Tests are required before publishing, no longer an optional extra; §Audit also lists disabled workflows.
 - musl is the portable Linux download. gnu builds name their image, `ubuntu-22.04`, because `ubuntu-latest`
   raises the glibc they need without notice: a binary built there failed on Debian 12. Checked: the same program
