@@ -242,7 +242,7 @@ none
 ## Agent instruction file (`AGENTS.md`)
 
 ```markdown
-<!-- repo-guides template instructions v9 -->
+<!-- repo-guides template instructions v10 -->
 # AGENTS
 
 Start at [CONTEXT.md](CONTEXT.md). Guide: repo-guides <version>, Profile: ops.
@@ -254,8 +254,8 @@ User-level instructions win a contradiction with this file, except for `conduct.
 ## Pinned MUST rules
 
 - `conduct.record-now` — write findings, decisions, follow-ups to their file in the same turn.
-- `conduct.align-done` — state facts, unknowns, what done looks like and how it is checked; confirm understanding before execution (pure questions exempt).
-- `conduct.approve-change` — every change waits for explicit approval, except records `conduct.record-now` requires and kinds listed under `## Authorized without asking`; an approved plan covers only its listed steps.
+- `conduct.align-done` — state facts, unknowns, what done looks like and how it is checked; confirm understanding before execution (pure questions exempt; the pace `direct` skips it, `run` asks it once at the start).
+- `conduct.approve-change` — every change waits for explicit approval, except records `conduct.record-now` requires, kinds listed under `## Authorized without asking`, and in-repo changes git undoes under a current pace the owner set (`conduct.pace`; none with `VCS: none`; never a deletion, a secret, a tag, or a release); an approved plan covers only its listed steps.
 - `conduct.scratch-not-evidence` — committed docs never cite gitignored scratch (with `VCS: none`, no doc outside `docs/tmp/` cites `docs/tmp/`).
 - `conduct.no-destroy` — no permanent deletion unless the owner names it; trash or archive.
 - `conduct.verify-real` — claim done only after checking the real result, not an exit code.
@@ -274,8 +274,26 @@ User-level instructions win a contradiction with this file, except for `conduct.
 
 Facts (hosts, owners, commands) are never restated here; link `docs/reference/`.
 
-An authorization list, only if the owner writes one, is a last section
-`## Authorized without asking`, one kind of change per line (`docs.authorization-list`).
+Two optional sections follow `## This repo`, each only once the owner has something for it, one line per item:
+
+```markdown
+## Working preferences
+
+- Stop at the end of each plan section, so the owner can compact (owner YYYY-MM-DD).
+- Pace: direct until YYYY-MM-DD (owner YYYY-MM-DD) — no mock-up, no confirmation and no wait for plan approval on in-repo changes git undoes; a bug fix still reports and waits; past the date, normal.
+
+## Authorized without asking
+
+- Pushing the current branch after a task's commit; never a force push, a tag push, or a release (owner YYYY-MM-DD).
+- Deploying to the target the owner names for the task; none named, ask once (owner YYYY-MM-DD).
+```
+
+The lines are examples, never filled in for the owner (`docs.working-preferences`, `docs.authorization-list`). A pace
+line says what it lifts, so an agent without this skill reads it right. For `run` it is:
+
+```markdown
+- Pace: run until YYYY-MM-DD (owner YYYY-MM-DD) — for <goal>: align once, then ask nothing about in-repo changes git undoes; choices take the option easiest to undo; anything else that needs approval waits; both are listed at the end; a bug in the way has its diagnosis written down, then is fixed; past the date or once done, normal.
+```
 
 `CLAUDE.md` is exactly one line, `@AGENTS.md` (`docs.instruction-file`). Claude Code and omp both
 expand that import; both read a separate `CLAUDE.md` instead of `AGENTS.md` in the same folder, and

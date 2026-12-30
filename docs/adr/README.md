@@ -35,6 +35,7 @@ that skill's own `docs/adr/` — see 0001.
 | [0024](0024-a-nest-links-repos-and-never-holds-them.md) | A nest reaches the repos its owner uses often through optional links in `repos/`, and never holds a real repo; the linked repo's own rules apply there | Accepted (2026-12-27) |
 | [0025](0025-init-offers-missing-tools.md) | On Windows, `init` offers the shell tools the survey found missing; the owner runs the winget command and the agent only checks the result | Accepted (2026-12-29) |
 | [0026](0026-work-goes-to-the-repo-that-owns-it.md) | Work another repo owns is sent to that repo's inbox or backlog, asked per item unless the sender lists sending; a nest is exempt as the sender; a profile may exempt itself from a core SHOULD | Accepted (2026-12-29) |
+| [0027](0027-the-owner-sets-the-pace.md) | The owner's working preferences are dated lines in the instruction file; the owner sets how often work stops to ask (`normal`, `direct`, `run`), only for in-repo changes git undoes, and it expires | Accepted (2026-12-30) |
 
 Partial supersessions: 0009 restates 0008 decision 4 (`v<N>` bump → semver MAJOR). 0012 supersedes
 spec 2026-12-09-repo-guides-skill decision 16 and replaces the deployment reason in 0009's Context. 0019 amends 0012 decision 3

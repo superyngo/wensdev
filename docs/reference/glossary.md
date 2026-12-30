@@ -284,6 +284,11 @@ _Avoid_: Context tax, base token load, attention budget (the model's limit, not 
 the file that owns it (`docs.host-index`). Read only when a task needs a fact its repo lacks.
 _Avoid_: Peer list, repo registry (it lists facts, not repos)
 
+**Pace** (repo-guides):
+How often work stops to ask the owner: `normal`, `direct` or `run`, set only by the owner, for the
+current task or until a date (`conduct.pace`).
+_Avoid_: Mode, autopilot
+
 **Summary line** (repo-guides):
 The `Summary:` line right after `Status:` in a **Working record**: one sentence, the goal while
 unlanded, the outcome once landed, then frozen (`docs.summary-line`). Lets

@@ -1,5 +1,24 @@
 # Changelog — repo-guides
 
+## [5.13.0] - 2026-12-30
+
+MINOR: two new SHOULD and relaxed MUST rules that keep their IDs, so no compliant repo becomes non-compliant (wensdev
+ADR 0027, T84).
+
+- New SHOULD `docs.working-preferences`: the owner's lasting preferences for work in a repo are dated lines in the instruction
+  file's `## Working preferences`, written in the turn they are stated.
+- New SHOULD `conduct.pace`: the owner may set `direct` (no mock-up, no confirmation, no wait for plan approval) or `run` (align once, then no
+  questions until the goal is done), for the current task or until a date. It covers only in-repo changes git undoes.
+- `conduct.approve-change`, `conduct.align-done`, `dev.plan-before-code`, `dev.bugfix-report`, `dev.remote`: name the pace as
+  an exception. Under `direct` a bug-fix report still waits.
+- `docs.authorization-list`: a repo may also list a push of the current branch and a deployment to the target the owner names.
+  A deletion, a secret, a force push, pushing a tag, and publishing a release still always wait.
+
+### Artifacts
+
+- `instructions` v10: the pins of `conduct.align-done` and `conduct.approve-change` name the pace. In `dev`, the pins of
+  `dev.plan-before-code` and `dev.bugfix-report` do too. `## Working preferences` is optional and never filled in by `update`.
+
 ## [5.12.1] - 2026-12-30
 
 - profiles/work.md §Open lists the open points without rating the profile. No rule or template changes.

@@ -256,6 +256,7 @@ Ask in order, for each piece:
 | Should a skill shared by several repos change? | `note/<topic>.md`, written when it is learned: a numbered lesson with its evidence, ending in `- Proposed → <skill>: <change>`. No concrete detail of a local environment (host, user or account names, machine paths, addresses) and no name of another private repo: say it generically. Names of public repos and made-up examples may stay |
 | Work on something another repo owns? | That repo's inbox or backlog (`conduct.route-work`); in `work`, its inbox only; in a nest, see its Control center |
 | Must a later agent know it, but git cannot hold it (a private fact in a public repo)? | Ends once acted on: a line in this repo's own `service-inbox/` (`docs.service-inbox`). Lasting: a document of the private repo that owns the fact, else a file beside the host index (`docs.host-index`). Never scratch, never a secret; both the inbox and the index folder are on one machine with no git backup |
+| How the owner wants work done here, from now on? | A line in the instruction file's `## Working preferences` (`docs.working-preferences`); a permission goes in `## Authorized without asking` |
 | True on another system or project? | `note/<topic>.md` |
 | A step the next person will need? | Edit that step in `reference/`, link the note |
 | True only of specific systems? | `reference/` |
