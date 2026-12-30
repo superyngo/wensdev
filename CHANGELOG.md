@@ -538,3 +538,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - feat(repo-guides, harvest-lessons): 5.12.0 and 1.2.0, lessons hold no local environment details; scripted edits and `skeleton.py` keep line endings (T81, T82)
 - docs: the names of the Windows hosts for checks stand beside the host index, not in this public repo (T83)
 - docs: the plan for lessons without local details, line endings and host names is shipped (T81, T82, T83)
+
+### 2026-12-30
+- docs(taganize-design): 3.0.1, remarks on how much the field evidence is worth are removed

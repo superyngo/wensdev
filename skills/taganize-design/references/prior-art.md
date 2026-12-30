@@ -99,7 +99,7 @@ The interface guidance ([interface](interface.md)) borrows these from macOS Find
 - **The drag default is a choice.** Zotero adds on a plain drag; this design suggests a move
   (`op.move-copy`), because users meet folders first. Either way, the other action sits on a
   modifier.
-- **A folder gesture on a node acts on the whole folder.** In one bookmark manager built on this
+- **A folder gesture on a node acts on the whole folder.** In a bookmark manager built on this
   model (2026-12, [interface](interface.md#field-evidence)), a link gesture on a node that tagged
   the members instead lost the subtree's shape; `op.node-link` now refuses that fallback.
 - **Deleting needs a name per meaning.** Gmail's IMAP setting for the last visible folder and

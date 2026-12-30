@@ -1,5 +1,9 @@
 # Changelog — taganize-design
 
+## [3.0.1] - 2026-12-30
+
+- interface.md §Field evidence states what was found, without remarks on how much the evidence is worth. No rule changes.
+
 ## [3.0.0] - 2026-12-29
 
 MAJOR: an implementation with two views to switch between no longer complies. Upgrade steps:

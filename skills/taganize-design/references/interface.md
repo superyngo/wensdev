@@ -160,9 +160,7 @@ tags.
 
 ## Field evidence
 
-The guidance above, and the six graded rules it points to, come from building one bookmark
-manager on this model (2026-12): one implementation and one owner, so treat it as a strong first
-data point, not a survey. What it showed:
+What building and using a bookmark manager on this model showed (2026-12):
 
 - People bring file-manager habits: most findings were a tree that behaved unlike folders (child
   rows missing from the node view, crumbs that could not be clicked or dropped on, a Create that
@@ -178,7 +176,7 @@ data point, not a survey. What it showed:
   the crosstab were turned down; facets and the timeline got no view of their own.
 - The two views to switch between, which this skill required until 3.0.0, did not feel intuitive after about 12
   days of use: both filter the same bookmarks, but only one showed. One view replaced them on desktop
-  and phone. It went live on 2026-12-29, so there is no long use behind it yet.
+  and phone.
 - In direct mode a search at the root listed nothing while matches sat below. The owner refused an
   automatic switch and took a line with a button.
 - Generic layout lessons (resizable panes, truncation, clearing a selection) belong to the host

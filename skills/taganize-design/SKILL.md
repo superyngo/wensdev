@@ -3,7 +3,7 @@ name: taganize-design
 description: Design model for organizers that keep every resource in one pool, classified only by hierarchical path tags (`a/b/c`) — implied ancestors, compound tags, one view of stacked tree and keyword filters, exclusion, pivot/facet/health views, name checks, move/link/copy/rename semantics, mixed selections, undo, folder-like interface guidance, bitmap and subtree-cache performance, and agent calls. Use when designing or reviewing a bookmark, note, file or media organizer that replaces folders with tags, or auditing an existing tag set.
 allowed-tools: Read, Grep, Glob, Bash
 metadata:
-  version: "3.0.0"
+  version: "3.0.1"
   capabilities: "guide audit"
 ---
 
