@@ -80,6 +80,22 @@ its files stay read-only to resolve old `repo-docs <n>` citations
 Migrated from `wenskills` on 2026-09-02, then consolidated from 8 skills to 6 on 2026-09-09
 (see [`docs/audit/2026-09-09-skills-consolidation.md`](docs/audit/2026-09-09-skills-consolidation.md)).
 
+## Projects behind the skills
+
+Public repos by Wen that use a skill, or whose lessons went into it. A repo may follow an older
+version of the skill or differ from it on purpose.
+
+| Skill | Repos | Where to look |
+|---|---|---|
+| `wens-dev-principles` | [`confy`](https://github.com/superyngo/confy), [`agm`](https://github.com/superyngo/agm), [`wedi`](https://github.com/superyngo/wedi), [`wenget`](https://github.com/superyngo/wenget), [`wenv`](https://github.com/superyngo/wenv), [`sshi`](https://github.com/superyngo/sshi) | Interface rules shared across hosts in `confy`; command-line, user-file and debugging lessons from the others |
+| `repo-guides` | [`confy`](https://github.com/superyngo/confy), [`wenmarks`](https://github.com/superyngo/wenmarks), [`tagy`](https://github.com/superyngo/tagy), [`wens-tui-lab`](https://github.com/superyngo/wens-tui-lab), [`agm`](https://github.com/superyngo/agm), [`wedi`](https://github.com/superyngo/wedi), [`wenget`](https://github.com/superyngo/wenget), [`wenv`](https://github.com/superyngo/wenv), [`sshi`](https://github.com/superyngo/sshi) | `CONTEXT.md`, `AGENTS.md` and the `docs/` layout |
+| `rust-crossplatform-app` | [`confy`](https://github.com/superyngo/confy), [`tagy`](https://github.com/superyngo/tagy), [`wenmarks`](https://github.com/superyngo/wenmarks) | One headless Rust core with separate hosts; `confy` has TUI, web, Tauri desktop and VS Code |
+| `tui-components` | [`wens-tui-lab`](https://github.com/superyngo/wens-tui-lab), [`tagy`](https://github.com/superyngo/tagy) | `wens-tui-lab` has one gallery page per component spec |
+| `ui-design` | [`wenmarks`](https://github.com/superyngo/wenmarks), [`tagy`](https://github.com/superyngo/tagy) | The design system in `design/system/` |
+| `create-release-workflow` | [`confy`](https://github.com/superyngo/confy), [`wedi`](https://github.com/superyngo/wedi), [`agm`](https://github.com/superyngo/agm), [`sshi`](https://github.com/superyngo/sshi) | Multi-platform builds in `.github/workflows/release.yml` |
+| `publishing-platform-stores` | [`confy`](https://github.com/superyngo/confy), [`wenget`](https://github.com/superyngo/wenget) | Microsoft Store and VS Code extension (`confy`), winget (`wenget`) |
+| `taganize-design` | [`wenmarks`](https://github.com/superyngo/wenmarks) | A bookmark manager organized by path tags |
+
 ## Sources
 
 The outside skills, code and articles these skills draw on are listed in

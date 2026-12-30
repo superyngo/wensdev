@@ -34,6 +34,9 @@ Licenses were checked 2026-12-26.
 
 ## Kept elsewhere
 
+Wen's own public repos behind each skill are in the README,
+[Projects behind the skills](../../README.md#projects-behind-the-skills).
+
 These lists stay with the skill that uses them, and are not repeated above:
 
 - `taganize-design`: [prior-art.md](../../skills/taganize-design/references/prior-art.md)
