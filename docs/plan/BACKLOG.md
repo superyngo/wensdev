@@ -10,6 +10,7 @@ is the date the row was last checked against the tree — not when it was opened
 
 | ID | Opened | Verified | Pri | Finding | Evidence | Effort | Acceptance |
 |---|---|---|---|---|---|---|---|
+| T85 | 2026-12-31 | 2026-12-31 | P2 | `taganize-design` cannot tell a flat attribute from a first segment of the tree, and a name used at several places can only be renamed one node at a time | `path.segments`, `op.node-rows-only`; owner's idea of 2026-12-31 | L | 4.0.0 per [plan](2026-12-31-taganize-design-4.0.0.md), awaiting approval |
 
 ## Pending verification
 

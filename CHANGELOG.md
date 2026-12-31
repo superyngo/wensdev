@@ -547,3 +547,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - docs: README lists the public repos that use each skill or fed lessons into it; `sources.md` points to the list
 - docs(tagname-design): 1.1.1, its changelog no longer names a private repo
 - feat(repo-guides): 5.13.0, the owner's working preferences have a home in `AGENTS.md`, and the owner can set the pace (`direct`, `run`) for a task or until a date (T84, ADR 0027)
+
+### 2026-12-31
+
+- docs: draft plan for `taganize-design` 4.0.0, plain tags beside path tags that start with `/`, and a keyword renamed everywhere at once (T85)

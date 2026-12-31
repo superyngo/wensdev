@@ -11,6 +11,7 @@ Done rows beyond the 10 most recent move to [BACKLOG-done.md](BACKLOG-done.md).
 
 | Date | Document | Status |
 |---|---|---|
+| 2026-12-31 | [2026-12-31-taganize-design-4.0.0.md](2026-12-31-taganize-design-4.0.0.md) | Draft |
 
 ## Landed
 
