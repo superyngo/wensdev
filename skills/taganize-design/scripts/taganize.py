@@ -2,7 +2,8 @@
 # /// script
 # requires-python = ">=3.10"
 # ///
-"""taganize-design reference core: one pool of resources classified only by path tags.
+"""taganize-design reference core: one pool of resources classified only by tags: plain
+tags (`repo`) and path tags (`/lang/rust`), which alone have a place in the tree.
 
 An executable check of the design in references/, not code to ship: `selftest` shows the rules
 hold together, and its hand-written cases and `Pool.verify` are a yardstick for any
@@ -11,14 +12,15 @@ resource i); a real implementation would use roaring bitmaps.
 
 Commands:
   selftest [--n N] [--seed S]
-      Builds a synthetic pool (homonyms, case variants, escaped delimiters, untagged resources),
+      Builds a synthetic pool (homonyms, case variants, escaped delimiters, plain tags, untagged resources),
       checks every query against a brute-force scan and every operation against a full
       recomputation, in both case modes. Exit 0 = pass, 1 = fail.
   audit FILE.jsonl [--case-sensitive] [--min-members N] [--max-depth N] [--examples N] [--json]
-      Reads one resource per line: {"id": "...", "tags": ["a/b/c", ...], "key": "..."}.
-      `key` is optional (a normalized URL or content hash, for duplicate identities). Inside a
-      tag, `\\/` is a literal slash in a segment and `\\\\` a literal backslash. Prints the
-      health report with rule IDs (references/audit.md). Examples are tag paths or resource
+      Reads one resource per line: {"id": "...", "tags": ["/a/b/c", "repo", ...], "key": "..."}.
+      `key` is optional (a normalized URL or content hash, for duplicate identities). A leading
+      `/` makes a path tag. Inside a tag, `\\/` is a literal slash and `\\\\` a literal backslash.
+      An export from 3.x needs a `/` before every tag first (references/migrations/v3-to-v4.md). Prints the
+      health report with rule IDs (references/audit.md). Examples are tags or resource
       IDs; keys, titles and URLs never appear. Exit 0 = report written, 2 = unreadable file
       or malformed line.
 
@@ -38,7 +40,11 @@ import unicodedata
 from collections import Counter, defaultdict
 
 UNTAGGED = "(untagged)"  # reserved node: holds exactly the resources with no other tag
+UNPLACED = "(unplaced)"  # reserved query term: resources without a path tag
+RESERVED = (UNTAGGED, UNPLACED)
 SEP = "/"
+PLAIN = ""  # first element of a plain tag's tuple: ("", "repo"); a path tag is ("lang", "rust").
+#             No segment is ever empty, so the two kinds cannot collide (path.kind).
 
 # ---------------------------------------------------------------- path strings
 
@@ -72,8 +78,20 @@ def unescape(s):
 
 
 def parse_path(s):
-    """'a/I\\/O/c' -> ('a', 'I/O', 'c'). Empty segments are dropped."""
-    return tuple(unescape(p) for p in split_esc(s, SEP) if p)
+    """A tag as import reads it: '/a/I\\/O' -> ('a', 'I/O'), empty segments dropped; 'repo' ->
+    ('', 'repo'). Without a leading `/` it is one plain name, whatever slashes it holds."""
+    if s.startswith(SEP):
+        return tuple(unescape(p) for p in split_esc(s, SEP) if p)
+    return (PLAIN, unescape(s)) if s else ()
+
+
+def slash_problem(s):
+    """Why `a/b` without a leading `/` is refused, with both offers (path.kind), or None."""
+    parts = split_esc(s, SEP)
+    if s.startswith(SEP) or len(parts) == 1:
+        return None
+    return f"{s!r} is neither kind: write {SEP + SEP.join(p for p in parts if p)} for a path tag, or " \
+           f"{(chr(92) + SEP).join(parts)} for one name with a slash"
 
 
 def normalize_segment(s):
@@ -96,8 +114,9 @@ def segment_problem(s):
 
 def clean_path(path):
     """Entry check (path.valid): normalize every segment, refuse with the position named."""
+    plain = path[:1] == (PLAIN,)
     out = []
-    for k, s in enumerate(path, 1):
+    for k, s in enumerate(path[1:] if plain else path, 1):
         s = normalize_segment(s)
         why = segment_problem(s)
         if why:
@@ -105,27 +124,51 @@ def clean_path(path):
         out.append(s)
     if not out:
         raise ValueError("empty tag")
-    if out[0] == UNTAGGED:
-        raise ValueError("the untagged class is reserved")
-    return tuple(out)
+    if out[0] in RESERVED:
+        raise ValueError(f"{out[0]} is a reserved name")
+    if plain and len(out) > 1:
+        raise ValueError("a plain tag is one name")
+    return tuple([PLAIN] * plain + out)
 
 
 def parse_tag(s):
-    """A tag typed by a person or agent: unlike parse_path, an empty segment (`a//b`) is
-    refused, not dropped."""
-    return clean_path(tuple(unescape(p) for p in split_esc(s, SEP)))
+    """A tag typed by a person or agent: unlike parse_path, an empty segment (`/a//b`) is
+    refused, not dropped, and so is `a/b` without a leading `/`."""
+    s = s.lstrip()
+    if slash_problem(s):
+        raise ValueError(slash_problem(s))
+    if s.startswith(SEP):
+        parts = tuple(unescape(p) for p in split_esc(s, SEP)[1:])
+        if not parts[0]:  # `//repo`: the empty segment would read as the PLAIN marker
+            raise ValueError("segment 1: empty segment")
+        return clean_path(parts)
+    return clean_path((PLAIN, unescape(s)))
+
+
+def parse_name(s):
+    """The new name of a rename: one name, so an unescaped `/` is refused (op.rename-keyword)."""
+    if len(split_esc(s, SEP)) > 1:
+        raise ValueError(f"{s!r} is a path, not one name")
+    return clean_path((PLAIN, unescape(s)))[1]
+
+
+def _join(path, esc):
+    if path == (UNTAGGED,):
+        return UNTAGGED
+    return esc(path[1]) if path[:1] == (PLAIN,) and path[1:] else SEP * (path != (PLAIN,)) + SEP.join(map(esc, path))
 
 
 def format_path(path):
     """Inverse of parse_path: the exchange format for people and agents."""
-    return SEP.join(s.replace("\\", "\\\\").replace(SEP, "\\" + SEP) for s in path)
+    return _join(path, lambda s: s.replace("\\", "\\\\").replace(SEP, "\\" + SEP))
 
 
 def format_term(path):
-    """A path as one query term: also escapes `|`, `,` and a leading `-`, `+`, `*`, `(`; quotes spaces."""
-    t = SEP.join(s.replace("\\", "\\\\").replace(SEP, "\\" + SEP).replace("|", "\\|").replace(",", "\\,")
-                 for s in path)
-    if t[:1] in "-+*(":
+    """A tag as one query term: a path tag as a rooted term, a plain name as a keyword. Also escapes
+    `|`, `,` and a leading `-`, `+`, `*`, `(`; quotes spaces."""
+    t = _join(path, lambda s: s.replace("\\", "\\\\").replace(SEP, "\\" + SEP).replace("|", "\\|")
+              .replace(",", "\\,"))
+    if t[:1] in "-+*(" and path != (UNTAGGED,):
         t = "\\" + t
     return f'"{t}"' if any(c.isspace() for c in t) else t
 
@@ -181,7 +224,8 @@ def bits(x):
 
 
 class Pool:
-    """Tag trie of node IDs. Node 0 is the root. Per node: parent, segment (as written), children
+    """Tag trie of node IDs. Node 0 is the root; path tags hang below it. Plain tags are nodes below
+    the reserved PLAIN node, beside the tree and never part of it. Per node: parent, segment (as written), children
     keyed by exact segment, a direct member bitmap and a cached subtree bitmap. Per folded
     keyword: the nodes carrying it and the union of their subtree bitmaps."""
 
@@ -225,8 +269,17 @@ class Pool:
         return nd
 
     def _reserved(self, nd):
-        """The untagged node: reachable only through the exact `(untagged)` term."""
-        return self.parent[nd] == 0 and self.seg[nd] == UNTAGGED
+        """The untagged node (reached only by the exact `(untagged)` term) and the holder of the
+        plain tags: neither is a tag."""
+        return self.parent[nd] == 0 and self.seg[nd] in (UNTAGGED, PLAIN)
+
+    def is_plain(self, nd):
+        p = self.parent[nd]
+        return p > 0 and self.parent[p] == 0 and self.seg[p] == PLAIN
+
+    def is_place(self, nd):
+        """The root, or a node of the tree: a folder tag."""
+        return nd == 0 or nd > 0 and not self._reserved(nd) and not self.is_plain(nd)
 
     def path(self, nd):
         out = []
@@ -250,7 +303,7 @@ class Pool:
         for s in path:
             k = self.fold(s)
             nodes = [c for nd in nodes for c in self.children[nd].values()
-                     if self.fold(self.seg[c]) == k and not self._reserved(c)]
+                     if self.fold(self.seg[c]) == k and (nd or self.seg[c] != UNTAGGED)]
             if not nodes:
                 break
         return nodes if path else []
@@ -308,19 +361,26 @@ class Pool:
         if t == UNTAGGED:
             nd = self.find((UNTAGGED,))
             return self.sub[nd] if nd is not None else 0
-        if t.startswith("*" + SEP):  # fragment: */x/y anywhere in a path
-            frag = tuple(self.fold(s) for s in parse_path(t[2:]))
+        if t == UNPLACED:
+            b = 0
+            for nd in self.children[0].values():
+                b |= 0 if self._reserved(nd) else self.sub[nd]
+            return self.alive & ~b
+        if t.startswith("*" + SEP):  # fragment: */x/y anywhere in a path tag
+            frag = tuple(self.fold(s) for s in parse_path(t[1:]))
             b = 0
             for nd in self.by_key.get(frag[-1], ()) if frag else ():
-                if tuple(self.fold(s) for s in self.path(nd)[-len(frag) :]) == frag:
+                if not self.is_plain(nd) and tuple(self.fold(s) for s in self.path(nd)[-len(frag) :]) == frag:
                     b |= self.sub[nd]
             return b
-        if len(split_esc(t, SEP)) > 1:  # rooted: a/b and everything below it
+        if slash_problem(t):
+            raise ValueError(slash_problem(t))
+        if t.startswith(SEP):  # rooted: /a/b and everything below it
             b = 0
             for nd in self.find_all(parse_path(t)):
                 b |= self.sub[nd]
             return b
-        return self.kw.get(self.fold(unescape(t)), 0)  # keyword, anywhere in a path
+        return self.kw.get(self.fold(unescape(t)), 0)  # keyword: a plain tag, or anywhere in a path
 
     def query(self, q):
         """Terms are ANDed; `-t` excludes; `a|b` ORs inside a term; `+t` is an explicit include."""
@@ -333,25 +393,36 @@ class Pool:
         return b
 
     def keyword_tiers(self):
-        """view.keyword-tiers: each keyword's shallowest segment position (1 = first segment) over
-        every tag in the trie, empty tags included."""
-        return {k: min(len(self.path(nd)) for nd in nds) for k, nds in self.by_key.items() if nds}
+        """view.keyword-tiers: 0 for a keyword that is a plain tag, else its shallowest segment
+        position (1 = first segment), over every tag, empty tags included."""
+        return {k: min(0 if self.is_plain(nd) else len(self.path(nd)) for nd in nds)
+                for k, nds in self.by_key.items() if nds}
+
+    def both_kinds(self):
+        """Keywords that are a plain tag and also a folder tag: marked in level 0, listed by health."""
+        return {k for k, nds in self.by_key.items()
+                if any(map(self.is_plain, nds)) and not all(map(self.is_plain, nds))}
+
+    def keyword_tags(self, name):
+        """What op.rename-keyword shows first: every tag it would change, and how many resources."""
+        k = self.fold(name)
+        return sorted(format_path(self.path(nd)) for nd in self.by_key.get(k, ())), self.kw.get(k, 0).bit_count()
 
     def keyword_levels(self, q):
         """view.keyword-related: keyword -> (level, count in the result of q). Levels: include and
-        exclude (plain keyword terms of q), related (on one path with an include keyword, for a
+        exclude (the keyword terms of q), related (on one path tag with an include keyword, for a
         resource in the result), normal (in the result), dim (count 0)."""
         inc, exc = set(), set()
         for tok in tokens(q):
             neg, body = tok.startswith("-"), tok[1:] if tok[:1] in "-+" else tok
             for a in split_esc(body, "|"):
-                if a != UNTAGGED and not a.startswith("*" + SEP) and len(split_esc(a, SEP)) == 1:
+                if a not in RESERVED and len(split_esc(a, SEP)) == 1:
                     (exc if neg else inc).add(self.fold(unescape(a)))
         res, rel = self.query(q), set()
         for s in inc:
             for nd in self.by_key.get(s, ()):
-                if not self.sub[nd] & res:
-                    continue
+                if not self.sub[nd] & res or self.is_plain(nd):
+                    continue  # a plain tag has no path to share
                 a = self.parent[nd]
                 while a > 0:  # ancestors share every path through nd
                     rel.add(self.fold(self.seg[a]))
@@ -409,8 +480,8 @@ class Pool:
         self._load(before)
 
     def node_view(self, nd, subtree=False):
-        """What the tree lists inside a node (view.child-rows): child node rows first, by name,
-        then members. Child rows are not members and are not counted as members."""
+        """What the list shows at a place (view.child-rows): child node rows first, by name,
+        then members. At the root there is no place filter, so the members are the whole pool. Child rows are not members and are not counted as members."""
         rows = sorted((c for c in self.children[nd].values() if not self._reserved(c)),
                       key=lambda c: (self.fold(self.seg[c]), self.seg[c]))
         return rows, sorted(bits(self.listed(nd, subtree)))
@@ -428,6 +499,11 @@ class Pool:
         the whole batch."""
         if op not in ("move", "link", "remove") or (op != "remove") == (dst is None):
             raise ValueError("bad batch")
+        inbox = self.path(at) == (UNTAGGED,) and op != "remove"
+        if not (self.is_place(at) or inbox) or dst is not None and not self.is_place(dst):
+            raise ValueError("not a place in the tree")
+        if at == 0 and resources and op != "link":
+            raise ValueError("no place selected: nothing to move from or remove at")
         if any(a != b and self._inside(a, b) for a in nodes for b in nodes):
             raise ValueError("a selected node is inside another selected node")
 
@@ -435,7 +511,7 @@ class Pool:
             under = lambda x: any(self._inside(x, n) for n in nodes)
             plan, skipped = [], []
             for i in resources:
-                src = self.tags_within(i, at) if subtree else [at] * (at in self.res_nodes[i])
+                src = self.tags_within(i, at) if subtree or at == 0 else [at] * (at in self.res_nodes[i])
                 if not src:
                     raise KeyError(f"resource {i} is not listed at {format_path(self.path(at))}")
                 keep = [x for x in src if not under(x)]
@@ -505,9 +581,12 @@ class Pool:
 
     def move(self, i, src, dst):
         """Move: replace the source node's tag with another. Moving out of the untagged class is
-        a plain Link, since tagging already takes the resource out of it."""
+        a Link, since tagging already takes the resource out of it. Both ends are places: a plain tag
+        has none (op.convert)."""
         self._carried(i, src)
         dst = clean_path(dst)
+        if PLAIN in (src[0], dst[0]):
+            raise ValueError("a move goes from one place to another; a plain tag has none")
         if src == dst:
             return
         self.add_tag(i, dst)
@@ -530,8 +609,11 @@ class Pool:
 
     # subtree mode (view.subtree-mode) ---------------------------------------
     def listed(self, nd, subtree=False):
-        """Who the tree lists at a node: direct members by default (view.leaf-placement), or
-        every subtree member, once each, in subtree mode."""
+        """Who the list shows at a place: direct members by default (view.leaf-placement), or
+        every subtree member, once each, in subtree mode. The root is no place, so it filters
+        nothing in either mode (view.primary)."""
+        if nd == 0:
+            return self.alive
         return self.sub[nd] if subtree else self.direct[nd]
 
     def tags_within(self, i, nd):
@@ -549,8 +631,8 @@ class Pool:
     def move_listed(self, i, nd, dst):
         """Subtree-mode move at nd: every tag the resource has inside nd's subtree is replaced by
         dst; its other tags stay. Returns how many tags were removed (dst itself is kept)."""
-        if nd <= 0:
-            raise ValueError("the root lists no resource to move")
+        if nd <= 0 or self.is_plain(nd) or clean_path(dst)[0] == PLAIN:
+            raise ValueError("a move goes from one place to another")
         src = self.tags_within(i, nd)
         if not src:
             raise KeyError(format_path(self.path(nd)))
@@ -565,8 +647,8 @@ class Pool:
     def remove_listed(self, i, nd):
         """Subtree-mode remove at nd: drop every tag the resource has inside nd's subtree; the
         last tag removed sends it to the untagged class. Returns how many tags were removed."""
-        if nd <= 0 or self._reserved(nd):
-            raise ValueError("cannot remove from the root or the untagged class")
+        if nd <= 0 or not self.is_place(nd):
+            raise ValueError("not a place in the tree")
         src = self.tags_within(i, nd)
         if not src:
             raise KeyError(format_path(self.path(nd)))
@@ -630,8 +712,10 @@ class Pool:
             if x == nd:
                 raise ValueError("cannot link a node into itself or its subtree")
             x = self.parent[x]
-        if nd <= 0 or self._reserved(nd) or self.path(new_parent)[:1] == (UNTAGGED,):
-            raise ValueError("cannot link this node")
+        if nd <= 0 or not self.is_place(nd) or not self.is_place(new_parent):
+            raise ValueError("only a folder tag is linked, and only into the tree")
+        if new_parent == 0 and self.seg[nd] in RESERVED:
+            raise ValueError(f"{self.seg[nd]} is a reserved name")
         base, cut = self.path(new_parent), len(self.path(nd)) - 1
         plan, stack = [], [nd]
         while stack:  # snapshot first, so the walk never meets nodes the link creates
@@ -648,7 +732,7 @@ class Pool:
         """Rename a node's segment. Members follow because they refer to the node ID. A sibling
         already named `new` (exactly) absorbs it. The new name is checked first (path.valid)."""
         new = normalize_segment(new)
-        if nd <= 0 or self.seg[nd] == UNTAGGED or new == UNTAGGED or segment_problem(new):
+        if nd <= 0 or self._reserved(nd) or new in RESERVED or segment_problem(new):
             raise ValueError("cannot rename this node")
         p = self.parent[nd]
         if new in self.children[p]:
@@ -663,6 +747,34 @@ class Pool:
             self.kw[k] = self._kw_or(k)
         return nd
 
+    def rename_keyword(self, name, new):
+        """Rename every folder tag called `name` and the plain tag, whatever filter is on
+        (op.rename-keyword). The result equals replacing that name in every tag, in any order."""
+        new = normalize_segment(new)
+        nodes = sorted(self.by_key.get(self.fold(name), ()))
+        if not nodes:
+            raise KeyError(name)
+        if new in RESERVED or segment_problem(new):
+            raise ValueError("cannot rename to this name")
+        for nd in nodes:
+            if self.parent[nd] != -2:  # an earlier merge may have absorbed it
+                self.rename(nd, new)
+
+    def convert(self, nd, dst=None):
+        """op.convert: a plain tag becomes the path tag `dst` on every resource that has it; a
+        childless folder tag (no `dst`) becomes the plain tag of its name. An existing target
+        merges. Returns the target node."""
+        if nd <= 0 or self._reserved(nd):
+            raise ValueError("not a tag")
+        if self.is_plain(nd) == (dst is None):
+            raise ValueError("a plain tag converts to a path, a folder tag to its own name")
+        if self.children[nd]:
+            raise ValueError("a folder tag with children has no plain form")
+        dst = clean_path(dst or (PLAIN, self.seg[nd]))
+        if (dst[0] == PLAIN) == self.is_plain(nd):
+            raise ValueError("the target is of the same kind")
+        return self._fold_into(nd, self._ensure(dst))
+
     def reparent(self, nd, new_parent):
         """Move a folder. A same-named child of the target absorbs it (merge)."""
         x = new_parent
@@ -670,8 +782,10 @@ class Pool:
             if x == nd:
                 raise ValueError("cannot move a node under itself")
             x = self.parent[x]
-        if nd <= 0 or self.seg[nd] == UNTAGGED or self.path(new_parent)[:1] == (UNTAGGED,):
-            raise ValueError("cannot move this node")
+        if nd <= 0 or not self.is_place(nd) or not self.is_place(new_parent):
+            raise ValueError("only a folder tag moves, and only inside the tree")
+        if new_parent == 0 and self.seg[nd] in RESERVED:
+            raise ValueError(f"{self.seg[nd]} is a reserved name")
         s = self.seg[nd]
         if s in self.children[new_parent]:
             tgt = self.children[new_parent][s]
@@ -693,6 +807,11 @@ class Pool:
             x = self.parent[x]
         if a <= 0 or b <= 0 or self._reserved(a) or self._reserved(b):
             raise ValueError("cannot merge the root or the untagged class")
+        if self.is_plain(a) != self.is_plain(b):
+            raise ValueError("a plain tag and a folder tag do not merge; convert first")
+        return self._fold_into(a, b)
+
+    def _fold_into(self, a, b):
         p = self.parent[a]
         del self.children[p][self.seg[a]]  # unlink first: a child moving up must not find `a` again
         self._refresh_up(p)
@@ -730,7 +849,7 @@ class Pool:
         """Clean up empty tags: drop nodes with no member anywhere below. Returns the count."""
         removed = 0
         for nd in reversed(self.live_nodes()[1:]):
-            if self.sub[nd] == 0 and not self.children[nd]:
+            if self.sub[nd] == 0 and not self.children[nd] and not self._reserved(nd):
                 del self.children[self.parent[nd]][self.seg[nd]]
                 self.by_key[self.fold(self.seg[nd])].discard(nd)
                 self.parent[nd] = -2
@@ -761,8 +880,10 @@ class Pool:
                 b |= sub[c]
             sub[nd] = b
             assert self.sub[nd] == b, ("sub", self.path(nd))
+        assert not direct.get(self.find((PLAIN,))), "a resource on the holder of the plain tags"
         kws = defaultdict(int)
         for nd in live[1:]:
+            assert not (self.is_plain(nd) and self.children[nd]), "a plain tag with children"
             if not self._reserved(nd):
                 kws[self.fold(self.seg[nd])] |= sub[nd]
         for k in set(kws) | set(self.kw):
@@ -777,7 +898,8 @@ def tree_lines(pool, S=None, root=0, depth=2, indent=""):
     """Tree view: distinct counts per node within result S; branches with no hit are pruned."""
     S = pool.alive if S is None else S
     lines = []
-    kids = sorted(((pool.sub[c] & S).bit_count(), pool.seg[c], c) for c in pool.children[root].values())
+    kids = sorted(((pool.sub[c] & S).bit_count(), pool.seg[c], c) for c in pool.children[root].values()
+                  if not pool._reserved(c))  # path tags only: a plain tag is in no tree
     for k, s, c in reversed(kids):
         if k:
             lines.append(f"{indent}{s}  {k}")
@@ -788,7 +910,7 @@ def tree_lines(pool, S=None, root=0, depth=2, indent=""):
 
 def pivot(pool, seg, S=None):
     """Re-root every path containing keyword `seg` at it: merged descendants and their counts,
-    plus the contexts (parent paths) it sits in."""
+    plus the contexts (parent paths) it sits in: `/` for a first segment, empty for the plain tag."""
     S = pool.alive if S is None else S
     rel, ctx = defaultdict(int), Counter()
     for nd in pool.by_key.get(pool.fold(seg), ()):
@@ -803,11 +925,11 @@ def pivot(pool, seg, S=None):
 
 
 def facets(pool, S, depth=2):
-    """Co-occurring tags at `depth` within result S, with distinct counts."""
+    """Co-occurring plain tags and folder tags at `depth` within result S, with distinct counts."""
     c = Counter()
     for nd in pool.live_nodes()[1:]:
         p = pool.path(nd)
-        if len(p) == depth:
+        if not pool._reserved(nd) and (pool.is_plain(nd) or len(p) == depth):
             k = (pool.sub[nd] & S).bit_count()
             if k:
                 c[format_path(p)] = k
@@ -822,10 +944,11 @@ def near_key(s):
 def health(pool, min_members=2, max_depth=6):
     """Health view (view.health). Returns numbers plus findings keyed by rule ID."""
     un = pool.find((UNTAGGED,))
-    nodes = [nd for nd in pool.live_nodes()[1:] if nd != un]
+    nodes = [nd for nd in pool.live_nodes()[1:] if not pool._reserved(nd)]  # plain tags included
     leaves = [nd for nd in nodes if not pool.children[nd]]
-    firsts = {pool.fold(s) for s in pool.children[0] if s != UNTAGGED}
-    depth = Counter(len(pool.path(nd)) for nd in leaves)
+    tree = {nd for nd in nodes if not pool.is_plain(nd)}
+    firsts = {pool.fold(s) for s, c in pool.children[0].items() if not pool._reserved(c)}
+    depth = Counter(len(pool.path(nd)) for nd in leaves if nd in tree)
     segs = {pool.seg[nd] for nd in nodes}
     groups = defaultdict(set)
     for s in segs:
@@ -842,18 +965,21 @@ def health(pool, min_members=2, max_depth=6):
 
     f = {
         "path.facet-roots": [format_path(pool.path(nd)) for nd in nodes
-                             if len(pool.path(nd)) >= 2 and pool.fold(pool.seg[nd]) in firsts],
+                             if nd in tree and len(pool.path(nd)) >= 2 and pool.fold(pool.seg[nd]) in firsts],
         "view.health/single-member": [format_path(pool.path(nd)) for nd in leaves
                                       if pool.sub[nd].bit_count() == 1],
         "view.health/near-duplicate": [" ~ ".join(sorted(g)) for g in groups.values() if len(g) > 1],
         "view.health/identical-members": [" = ".join(sorted(map(format_path, d))) for d in
                                           (deepest(g) for g in same.values()) if len(d) > 1],
-        "view.health/over-deep": [format_path(pool.path(nd)) for nd in leaves if len(pool.path(nd)) > max_depth],
+        "view.health/over-deep": [format_path(pool.path(nd)) for nd in leaves
+                                  if nd in tree and len(pool.path(nd)) > max_depth],
+        "view.health/both-kinds": [" = ".join(pool.keyword_tags(k)[0]) for k in sorted(pool.both_kinds())],
         "pool.empty-tags": [format_path(pool.path(nd)) for nd in nodes if pool.sub[nd] == 0],
     }
     numbers = dict(
         resources=pool.alive.bit_count(), untagged=0 if un is None else pool.sub[un].bit_count(),
-        nodes=len(nodes), leaves=len(leaves),
+        plain_only=(pool.term(UNPLACED) & ~pool.term(UNTAGGED)).bit_count(), plain_tags=len(nodes) - len(tree),
+        nodes=len(tree), leaves=len(tree.intersection(leaves)),
         segments=len(segs), keywords=len({pool.fold(s) for s in segs}),
         facet_roots=len(firsts), max_leaf_depth=max(depth, default=0), leaf_depth=dict(sorted(depth.items())),
     )
@@ -883,26 +1009,33 @@ def load_jsonl(path):
             rid = str(obj.get("id", f"line {ln}"))
             ps = []
             for t in tags:  # path.valid: import normalizes, drops empty segments, reports each change
-                raw = tuple(unescape(x) for x in split_esc(t, SEP))
+                rooted, slashed = t.lstrip().startswith(SEP), slash_problem(t.lstrip())
+                raw = tuple(unescape(x) for x in split_esc(t.lstrip(), SEP)[1:]) if rooted else (unescape(t),)
                 p = tuple(s for s in map(normalize_segment, raw) if s)
-                if p != raw or any(segment_problem(s) for s in p):
+                if p != raw or t != t.lstrip() or any(segment_problem(s) for s in p):
                     st["invalid_tags"] += 1
                     ex["path.valid"].append(t if t.isprintable() else repr(t))
+                p = p if rooted or not p else (PLAIN, *p)
+                if slashed:  # path.kind: no leading `/`, so one plain name; never guessed to be a path
+                    st["unrooted_tags"] += 1
+                    ex["path.kind"].append(t if t.isprintable() else repr(t))
+                else:
+                    for s in p:
+                        if SEP in s:
+                            st["escaped_segments"] += 1  # occurrences, not distinct segments
+                            ex["path.escape"].append(format_path(p))
                 ps.append(p)
             st["tags_in"] += len(tags)
-            for p in ps:
-                for s in p:
-                    if SEP in s:
-                        st["escaped_segments"] += 1  # occurrences, not distinct segments
-                        ex["path.escape"].append(format_path(p))
-            reserved = [p for p in ps if p[:1] == (UNTAGGED,)]
+            is_reserved = lambda p: p[:1] in ((UNTAGGED,), (UNPLACED,)) or p[:1] == (PLAIN,) and p[1] in RESERVED
+            reserved = [p for p in ps if is_reserved(p)]
             st["reserved_name_tags"] += len(reserved)
             ex["pool.untagged-inbox/reserved-name"] += [rid] * bool(reserved)
-            ps = {p for p in ps if p and p[0] != UNTAGGED}
+            ps = {p for p in ps if p and not is_reserved(p)}
             kept = strip_ancestors(ps)
             st["redundant_ancestor_tags"] += len(ps) - len(kept)
             ex["path.ancestors-implied"] += [rid] * (len(ps) > len(kept))
             ex["pool.untagged-inbox"] += [rid] * (not kept)
+            ex["pool.unplaced"] += [rid] * (bool(kept) and all(p[0] == PLAIN for p in kept))
             st["tag_assignments"] += len(kept)
             res.append(kept)
             ids[rid].append(ln)
@@ -915,22 +1048,26 @@ def load_jsonl(path):
     ex["pool.identity"] += [" = ".join(v) for v in dup_keys]
     ex["path.escape"] = list(dict.fromkeys(ex["path.escape"]))
     ex["path.valid"] = list(dict.fromkeys(ex["path.valid"]))
+    ex["path.kind"] = list(dict.fromkeys(ex["path.kind"]))
     st["keys_given"] = sum(map(len, keys.values()))
     return res, st, ex
 
 
 RULE_TEXT = {
     "path.ancestors-implied": "explicit ancestor tags that a deeper tag on the same resource already implies",
+    "path.kind": "tags with a `/` but no leading one, kept as one plain name (a 3.x export needs the prefix first)",
     "path.escape": "segments containing the delimiter (must be escaped on import)",
     "path.valid": "tags changed on import (empty segment, edge space, non-NFC) or breaking a name check",
     "pool.identity": "duplicate resource IDs plus identity keys shared by more than one resource",
     "pool.untagged-inbox": "resources in the untagged class (the inbox)",
-    "pool.untagged-inbox/reserved-name": "tags using the reserved untagged name (dropped on import)",
+    "pool.untagged-inbox/reserved-name": "tags using a reserved name, (untagged) or (unplaced) (dropped on import)",
+    "pool.unplaced": "resources with plain tags only, so in no place of the tree",
     "pool.empty-tags": "tags with no member (allowed; clean-up is optional)",
     "path.facet-roots": "a facet-root keyword reused below the first segment",
     "view.health/single-member": "leaf tags with one member",
     "view.health/near-duplicate": "segment groups differing only by case, spaces, - or _, or a plural s",
     "view.health/identical-members": "tag groups with identical members (not one ancestor chain)",
+    "view.health/both-kinds": "names that are a plain tag and a folder tag (convert the plain one, or keep both)",
     "view.health/over-deep": "leaf tags deeper than the depth limit",
 }
 
@@ -950,12 +1087,14 @@ def audit(args):
     n = args.examples
     counts = {
         "path.ancestors-implied": (st["redundant_ancestor_tags"], ex["path.ancestors-implied"][:n]),
+        "path.kind": (st["unrooted_tags"], ex["path.kind"][:n]),
         "path.escape": (st["escaped_segments"], ex["path.escape"][:n]),
         "path.valid": (st["invalid_tags"], ex["path.valid"][:n]),
         "pool.identity": (st["duplicate_keys"] + st["duplicate_ids"], ex["pool.identity"][:n]),
         "pool.untagged-inbox": (numbers["untagged"], ex["pool.untagged-inbox"][:n]),
         "pool.untagged-inbox/reserved-name": (st["reserved_name_tags"],
                                               ex["pool.untagged-inbox/reserved-name"][:n]),
+        "pool.unplaced": (numbers["plain_only"], ex["pool.unplaced"][:n]),
     }
     for rule, items in f.items():
         counts[rule] = (len(items), items[: args.examples])
@@ -985,16 +1124,17 @@ def audit(args):
 
 
 class Brute:
-    """Reference semantics by linear scan over each live resource's tag paths."""
+    """Reference semantics by linear scan over each live resource's tags."""
 
     def __init__(self, pool):
         self.fold, self.rows = pool.fold, []
         for i, nodes in enumerate(pool.res_nodes):
             if pool.alive >> i & 1:
                 paths = [tuple(map(self.fold, pool.path(nd))) for nd in nodes]
-                real = [p for p in paths if p != (UNTAGGED,)]  # the reserved class is no keyword
-                prefixes = {p[:k] for p in real for k in range(1, len(p) + 1)}
-                self.rows.append((i, paths, prefixes, {s for p in real for s in p}))
+                tree = [p for p in paths if p != (UNTAGGED,) and p[0] != PLAIN]
+                prefixes = {p[:k] for p in tree for k in range(1, len(p) + 1)}
+                names = {p[1] for p in paths if p[0] == PLAIN} | {s for p in tree for s in p}
+                self.rows.append((i, paths, prefixes, names, tree))
         self.tags = [tuple(map(self.fold, pool.path(nd))) for nd in pool.live_nodes()[1:]
                      if not pool._reserved(nd)]  # every tag in the trie, empty ones included
 
@@ -1004,19 +1144,23 @@ class Brute:
             return [x for a in alts for x in self.compile(a)]
         if t == UNTAGGED:
             return [("untagged", None)]
+        if t == UNPLACED:
+            return [("unplaced", None)]
         if t.startswith("*" + SEP):
-            return [("frag", tuple(map(self.fold, parse_path(t[2:]))))]
-        if len(split_esc(t, SEP)) > 1:
+            return [("frag", tuple(map(self.fold, parse_path(t[1:]))))]
+        if t.startswith(SEP):
             return [("rooted", tuple(map(self.fold, parse_path(t))))]
         return [("kw", self.fold(unescape(t)))]
 
     @staticmethod
     def match(r, alts):
-        _, paths, prefixes, kws = r
+        _, paths, prefixes, kws, tree = r
         for kind, v in alts:
             if kind == "untagged" and paths == [(UNTAGGED,)]:
                 return True
-            if kind == "frag" and v and any(p[j : j + len(v)] == v for p in paths
+            if kind == "unplaced" and not tree:
+                return True
+            if kind == "frag" and v and any(p[j : j + len(v)] == v for p in tree
                                             for j in range(len(p) - len(v) + 1)):
                 return True
             if (kind == "rooted" and v in prefixes) or (kind == "kw" and v in kws):
@@ -1026,7 +1170,8 @@ class Brute:
     def tiers(self):
         out = {}
         for p in self.tags:
-            out[p[-1]] = min(out.get(p[-1], len(p)), len(p))
+            lvl = 0 if p[0] == PLAIN else len(p)
+            out[p[-1]] = min(out.get(p[-1], lvl), lvl)
         return out
 
     def levels(self, q):
@@ -1040,8 +1185,8 @@ class Brute:
         for r in self.rows:
             if hit >> r[0] & 1:
                 cnt.update(r[3])
-                for p in r[1]:
-                    if p != (UNTAGGED,) and inc & set(p):
+                for p in r[4]:
+                    if inc & set(p):
                         rel.update(p)
         return {k: ("include" if k in inc else "exclude" if k in exc else "dim" if not cnt[k]
                     else "related" if k in rel else "normal", cnt[k]) for k in keys}
@@ -1057,7 +1202,7 @@ class Brute:
 
 VOCAB = ["dev", "web", "tools", "Tools", "ai", "sys", "I/O", "notes", "read later", "python",
          "rust", "media", "a|b", "a,b", "e-commerce", "C++", "*x", "(x)", "Dev", "back\\slash",
-         "-x", "*"]  # the last two are invalid on entry (path.valid) but may arrive by import
+         "/etc", "-x", "*"]  # the last two are invalid on entry (path.valid) but may arrive by import
 ROOTS = ["topic", "type", "status", "source"]
 
 
@@ -1068,28 +1213,34 @@ def synth(n, rnd):
         for _ in range(rnd.choice([0, 1, 1, 2, 2, 3, 4])):
             head = [rnd.choice(ROOTS)] if rnd.random() < 0.8 else []
             p = tuple(head + [rnd.choice(VOCAB) for _ in range(rnd.randint(0 if head else 1, 3))])
+            if rnd.random() < 0.25:
+                p = (PLAIN, rnd.choice(VOCAB + ROOTS))
             tags.append(format_path(p))
-            if len(p) > 1 and rnd.random() < 0.2:
+            if p[0] != PLAIN and len(p) > 1 and rnd.random() < 0.2:
                 tags.append(format_path(p[:-1]))  # explicit ancestor, stripped on load
         rows.append(tags)
     return rows
 
 
 def gen_queries(pool, rnd, k):
-    nodes = [nd for nd in pool.live_nodes()[1:]]
+    nodes = [nd for nd in pool.live_nodes()[1:] if not pool._reserved(nd)]
     deep = [nd for nd in nodes if len(pool.path(nd)) >= 2] or nodes
+    name = lambda s: format_term((PLAIN, s))
 
     def one():
         r = rnd.random()
         if r < 0.4:
-            return format_term((rnd.choice(VOCAB + ROOTS).swapcase() if rnd.random() < 0.2
-                                else rnd.choice(VOCAB + ROOTS),))
+            return name(rnd.choice(VOCAB + ROOTS).swapcase() if rnd.random() < 0.2
+                        else rnd.choice(VOCAB + ROOTS))
+        if r < 0.45:
+            return rnd.choice(RESERVED)
         if r < 0.75:
             p = pool.path(rnd.choice(nodes))
             return format_term(tuple(s.swapcase() for s in p) if rnd.random() < 0.2 else p)
         if r < 0.9:
-            return "*/" + format_term(pool.path(rnd.choice(deep))[-2:])
-        return "|".join(format_term((rnd.choice(VOCAB),)) for _ in range(2))
+            p = pool.path(rnd.choice(deep))[-2:]
+            return ("*/" if p[0] == PLAIN else "*") + format_term(p)
+        return "|".join(name(rnd.choice(VOCAB)) for _ in range(2))
 
     out = []
     for _ in range(k):
@@ -1102,28 +1253,28 @@ def gen_queries(pool, rnd, k):
 
 def check_known():
     """Hand-written cases for each rule the core implements."""
-    P = [["a/b/c"], ["a/d"], ["b/a/d"], [], ["x/Tools"], ["dev/tools"], ["a/b/c", "a/b/e"], ["m/I\\/O"]]
+    P = [["/a/b/c"], ["/a/d"], ["/b/a/d"], [], ["/x/Tools"], ["/dev/tools"], ["/a/b/c", "/a/b/e"], ["/m/I\\/O"]]
     rows = [[parse_path(t) for t in r] for r in P]
     p = Pool(rows)
     ids = lambda q, pool=p: set(bits(pool.query(q)))
     assert ids("a") == {0, 1, 2, 6}, "keyword anywhere"
-    assert ids("a/") == {0, 1, 6} and ids("/") == set() and ids("//") == set(), "rooted single segment"
-    assert ids("a/b") == {0, 6} and ids("A/B") == {0, 6}, "rooted path implies ancestors, any case"
+    assert ids("/a") == {0, 1, 6} and ids("/") == set() and ids("//") == set(), "rooted single segment"
+    assert ids("/a/b") == {0, 6} and ids("/A/B") == {0, 6}, "rooted path implies ancestors, any case"
     assert ids("*/a/d") == {1, 2}, "fragment"
     assert ids("tools") == {4, 5} and ids("tools -dev") == {4}, "case fold + exclusion"
     assert ids("TOOLS|c") == {0, 4, 5, 6}, "OR"
     assert ids(UNTAGGED) == {3}, "untagged class"
     assert ids("(UNTAGGED)") == set(), "the reserved class is not a keyword"
-    assert ids("I\\/O") == {7} and ids("m/I\\/O") == {7}, "escaped delimiter"
+    assert ids("I\\/O") == {7} and ids("/m/I\\/O") == {7}, "escaped delimiter"
     assert set(bits(Pool(rows, case_sensitive=True).query("tools"))) == {5}, "case-sensitive switch"
     ab = p.find(("a", "b"))
     assert p.sub[ab].bit_count() == 2, "distinct count: resource 6 counts once under a/b"
     rel, ctx = pivot(p, "a")
-    assert rel[()] == 4 and set(ctx) == {"", "b"}, "pivot merges every `a`"
+    assert rel[()] == 4 and set(ctx) == {"/", "/b"}, "pivot merges every `a`"
     p.move(1, ("a", "d"), ("a", "b", "f"))
-    assert ids("a/b") == {0, 1, 6} and 1 not in ids("a/d"), "move replaces one tag"
+    assert ids("/a/b") == {0, 1, 6} and 1 not in ids("/a/d"), "move replaces one tag"
     p.add_tag(1, ("z",))
-    assert 1 in ids("z") and 1 in ids("a/b/f"), "Link adds a tag"
+    assert 1 in ids("z") and 1 in ids("/a/b/f"), "Link adds a tag"
     p.remove_tag(1, ("z",))
     p.remove_tag(1, ("a", "b", "f"))
     assert ids(UNTAGGED) == {1, 3}, "last tag removed -> untagged class"
@@ -1141,11 +1292,11 @@ def check_known():
         p.remove_tag(4, ("x", "tools"))
         raise AssertionError("operation resolved a case variant")
     except KeyError as e:
-        assert "x/Tools" in str(e), "a miss names the stored spelling"
+        assert "/x/Tools" in str(e), "a miss names the stored spelling"
     p.rename(p.find(("a", "b")), "B")
-    assert ids("a/B") == {0, 6} and p.find(("a", "b")) is None, "rename moves the subtree"
+    assert ids("/a/B") == {0, 6} and p.find(("a", "b")) is None, "rename moves the subtree"
     p.reparent(p.find(("b", "a")), 0)  # b/a merges into a
-    assert ids("a/d") == {2} and p.find(("b", "a")) is None, "move folder merges same name"
+    assert ids("/a/d") == {2} and p.find(("b", "a")) is None, "move folder merges same name"
     p.delete_resource(2)
     assert 2 not in ids("a") | ids(UNTAGGED), "delete source"
     p._ensure(("empty", "child"))
@@ -1164,14 +1315,14 @@ def check_known():
     q = Pool([[("x", "x", "x")], [("x", "x", "x", "y")], [("x",)]])
     q.reparent(q.find(("x", "x")), 0)
     q.verify()
-    assert set(bits(q.query("x/x"))) == {0, 1} and q.find(("x", "x", "x")) is None, "merge into ancestor"
+    assert set(bits(q.query("/x/x"))) == {0, 1} and q.find(("x", "x", "x")) is None, "merge into ancestor"
     # Link folder, delete tag, Copy (new resource), trash and restore
     r = Pool([[("a", "b"), ("k",)], [("a", "b", "c")], [("a", "x")], [("k", "b", "z")]])
     ids = lambda q, pool=r: set(bits(pool.query(q)))
     r._ensure(("a", "b", "e"))  # an empty node travels with the link
     cp = r.link_folder(r.find(("a", "b")), r.find(("k",)))
-    assert cp == r.find(("k", "b")) and ids("k/b") == {0, 1, 3} and ids("k/b/c") == {1}, "Link folder merges"
-    assert ids("a/b") == {0, 1} and r.find(("k", "b", "e")) is not None, "source stays; empty nodes linked"
+    assert cp == r.find(("k", "b")) and ids("/k/b") == {0, 1, 3} and ids("/k/b/c") == {1}, "Link folder merges"
+    assert ids("/a/b") == {0, 1} and r.find(("k", "b", "e")) is not None, "source stays; empty nodes linked"
     assert r.alive.bit_count() == 4, "Link folder duplicates no resource"
     for bad in [lambda: r.link_folder(r.find(("a",)), r.find(("a", "b"))),
                 lambda: r.link_folder(r.find(("a",)), r.find(("a",))), lambda: r.link_folder(0, r.find(("k",))),
@@ -1184,9 +1335,9 @@ def check_known():
     r.verify()
     r.delete_tag(r.find(("a",)))
     assert r.find(("a",)) is None and ids(UNTAGGED) == {2}, "delete tag: the last tag gone -> untagged"
-    assert ids("k/b/c") == {1} and r.alive.bit_count() == 4, "delete tag keeps other tags and every resource"
+    assert ids("/k/b/c") == {1} and r.alive.bit_count() == 4, "delete tag keeps other tags and every resource"
     j = r.copy(1, ("f",))
-    assert ids("f") == {j} and r.res_nodes[j] == {r.find(("f",))} and ids("k/b/c") == {1}, "Copy: destination only"
+    assert ids("f") == {j} and r.res_nodes[j] == {r.find(("f",))} and ids("/k/b/c") == {1}, "Copy: destination only"
     assert r.copied_from[j] == 1, "Copy records its source"
     r.verify()
     r.delete_resource(3)
@@ -1197,7 +1348,7 @@ def check_known():
     r.delete_tag(r.find(("f",)))
     r.restore(3)
     r.restore(j)
-    assert ids("m/z") == {3} and j in ids(UNTAGGED), "restore follows merges, drops deleted nodes"
+    assert ids("/m/z") == {3} and j in ids(UNTAGGED), "restore follows merges, drops deleted nodes"
     try:
         r.restore(3)
         raise AssertionError("restored a resource that is not in the trash")
@@ -1212,7 +1363,7 @@ def check_known():
     assert len(s.tags_within(0, a)) == 2, "preview counts both tags under a"
     assert s.move_listed(0, a, ("z",)) == 2 and ids("z") == {0} and 0 not in ids("a") and 0 in ids("k"), \
         "subtree move replaces every tag inside the subtree, keeps the rest"
-    assert s.move_listed(1, a, ("a", "x")) == 0 and ids("a/x") == {1}, "subtree move onto its own tag keeps it"
+    assert s.move_listed(1, a, ("a", "x")) == 0 and ids("/a/x") == {1}, "subtree move onto its own tag keeps it"
     assert s.remove_listed(2, a) == 1 and ids(UNTAGGED) == {2}, "subtree remove: last tag -> untagged"
     for bad in [lambda: s.remove_listed(3, a), lambda: s.move_listed(0, 0, ("q",)),
                 lambda: s.remove_listed(2, s.find((UNTAGGED,)))]:
@@ -1223,8 +1374,8 @@ def check_known():
             pass
     s.verify()
     # path.valid: normalization, refusals, legal punctuation, comma-separated queries
-    assert parse_tag(" a / Cafe\u0301 ") == ("a", "Caf\u00e9"), "NFC and trimmed edges"
-    for bad in ["a//b", "/a", "a/", "-x", "a/+1", "a/*", "a/b\nc", "(untagged)/x", ""]:
+    assert parse_tag(" / a / Cafe\u0301 ") == ("a", "Caf\u00e9"), "NFC and trimmed edges"
+    for bad in ["/a//b", "/", "/a/", "//repo", "//a/b", "-x", "/a/+1", "/a/*", "/a/b\nc", "/(untagged)/x", "(unplaced)", "", "a/b", "a/"]:
         try:
             parse_tag(bad)
             raise AssertionError(f"invalid tag accepted: {bad!r}")
@@ -1242,7 +1393,7 @@ def check_known():
         except ValueError:
             pass
     assert ids("e-commerce") == {0} and ids("C++") == {0}, "- and + inside a name stay legal"
-    assert ids("a\\,b") == {1} and ids(format_term(("a,b",))) == {1}, "escaped comma is part of the name"
+    assert ids("a\\,b") == {1} and ids(format_term((PLAIN, "a,b"))) == ids(format_term(("a,b",))) == {1}, "escaped comma is part of the name"
     assert ids("a, b") == ids("a b") == {2} and ids("a,-b") == set(), "comma separates terms"
     v.rename(v.find(("b",)), " B2 ")
     assert v.find(("B2",)) is not None, "rename stores the normalized name"
@@ -1250,11 +1401,14 @@ def check_known():
     with tempfile.TemporaryDirectory() as d:  # import reports path.valid, never silently
         f = os.path.join(d, "x.jsonl")
         with open(f, "w", encoding="utf-8") as fh:
-            for tags in (["a//b", "ok/x"], [" pad /x", "-neg", "Cafe\u0301", "a\nb"], ["e-commerce"]):
+            for tags in (["/a//b", "/ok/x"], ["/ pad /x", "-neg", "Cafe\u0301", "a\nb"], ["e-commerce"], ["c/d", "/c/d"]):
                 fh.write(json.dumps({"tags": tags}) + "\n")
         res, st, ex = load_jsonl(f)
         assert st["invalid_tags"] == 5 and "e-commerce" not in ex["path.valid"], "audit: path.valid"
-        assert ("a", "b") in res[0] and ("pad", "x") in res[1] and ("Caf\u00e9",) in res[1], "import normalizes"
+        assert ("a", "b") in res[0] and ("pad", "x") in res[1] and (PLAIN, "Caf\u00e9") in res[1], "import normalizes"
+        assert res[3] == [(PLAIN, "c/d"), ("c", "d")] and ex["path.kind"] == ["c/d"], \
+            "import keeps `c/d` as one plain name and reports it"
+        assert ex["pool.unplaced"] == ["line 3"] and not ex["path.escape"], "audit: plain tags only"
         assert repr("a\nb") in ex["path.valid"], "a control character is shown escaped"
     # keyword tiers and related levels, by hand
     kt = Pool([[("lang", "python"), ("project", "web")], [("lang", "rust"), ("a", "b", "python")],
@@ -1272,10 +1426,10 @@ def check_known():
     assert all(lv[k] == ("include", 0) for k in ("web", "draft", "rust")), "OR alternatives are selected too"
     assert all(l == "dim" for k, (l, _) in lv.items() if k not in ("web", "draft", "rust")), \
         "an empty result dims every other keyword"
-    lv = kt.keyword_levels("lang/python|status")
+    lv = kt.keyword_levels("/lang/python|status")
     assert lv["lang"] == ("normal", 1) and lv["python"] == ("normal", 1) and lv["rust"] == ("dim", 0), \
-        "a compound term selects no keyword"
-    assert lv["status"] == ("include", 1) and lv["draft"] == ("related", 1), "its plain alternative does"
+        "a rooted term selects no keyword"
+    assert lv["status"] == ("include", 1) and lv["draft"] == ("related", 1), "its keyword alternative does"
     lv = kt.keyword_levels("web|draft")
     assert lv["web"][0] == lv["draft"][0] == "include" and lv["project"] == ("related", 1), "any include relates"
     assert lv["status"] == ("related", 1) and lv["lang"] == ("normal", 1), "a separate path is not related"
@@ -1291,11 +1445,11 @@ def check_known():
     h.add_tag(6, ("z",))  # the untagged node is now empty
     num, f = health(h, min_members=2, max_depth=3)
     assert set(f["view.health/near-duplicate"]) == {"Rust ~ rust", "note ~ notes"}, "health: near-duplicate"
-    assert f["path.facet-roots"] == ["topic/status"], "health: facet reuse"
-    assert f["view.health/identical-members"] == ["source/web = type"], "health: one node per chain"
-    assert set(f["view.health/single-member"]) == {"topic/dev/Rust", "topic/dev/rust", "type/note", "type/notes",
-                                                   "topic/status/old", "a/b/c/d", "z"}, "health: single-member"
-    assert f["view.health/over-deep"] == ["a/b/c/d"] and f["pool.empty-tags"] == [], "health: depth, empty"
+    assert f["path.facet-roots"] == ["/topic/status"], "health: facet reuse"
+    assert f["view.health/identical-members"] == ["/source/web = /type"], "health: one node per chain"
+    assert set(f["view.health/single-member"]) == {"/topic/dev/Rust", "/topic/dev/rust", "/type/note", "/type/notes",
+                                                   "/topic/status/old", "/a/b/c/d", "/z"}, "health: single-member"
+    assert f["view.health/over-deep"] == ["/a/b/c/d"] and f["pool.empty-tags"] == [], "health: depth, empty"
     assert num["untagged"] == 0 and num["facet_roots"] == 6, "health: numbers"
     # node view, mixed selection, undo (view.child-rows, op.mixed-selection, op.node-link, op.undo)
     u = Pool([[("a",)], [("a", "b")], [("a", "b", "c")], [("k",)], [("a",), ("a", "c")]])
@@ -1304,12 +1458,12 @@ def check_known():
     assert u.node_view(a) == ([ab, ac], [0, 4]), "child rows first, then direct members"
     assert u.node_view(a, subtree=True)[1] == [0, 1, 2, 4], "subtree mode lists every member once"
     start = u._state()
-    assert u.batch("move", [ab], [0], a, k) == [] and ids("k/b/c") == {2} and ids("k") == {0, 2, 1, 3}, \
+    assert u.batch("move", [ab], [0], a, k) == [] and ids("/k/b/c") == {2} and ids("k") == {0, 2, 1, 3}, \
         "batch move: the node moves as a folder, the resource moves from the node view"
     assert 0 not in ids("a") and ids("a") == {4}, "the moved resource left a, the rest stayed"
     u.undo()
-    assert u._state() == start and ids("a/b/c") == {2}, "one undo step restores the whole batch"
-    assert u.batch("link", [ab], [4], a, k) == [] and ids("k/b") == {1, 2} and ids("a/b") == {1, 2}, \
+    assert u._state() == start and ids("/a/b/c") == {2}, "one undo step restores the whole batch"
+    assert u.batch("link", [ab], [4], a, k) == [] and ids("/k/b") == {1, 2} and ids("/a/b") == {1, 2}, \
         "a link on a node is Link folder: the subtree's shape under the target, source kept"
     assert u.res_nodes[1] == {ab, u.find(("k", "b"))} and k not in u.res_nodes[1], \
         "node link never flattens into giving members the target tag"
@@ -1353,6 +1507,91 @@ def check_known():
         "clean-up drops the empty branch and keeps a node the filter hides"
     v.verify()
 
+    # plain tags and path tags (path.kind, pool.unplaced, op.rename-keyword, op.convert)
+    assert parse_tag("rust") == (PLAIN, "rust") and parse_tag("/rust") == ("rust",), "the leading / decides the kind"
+    assert parse_tag("a\\/b") == (PLAIN, "a/b") and parse_tag("\\/etc") == (PLAIN, "/etc"), "one name with a slash"
+    for t in ("rust", "/rust", "/a/I\\/O", "\\/etc", "a\\/b"):
+        assert format_path(parse_tag(t)) == t, "both kinds round-trip"
+    for bad in (lambda: parse_tag("a/b"), lambda: Pool([]).query("a/b")):
+        try:
+            bad()
+            raise AssertionError("a/b without a leading / accepted")
+        except ValueError as e:
+            assert "/a/b " in str(e) and "a\\/b" in str(e), "the refusal offers both kinds"
+    P = [["rust", "/lang/rust"], ["rust"], ["/dev/tools"], ["/home/tools/saw", "repo"], [], ["/rust"], ["Tools"]]
+    w = Pool([[parse_tag(t) for t in x] for x in P])
+    ids = lambda q, pool=w: set(bits(pool.query(q)))
+    tags = lambda i, pool=w: {format_path(pool.path(x)) for x in pool.res_nodes[i]}
+    assert ids("rust") == {0, 1, 5} and ids("/rust") == {5}, "one keyword, two tags"
+    assert ids("*/rust") == {0, 5} and ids("rust -*/rust") == {1}, "a fragment sees path tags only"
+    assert ids(UNPLACED) == {1, 4, 6} and ids("(unplaced) -(untagged)") == {1, 6}, "unplaced includes untagged"
+    assert [w.seg[c] for c in w.node_view(0)[0]] == ["dev", "home", "lang", "rust"], "the tree holds path tags only"
+    assert not any("repo" in x or "Tools" in x for x in tree_lines(w)), "no plain tag in the tree"
+    assert w.listed(0) == w.listed(0, subtree=True) == w.alive, "no place selected: no place filter, in both modes"
+    assert w.keyword_tiers() == {"rust": 0, "tools": 0, "repo": 0, "dev": 1, "home": 1, "lang": 1, "saw": 3}
+    assert w.both_kinds() == {"rust", "tools"}, "level 0 marks what is also in the tree"
+    lv = w.keyword_levels("repo")
+    assert lv["repo"] == ("include", 1) and lv["home"] == lv["tools"] == ("normal", 1), "a plain tag relates nothing"
+    assert pivot(w, "rust")[1] == {"": 2, "/lang": 1, "/": 1} and facets(w, w.alive, 1)["repo"] == 1
+    num, f = health(w)
+    assert f["view.health/both-kinds"] == ["/lang/rust = /rust = rust", "/dev/tools = /home/tools = Tools"]
+    assert f["path.facet-roots"] == ["/lang/rust"], "facet reuse is about path tags"
+    assert num["plain_only"] == 2 and num["plain_tags"] == 3 and num["facet_roots"] == 4, "health: plain numbers"
+    un, plain = w.find((UNTAGGED,)), w.find((PLAIN, "rust"))
+    dev = w.find(("dev",))
+    start = w._state()
+    for bad in [lambda: w.reparent(plain, dev), lambda: w.link_folder(plain, dev), lambda: w.reparent(dev, plain),
+                lambda: w.link_folder(dev, plain), lambda: w.merge(plain, dev), lambda: w.merge(dev, plain),
+                lambda: w.move(1, (PLAIN, "rust"), ("dev",)), lambda: w.move(2, ("dev", "tools"), (PLAIN, "x")),
+                lambda: w.batch("remove", [], [1], 0, subtree=True), lambda: w.batch("move", [], [1], 0, dev),
+                lambda: w.batch("link", [], [1], dev, plain), lambda: w.convert(un), lambda: w.convert(plain),
+                lambda: w.convert(dev), lambda: w.convert(plain, (PLAIN, "x")), lambda: w.convert(0),
+                lambda: w.rename_keyword("rust", "-x"), lambda: w.rename_keyword("rust", UNPLACED),
+                lambda: w.rename_keyword("nope", "x"), lambda: parse_name("/a/b"), lambda: w.rename(w.parent[plain], "x"),
+                lambda: w.delete_tag(w.parent[plain])]:
+        try:
+            bad()
+            raise AssertionError("bad plain-tag edit accepted")
+        except (ValueError, KeyError):
+            pass
+    assert w._state() == start, "refusals change nothing"
+    assert w.batch("link", [], [1, 4], 0, dev) == [] and tags(1) == {"rust", "/dev"} and tags(4) == {"/dev"}, \
+        "placing an unplaced resource is a Link: the plain tag stays"
+    w.undo()
+    w.do(w.rename, w.find(("lang", "rust")), "Rust2")
+    assert tags(0) == {"rust", "/lang/Rust2"} and tags(5) == {"/rust"}, "a rename in the tree touches one node"
+    w.undo()
+    assert w.keyword_tags("tools") == (["/dev/tools", "/home/tools", "Tools"], 3), "the count shown first"
+    w.do(w.rename_keyword, "tools", parse_name("I\\/O"))
+    assert (tags(2), tags(3), tags(6)) == ({"/dev/I\\/O"}, {"/home/I\\/O/saw", "repo"}, {"I\\/O"}), \
+        "a keyword rename reaches every place, homonyms and the plain tag"
+    w.undo()
+    assert w._state() == start, "a keyword rename is one undo step"
+    w.rename_keyword("dev", "home")
+    assert ids("/home/tools") == {2, 3} and w.find(("dev",)) is None, "names that meet merge"
+    w._load(start)
+    w.convert(plain, ("lang", "rust"))
+    assert tags(0) == {"/lang/rust"} and tags(1) == {"/lang/rust"} and w.find((PLAIN, "rust")) is None, \
+        "convert to a path merges into the existing one"
+    w.convert(w.find(("lang", "rust")))
+    assert tags(1) == {"rust"} and 1 not in ids("lang") and w.find(("lang",)), "convert to plain drops the ancestors"
+    w.verify()
+    for name in RESERVED:  # legal below the first segment, so a move or link must not lift it to the root
+        d = Pool([[("a", name)], [("b",)]])
+        for bad in (d.reparent, d.link_folder):
+            try:
+                bad(d.find(("a", name)), 0)
+                raise AssertionError("a reserved name became a first segment")
+            except ValueError:
+                d.verify()
+    box = Pool([[], [], [("k",)]])
+    assert box.batch("move", [], [0, 1], box.find((UNTAGGED,)), box.find(("k",))) == [], "a batch out of the inbox"
+    assert set(bits(box.query("/k"))) == {0, 1, 2} and box.query(UNTAGGED) == 0, "every one left the inbox"
+    box.verify()
+    cs = Pool([[("Rust",)], [("rust",)], [(PLAIN, "RUST")]], case_sensitive=True)
+    cs.rename_keyword("Rust", "go")
+    assert set(bits(cs.query("go"))) == {0} and set(bits(cs.query("rust"))) == {1}, "case switch on: exact spelling"
+
 
 
 def selftest(args):
@@ -1379,15 +1618,26 @@ def selftest(args):
             assert pool.keyword_levels(q) == brute.levels(q), f"levels mismatch: {q}"
             stats["queries"] += 1
         assert pool.keyword_tiers() == brute.tiers(), "tiers mismatch"
-        ops = ["move", "link", "remove", "rename", "reparent", "merge", "delete", "cleanup",
+        ops = ["move", "link", "remove", "rename", "rename_keyword", "convert", "reparent", "merge", "delete", "cleanup",
                "delete_tag", "link_folder", "copy", "restore", "move_listed", "remove_listed", "batch", "undo"]
         for step in range(args.ops):
             op = rnd.choice(ops)
             live = [i for i in range(pool.n) if pool.alive >> i & 1]
-            nodes = [nd for nd in pool.live_nodes()[1:] if pool.seg[nd] != UNTAGGED]
+            nodes = [nd for nd in pool.live_nodes()[1:] if not pool._reserved(nd)]
             i = rnd.choice(live)
-            tagged = [pool.path(nd) for nd in pool.res_nodes[i] if pool.seg[nd] != UNTAGGED]
-            new = (rnd.choice(ROOTS), rnd.choice(VOCAB))
+            tagged = [pool.path(nd) for nd in pool.res_nodes[i] if not pool._reserved(nd)]
+            new = (rnd.choice(ROOTS), rnd.choice(VOCAB)) if rnd.random() < 0.8 else (PLAIN, rnd.choice(VOCAB))
+
+            def replaced(sub):
+                """Every resource's tags and every tag of the pool, with `sub` applied to each tag."""
+                rows = [{sub(pool.path(nd)) for nd in x} for x in pool.res_nodes]
+                tags = {sub(pool.path(nd)) for nd in nodes}
+                return rows, {p[:k] for p in tags for k in range(1 + (p[0] == PLAIN), len(p) + 1)}
+
+            def now():
+                return ([{pool.path(nd) for nd in x} for x in pool.res_nodes],
+                        {pool.path(nd) for nd in pool.live_nodes()[1:] if not pool._reserved(nd)})
+
             listed_at = [nd for nd in nodes if pool.sub[nd] >> i & 1]
             def act():
                 if op == "move" and tagged:
@@ -1398,6 +1648,20 @@ def selftest(args):
                     pool.remove_tag(i, rnd.choice(tagged))
                 elif op == "rename" and nodes:
                     pool.rename(rnd.choice(nodes), rnd.choice(VOCAB))
+                elif op == "rename_keyword" and nodes:
+                    k, name = pool.seg[rnd.choice(nodes)], rnd.choice(VOCAB)
+                    want = replaced(lambda p: p if p == (UNTAGGED,) else
+                                    tuple(name if s and pool.fold(s) == pool.fold(k) else s for s in p))
+                    pool.rename_keyword(k, name)
+                    assert now() == want, f"rename_keyword {k!r} -> {name!r} is not the replacement in every tag"
+                elif op == "convert" and nodes:
+                    leaf = rnd.choice([nd for nd in nodes if not pool.children[nd]])
+                    a = pool.path(leaf)
+                    b = (rnd.choice(ROOTS), rnd.choice(VOCAB)) if a[0] == PLAIN else (PLAIN, a[-1])
+                    want = replaced(lambda p: b if p == a else p)
+                    want[1].update(a[:k] for k in range(1, len(a)) if a[0] != PLAIN)  # the parents stay
+                    pool.convert(leaf, b if a[0] == PLAIN else None)
+                    assert now() == want, f"convert {a} -> {b} is not the replacement on every resource"
                 elif op == "reparent" and nodes:
                     pool.reparent(rnd.choice(nodes), rnd.choice([0] + nodes))
                 elif op == "merge" and nodes:
@@ -1419,8 +1683,8 @@ def selftest(args):
                 elif op == "restore" and pool.trash:
                     pool.restore(rnd.choice(sorted(pool.trash)))
                 elif op == "batch" and nodes:
-                    at = rnd.choice(nodes)
-                    kids = list(pool.children[at].values())
+                    at = rnd.choice([0] + nodes)
+                    kids = [c for c in pool.children[at].values() if not pool._reserved(c)]
                     sel = rnd.sample(kids, min(len(kids), 2))
                     res = sorted(bits(pool.listed(at, sub := rnd.random() < 0.5)))[:3]
                     kind = rnd.choice(["move", "link", "remove"])

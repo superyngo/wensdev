@@ -77,7 +77,8 @@ vocabulary, in a separate JSONL file:
 - Two levels only: a member is never itself a root. Deeper structure is the organizer's.
 - Not every name needs a root. Roots usually answer the `subject` dimension, but any name may be one.
 - The map is a hint for the organizer, never part of a name. An organizer with path tags
-  (`taganize-design`) can seed `root/member` paths from it; a store without tag hierarchy may
+  (`taganize-design`) can seed `/root/member` paths from it, and a name without a root suits a plain
+  tag there; a store without tag hierarchy may
   attach the root next to the member.
 - Changes follow `vocab.approval`: agents propose, the owner approves.
 

@@ -1,5 +1,5 @@
 # Plan: taganize-design 4.0.0, plain tags and path tags (T85)
-Status: Draft
+Status: Shipped (2026-12-31)
 Summary: A leading `/` tells a path tag, which has a place in the tree, from a plain tag, which has none; a keyword can be renamed everywhere at once.
 
 ## Why
@@ -35,7 +35,7 @@ MAJOR: `a/b` changes meaning, so stored tags, queries and saved queries need a m
 | **Keyword** | A name wherever it occurs, on folder tags and as a plain tag |
 | **Unplaced** | A resource without a path tag, the untagged ones included |
 
-**To confirm:** the owner's wording had "folder tag" include plain tags. Here it does not: a plain tag is in no tree, and the word for
+Confirmed by the owner, 2026-12-31: a folder tag does not include plain tags. A plain tag is in no tree, and the word for
 "this name, on folder tags and as a plain tag" is already **keyword**.
 
 ## Rules
@@ -100,6 +100,13 @@ picked keyword that is renamed stays picked under its new name; the words Folder
 9. Agents without context answer six cases from the skill alone: `a/b` typed, a plain-only resource, a keyword rename with
    homonyms, a tree rename, `/a` against `a`, no place in direct mode → verify: all six as written here.
 10. After the push, one inbox line to wenmarks (`conduct.route-work`).
+
+## Result
+
+Approved by the owner on 2026-12-31, push included. Migration check on synthetic 3.x data: after the prefix, 6 pools in both case modes
+have the same nodes, members, health numbers and answers to 4,836 queries as the 3.x core. The six cases of step 9
+were answered as written here. A review found three faults in the core (`//repo` read as a plain tag, a reserved name
+lifted to the root, no batch out of the inbox) and gaps in the migration; all are fixed, the core ones with tests.
 
 ## Not in this plan
 

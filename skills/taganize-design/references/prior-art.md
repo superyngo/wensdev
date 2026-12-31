@@ -20,6 +20,9 @@ entry, and the file itself goes only when its link count reaches 0
 design differs at that last step: the last tag removed sends the resource to `(untagged)`, never
 out of the pool (`pool.untagged-inbox`).
 
+The comparison is about path tags. A plain tag has no folder counterpart; it is what a file manager
+calls a tag or a label (`path.kind`).
+
 **Gestures that keep their folder meaning:**
 
 | Gesture | Tag-tree meaning | Rule |

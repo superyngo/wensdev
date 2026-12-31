@@ -551,3 +551,4 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### 2026-12-31
 
 - docs: draft plan for `taganize-design` 4.0.0, plain tags beside path tags that start with `/`, and a keyword renamed everywhere at once (T85)
+- feat(taganize-design)!: 4.0.0, a path tag starts with `/` and has a place in the tree, a plain tag has none; a keyword is renamed everywhere at once; `tagname-design` 1.1.2 seeds `/root/member` paths (T85)

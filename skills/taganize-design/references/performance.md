@@ -15,9 +15,9 @@ segment. Paths are built only for display and exchange.
 Each node holds its direct and subtree member sets as bitmaps over resource indexes (roaring
 bitmaps in production; the reference core uses Python big integers). Each keyword holds the union
 of its nodes' subtree sets. Include is AND, exclude is AND NOT, OR is OR, and a count is a
-popcount. A view or query then never scans resources. Keyword sections need only each keyword's
+popcount. A keyword rename finds its nodes through the same index. A view or query then never scans resources. Keyword sections need only whether a plain tag has the name, and each keyword's
 shallowest segment position, recomputed after an edit for every keyword in the renamed, moved,
-linked or merged subtree; related keywords come from the
+linked, merged or converted subtree; related keywords come from the
 included keywords' nodes intersected with the result (their ancestors and the descendants that
 still hold a result member).
 
@@ -31,7 +31,7 @@ Alternatives to cached subtree sets, when storage dictates:
 
 - pre-order interval numbering, so a subtree becomes an ID range;
 - materialized paths in SQLite, so a subtree becomes a prefix range
-  (`path >= 'a/b/' AND path < 'a/b0'`).
+  (`path >= '/a/b/' AND path < '/a/b0'`). Plain tags do not start with `/`, so they are in no range.
 
 ### `perf.tagset-groups` (CONSIDER)
 

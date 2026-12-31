@@ -10,7 +10,7 @@ what a view lists, and they live with their family: `op.node-link`, `op.node-row
 
 The skill covers three layers, and the interface sits in the middle one:
 
-1. **Semantic core** (graded): the pool, path tags, the trie, queries, what every edit does to
+1. **Semantic core** (graded): the pool, plain tags and path tags, the trie, queries, what every edit does to
    tags, and the invariants ([model](model.md), [query](query.md), [operations](operations.md)).
 2. **One human view with two filters, each with its own metaphor** (`view.primary`). The tree
    follows folders: open, create, rename, drag, delete. The keyword list follows query building:
@@ -43,7 +43,8 @@ What the tree lists inside a node:
 - Indentation grows at every depth, never capped, so the shape of the tree stays readable.
 - Picking a node row shows the node in the detail panel: its path, description and counts.
   Counts use the concept word ("12 bookmarks in this tag"), not the row word.
-- A tag chip on a resource always opens its place. It never edits the keyword filter.
+- The chip of a path tag always opens its place and never edits the keyword filter. The chip of a plain
+  tag has no place to open, so it filters by that keyword. The leading `/` tells them apart, so show it.
 - One sort choice (newest, oldest, title) covers every list of resources: node view, subtree mode
   and query results. It is kept per device. Child rows stay first, by name.
 - Names and titles sort with the locale's collation, not by code point.
@@ -60,12 +61,20 @@ What the tree lists inside a node:
 - With a plain-text box, picked keywords are chips in it, and typing offers the keywords that contain
   the text. No typed character then has a special meaning. The price: fragments and a second OR group
   can no longer be typed; agents keep the full grammar ([query](query.md)).
+- The place can be cleared in a visible way: a root row such as "All bookmarks", or a × on the place. A
+  click on the picked node again may do it too, but nobody discovers that alone. After it the list shows
+  everything the other filters match, plain-only and untagged resources too (`view.primary`).
 - "Clear filters" clears keywords and text. The place, the subtree switch and the sort stay.
 - A filter whose panel is folded still shows somewhere, so no filter works out of sight.
 
-## Saved queries and pivot rows
+## Keyword rows, saved queries and pivot rows
 
 - Saved queries get a section of their own beside the tree and the keyword list.
+- The section of level 0 reads "Plain tags", never "Level 0". A keyword in it that is also in the tree
+  carries a small mark, such as the folder icon.
+- A keyword row names what its edits touch: "Rename everywhere (3 tags)…", "Remove plain tag",
+  "Give it a place…". A name with no plain tag has only the first (`op.node-rows-only`).
+- A picked keyword that is renamed stays picked under its new name.
 - A pivot row or a saved query offers only what it can do (`op.node-rows-only`): open it, and for a
   saved query rename, update or delete it. The tag entries are absent and the tag keys do nothing.
 - An empty pivot or saved query says what is empty: "No bookmarks match this query", not "This tag
@@ -79,8 +88,10 @@ What the tree lists inside a node:
   The current node is not one, since a drop there changes nothing.
 - Every destination a menu offers ("Move to…", "Add tag…", "Link folder to…") is also reachable
   by drag, and the reverse.
-- Create defaults to the current node as parent and says so ("New tag in `a/b`"); at the root it
-  creates a first segment.
+- Create defaults to the current node as parent and says so ("New tag in `/a/b`"); at the root it
+  creates a first segment. In the keyword list, Create makes a plain tag.
+- Typing `a/b` without the leading `/` offers both readings as buttons, `/a/b` and `a\/b`
+  (`path.kind`).
 
 ## Selection, menus and keys
 
@@ -102,7 +113,8 @@ What the tree lists inside a node:
   says why.
 - What cannot be undone is listed in the interface's help, and those edits confirm first, with
   counts (`op.delete-tag`).
-- With undo in place, everyday edits (move, add tag, remove, rename) need no confirmation.
+- With undo in place, everyday edits (move, add tag, remove, rename in the tree) need no confirmation. A
+  keyword rename shows the tags it changes first even so, since most of them are off screen (`op.rename-keyword`).
 - Clean-up (`op.cleanup-empty`) acts on tags nobody is looking at, so it says how many tags go and
   how many of them have a description, even when undo covers it. It is one step.
 
@@ -113,9 +125,11 @@ two operations. A starting point:
 
 | Concept | Model term | UI word | Avoid |
 |---|---|---|---|
-| A place in the trie | Node | Tag, or Folder where folder words help | Node (internal) |
-| What a resource carries | Tag (path tag) | Tag, or Path tag beside "Tag" for nodes | — |
-| A segment in the keyword list | Keyword | Keyword | Tag, when nodes are already called tags |
+| A place in the tree | Node, folder tag | Folder tag, or Folder where folder words help | Node (internal) |
+| What a resource carries | Tag: plain tag or path tag | Tag; Plain tag and Path tag where the kind matters | Compound tag |
+| A name in the keyword list | Keyword | Keyword | Folder tag (that is one place, not the name) |
+| Correct a name at every place | Rename keyword (`op.rename-keyword`) | Rename everywhere | Rename, without saying how many tags |
+| Plain tag to path tag, and back | Convert (`op.convert`) | Give it a place; Make it a plain tag | Move |
 | A node directly below the current one | Child node | Child tag, Subfolder | — |
 | A child node as a line in the list | Node row | Folder row | Item (that is a resource) |
 | Add a tag to a resource | Link (`op.move-copy`) | Add tag; on a drop target "Add tag here" | Link, Copy Link |
@@ -126,9 +140,8 @@ two operations. A starting point:
 | Drop a term from the query | — | Take out | Remove, Delete |
 | Move the cursor | — | Browse, select | Move |
 
-The model terms stay as rule IDs and audit vocabulary. A data model that calls nodes "tags" and
-the carried strings "path tags" is consistent with this table; keep one mapping and use it
-everywhere.
+The model terms stay as rule IDs and audit vocabulary. An implementation may use other words; keep one
+mapping and use it everywhere.
 
 ## Gestures and names
 

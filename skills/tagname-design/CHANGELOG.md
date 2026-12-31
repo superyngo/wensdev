@@ -1,5 +1,10 @@
 # Changelog — tagname-design
 
+## [1.1.2] - 2026-12-31
+
+- vocabulary.md: paths seeded for `taganize-design` 4.0.0 start with `/`; a name without a root suits a
+  plain tag. No rule changes.
+
 ## [1.1.1] - 2026-12-30
 
 - The 1.1.0 entry no longer names a private repo. No rule changes.

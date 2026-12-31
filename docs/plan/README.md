@@ -11,12 +11,12 @@ Done rows beyond the 10 most recent move to [BACKLOG-done.md](BACKLOG-done.md).
 
 | Date | Document | Status |
 |---|---|---|
-| 2026-12-31 | [2026-12-31-taganize-design-4.0.0.md](2026-12-31-taganize-design-4.0.0.md) | Draft |
 
 ## Landed
 
 | Date | Document | Status |
 |---|---|---|
+| 2026-12-31 | [2026-12-31-taganize-design-4.0.0.md](2026-12-31-taganize-design-4.0.0.md) | Shipped (2026-12-31) |
 | 2026-12-30 | [2026-12-30-repo-guides-5.13.0.md](2026-12-30-repo-guides-5.13.0.md) | Shipped (2026-12-30) |
 | 2026-12-29 | [2026-12-29-deidentify-and-line-endings.md](2026-12-29-deidentify-and-line-endings.md) | Shipped (2026-12-29) |
 | 2026-12-29 | [2026-12-29-inbox-triage-2.md](2026-12-29-inbox-triage-2.md) | Shipped (2026-12-29) |

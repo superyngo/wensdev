@@ -10,7 +10,6 @@ is the date the row was last checked against the tree — not when it was opened
 
 | ID | Opened | Verified | Pri | Finding | Evidence | Effort | Acceptance |
 |---|---|---|---|---|---|---|---|
-| T85 | 2026-12-31 | 2026-12-31 | P2 | `taganize-design` cannot tell a flat attribute from a first segment of the tree, and a name used at several places can only be renamed one node at a time | `path.segments`, `op.node-rows-only`; owner's idea of 2026-12-31 | L | 4.0.0 per [plan](2026-12-31-taganize-design-4.0.0.md), awaiting approval |
 
 ## Pending verification
 
@@ -37,6 +36,7 @@ is the date the row was last checked against the tree — not when it was opened
 
 | ID | Finding | Closed by |
 |---|---|---|
+| T85 | `taganize-design` could not tell a flat attribute from a first segment of the tree, and a name used at several places could only be renamed one node at a time | `taganize-design` 4.0.0, `path.kind` and `op.rename-keyword`, per plan [2026-12-31-taganize-design-4.0.0.md](2026-12-31-taganize-design-4.0.0.md) |
 | T84 | `repo-guides` had no home for the owner's working preferences and asked at one fixed rate | `repo-guides` 5.13.0, `docs.working-preferences` and `conduct.pace`, [ADR 0027](../adr/0027-the-owner-sets-the-pace.md), per plan [2026-12-30-repo-guides-5.13.0.md](2026-12-30-repo-guides-5.13.0.md); verified 2026-12-30: `check_structure.py` OK, also with `--guide-repo .`; agents without context read four pace settings as intended |
 | T83 | This public repo named two of the owner's Windows hosts in its reference docs | `docs/reference/README.md` points to the host index, which has a row for a file beside it, per plan [2026-12-29-deidentify-and-line-endings.md](2026-12-29-deidentify-and-line-endings.md); landed plans and Done rows unchanged; verified 2026-12-29: no host name left in `docs/reference/` |
 | T82 | `repo-guides` did not say that a scripted edit keeps a file's line endings, and `skeleton.py` turned a CRLF `.gitignore` into LF when it appended | `repo-guides` 5.12.0 per plan [2026-12-29-deidentify-and-line-endings.md](2026-12-29-deidentify-and-line-endings.md): procedures §Update, `skeleton.py`; verified 2026-12-29 on macOS: four kinds of `.gitignore` keep their bytes, a second run changes nothing |

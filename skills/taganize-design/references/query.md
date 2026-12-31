@@ -14,17 +14,21 @@ escape remains for imported names not yet renamed.
 
 | Term | Matches |
 |---|---|
-| `k` | Keyword: any resource with a path containing segment `k`, anywhere |
-| `a/b` | Rooted path: tagged `a/b` or anything below it (`path.ancestors-implied`) |
-| `*/x/y` | Path fragment: any path containing `x/y` as consecutive segments |
+| `k` | Keyword: any resource with the plain tag `k`, or a path tag with the segment `k` anywhere |
+| `/a/b` | Rooted path: tagged `/a/b` or anything below it (`path.ancestors-implied`) |
+| `*/x/y` | Path fragment: any path tag containing `x/y` as consecutive segments |
 | `a\|b` (inside one term) | OR of the alternatives |
 | `-t` | Excludes what `t` matches |
 | `+t` | Explicit include, same as `t` |
 | `(untagged)` | The untagged class (exact term only; it is not a keyword) |
+| `(unplaced)` | No path tag: plain tags only, or no tag at all (exact term only; `pool.unplaced`) |
 
-A term without `/` is always a keyword; a term with `/` is a compound tag, rooted unless it starts
-with `*/`. `a/` is the rooted form of a single top-level segment: it matches what is tagged `a` or
-below, not every `a` anywhere. A rooted term with no segment (`/`) matches nothing.
+A term is written like the tag it names: with a leading `/` it is rooted, without any `/` it is a
+keyword. `/a` matches what is tagged `/a` or below, not every `a` anywhere. A rooted term with no
+segment (`/`) matches nothing. `a/b` and `a/` are refused as terms, as they are as tags, with the
+offers (`path.kind`): read as a path it would hide the mistake, read as a keyword it would find
+nothing. A fragment of one name sees path tags only, so `*/rust` finds what has
+`rust` in a path tag, and not what has only the plain `rust`.
 
 Example: `tools -dev` is every resource under any `tools` node except those that also carry
 `dev` anywhere.
@@ -33,8 +37,8 @@ Example: `tools -dev` is every resource under any `tools` node except those that
 
 ### `query.keywords` (MUST)
 
-The keyword list splits every path into keywords. The same segment name is the same keyword wherever
-it sits: `dev/tools` and `software/tools` both answer `tools`. Keywords are never qualified by
+The keyword list splits every path tag into keywords, and a plain tag is one. The same name is the
+same keyword wherever it sits: `/dev/tools`, `/software/tools` and the plain `tools` all answer `tools`. Keywords are never qualified by
 position in the keyword list; that is what rooted and fragment terms are for.
 
 ### `query.exclude` (MUST)
@@ -44,14 +48,14 @@ Exclusion is AND NOT over the member sets, so it costs the same as an include.
 
 ### `query.path-terms` (CONSIDER)
 
-An extra on top of keywords: rooted terms (`a/b`), fragment terms (`*/x/y`), and OR inside a
+An extra on top of keywords: rooted terms (`/a/b`), fragment terms (`*/x/y`), and OR inside a
 term. Rooted terms give the folder meaning back when it matters; fragments find a pair of segments
 under any root.
 
 ### `query.case-fold` (MUST)
 
 Matching ignores case by default; segments are stored and displayed as written. `Tools` and `tools`
-answer the same keyword, and `A/B` finds `a/b`. Fold with full Unicode case folding (`casefold`),
+answer the same keyword, and `/A/B` finds `/a/b`. Fold with full Unicode case folding (`casefold`),
 not ASCII lowercasing. The health view lists the variants so they can be renamed to one spelling
 (`view.health`). Implementations may offer a case-sensitive switch (CONSIDER); with it on, every
 term compares exactly.
@@ -64,7 +68,8 @@ Start from all live resources and apply each term as set algebra on bitmaps:
 |---|---|
 | Keyword | The keyword's union of subtree sets, one lookup |
 | Rooted | Union of the subtree sets of the matching nodes (several nodes when case folding joins variants) |
-| Fragment | For each node carrying the last segment, its subtree set if its path ends with the fragment |
+| Fragment | For each node of the tree carrying the last segment, its subtree set if its path ends with the fragment |
+| `(unplaced)` | The live resources minus the union of the first segments' subtree sets |
 | OR | Union |
 | Include / exclude | AND / AND NOT |
 

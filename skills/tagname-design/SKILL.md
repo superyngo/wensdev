@@ -3,7 +3,7 @@ name: tagname-design
 description: "Design model for naming tags: one name per concept with aliases, self-explaining names for homonyms, atomic names, format and labels, and dimensions as parallel tagging prompts that never enter a tag name. Use when coining, renaming, merging or reviewing tag names, building a tagging checklist or vocabulary, or auditing a tag list for synonyms, variants and collisions."
 allowed-tools: Read, Grep, Glob, Bash
 metadata:
-  version: "1.1.1"
+  version: "1.1.2"
   capabilities: "guide audit"
 ---
 

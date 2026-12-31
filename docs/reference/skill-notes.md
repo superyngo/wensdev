@@ -27,3 +27,8 @@ skill's own `docs/adr/`.
   about 12 days with two views. `view.primary` fixes what the resource list holds
   (every filter in force at once), not the layout, so it is no exception to the first point. The rest
   of the layout (keyword groups, chips, what the box takes) stays ungraded.
+- **Two kinds of tag, one mark (4.0.0).** Owner decision of 2026-12-31. The leading `/` is in the stored
+  string, not a flag beside it, because some stores keep only strings, and because `ai` and `repo` had
+  the same shape. A folder tag never includes a plain tag: the word for a name on both sides is
+  *keyword*, which is why the edit that reaches both is a keyword rename. `(untagged)` was kept as "no
+  tag at all" instead of being widened, so the inbox did not change; `(unplaced)` is the wider term.

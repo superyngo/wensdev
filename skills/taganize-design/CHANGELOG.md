@@ -1,5 +1,25 @@
 # Changelog — taganize-design
 
+## [4.0.0] - 2026-12-31
+
+MAJOR: a tag with a place in the tree now starts with `/`, so stored tags, queries and saved queries change.
+Upgrade steps: `references/migrations/v3-to-v4.md`. 48 rule IDs, no grade changed, none removed.
+
+- Breaking, new `path.kind` (MUST): `/a/b` is a path tag, `repo` a plain tag that is in no tree, and
+  `a/b` is refused with both offers. "Compound tag" is retired; "folder tag" is one node of the tree.
+- Breaking: rooted query terms are `/a/b` and `/a` (was `a/b`, `a/`).
+- New `op.rename-keyword` (SHOULD): a keyword row renames every folder tag of that name and the plain
+  tag in one step; a rename in the tree still touches one node. `op.node-rows-only` allows it, and
+  delete, describe and convert of the plain tag alone.
+- New `pool.unplaced` (SHOULD): the term `(unplaced)` and a health check for resources with plain tags only.
+- New `op.convert` (CONSIDER): plain tag to path tag, or a childless folder tag to a plain tag.
+- `view.primary`: with no place picked there is no place filter, in both subtree modes.
+  `view.keyword-tiers`: level 0 holds the plain tags. `view.health`: names of both kinds.
+- `op.move-copy`: both ends of a move are places; plain tags are never touched by one.
+- `scripts/taganize.py`: both kinds, the new terms and edits; the random edits compare a keyword rename and
+  a conversion with the replacement in every tag. `audit` reports `path.kind`, `pool.unplaced` and
+  `view.health/both-kinds`.
+
 ## [3.0.2] - 2026-12-30
 
 - Older entries of this changelog no longer say how much their evidence is worth. No rule changes.
